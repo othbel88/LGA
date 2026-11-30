@@ -92,8 +92,10 @@ def priv_full_section_html(l, U):
     endroit centralisé plutôt que dupliquées sur chaque page qui mentionne la garantie)."""
     surtitle = H.escape(PV.SURTITLE[l]); title = H.escape(PV.TITLE[l])
     intro_html = ''.join(f'<p>{H.escape(p)}</p>' for p in PV.INTRO[l].split('\n\n'))
+    # 30/11/2026 : descriptions raccourcies sur l'accueil uniquement (lisibilité/équilibre de la
+    # grille) — le texte complet reste affiché sur Offres & Séjours (priv_offers_block_html, desc).
     cards = ''.join(
-        f'<div class="pv-card">{_priv_ic(b["icon"])}<h3>{H.escape(b["title"][l])}</h3><p>{H.escape(b["desc"][l])}</p></div>'
+        f'<div class="pv-card">{_priv_ic(b["icon"])}<h3>{H.escape(b["title"][l])}</h3><p>{H.escape(b["desc_short"][l])}</p></div>'
         for b in PV.BENEFITS)
     cta1 = H.escape(PV.CTA_PRIMARY[l]); cta2 = H.escape(PV.CTA_SECONDARY[l])
     guarantee_bullets = ''.join(f'<li>{H.escape(x[l])}</li>' for x in PV.GUARANTEE_BULLETS)
@@ -157,17 +159,25 @@ def priv_offers_block_html(l, U):
 def priv_wellness_block_html(l, U):
     """Cahier §14 — avantage massage -10 % sur la page Bien-être. Tarifs standards
     (350/500 MAD) confirmés dans /home/claude/src/book-online/index.html (cf. docstring
-    de privileges_data.py) — réduction calculée une seule fois dans privileges_data.py."""
+    de privileges_data.py) — réduction calculée une seule fois dans privileges_data.py.
+    Ajustement du 30/11/2026 (retour Othmane) : -10 % plus visible (badge), présentation
+    centrée et équilibrée, 2 cartes tarifaires (au lieu d'un petit tableau), tarifs
+    standards NON barrés (image haut de gamme), bouton vers le parcours /book-online."""
     surtitle = H.escape(PV.WELLNESS_SURTITLE[l]); title = H.escape(PV.WELLNESS_TITLE[l])
     display = H.escape(PV.WELLNESS_DISPLAY[l]); text = H.escape(PV.WELLNESS_TEXT[l])
     std_lbl, priv_lbl = H.escape(PV.RATE_STANDARD_LABEL[l]), H.escape(PV.RATE_PRIVILEGE_LABEL[l])
-    rows = (f'<tr><td>{H.escape(PV.DUR_30[l])}</td><td class="pv-std">{PV.MASSAGE_30_STD} MAD</td><td class="pv-priv">{PV.MASSAGE_30_PRIV} MAD</td></tr>'
-            f'<tr><td>{H.escape(PV.DUR_60[l])}</td><td class="pv-std">{PV.MASSAGE_60_STD} MAD</td><td class="pv-priv">{PV.MASSAGE_60_PRIV} MAD</td></tr>')
+    cta = H.escape(PV.WELLNESS_CTA[l])
+    def card(dur, std, priv):
+        return (f'<div class="pv-rate-card"><p class="pv-rate-dur">{H.escape(dur)}</p>'
+                f'<p class="pv-rate-std">{std_lbl} : {std} MAD</p>'
+                f'<p class="pv-rate-priv">{priv_lbl} : {priv} MAD</p></div>')
+    cards = card(PV.DUR_30[l], PV.MASSAGE_30_STD, PV.MASSAGE_30_PRIV) + card(PV.DUR_60[l], PV.MASSAGE_60_STD, PV.MASSAGE_60_PRIV)
     mention = H.escape(PV.WELLNESS_MENTION[l])
     return (f'<div class="pv-wellness rv"><p class="eyebrow">{surtitle}</p><h3>{title}</h3>'
-            f'<p class="pv-wellness-display">{display}</p><p>{text}</p>'
-            f'<table class="pv-rates"><thead><tr><th></th><th>{std_lbl}</th><th>{priv_lbl}</th></tr></thead><tbody>{rows}</tbody></table>'
-            f'<p class="pv-mention">{mention}</p></div>')
+            f'<p class="pv-wellness-badge">{display}</p><p class="pv-wellness-text">{text}</p>'
+            f'<div class="pv-rate-cards">{cards}</div>'
+            f'<p class="pv-mention">{mention}</p>'
+            f'<a class="btn hot" href="{U("book-online")}">{cta}</a></div>')
 
 def priv_footer_mention_html(l, U):
     """Cahier §15 — mention discrète dans le footer déjà validé (aucune reconstruction)."""
@@ -598,7 +608,7 @@ def split_page(h):
     d['f_addr'] = re.search(r'<div class="ftr-col addr">(.*?)</div>', f, re.S).group(1)
     news = re.search(r'<div class="ftr-col news">(.*?)</div>', f, re.S).group(1)
     d['f_news_t'] = re.search(r'<p>(.*?)</p>', news).group(1)
-    d['f_ph'] = re.search(r'placeholder="([^"]*)"', news).group(1)
+    d['f_ph'] = FTR_NEWS_PLACEHOLDER.get(d['lang'], re.search(r'placeholder="([^"]*)"', news).group(1))
     d['f_btn'] = re.search(r'<button type="submit">(.*?)</button>', news).group(1)
     d['f_ok'] = re.search(r'<p class="ok" hidden>(.*?)</p>', news).group(1)
     d['f_ctc'] = re.search(r'<a class="ctc" href="([^"]*)">(.*?)</a>', f)
@@ -676,6 +686,15 @@ FTR_NEWS_TAGLINE = {
  'zh': "我们的邀请、专属优惠以及灵感手记，带您以不同方式探索非斯。",
  'ko': "페스를 색다르게 발견할 수 있는 초대, 특별 혜택, 그리고 영감 노트를 보내드립니다.",
  'ru': "Наши приглашения, эксклюзивные предложения и записные книжки вдохновения, чтобы открыть Фес по-новому.",
+}
+# Ajustement du 30/11/2026 (retour Othmane) : le placeholder d'origine ("Saisissez votre
+# adresse e-mail*") était trop long et se faisait tronquer dans le champ newsletter.
+# Remplacé par une version courte, centralisée ici plutôt que ré-écrite dans les pages
+# sources de chaque langue. Texte éditorial inchangé par ailleurs (titre, tagline, bouton).
+FTR_NEWS_PLACEHOLDER = {
+ 'fr': "Votre adresse e-mail", 'en': "Your email address", 'es': "Su dirección de correo",
+ 'it': "Il vostro indirizzo e-mail", 'de': "Ihre E-Mail-Adresse", 'ar': "بريدكم الإلكتروني",
+ 'zh': "您的电子邮箱", 'ko': "이메일 주소", 'ru': "Ваш адрес эл. почты",
 }
 
 def footer(d):

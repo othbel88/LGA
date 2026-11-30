@@ -82,7 +82,11 @@ p{margin:0 0 1.1em}b,strong{font-weight:700}
 .hdr .login span{max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hdr .book{display:inline-flex;align-items:center;min-height:44px;padding:0 26px;border-radius:var(--r);border:1.5px solid var(--gold);background:transparent;color:#fff;text-decoration:none;font:600 12.5px var(--fb);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;transition:background .3s,color .3s,transform .3s}
 .hdr.solid .book{color:var(--ink);border-color:var(--gold-d)}
+/* v8.1 : sur en-tête "solid" mais sombre (bleu nuit), le texte doit rester clair -
+   la règle .hdr.solid .book ci-dessus le rendait foncé sur fond bleu nuit, illisible */
+.hdr.solid.dk .book{color:#fff;border-color:var(--gold)}
 .hdr .book:hover{background:var(--gold);border-color:var(--gold);color:var(--night);transform:translateY(-1px)}
+.hdr .book:focus-visible{outline-offset:4px}
 .burger{display:none;width:44px;height:44px;border:0;background:transparent;color:#fff;cursor:pointer;position:relative}
 .burger span{position:absolute;left:12px;right:12px;height:2px;background:currentColor;border-radius:2px;transition:transform .3s,opacity .2s,top .3s}
 .burger span:nth-child(1){top:16px}.burger span:nth-child(2){top:22px}.burger span:nth-child(3){top:28px}
@@ -246,10 +250,15 @@ body.l-zh .hero h1,body.l-ko .hero h1,body.l-ar .hero h1{font-style:normal}
 .ftr-col.ftrnav nav a{color:rgba(255,255,255,.82)}
 .ftr .news{max-width:520px;justify-self:center;width:100%}
 .ftr-news-tag{font-size:13px;line-height:1.5;color:rgba(255,255,255,.62);margin:-4px 0 12px}
-.newsletter{display:flex;gap:8px;margin-top:12px}
-.newsletter input{flex:1;min-width:0;height:48px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:15px}
-.newsletter input::placeholder{color:rgba(255,255,255,.55)}
-.newsletter button{height:48px;padding:0 22px;border:0;border-radius:999px;background:var(--gold);color:#2b1e03;font:700 13px var(--fb);letter-spacing:.06em;cursor:pointer;transition:background .2s}
+/* v8.1 (30/11/2026) : largeur du champ e-mail prioritaire (~70%), une seule ligne quand la
+   place le permet ; quand la colonne est trop étroite (y compris sur ordinateur), le champ et
+   le bouton s'empilent et occupent chacun toute la largeur disponible — piloté par flex-wrap
+   selon la largeur réelle du conteneur, sans point de rupture fixe lié au viewport. */
+.newsletter{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.newsletter input{flex:3 1 160px;min-width:0;height:48px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:15px}
+.newsletter input::placeholder{color:rgba(255,255,255,.55);overflow:visible;text-overflow:clip}
+.newsletter input:focus-visible{outline-width:2px;outline-offset:2px;border-radius:999px}
+.newsletter button{flex:1 1 110px;height:48px;min-height:46px;padding:0 22px;border:0;border-radius:999px;background:var(--gold);color:#2b1e03;font:700 13px var(--fb);letter-spacing:.06em;white-space:nowrap;cursor:pointer;transition:background .2s}
 .newsletter button:hover{background:var(--gold-l)}
 .ftr .ok{color:var(--gold-l);margin-top:10px}
 .soc{display:flex;gap:10px;flex-wrap:wrap}
@@ -763,16 +772,24 @@ body.preview .mnav{inset:28px 0 0 0}
 .pv-room-links .link{margin-top:0;font-size:13.5px}
 
 /* Avantage massage -10 % — page Bien-être (cahier §14) */
-.pv-wellness{margin-top:30px;padding-top:26px;border-top:1px solid var(--line);max-width:620px}
+/* v8.1 (30/11/2026) : bloc massage retravaillé — centré, -10% en évidence, 2 cartes
+   tarifaires (tarifs standards non barrés), bouton vers le parcours /book-online existant */
+.pv-wellness{margin-top:30px;padding-top:26px;border-top:1px solid var(--line);max-width:620px;margin-inline:auto;text-align:center}
 .pv-wellness .eyebrow{color:var(--gold-d)}
-.pv-wellness h3{font-family:var(--fd);font-size:clamp(24px,3vw,30px);margin:0 0 10px}
-.pv-wellness-display{font-family:var(--fd);font-style:italic;font-size:clamp(22px,2.6vw,28px);color:var(--gold-d);margin:0 0 14px}
-.pv-rates{border-collapse:collapse;margin:18px 0;font-size:14.5px}
-.pv-rates th,.pv-rates td{padding:8px 16px 8px 0;text-align:start}
-.pv-rates th{font-weight:700;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
-.pv-std{color:var(--muted);text-decoration:line-through}
-.pv-priv{color:var(--gold-d);font-weight:700}
-.pv-mention{font-size:13px;color:var(--muted);font-style:italic}
+.pv-wellness h3{font-family:var(--fd);font-size:clamp(24px,3vw,30px);margin:0 0 14px}
+/* Les règles de couleur ci-dessous sont volontairement préfixées par .pv-wellness /
+   .pv-rate-card (deux classes) : sur les pages de type "page" (Bien-être, etc.), la règle
+   générique .page p{color:#3a364b} a une spécificité égale à un simple sélecteur de classe
+   sur un <p> et l'emportait par l'ordre des règles, rendant le -10% et les tarifs peu
+   lisibles (texte presque invisible sur le badge nuit). Corrigé le 30/11/2026. */
+.pv-wellness .pv-wellness-badge{display:inline-flex;align-items:center;justify-content:center;margin:0 0 18px;padding:10px 26px;border-radius:999px;background:var(--night);color:var(--ivory);font-family:var(--fd);font-style:italic;font-weight:600;font-size:clamp(19px,2.3vw,24px);letter-spacing:.01em}
+.pv-wellness .pv-wellness-text{color:var(--muted);margin:0 0 24px}
+.pv-rate-cards{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin:0 0 22px}
+.pv-rate-card{flex:1 1 200px;max-width:240px;padding:20px 18px;border-radius:var(--r);background:var(--sand);border:1px solid var(--line)}
+.pv-rate-card .pv-rate-dur{font-family:var(--fd);font-size:18px;font-weight:600;color:var(--ink);margin:0 0 10px}
+.pv-rate-card .pv-rate-std{font-size:13.5px;color:var(--muted);margin:0 0 4px}
+.pv-rate-card .pv-rate-priv{font-size:17px;font-weight:700;color:var(--gold-d);margin:0}
+.pv-wellness .pv-mention{font-size:13px;color:var(--muted);font-style:italic;margin:0 0 4px}
 
 /* Mention footer (cahier §15) — footer déjà validé, aucune reconstruction */
 .ftr-priv{margin:0 0 18px;font-size:13.5px}
