@@ -8,6 +8,7 @@ from functools import lru_cache
 from bs4 import BeautifulSoup
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rooms_data as R
+import privileges_data as PV
 import respimg
 
 SRC, OUT = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
@@ -58,6 +59,119 @@ ICON_SVG = {
     'wa': '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 .1 5.3.1 11.9c0 2.1.6 4.2 1.6 6L0 24l6.300-1.700a11.900 11.900 0 0 0 5.700 1.500c6.600 0 11.900-5.300 11.900-11.900 0-3.200-1.200-6.200-3.400-8.400zM12 21.800a9.900 9.900 0 0 1-5-1.400l-.4-.2-3.700 1 1-3.600-.2-.4a9.900 9.900 0 0 1-1.500-5.300C2.200 6.400 6.600 2 12 2c2.600 0 5.100 1 6.900 2.900a9.800 9.800 0 0 1 2.900 7c0 5.400-4.400 9.900-9.800 9.900zm5.400-7.400c-.3-.1-1.800-.9-2.100-1s-.5-.1-.7.100-.8 1-1 1.200-.4.200-.7.100a8 8 0 0 1-4-3.500c-.3-.5.300-.5.900-1.600.1-.2 0-.4 0-.5l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400s-1 1-1 2.500 1.100 2.900 1.200 3.100c.1.200 2.100 3.200 5.100 4.500 1.900.8 2.600.9 3.500.7.600-.1 1.800-.7 2-1.400s.3-1.300.2-1.400-.3-.2-.6-.3z"/></svg>',
     'chev': '<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 3l4 4 4-4"/></svg>',
 }
+ICON_SVG.update(PV.PRIV_ICON_SVG)  # icônes des Privilèges Alcazar (cahier §8)
+
+# ============================================================================
+# PRIVILÈGES ALCAZAR — composants centralisés (cahier des charges « LE GRAND
+# ALCAZAR — INTÉGRATION DES PRIVILÈGES DE RÉSERVATION DIRECTE », nov. 2026).
+# Toutes les fonctions ci-dessous sont appelées depuis home_main(), build_page()
+# (catalogue suites), build_room_page(), build_offers_page(), build_extra_page()
+# (bien-être) et footer() — un seul point de vérité, jamais de texte dupliqué à
+# la main sur les 126 fiches multilingues (cahier §12, §21).
+# ============================================================================
+
+def _priv_wa_href(l):
+    import urllib.parse
+    msg = PV.WA_MESSAGE.get(l, PV.WA_MESSAGE['fr'])
+    return f'{WA}?text={urllib.parse.quote(msg)}'
+
+def _priv_ic(key):
+    return f'<span class="pv-ic">{ICON_SVG[key]}</span>'
+
+def priv_banner_html(l, U):
+    """Cahier §9 — bandeau compact page d'accueil, sous la bannière principale."""
+    items = ''.join(f'<div class="pv-b-item">{_priv_ic(it["icon"])}<span>{H.escape(it["text"][l])}</span></div>' for it in PV.BANNER_ITEMS)
+    title = H.escape(PV.BANNER_TITLE[l])
+    link = H.escape(PV.LINK_DISCOVER_ALL[l])
+    return (f'<section class="pv-banner" id="privileges-banner"><div class="in pv-banner-in rv">'
+            f'<h2>{title}</h2><div class="pv-b-items">{items}</div>'
+            f'<a class="link arrow" href="#alcazar-privileges">{link}</a></div></section>')
+
+def priv_full_section_html(l, U):
+    """Cahier §10 (section éditoriale complète) + §6/§17 (conditions, accessibles en un seul
+    endroit centralisé plutôt que dupliquées sur chaque page qui mentionne la garantie)."""
+    surtitle = H.escape(PV.SURTITLE[l]); title = H.escape(PV.TITLE[l])
+    intro_html = ''.join(f'<p>{H.escape(p)}</p>' for p in PV.INTRO[l].split('\n\n'))
+    cards = ''.join(
+        f'<div class="pv-card">{_priv_ic(b["icon"])}<h3>{H.escape(b["title"][l])}</h3><p>{H.escape(b["desc"][l])}</p></div>'
+        for b in PV.BENEFITS)
+    cta1 = H.escape(PV.CTA_PRIMARY[l]); cta2 = H.escape(PV.CTA_SECONDARY[l])
+    guarantee_bullets = ''.join(f'<li>{H.escape(x[l])}</li>' for x in PV.GUARANTEE_BULLETS)
+    terms_bullets = ''.join(f'<li>{H.escape(x[l])}</li>' for x in PV.TERMS_BULLETS)
+    wa_href = _priv_wa_href(l)
+    wa_cta = H.escape(PV.WA_CTA[l])
+    guarantee = (f'<details class="pv-details" id="alcazar-guarantee"><summary>{H.escape(PV.GUARANTEE_TITLE[l])}</summary>'
+                 f'<p>{H.escape(PV.GUARANTEE_INTRO[l])}</p><p>{H.escape(PV.GUARANTEE_LEAD[l])}</p><ul>{guarantee_bullets}</ul>'
+                 f'<p>{H.escape(PV.GUARANTEE_EXCLUSIONS[l])}</p><p>{H.escape(PV.GUARANTEE_VERIFICATION[l])}</p>'
+                 f'<p>{H.escape(PV.GUARANTEE_CLOSING[l])}</p>'
+                 f'<a class="btn ghost" href="{wa_href}" target="_blank" rel="noopener">{wa_cta}</a></details>')
+    terms = (f'<details class="pv-details" id="alcazar-terms"><summary>{H.escape(PV.TERMS_TITLE[l])}</summary>'
+             f'<ul>{terms_bullets}</ul></details>')
+    return (f'<section class="sec sand" id="alcazar-privileges"><div class="in">'
+            f'<div class="sec-head c rv"><i class="orn c"></i><p class="eyebrow">{surtitle}</p><h2>{title}</h2>{intro_html}</div>'
+            f'<div class="pv-grid rv">{cards}</div>'
+            f'<div class="pv-cta rv"><a class="btn hot" href="{HOT}" target="_blank" rel="noopener">{cta1}</a>'
+            f'<a class="link arrow" href="{wa_href}" target="_blank" rel="noopener">{cta2}</a></div>'
+            f'<div class="pv-legal rv">{guarantee}{terms}</div>'
+            f'</div></section>')
+
+def priv_catalog_banner_html(l, U):
+    """Cahier §11 — bandeau discret à proximité du catalogue Suites & Chambres."""
+    text = H.escape(PV.CATALOG_TEXT[l]); link = H.escape(PV.LINK_DISCOVER[l])
+    return (f'<div class="pv-strip rv">{_priv_ic("pv_pricematch")}<p>{text} '
+            f'<a class="link arrow" href="{U("home")}#alcazar-privileges">{link}</a></p></div>')
+
+def priv_room_card_html(l, U):
+    """Cahier §12 — bloc compact dans l'encart de réservation des 14 fiches chambres,
+    sous les boutons Réserver et WhatsApp. Centralisé ici : une seule fonction, jamais
+    de modification manuelle des fiches."""
+    keys = ['price_match', 'welcome_tea', 'upgrade']
+    by_key = {b['key']: b for b in PV.BENEFITS}
+    items = ''.join(f'<li>{H.escape(by_key[k]["title"][l])}</li>' for k in keys)
+    items += f'<li>{H.escape(PV.ROOM_CARD_EARLY_LATE[l])}</li>'
+    items += f'<li>{H.escape(by_key["massage_discount"]["title"][l])}</li>'
+    link1 = H.escape(PV.LINK_DISCOVER_BENEFITS[l]); link2 = H.escape(PV.LINK_BETTER_RATE[l])
+    wa_href = _priv_wa_href(l)
+    return (f'<div class="pv-room"><h3>{H.escape(PV.NAME[l])}</h3><ul>{items}</ul>'
+            f'<div class="pv-room-links"><a class="link arrow" href="{U("home")}#alcazar-privileges">{link1}</a>'
+            f'<a class="link arrow" href="{wa_href}" target="_blank" rel="noopener">{link2}</a></div></div>')
+
+def priv_offers_block_html(l, U):
+    """Cahier §13 — enrichissement de la page Offres & Séjours."""
+    surtitle = H.escape(PV.OFFERS_SURTITLE[l]); title = H.escape(PV.OFFERS_TITLE[l])
+    text_html = ''.join(f'<p>{H.escape(p)}</p>' for p in PV.OFFERS_TEXT[l].split('\n\n'))
+    cards = ''.join(
+        f'<div class="pv-card sm">{_priv_ic(b["icon"])}<h3>{H.escape(b["title"][l])}</h3><p>{H.escape(b["desc"][l])}</p></div>'
+        for b in PV.BENEFITS)
+    cta1 = H.escape(PV.OFFERS_CTA1[l]); cta2 = H.escape(PV.OFFERS_CTA2[l])
+    wa_href = _priv_wa_href(l); wa_cta = H.escape(PV.CTA_SECONDARY[l])
+    return (f'<section class="sec sand" id="alcazar-privileges-offres"><div class="in">'
+            f'<div class="sec-head c rv"><i class="orn c"></i><p class="eyebrow">{surtitle}</p><h2>{title}</h2>{text_html}</div>'
+            f'<div class="pv-grid rv">{cards}</div>'
+            f'<div class="pv-cta rv"><a class="btn" href="#offres">{cta1}</a>'
+            f'<a class="btn hot" href="{HOT}" target="_blank" rel="noopener">{cta2}</a>'
+            f'<a class="link arrow" href="{wa_href}" target="_blank" rel="noopener">{wa_cta}</a></div>'
+            f'<p class="rv" style="text-align:center"><a class="link" href="{U("home")}#alcazar-guarantee">{H.escape(PV.GUARANTEE_TITLE[l])} →</a></p>'
+            f'</div></section>')
+
+def priv_wellness_block_html(l, U):
+    """Cahier §14 — avantage massage -10 % sur la page Bien-être. Tarifs standards
+    (350/500 MAD) confirmés dans /home/claude/src/book-online/index.html (cf. docstring
+    de privileges_data.py) — réduction calculée une seule fois dans privileges_data.py."""
+    surtitle = H.escape(PV.WELLNESS_SURTITLE[l]); title = H.escape(PV.WELLNESS_TITLE[l])
+    display = H.escape(PV.WELLNESS_DISPLAY[l]); text = H.escape(PV.WELLNESS_TEXT[l])
+    std_lbl, priv_lbl = H.escape(PV.RATE_STANDARD_LABEL[l]), H.escape(PV.RATE_PRIVILEGE_LABEL[l])
+    rows = (f'<tr><td>{H.escape(PV.DUR_30[l])}</td><td class="pv-std">{PV.MASSAGE_30_STD} MAD</td><td class="pv-priv">{PV.MASSAGE_30_PRIV} MAD</td></tr>'
+            f'<tr><td>{H.escape(PV.DUR_60[l])}</td><td class="pv-std">{PV.MASSAGE_60_STD} MAD</td><td class="pv-priv">{PV.MASSAGE_60_PRIV} MAD</td></tr>')
+    mention = H.escape(PV.WELLNESS_MENTION[l])
+    return (f'<div class="pv-wellness rv"><p class="eyebrow">{surtitle}</p><h3>{title}</h3>'
+            f'<p class="pv-wellness-display">{display}</p><p>{text}</p>'
+            f'<table class="pv-rates"><thead><tr><th></th><th>{std_lbl}</th><th>{priv_lbl}</th></tr></thead><tbody>{rows}</tbody></table>'
+            f'<p class="pv-mention">{mention}</p></div>')
+
+def priv_footer_mention_html(l, U):
+    """Cahier §15 — mention discrète dans le footer déjà validé (aucune reconstruction)."""
+    return f'<p class="ftr-priv"><a class="link arrow" href="{U("home")}#alcazar-privileges">{H.escape(PV.FOOTER_MENTION[l])}</a></p>'
 
 # Libellés des sections (menu, accueil, titres de pages) — mêmes noms dans toutes les langues
 SL = ['home', 'notre-histoire', 'suites-chambres-1', 'restaurant', 'services', 'commentaires-et-distinctions', 'contact']
@@ -328,7 +442,10 @@ MAP_FALLBACK = {
 }
 
 def _add_contact_extras(l, main):
-    opts = CONTACT_CATEGORY.get(l, CONTACT_CATEGORY['fr'])
+    opts = list(CONTACT_CATEGORY.get(l, CONTACT_CATEGORY['fr']))
+    # Privilèges Alcazar §7 : catégorie dédiée à la demande d'alignement tarifaire, ajoutée
+    # au système de catégories existant (aucune refonte du formulaire).
+    opts.append(PV.PRICE_MATCH_CATEGORY.get(l, PV.PRICE_MATCH_CATEGORY['fr']))
     select_html = (f'<select name="categorie"><option value="" selected disabled>{H.escape(opts[0])}</option>'
                    + ''.join(f'<option value="{H.escape(o)}">{H.escape(o)}</option>' for o in opts[1:]) + '</select>')
     main = main.replace('<textarea name="message"', select_html + '<textarea name="message"', 1)
@@ -603,6 +720,7 @@ def footer(d):
         flink('home'),
     ])
     ftr_nav = f'<div class="ftr-col ftrnav"><p class="ftrh">{H.escape(col1_h)}</p><nav>{nav1}</nav></div><div class="ftr-col ftrnav"><p class="ftrh">{H.escape(col2_h)}</p><nav>{nav2}</nav></div>'
+    priv_mention = priv_footer_mention_html(l, U)
     return f'''<footer class="ftr"><div class="ftr-in">
 <div class="ftr-col"><a class="flogo" href="{d['logo']}" aria-label="Le Grand Alcazar"><img src="/assets/media/a0420c_011a87d4883b44b4bb8ab301d964b423_mv2.png" alt="" width="1600" height="1302" loading="lazy"></a></div>
 {ftr_nav}
@@ -611,6 +729,7 @@ def footer(d):
 <p class="ok" hidden>{d['f_ok']}</p></div>
 <div class="ftr-col"><div class="soc">{soc}</div></div>
 <div class="ftr-info"><address><span class="it">{I_PIN}<span>{addr}</span></span><span class="it">{I_TEL}{tel}</span><span class="it">{I_MAIL}{mail}</span></address><a class="ctc" href="{d['f_ctc'][0]}">{d['f_ctc'][1]}</a></div>
+{priv_mention}
 <div class="ftr-sub"><p class="copy">{d['f_copy']}</p></div>
 </div></footer>
 <a class="wa" href="{WA}" target="_blank" rel="noopener" aria-label="WhatsApp">{ICON_SVG['wa']}</a>
@@ -944,7 +1063,11 @@ def home_main(l, d):
     # clôture
     closing = f'''<section class="closing"><img class="bg" src="{slides[3]}" alt="" loading="lazy"><h2 class="rv">{H.escape(h_close)}</h2>
 <a class="btn hot rv" href="{HOT}" target="_blank" rel="noopener">{d['book']}</a><a class="tel rv" href="tel:+212662460760">+212 (0) 6 62 460 760</a></section>'''
-    return hero + intro + vid + st + rs + wb + xp + terr + av + closing
+    pre = '' if l == 'fr' else f'/{l}'
+    home_U = lambda slug: (pre if pre else '/') if slug == 'home' else f'{pre}/{slug}'
+    priv_banner = priv_banner_html(l, home_U)
+    priv_full = priv_full_section_html(l, home_U)
+    return hero + priv_banner + intro + vid + st + priv_full + rs + wb + xp + terr + av + closing
 
 # ------------------------------------------------- pages dédiées Bien-être / Expériences
 # Réutilisent les prestations réelles de /book-online (mêmes données que les sections
@@ -1043,10 +1166,11 @@ def build_extra_page(l, kind):
         bassin_photo, bassin_pre = _band_photo_html(bassin_img, terrasse_lbl)
         d['links'] += bassin_pre
         bassin_cap_html = f'<p class="pm">{H.escape(bassin_cap)}</p>' if bassin_cap else ''
+        priv_wb = priv_wellness_block_html(l, U)  # cahier §14 — avantage massage -10 %
         main = f'''<main id="main">{band}<section class="page suites"><div class="in" style="max-width:1120px;margin:0 auto">
 <p>{H.escape(desc)}</p>
 <div class="wb-sec wb-hammam"><i class="orn c"></i><h2>{H.escape(hammam_lbl)}</h2></div>
-<div class="wb-sec wb-massage"><h2>{H.escape(massage_lbl)}</h2><div class="pgrid">{cards}</div></div>
+<div class="wb-sec wb-massage"><h2>{H.escape(massage_lbl)}</h2><div class="pgrid">{cards}</div>{priv_wb}</div>
 <div class="wb-sec wb-terrasse"><div class="wb-terrasse-grid"><div class="wb-terrasse-txt"><h2>{H.escape(terrasse_lbl)}</h2>{bassin_cap_html}</div><div class="wb-terrasse-img">{bassin_photo}</div></div></div>
 </div></section></main>'''
     elif kind == 'experiences':
@@ -1190,14 +1314,15 @@ def build_offers_page(l):
         f'<a class="pcard rv" href="{href}"><div class="pimg"><img src="{img}" alt="" loading="lazy" width="800" height="600"></div>'
         f'<div class="pb"><h3>{H.escape(lbl)}</h3></div></a>' for img, lbl, href in tiles)
     contact_label, contact_href = parts[-1]
-    main = f'''<main id="main">{band}<section class="page suites"><div class="in" style="max-width:1120px;margin:0 auto;text-align:center">
+    priv_offers = priv_offers_block_html(l, U)  # cahier §13 — Privilèges Alcazar
+    main = f'''<main id="main">{band}<section class="page suites" id="offres"><div class="in" style="max-width:1120px;margin:0 auto;text-align:center">
 <p style="max-width:760px;margin-inline:auto">{H.escape(desc)}</p>
 <div class="pgrid" style="margin-top:32px">{tiles_html}</div>
 <div style="margin-top:36px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center">
 <a class="btn hot" href="{HOT}" target="_blank" rel="noopener">{d['book']}</a>
 <a class="btn" href="{contact_href}">{H.escape(contact_label)}</a>
 </div>
-</div></section></main>'''
+</div></section>{priv_offers}</main>'''
     out = head(d, 'offres-et-sejours', url, page_image='/assets/media/bo-tour.jpg') + header(d, solid=False, active_href=url) + '\n' + main + '\n' + footer(d)
     out += d['tail'].replace('?v=451', f'?v={VER}').replace('<script src="/js/account.js"></script>', '')
     dest = os.path.join(OUT, '' if l == 'fr' else l, 'offres-et-sejours', 'index.html')
@@ -1309,7 +1434,10 @@ def build_page(l, slug):
             # a11y : un <h2> (masqué visuellement) précède la grille, pour ne pas sauter
             # de h1 à h3 (noms de chambres) — cf. priorité accessibilité de l'état des lieux.
             heading = f'<h2 class="sr-only">{H.escape(R.UI["rooms_heading"][l])}</h2>'
-            main = re.sub(r'<div class="car">.*?</div></div>(?=\s*<a class="btn)', lambda m: heading + rooms_grid(l), main, count=1, flags=re.S)
+            suites_pre = '' if l == 'fr' else f'/{l}'
+            suites_U = lambda slug2: (suites_pre if suites_pre else '/') if slug2 == 'home' else f'{suites_pre}/{slug2}'
+            priv_strip = priv_catalog_banner_html(l, suites_U)  # cahier §11 — aucune modif. de la grille/filtres
+            main = re.sub(r'<div class="car">.*?</div></div>(?=\s*<a class="btn)', lambda m: heading + rooms_grid(l) + priv_strip, main, count=1, flags=re.S)
         if key == 'contact':
             main = re.sub(r'(<section class="page contact">)\s*<h2>.*?</h2>', r'\1', main, count=1, flags=re.S)
             main = _add_contact_extras(l, main)
@@ -1549,10 +1677,12 @@ def build_room_page(l, slug, base):
         gal = f'<div class="rgal">{thumbs}</div>'
         fl = ''.join(f'<div><dt>{H.escape(k)}</dt><dd>{H.escape(v)}</dd></div>' for k, v in facts)
         am = ''.join(f'<li>{H.escape(R.AMEN[a][l])}</li>' for a in r.get('amen', []))
+        room_U = lambda slug2: (pre if pre else '/') if slug2 == 'home' else f'{pre}/{slug2}'
         card = (f'<aside class="rside"><dl class="rfacts">{fl}</dl><p class="rincl">{H.escape(T("incl"))}</p>'
                 f'<a class="btn hot" href="{HOT}" target="_blank" rel="noopener">{d["book"]}</a>'
                 f'<a class="rwa" href="{WA}" target="_blank" rel="noopener">{ICON_SVG["wa"]}<span>{H.escape(T("wa"))}</span></a>'
-                f'<p class="rtimes">{H.escape(T("ci"))}<br>{H.escape(T("co"))}</p></aside>')
+                f'<p class="rtimes">{H.escape(T("ci"))}<br>{H.escape(T("co"))}</p>'
+                f'{priv_room_card_html(l, room_U)}</aside>')
         if ready:
             # v8 (finalisation, demande explicite d'Othmane) : desc + encart combo Grenat/Grenadine
             # réellement traduits dans les 9 langues (rooms_data.py), plus de lang="fr" forcé —
