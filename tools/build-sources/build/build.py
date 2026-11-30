@@ -8,7 +8,10 @@ from functools import lru_cache
 from bs4 import BeautifulSoup
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rooms_data as R
+from rooms_data import _t
 import privileges_data as PV
+import restaurant_data as RD
+import wellbeing_data as WB
 import respimg
 
 SRC, OUT = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
@@ -105,6 +108,7 @@ def priv_full_section_html(l, U):
     guarantee = (f'<details class="pv-details" id="alcazar-guarantee"><summary>{H.escape(PV.GUARANTEE_TITLE[l])}</summary>'
                  f'<p>{H.escape(PV.GUARANTEE_INTRO[l])}</p><p>{H.escape(PV.GUARANTEE_LEAD[l])}</p><ul>{guarantee_bullets}</ul>'
                  f'<p>{H.escape(PV.GUARANTEE_EXCLUSIONS[l])}</p><p>{H.escape(PV.GUARANTEE_VERIFICATION[l])}</p>'
+                 f'<p>{H.escape(PV.GUARANTEE_NOTE[l])}</p>'
                  f'<p>{H.escape(PV.GUARANTEE_CLOSING[l])}</p>'
                  f'<a class="btn ghost" href="{wa_href}" target="_blank" rel="noopener">{wa_cta}</a></details>')
     terms = (f'<details class="pv-details" id="alcazar-terms"><summary>{H.escape(PV.TERMS_TITLE[l])}</summary>'
@@ -169,8 +173,8 @@ def priv_wellness_block_html(l, U):
     cta = H.escape(PV.WELLNESS_CTA[l])
     def card(dur, std, priv):
         return (f'<div class="pv-rate-card"><p class="pv-rate-dur">{H.escape(dur)}</p>'
-                f'<p class="pv-rate-std">{std_lbl} : {std} MAD</p>'
-                f'<p class="pv-rate-priv">{priv_lbl} : {priv} MAD</p></div>')
+                f'<p class="pv-rate-std">{std_lbl} : {std}&nbsp;<span class="cur">MAD</span></p>'
+                f'<p class="pv-rate-priv">{priv_lbl} : {priv}&nbsp;<span class="cur">MAD</span></p></div>')
     cards = card(PV.DUR_30[l], PV.MASSAGE_30_STD, PV.MASSAGE_30_PRIV) + card(PV.DUR_60[l], PV.MASSAGE_60_STD, PV.MASSAGE_60_PRIV)
     mention = H.escape(PV.WELLNESS_MENTION[l])
     return (f'<div class="pv-wellness rv"><p class="eyebrow">{surtitle}</p><h3>{title}</h3>'
@@ -178,6 +182,16 @@ def priv_wellness_block_html(l, U):
             f'<div class="pv-rate-cards">{cards}</div>'
             f'<p class="pv-mention">{mention}</p>'
             f'<a class="btn hot" href="{U("book-online")}">{cta}</a></div>')
+
+def _wb_service_card_html(l, surtitle, title, signature, bullets, cta_label, wa_msg):
+    """Carte de service bien-être générique (Hammam / Brushing), cahier « LOT CONSOLIDÉ » §3 —
+    toujours WhatsApp (jamais HotelRunner), bullets factuels sans aucune invention."""
+    import urllib.parse
+    wa_href = f'{WA}?text={urllib.parse.quote(wa_msg.get(l, wa_msg["fr"]))}'
+    items = ''.join(f'<li>{H.escape(b[l])}</li>' for b in bullets)
+    return (f'<div class="wb-card rv"><p class="eyebrow">{H.escape(surtitle[l])}</p><h2>{H.escape(title[l])}</h2>'
+            f'<p class="sig">{H.escape(signature[l])}</p><ul class="wb-card-list">{items}</ul>'
+            f'<a class="btn hot" href="{wa_href}" target="_blank" rel="noopener">{H.escape(cta_label[l])}</a></div>')
 
 def priv_footer_mention_html(l, U):
     """Cahier §15 — mention discrète dans le footer déjà validé (aucune reconstruction)."""
@@ -287,13 +301,13 @@ HERO = {
 WELLBEING = {
  'fr': ('Bien-être', 'Le temps de ralentir', "Un hammam individuel, des massages sur mesure et une terrasse avec bassin pour se rafraîchir : une parenthèse de calme au cœur de la médina."),
  'en': ('Wellness', 'Time to slow down', 'A private hammam, tailored massages and a rooftop terrace with a cooling pool — a quiet pause at the heart of the medina.'),
- 'es': ('Bienestar', 'Tiempo para desacelerar', 'Un hammam privado, masajes a medida y una terraza con piscina para refrescarse: una pausa de calma en el corazón de la medina.'),
- 'it': ('Benessere', 'Il tempo di rallentare', 'Un hammam privato, massaggi su misura e una terrazza con piscina per rinfrescarsi: una pausa di calma nel cuore della medina.'),
- 'de': ('Wellness', 'Zeit, innezuhalten', 'Ein privates Hammam, maßgeschneiderte Massagen und eine Dachterrasse mit Erfrischungsbecken – eine ruhige Auszeit im Herzen der Medina.'),
- 'ar': ('الاسترخاء والعناية', 'وقتٌ للتباطؤ', 'حمّام خاص، وجلسات تدليك مخصصة، وتراس بحوض للانتعاش: استراحة هادئة في قلب المدينة العتيقة.'),
- 'zh': ('养生理疗', '放慢脚步的时光', '私人汉马蒸浴、定制按摩，还有带戏水池的露台——古城深处的静谧时光。'),
- 'ko': ('웰니스', '느려지는 시간', '전용 함맘, 맞춤 마사지, 그리고 시원한 수영장이 있는 테라스—메디나 중심에서 누리는 고요한 휴식.'),
- 'ru': ('Велнес', 'Время замедлить шаг', 'Отдельный хаммам, массаж по индивидуальному подходу и терраса с бассейном для прохлады — тихая передышка в сердце медины.'),
+ 'es': ('Bienestar', 'Tiempo para desacelerar', 'Un hammam privado, masajes a medida y una pequeña piscina de relax: una pausa de calma en el corazón de la medina.'),
+ 'it': ('Benessere', 'Il tempo di rallentare', 'Un hammam privato, massaggi su misura e una piccola piscina relax: una pausa di calma nel cuore della medina.'),
+ 'de': ('Wellness', 'Zeit, innezuhalten', 'Ein privates Hammam, maßgeschneiderte Massagen und ein kleiner Erfrischungspool – eine ruhige Auszeit im Herzen der Medina.'),
+ 'ar': ('الاسترخاء والعناية', 'وقتٌ للتباطؤ', 'حمّام خاص، وجلسات تدليك مخصصة، وحوض صغير للاسترخاء والانتعاش: استراحة هادئة في قلب المدينة العتيقة.'),
+ 'zh': ('养生理疗', '放慢脚步的时光', '私人土耳其浴、定制按摩，还有小型休闲泡池——古城深处的静谧时光。'),
+ 'ko': ('웰니스', '느려지는 시간', '전용 함맘, 맞춤 마사지, 그리고 소형 휴식용 풀—메디나 중심에서 누리는 고요한 휴식.'),
+ 'ru': ('Велнес', 'Время замедлить шаг', 'Отдельный хаммам, массаж по индивидуальному подходу и небольшой бассейн для отдыха — тихая передышка в сердце медины.'),
 }
 # v8 §10 (audit externe) : Bien-être n'avait qu'un seul bloc (texte + 1 carte Massage),
 # sans jamais nommer le hammam ni la terrasse/bassin pourtant annoncés dans WELLBEING.
@@ -452,6 +466,9 @@ MAP_FALLBACK = {
 }
 
 def _add_contact_extras(l, main):
+    # Ancre pour les CTA de préremplissage externes (Restaurant §2, Transferts §6, devis
+    # Offres & Séjours §7) qui pointent vers /contact?...#contact-form.
+    main = main.replace('<form class="cform"', '<form class="cform" id="contact-form"', 1)
     opts = list(CONTACT_CATEGORY.get(l, CONTACT_CATEGORY['fr']))
     # Privilèges Alcazar §7 : catégorie dédiée à la demande d'alignement tarifaire, ajoutée
     # au système de catégories existant (aucune refonte du formulaire).
@@ -888,43 +905,99 @@ def page_head_band(key, main):
     st, pre = (responsive_band(img) if img else ('', ''))
     return f'<header class="{cls}"{st}><i class="orn c"></i>{kick_html}<h1>{h1_html}</h1></header>', main, pre, img
 
-def _restructure_restaurant(l, main):
-    """v8 §9 (audit externe) : La Table n'avait qu'un seul bloc indifférencié (texte + 1
-    photo), suivi d'une grille de 6 plats sans aucune légende visible (noms/descriptions
-    présents uniquement en attributs data-t/data-d, pour la lightbox). On découpe en 3
-    sections distinctes : intro/chef (inchangée), plats signature (légendes existantes
-    rendues visibles — réutilise .pcard/.pimg/.pb, déjà utilisés pour Bien-être/Expériences),
-    et ambiance (terrasse/patio — reprend la 3e phrase et le bouton déjà présents, sans rien
-    ajouter)."""
-    s = BeautifulSoup(main, 'html.parser')
-    txt = s.select_one('.txt')
-    ps = txt.select('p') if txt else []
-    btn = txt.select_one('a.btn') if txt else None
-    ambiance_p = ps[-1] if len(ps) >= 3 else None
-    if ambiance_p: ambiance_p.extract()
-    if btn: btn.extract()
-    resgal = s.select_one('.resgal')
-    if resgal:
-        dishes = ''
-        for a in resgal.select('a.gi'):
-            img_src = a.get('href', '')
-            name = a.get('data-t', '')
-            desc_lines = [x.strip() for x in (a.get('data-d') or '').split('\n') if x.strip()]
-            desc_html = f'<p class="pm">{"<br>".join(H.escape(x) for x in desc_lines)}</p>' if desc_lines else ''
-            dishes += (f'<figure class="pcard dish"><div class="pimg"><img src="{img_src}" alt="{H.escape(name)}" loading="lazy"></div>'
-                       f'<figcaption class="pb"><h3>{H.escape(name)}</h3>{desc_html}</figcaption></figure>')
-        new_dishes = BeautifulSoup(
-            f'<div class="resto-dishes"><h2>{H.escape(RESTO_DISH_HEADING[l])}</h2>'
-            f'<div class="pgrid">{dishes}</div></div>', 'html.parser')
-        resgal.replace_with(new_dishes)
-    if ambiance_p or btn:
-        amb_html = f'<div class="resto-ambiance"><h2>{H.escape(RESTO_AMBIANCE_HEADING[l])}</h2>'
-        if ambiance_p: amb_html += str(ambiance_p)
-        if btn: amb_html += str(btn)
-        amb_html += '</div>'
-        section = s.select_one('section.page.resto')
-        if section: section.append(BeautifulSoup(amb_html, 'html.parser'))
-    return str(s)
+# Photos réelles existantes (scrapées de l'ancienne page « Nos Services », déjà en ligne), dont
+# les légendes d'origine (data-t/data-d) correspondent authentiquement aux plats du nouveau
+# contenu §2 — aucune photo nouvelle, aucun recadrage de légende inventé. Cahier §9.
+_RESTO_REAL_PHOTOS = [
+    ('/assets/media/a0420c_068dca474c824e65a9acac7b3c64701b_mv2.jpg',
+     _t("Assortiment d'entrées marocaines préparées avec passion.",
+        "An assortment of Moroccan starters, prepared with passion.",
+        "Un surtido de entrantes marroquíes, preparados con pasión.",
+        "Un assortimento di antipasti marocchini, preparati con passione.",
+        "Eine Auswahl marokkanischer Vorspeisen, mit Leidenschaft zubereitet.",
+        "تشكيلة من المقبلات المغربية المُعدّة بشغف.", "一系列用心烹制的摩洛哥前菜。",
+        "정성스럽게 준비한 모로코 전채 요리 모음.", "Ассорти марокканских закусок, приготовленных с любовью.")),
+    ('/assets/media/a0420c_c80e9efa578c4df9b666e792db03f09a_mv2.jpg',
+     _t('Tajine d’agneau aux pruneaux.', 'Lamb tagine with prunes.', 'Tajín de cordero con ciruelas pasas.',
+        'Tajine di agnello alle prugne.', 'Lamm-Tajine mit Pflaumen.', 'طاجين الحمل بالبرقوق.',
+        '李子炖羊肉塔吉锅。', '자두를 곁들인 양고기 타진.', 'Тажин из баранины с черносливом.')),
+    ('/assets/media/a0420c_0044bfbf11c24fc0bd8ffbe1ccf9c221_mv2.jpg',
+     _t('Boulettes de viande (kefta) à la sauce tomate.', 'Meatballs (kefta) in tomato sauce.',
+        'Albóndigas (kefta) en salsa de tomate.', 'Polpette (kefta) in salsa di pomodoro.',
+        'Hackfleischbällchen (Kefta) in Tomatensauce.', 'كفتة باللحم بصلصة الطماطم.',
+        '番茄酱肉丸（Kefta）。', '토마토 소스 미트볼(케프타).', 'Фрикадельки (кефта) в томатном соусе.')),
+    ('/assets/media/a0420c_07c2111253d04245b53d9efc4213e497_mv2.jpg',
+     _t('Jawhara — la pastilla au lait, dessert fassi par excellence.',
+        'Jawhara — milk pastilla, the quintessential Fassi dessert.',
+        'Jawhara — la pastilla de leche, el postre fasí por excelencia.',
+        'Jawhara — la pastilla al latte, il dessert fassi per eccellenza.',
+        'Jawhara — die Milch-Pastilla, das typische Dessert aus Fès.',
+        'جوهرة — بسطيلة الحليب، الحلوى الفاسية بامتياز.', 'Jawhara——牛奶帕斯提拉，非斯最具代表性的甜点。',
+        'Jawhara — 밀크 파스티야, 페즈를 대표하는 디저트.', 'Джухара — молочная пастилья, фирменный десерт Феса.')),
+]
+
+def _resto_menu_card_html(l, name, price, sections, extra_html=''):
+    """sections : liste de (label, contenu_html) pour une carte menu (cahier §2)."""
+    rows = ''.join(f'<div class="menu-sec"><p class="menu-sec-label">{H.escape(lbl)}</p>{body}</div>' for lbl, body in sections)
+    return (f'<div class="menu-card"><div class="menu-card-head"><h3>{H.escape(name)}</h3>'
+            f'<p class="menu-price">{H.escape(price)} <span class="menu-pp">{H.escape(RD.PRICE_PER_PERSON[l])}</span></p></div>'
+            f'{rows}{extra_html}</div>')
+
+def _resto_dish_list_html(items, l):
+    return '<ul class="menu-dishes">' + ''.join(f'<li>{H.escape(it[l])}</li>' for it in items) + '</ul>'
+
+def restaurant_full_html(l):
+    """Cahier « LOT CONSOLIDÉ » §2 — refonte complète de la page Restaurant : identité, horaires,
+    2 menus réels (325 MAD Découverte / 495 MAD Table d'Hôtes, qui remplace l'ancien tarif
+    480 MAD), 6 sections éditoriales, CTA WhatsApp + formulaire de contact (jamais HotelRunner).
+    Remplace entièrement _restructure_restaurant() : contenu scrapé de Wix insuffisant (pas de
+    menus structurés) pour ce nouveau cahier — on repart des données réelles centralisées dans
+    restaurant_data.py, en ne réutilisant du HTML scrapé que les photos authentiques (cahier §9)."""
+    h = RD.SECTION_HEADINGS
+    intro_html = ''.join(f'<p>{H.escape(p)}</p>' for p in RD.INTRO[l].split('\n\n'))
+    hours_html = '<ul class="resto-hours">' + ''.join(f'<li>{H.escape(b[l])}</li>' for b in RD.HOURS_BULLETS) + '</ul>'
+
+    decouverte = _resto_menu_card_html(l, RD.MENU_DECOUVERTE_NAME[l], '325 MAD', [
+        (RD.LABEL_STARTER[l], f'<p>{H.escape(RD.STARTER_DECOUVERTE[l])}</p>'),
+        (RD.LABEL_MAIN[l], _resto_dish_list_html(RD.MAINS_DECOUVERTE, l)),
+        (RD.LABEL_DESSERT[l], _resto_dish_list_html(RD.DESSERTS, l)),
+        (RD.LABEL_DRINKS[l], _resto_dish_list_html(RD.DRINKS_DECOUVERTE, l)),
+    ], extra_html=f'<p class="menu-note">{H.escape(RD.NOTE_NO_SODA_COFFEE[l])}</p>')
+    tablehotes = _resto_menu_card_html(l, RD.MENU_TABLEHOTES_NAME[l], '495 MAD', [
+        (RD.LABEL_STARTERS[l], f'<p>{H.escape(RD.STARTERS_TABLEHOTES[l])}</p>'),
+        (RD.LABEL_MAIN[l], _resto_dish_list_html(RD.MAINS_TABLEHOTES, l)),
+        (RD.LABEL_DESSERT[l], _resto_dish_list_html(RD.DESSERTS, l)),
+        (RD.LABEL_DRINKS[l], _resto_dish_list_html(RD.DRINKS_TABLEHOTES, l)),
+    ])
+
+    gallery = '<div class="pgrid resto-gallery">' + ''.join(
+        f'<figure class="pcard dish"><div class="pimg"><img src="{src}" alt="{H.escape(cap[l])}" loading="lazy"></div>'
+        f'<figcaption class="pb"><p class="pm">{H.escape(cap[l])}</p></figcaption></figure>'
+        for src, cap in _RESTO_REAL_PHOTOS) + '</div>'
+
+    import urllib.parse
+    wa_href = f'{WA}?text={urllib.parse.quote(RD.WA_MESSAGE.get(l, RD.WA_MESSAGE["fr"]))}'
+    cat = RD.CONTACT_CATEGORY_LABEL.get(l, RD.CONTACT_CATEGORY_LABEL['fr'])
+    msg = RD.CONTACT_PREFILL_MSG.get(l, RD.CONTACT_PREFILL_MSG['fr'])
+    pre = '' if l == 'fr' else f'/{l}'
+    contact_href = f'{pre}/contact?cat={urllib.parse.quote(cat)}&msg={urllib.parse.quote(msg)}#contact-form'
+    cta = (f'<div class="resto-cta"><a class="btn hot" href="{wa_href}" target="_blank" rel="noopener">{H.escape(RD.CTA_RESERVE[l])} (WhatsApp)</a>'
+           f'<a class="btn ghost" href="{contact_href}">{H.escape(RD.CTA_RESERVE[l])}</a></div>')
+
+    return f'''<section class="page resto">
+<div class="txt rv"><i class="orn"></i><p class="eyebrow">{H.escape(RD.SURTITLE[l])}</p><h1>{H.escape(RD.TITLE[l])}</h1>
+<p class="sig">{H.escape(RD.SIGNATURE[l])}</p>
+<h2 class="sr-only">{H.escape(h[0][l])}</h2>{intro_html}</div>
+<div class="pics"><img src="/assets/media/a0420c_55d6faadf1344b8eb89c8d731c32ea56_mv2.jpg" alt="{H.escape(RD.TITLE[l])}" loading="lazy"></div>
+<div class="resto-section rv"><h2>{H.escape(h[1][l])}</h2><p>{H.escape(RD.BREAKFAST_TEXT[l])}</p></div>
+<div class="resto-section rv"><h2>{H.escape(h[2][l])}</h2><p>{H.escape(RD.LUNCHDINNER_TEXT[l])}</p>{hours_html}</div>
+<div class="resto-section resto-menus rv"><h2>{H.escape(h[3][l])}</h2><p class="sig">{H.escape(RD.MENUS_SIGNATURE[l])}</p>
+<div class="menu-grid">{decouverte}{tablehotes}</div>
+{gallery}
+</div>
+<div class="resto-section rv"><h2>{H.escape(h[4][l])}</h2><p>{H.escape(RD.OPEN_TO_ALL_TEXT[l])}</p></div>
+<div class="resto-section rv"><h2>{H.escape(h[5][l])}</h2>{cta}</div>
+</section>'''
 
 _WIX_DESC = 'first category luxury Riad'
 def auto_desc(main_html):
@@ -1140,6 +1213,10 @@ def build_extra_page(l, kind):
     wellbeing_groups, experience_groups = prestation_groups(l)
     if kind == 'bien-etre':
         title, tag, desc = WELLBEING[l]
+        # Lot consolidé §3 : identité éditoriale de la page dédiée remplacée par le cahier
+        # (surtitre/titre/signature propres), le court libellé WELLBEING[l][0] restant utilisé
+        # tel quel pour le footer/l'accueil (cf. commentaires plus bas sur ces usages).
+        title, tag = WB.PAGE_SURTITLE[l], WB.PAGE_TITLE[l]
         # v8 §10 (audit externe) : le bandeau reprenait la même photo que la carte « Massage »
         # juste en dessous (répétition visible au premier scroll). On y met plutôt une vraie
         # photo de la terrasse (déjà confirmée et utilisée pour la section Terrasse de l'accueil),
@@ -1177,20 +1254,21 @@ def build_extra_page(l, kind):
         # La Maison (déjà réelles et traduites quand elles existent), le massage réutilise
         # la carte réservable existante ; le hammam, sans photo dédiée disponible sur le
         # site, reste volontairement en texte seul (pas de photo de substitution inventée).
-        hammam_lbl, massage_lbl, terrasse_lbl = WB_SECTIONS.get(l, WB_SECTIONS['fr'])
-        hist = soup(l, 'notre-histoire') or soup('fr', 'notre-histoire')
         bassin_img = '/assets/media/a0420c_2914afb2862b46a68e9c98afb97b416e_mv2.jpg'
-        bassin_a = hist.select_one(f'a.gi[href="{bassin_img}"]') if hist else None
-        bassin_cap = bassin_a.get('data-d', '') if bassin_a else ''
-        bassin_photo, bassin_pre = _band_photo_html(bassin_img, terrasse_lbl)
+        bassin_photo, bassin_pre = _band_photo_html(bassin_img, WB.BASSIN_NAME.get(l, WB.BASSIN_NAME['fr']))
         d['links'] += bassin_pre
-        bassin_cap_html = f'<p class="pm">{H.escape(bassin_cap)}</p>' if bassin_cap else ''
-        priv_wb = priv_wellness_block_html(l, U)  # cahier §14 — avantage massage -10 %
-        main = f'''<main id="main">{band}<section class="page suites"><div class="in" style="max-width:1120px;margin:0 auto">
-<p>{H.escape(desc)}</p>
-<div class="wb-sec wb-hammam"><i class="orn c"></i><h2>{H.escape(hammam_lbl)}</h2></div>
-<div class="wb-sec wb-massage"><h2>{H.escape(massage_lbl)}</h2><div class="pgrid">{cards}</div>{priv_wb}</div>
-<div class="wb-sec wb-terrasse"><div class="wb-terrasse-grid"><div class="wb-terrasse-txt"><h2>{H.escape(terrasse_lbl)}</h2>{bassin_cap_html}</div><div class="wb-terrasse-img">{bassin_photo}</div></div></div>
+        priv_wb = priv_wellness_block_html(l, U)  # cahier §14/§8 — avantage massage -10 %, MAD non cassable
+        intro_html = ''.join(f'<p>{H.escape(p)}</p>' for p in WB.PAGE_INTRO[l].split('\n\n'))
+        hammam_card = _wb_service_card_html(l, WB.HAMMAM_SURTITLE, WB.HAMMAM_TITLE, WB.HAMMAM_SIGNATURE,
+                                             WB.HAMMAM_BULLETS, WB.HAMMAM_CTA, WB.WA_MESSAGE_HAMMAM)
+        brushing_card = _wb_service_card_html(l, WB.BEAUTY_SURTITLE, WB.BEAUTY_TITLE, WB.BEAUTY_SIGNATURE,
+                                               WB.BEAUTY_BULLETS, WB.BEAUTY_CTA, WB.WA_MESSAGE_BRUSHING)
+        main = f'''<main id="main">{band}<section class="page suites wb-page"><div class="in" style="max-width:1120px;margin:0 auto">
+<div class="wb-intro rv">{intro_html}</div>
+<div class="wb-sec wb-hammam">{hammam_card}</div>
+<div class="wb-sec wb-massage rv"><p class="eyebrow">{H.escape(WB.MASSAGE_SURTITLE[l])}</p><h2>{H.escape(WB.MASSAGE_TITLE[l])}</h2><p class="sig">{H.escape(WB.MASSAGE_SIGNATURE[l])}</p><div class="pgrid">{cards}</div>{priv_wb}<p class="wb-note">{H.escape(WB.MASSAGE_NOTE[l])}</p></div>
+<div class="wb-sec wb-terrasse rv"><div class="wb-terrasse-grid"><div class="wb-terrasse-txt"><p class="eyebrow">{H.escape(WB.BASSIN_SURTITLE[l])}</p><h2>{H.escape(WB.BASSIN_NAME.get(l, WB.BASSIN_NAME['fr']))}</h2><p class="sig">{H.escape(WB.BASSIN_SIGNATURE[l])}</p>{''.join(f'<p class="pm">{H.escape(p)}</p>' for p in WB.BASSIN_TEXT[l].split(chr(10)+chr(10)))}</div><div class="wb-terrasse-img">{bassin_photo}</div></div></div>
+<div class="wb-sec wb-beauty">{brushing_card}</div>
 </div></section></main>'''
     elif kind == 'experiences':
         # v8 §11 : 2 sections thématiques réelles au lieu d'une grille indifférenciée —
@@ -1460,7 +1538,7 @@ def build_page(l, slug):
         if key == 'contact':
             main = re.sub(r'(<section class="page contact">)\s*<h2>.*?</h2>', r'\1', main, count=1, flags=re.S)
             main = _add_contact_extras(l, main)
-        if key == 'restaurant': main = _restructure_restaurant(l, main)
+        if key == 'restaurant': main = restaurant_full_html(l)  # refonte complète, cahier « LOT CONSOLIDÉ » §2
         if key == 'avis': main = _add_avis_fallback(l, main)
         if key == 'histoire':
             # v8 §6 (audit externe) : la galerie du bas a été resserrée en amont (source HTML,
@@ -1496,10 +1574,23 @@ def build_page(l, slug):
     if key == 'restaurant':
         resto_img_m = re.search(r'<div class="pics"><img src="([^"]*)"', main)
         resto_ld = {'@context': 'https://schema.org', '@type': 'Restaurant', 'name': 'Le Grand Alcazar - Riad',
-                    'servesCuisine': 'Moroccan',
+                    'servesCuisine': 'Moroccan', 'priceRange': '325-495 MAD',
                     'address': {'@type': 'PostalAddress', 'streetAddress': '15, Derb El Guebbas, Batha',
                                 'addressLocality': 'Fès', 'postalCode': '30110', 'addressCountry': 'MA'},
-                    'telephone': '+212662460760', 'url': (can_m.group(1) if can_m else '')}
+                    'telephone': '+212662460760', 'url': (can_m.group(1) if can_m else ''),
+                    # Horaires réels confirmés (cahier « LOT CONSOLIDÉ » §2) : petit-déjeuner 7h-12h,
+                    # déjeuner/dîner en service continu 12h-minuit, 7j/7.
+                    'openingHoursSpecification': [
+                        {'@type': 'OpeningHoursSpecification', 'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+                         'opens': '07:00', 'closes': '00:00'}],
+                    'hasMenu': {'@type': 'Menu', 'hasMenuSection': [
+                        {'@type': 'MenuSection', 'name': 'Menu Découverte',
+                         'hasMenuItem': [{'@type': 'MenuItem', 'name': n['fr']} for n in RD.MAINS_DECOUVERTE],
+                         'offers': {'@type': 'Offer', 'price': '325', 'priceCurrency': 'MAD'}},
+                        {'@type': 'MenuSection', 'name': "Menu Table d'Hôtes",
+                         'hasMenuItem': [{'@type': 'MenuItem', 'name': n['fr']} for n in RD.MAINS_TABLEHOTES],
+                         'offers': {'@type': 'Offer', 'price': '495', 'priceCurrency': 'MAD'}},
+                    ]}}
         if resto_img_m: resto_ld['image'] = f'https://www.legrandalcazar.com{resto_img_m.group(1)}'
         d['links'] += f'<script type="application/ld+json">{json.dumps(resto_ld, ensure_ascii=False)}</script>'
     out = head(d, 'home' if is_home else key, active, page_image=band_img) + header(d, solid=not (is_home or band), active_href=active)

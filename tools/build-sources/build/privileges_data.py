@@ -251,6 +251,37 @@ BENEFITS = [
      "我们的团队在您抵达前即为您安排行程。",
      "저희 팀이 도착 전부터 체류 일정을 준비해 드립니다.",
      "Наша команда поможет организовать ваше пребывание еще до приезда.")),
+ # 9e avantage — ajouté par le cahier « LOT CONSOLIDÉ DE FINALISATION COMMERCIALE » §1 (30/11/2026).
+ # NOTE DE PRODUCTION : le cahier demande d'utiliser les dates saisonnières réelles déjà
+ # communiquées dans le projet et interdit explicitement d'en inventer. Seule donnée trouvée à ce
+ # stade : « haute saison dès le 15/03/2027 » dans un contrat agences 2027 — insuffisant pour fixer
+ # un calendrier complet basse/moyenne/haute saison. En attendant la confirmation d'Othmane, la
+ # condition est formulée ici de façon qualitative (« hors haute saison ») plutôt qu'avec des dates
+ # chiffrées inventées. Point signalé dans les points bloquants de la livraison finale.
+ dict(key='airport_transfer', icon='pv_transfer',
+   title=_t('Transfert aéroport offert', 'Complimentary Airport Transfer', 'Traslado al aeropuerto de cortesía',
+             'Transfer aeroportuale in omaggio', 'Kostenloser Flughafentransfer', 'نقل مجاني من/إلى المطار',
+             '免费机场接送', '공항 셔틀 무료 제공', 'Бесплатный трансфер из аэропорта'),
+   desc=_t(
+     "Pour tout séjour de 3 nuits ou plus réservé en direct, avec une date d’arrivée en dehors de la haute saison, bénéficiez d’un transfert aéroport offert (trajet aller uniquement, un transfert par réservation). Cumulable avec les autres Privilèges Alcazar.",
+     "For any stay of 3 nights or more booked directly, with an arrival date outside high season, enjoy a complimentary airport transfer (one-way only, one transfer per booking). Can be combined with the other Alcazar Privileges.",
+     "Para toda estancia de 3 noches o más reservada en directo, con una fecha de llegada fuera de temporada alta, disfrute de un traslado al aeropuerto de cortesía (solo trayecto de ida, un traslado por reserva). Acumulable con los demás Privilegios Alcazar.",
+     "Per qualsiasi soggiorno di 3 notti o più prenotato direttamente, con data di arrivo al di fuori dell’alta stagione, beneficiate di un transfer aeroportuale in omaggio (solo andata, un transfer per prenotazione). Cumulabile con gli altri Privilegi Alcazar.",
+     "Für jeden direkt gebuchten Aufenthalt ab 3 Nächten mit einem Ankunftsdatum außerhalb der Hochsaison erhalten Sie einen kostenlosen Flughafentransfer (nur Hinfahrt, ein Transfer pro Buchung). Kombinierbar mit den anderen Alcazar-Privilegien.",
+     "لكل إقامة من 3 ليالٍ فأكثر محجوزة مباشرة، وبتاريخ وصول خارج موسم الذروة، استفيدوا من نقل مجاني من المطار (اتجاه واحد فقط، نقل واحد لكل حجز). يمكن الجمع بينه وبين باقي امتيازات Alcazar.",
+     "凡直接预订3晚及以上、抵达日期不在旺季的住宿，均可享受免费机场接送服务（仅限单程，每笔预订限一次）。可与其他Alcazar尊享礼遇叠加使用。",
+     "다이렉트로 3박 이상 예약하시고 도착일이 성수기가 아닌 경우, 공항 셔틀을 무료로 제공해 드립니다(편도 1회, 예약당 1회 한정). 다른 Alcazar 특전과 함께 이용하실 수 있습니다.",
+     "При прямом бронировании проживания на 3 ночи и более с датой заезда вне высокого сезона вы получаете бесплатный трансфер из аэропорта (только в одну сторону, один трансфер на одно бронирование). Можно сочетать с другими привилегиями Alcazar."),
+   desc_short=_t(
+     "Dès 3 nuits réservées en direct, hors haute saison : transfert aéroport offert (aller, 1 par réservation).",
+     "From 3 nights booked direct, outside high season: complimentary airport transfer (one-way, 1 per booking).",
+     "Desde 3 noches reservadas en directo, fuera de temporada alta: traslado al aeropuerto de cortesía (ida, 1 por reserva).",
+     "Da 3 notti prenotate direttamente, fuori alta stagione: transfer aeroportuale in omaggio (andata, 1 per prenotazione).",
+     "Ab 3 direkt gebuchten Nächten, außerhalb der Hochsaison: kostenloser Flughafentransfer (Hinfahrt, 1 pro Buchung).",
+     "ابتداءً من 3 ليالٍ محجوزة مباشرة، خارج موسم الذروة: نقل مجاني من المطار (اتجاه واحد، نقل واحد لكل حجز).",
+     "直接预订3晚起，非旺季期间：免费机场接送（单程，每笔预订1次）。",
+     "다이렉트 3박 이상, 비성수기: 공항 셔틀 무료 제공(편도, 예약당 1회).",
+     "От 3 ночей при прямом бронировании, вне высокого сезона: бесплатный трансфер из аэропорта (в одну сторону, 1 на бронирование).")),
 ]
 
 CTA_PRIMARY = _t('Réserver mon séjour', 'Book My Stay', 'Reservar mi estancia', 'Prenota il mio soggiorno',
@@ -350,6 +381,19 @@ GUARANTEE_CLOSING = _t(
  "다이렉트로 예약하시면 Alcazar 특전도 함께 누리실 수 있습니다.",
  "Бронируя напрямую, вы также пользуетесь привилегиями Alcazar.")
 
+# Ajout cahier « LOT CONSOLIDÉ » §1 : précision sur le caractère non automatique de la garantie
+# et sur la possibilité d'une dérogation exceptionnelle de l'équipe sur une offre par ailleurs exclue.
+GUARANTEE_NOTE = _t(
+ "À titre exceptionnel, notre équipe peut accorder un alignement sur une offre par ailleurs exclue de cette garantie. Cette garantie ne donne lieu à aucune comparaison ni remboursement automatique.",
+ "On an exceptional basis, our team may grant a price match on an offer otherwise excluded from this guarantee. This guarantee does not result in any automatic comparison or refund.",
+ "De manera excepcional, nuestro equipo puede conceder una alineación sobre una oferta por lo demás excluida de esta garantía. Esta garantía no da lugar a ninguna comparación ni reembolso automático.",
+ "In via eccezionale, il nostro team può concedere un allineamento su un'offerta altrimenti esclusa da questa garanzia. Questa garanzia non comporta alcun confronto o rimborso automatico.",
+ "Ausnahmsweise kann unser Team eine Preisanpassung für ein ansonsten von dieser Garantie ausgeschlossenes Angebot gewähren. Diese Garantie führt zu keinem automatischen Vergleich oder keiner automatischen Rückerstattung.",
+ "بصفة استثنائية، يمكن لفريقنا منح مطابقة سعرية على عرض مستبعد أصلاً من هذا الضمان. لا يترتب عن هذا الضمان أي مقارنة أو استرداد تلقائي.",
+ "在特殊情况下，我们的团队可对原本不在本保证范围内的报价给予价格匹配。本保证不涉及任何自动比价或自动退款。",
+ "예외적으로 저희 팀은 본 보장에서 제외된 요금에 대해서도 가격 매칭을 허용할 수 있습니다. 본 보장은 자동 비교나 자동 환불을 수반하지 않습니다.",
+ "В исключительных случаях наша команда может предоставить соответствие цены по предложению, которое в иных случаях исключено из этой гарантии. Данная гарантия не предполагает автоматического сравнения или автоматического возврата средств.")
+
 # ---------------------------------------------------------------------------
 # Parcours de demande d'alignement tarifaire (cahier §7)
 # ---------------------------------------------------------------------------
@@ -387,9 +431,13 @@ BANNER_ITEMS = [
  dict(icon='pv_pricematch', text=_t('Garantie d’alignement tarifaire.', 'Price Match Guarantee.',
       'Garantía de alineación tarifaria.', 'Garanzia di allineamento tariffario.', 'Preisanpassungsgarantie.',
       'ضمان مطابقة السعر.', '价格匹配保证。', '가격 매칭 보장.', 'Гарантия соответствия цены.')),
- dict(icon='pv_upgrade', text=_t('Surclassement selon disponibilité.', 'Upgrade, subject to availability.',
-      'Mejora de categoría según disponibilidad.', 'Upgrade in base alla disponibilità.', 'Upgrade je nach Verfügbarkeit.',
-      'ترقية حسب التوفر.', '视客房情况升级。', '객실 상황에 따른 업그레이드.', 'Повышение категории при наличии номеров.')),
+ dict(icon='pv_transfer', text=_t('Transfert aéroport offert dès 3 nuits, sous conditions.',
+      'Complimentary airport transfer from 3 nights, conditions apply.',
+      'Traslado al aeropuerto de cortesía desde 3 noches, bajo condiciones.',
+      'Transfer aeroportuale in omaggio da 3 notti, con condizioni.',
+      'Kostenloser Flughafentransfer ab 3 Nächten, unter bestimmten Bedingungen.',
+      'نقل مجاني من المطار ابتداءً من 3 ليالٍ، وفق شروط.', '住满3晚起可享受免费机场接送（附条件）。',
+      '3박 이상 시 조건부로 공항 셔틀 무료 제공.', 'Бесплатный трансфер из аэропорта от 3 ночей, при соблюдении условий.')),
  dict(icon='pv_earlyin', text=_t('Arrivée anticipée et départ tardif selon disponibilité.',
       'Early check-in and late check-out, subject to availability.',
       'Entrada anticipada y salida tardía según disponibilidad.',
@@ -572,15 +620,24 @@ TERMS_BULLETS = [
     "升级、提前入住及延迟退房须视客房情况而定，并经我们团队确认。",
     "업그레이드, 얼리 체크인 및 레이트 체크아웃은 객실 상황 및 저희 팀의 확인에 따라 제공됩니다.",
     "Повышение категории, ранний заезд и поздний выезд предоставляются в зависимости от наличия номеров и подтверждения нашей командой."),
- _t("La réduction de 10 % s’applique aux prestations de massage des clients éligibles pendant leur séjour.",
-    "The 10% discount applies to massage treatments for eligible guests during their stay.",
-    "El descuento del 10 % se aplica a los tratamientos de masaje de los clientes elegibles durante su estancia.",
-    "Lo sconto del 10% si applica ai trattamenti di massaggio dei clienti idonei durante il loro soggiorno.",
-    "Der Rabatt von 10 % gilt für Massagebehandlungen berechtigter Gäste während ihres Aufenthalts.",
-    "ينطبق خصم 10% على جلسات المساج للنزلاء المؤهلين خلال إقامتهم.",
-    "9折优惠适用于符合条件的客人在其入住期间的按摩理疗服务。",
-    "10% 할인은 체류 기간 중 해당 요건을 충족하는 고객의 마사지 트리트먼트에 적용됩니다.",
-    "Скидка 10% применяется к массажным процедурам для соответствующих гостей в течение их пребывания."),
+ _t("La réduction de 10 % s’applique uniquement aux prestations de massage des clients éligibles pendant leur séjour ; elle ne s’applique ni au hammam ni au brushing, et n’est pas cumulable avec d’autres promotions sur les massages.",
+    "The 10% discount applies only to massage treatments for eligible guests during their stay; it does not apply to the hammam or the blow-dry service, and cannot be combined with other massage promotions.",
+    "El descuento del 10 % se aplica únicamente a los tratamientos de masaje de los clientes elegibles durante su estancia; no se aplica al hammam ni al peinado, y no es acumulable con otras promociones sobre masajes.",
+    "Lo sconto del 10% si applica esclusivamente ai trattamenti di massaggio dei clienti idonei durante il loro soggiorno; non si applica all'hammam né alla piega, e non è cumulabile con altre promozioni sui massaggi.",
+    "Der Rabatt von 10 % gilt ausschließlich für Massagebehandlungen berechtigter Gäste während ihres Aufenthalts; er gilt nicht für den Hamam oder das Föhnen/Styling und ist nicht mit anderen Massage-Aktionen kombinierbar.",
+    "ينطبق خصم 10% حصريًا على جلسات المساج للنزلاء المؤهلين خلال إقامتهم؛ ولا ينطبق على الحمام المغربي أو تصفيف الشعر، ولا يُجمع مع عروض أخرى خاصة بالمساج.",
+    "9折优惠仅适用于符合条件的客人在其入住期间的按摩理疗服务；不适用于土耳其浴（hammam）或吹风造型服务，且不可与其他按摩优惠叠加使用。",
+    "10% 할인은 체류 기간 중 해당 요건을 충족하는 고객의 마사지 트리트먼트에만 적용되며, 하맘(함맘)이나 블로우드라이 서비스에는 적용되지 않고 다른 마사지 프로모션과 중복 적용될 수 없습니다.",
+    "Скидка 10% применяется только к массажным процедурам для соответствующих гостей в течение их пребывания; она не распространяется на хаммам или укладку феном и не суммируется с другими акциями на массаж."),
+ _t("Le transfert aéroport offert s’applique uniquement au trajet aller, à raison d’un transfert par réservation, pour un séjour de 3 nuits ou plus dont la date d’arrivée se situe en dehors de la haute saison ; il n’inclut pas le trajet retour.",
+    "The complimentary airport transfer applies to the outbound journey only, limited to one transfer per booking, for a stay of 3 nights or more with an arrival date outside high season; it does not include the return journey.",
+    "El traslado al aeropuerto de cortesía se aplica únicamente al trayecto de ida, a razón de un traslado por reserva, para una estancia de 3 noches o más con una fecha de llegada fuera de temporada alta; no incluye el trayecto de vuelta.",
+    "Il transfer aeroportuale in omaggio si applica solo al tragitto di andata, nella misura di un transfer per prenotazione, per un soggiorno di 3 notti o più con data di arrivo al di fuori dell'alta stagione; non include il tragitto di ritorno.",
+    "Der kostenlose Flughafentransfer gilt nur für die Hinfahrt, begrenzt auf einen Transfer pro Buchung, für einen Aufenthalt ab 3 Nächten mit Ankunftsdatum außerhalb der Hochsaison; die Rückfahrt ist nicht inbegriffen.",
+    "ينطبق النقل المجاني من المطار على اتجاه الذهاب فقط، بمعدل نقل واحد لكل حجز، لإقامة من 3 ليالٍ فأكثر بتاريخ وصول خارج موسم الذروة؛ ولا يشمل رحلة العودة.",
+    "免费机场接送仅适用于单程（抵达），每笔预订限一次，须为3晚及以上、抵达日期不在旺季的住宿；不包含返程接送。",
+    "공항 셔틀 무료 제공은 도착 편도에만 적용되며 예약당 1회로 제한되고, 3박 이상 및 도착일이 성수기가 아닌 경우에 한해 제공됩니다. 출발(귀국) 편은 포함되지 않습니다.",
+    "Бесплатный трансфер из аэропорта предоставляется только в одну сторону (при прибытии), не более одного трансфера на бронирование, при проживании от 3 ночей с датой заезда вне высокого сезона; обратный трансфер не включён."),
  _t("Les offres exclusives sont soumises à leurs conditions spécifiques et aux disponibilités.",
     "Exclusive offers are subject to their own specific conditions and availability.",
     "Las ofertas exclusivas están sujetas a sus propias condiciones específicas y a la disponibilidad.",
@@ -616,6 +673,7 @@ TERMS_BULLETS = [
 # ---------------------------------------------------------------------------
 
 PRIV_ICON_SVG = {
+ 'pv_transfer': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13.5 10 11l2.4-6.2c.3-.8 1.5-.8 1.8 0L17 11l5 2.5-5 1-2 5.5c-.3.8-1.4.8-1.7 0l-2-5.5-5-1Z"/><path d="M4 20h16"/></svg>',
  'pv_pricematch': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 11.5 3H19a2 2 0 0 1 2 2v7.5L12.5 21 3 11.5Z"/><circle cx="14.5" cy="8.5" r="1.4"/></svg>',
  'pv_tea': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3.5c.6.8.6 1.4 0 2.2M12 3.5c.6.8.6 1.4 0 2.2"/></svg>',
  'pv_upgrade': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16V8M8 11l4-4 4 4"/></svg>',
