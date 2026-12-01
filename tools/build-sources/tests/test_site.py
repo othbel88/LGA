@@ -370,6 +370,14 @@ for u, t in texts.items():
             probs.append(f'{u} : « Fez » attendu : {m.group(0)}')
 for w in ('لو غران', '勒格朗', '르 그랑', 'Ле Гран'):
     probs += [f'{u} : marque translittérée « {w} »' for u, t in texts.items() if w in t]
+captions = {l: [(x.get('data-t', ''), x.get('data-d', '')) for x in real[N.path(l, 'galerie')][2].select('a.gi[data-cat=suites]')] for l in LANGS}
+en_desc = {d for _, d in captions['en'] if d}
+for l in LANGS:
+    if not captions[l]:
+        probs.append(f'galerie {l} : aucune légende')
+    if l != 'en':
+        probs += [f'galerie {l} : légende restée en anglais « {d} »' for _, d in captions[l] if d in en_desc]
+    probs += [f'galerie {l} : catégorie inexistante « {t} »' for t, _ in captions[l] if 'Premium' in t]
 check('traductions résiduelles ciblées et marque', probs)
 
 # ------------------------------------------------------------------ 11. sitemap, robots, données serveur
