@@ -15,11 +15,19 @@ Rien n'est actif sur le site Wix ni sur les DNS. Contrôles faits sur le build l
 
 | Groupe (build de production) | Fichiers | Dans le sitemap |
 | --- | --- | --- |
-| Pages indexables : 25 pages × 9 langues | 225 | oui |
+| Pages principales : 11 × 9 langues (accueil, histoire, suites et chambres, restaurant, bien-être, expériences, offres, galerie, avis, carnet, contact) | 99 | oui |
+| Fiches chambres : 14 × 9 langues | 126 | oui |
 | Pages juridiques en `noindex` (CGV, mentions légales, confidentialité, cookies) | 36 | non, volontairement |
 | Pages d'erreur 404 | 9 | non |
 | Renvois internes `…/suites-chambres-1/chambre/` | 9 | non |
 | **Total** | **279** | **225** |
+
+Aucun fragment HTML technique n'est publié. La prévisualisation compte 9 pages de plus (circuit
+désert) et n'a pas de sitemap. Les anciens compteurs « 153 » ou « 162 pages » de la documentation
+V8 ne comprenaient pas les 126 fiches chambres : ils ne désignent pas la taille du site.
+
+Reproductibilité : deux builds des mêmes sources, avec ou sans cache, et un build depuis une copie
+neuve du dépôt donnent des fichiers identiques à l'octet près.
 
 Le build audité comptait 279 pages de contenu pour 234 adresses : 36 pages juridiques en
 `noindex` et 9 pages `/book-online` exclues du sitemap (page transactionnelle, supprimée
