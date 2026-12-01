@@ -372,7 +372,7 @@ C10_P = _t('Pour toute question sur cette politique, vous pouvez écrire à legr
 
 # ------------------------------------------------------------------ bandeau de consentement
 BANNER_TITLE = _t('Votre vie privée, notre attention.', 'Your privacy, our attention.',
-                   'Su privacidad, nuestra atención.', 'La tua privacy, la nostra attenzione.',
+                   'Su privacidad, nuestra atención.', 'La vostra privacy, la nostra attenzione.',
                    'Ihre Privatsphäre, unsere Aufmerksamkeit.', 'خصوصيتكم تحظى باهتمامنا.',
                    '您的隐私，我们的关注。', '고객님의 프라이버시, 저희의 관심사입니다.',
                    'Ваша конфиденциальность — наше внимание.')

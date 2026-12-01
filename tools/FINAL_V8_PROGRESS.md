@@ -75,8 +75,8 @@ l'hôtellerie de charme au Maroc, aussi performante commercialement que soignée
 | §8 | Politique de cookies et consentement | **Fait** — `cookies_data.py`, page `politique-de-cookies`, 9 langues ; bandeau de consentement + gestionnaire de préférences (`cookie-consent.js`) ; Google Consent Mode v2 Basic (valeurs par défaut refusées) ; mécanisme de déblocage conditionnel préparé pour Meta Pixel/GA4/Ads (aucun ID inventé, rien d'actif) |
 | §9 | Hébergement, messagerie et formulaires (préparation/documentation uniquement) | **Fait** — architecture documentée (ni commande OVH, ni compte créé, ni MX modifié) ; formulaires déjà conformes (vérifiés) + lien politique de confidentialité ajouté sous le formulaire de contact |
 | §10 | Newsletter et outils marketing (préparation/documentation uniquement) | **Fait** — design/texte newsletter déjà conformes (vérifiés) ; double opt-in Brevo documenté (non activé) ; événements marketing préparés via `dataLayer.push` dans `main.js` (inertes, aucun outil réel chargé) |
-| §11 | Charte éditoriale multilingue (application transverse) | À faire |
-| §12 | Organisation des sources / reproductibilité | À faire |
+| §11 | Charte éditoriale multilingue (application transverse) | **Fait** — appliquée en continu depuis le §1 ; une incohérence de registre détectée et corrigée (italien, bandeau cookies) |
+| §12 | Organisation des sources / reproductibilité | **Fait** — modules cohérents avec l’architecture existante, sources sauvegardées (`tools/build-sources/`), §12.3 (configuration ultérieure) documenté sans action sur comptes réels |
 | §13 | Recette ciblée et clôture du lot | À faire |
 
 ## Journal
@@ -502,3 +502,82 @@ l'hôtellerie de charme au Maroc, aussi performante commercialement que soignée
   - Poursuite immédiate : §11 (déjà appliqué en continu — vérification finale), §12
     (organisation des sources), §13 (recette ciblée et clôture du lot).
 
+
+- **01/12/2026 — §11 et §12 réalisés** (poursuite autonome, sans arrêt intermédiaire pour
+  validation) :
+  - **§11 — Charte éditoriale multilingue** : appliquée en continu depuis le début du lot
+    (§1 à §10), comme le prévoit le cahier (« appliquer aux nouveaux contenus ... ne pas
+    transformer cette étape en nouvel audit intégral »). Vérification ciblée effectuée à ce
+    stade plutôt qu'un audit exhaustif : contrôle du registre d'adresse (tu/vous, tú/usted,
+    du/Sie) sur l'ensemble des modules de contenu multilingue pour détecter toute
+    incohérence introduite dans les nouveaux textes (§7 à §10). **Une incohérence trouvée et
+    corrigée** : le titre du bandeau de cookies en italien (`cookies_data.py`,
+    `BANNER_TITLE`) utilisait le registre informel (« La tua privacy ») alors que
+    l'ensemble du site établit systématiquement le registre formel en italien (« voi/
+    vostro », confirmé dans `build.py`, `experiences_data.py`, `offers_data.py`,
+    `privileges_data.py`, `desert_data.py`, `wellbeing_data.py`, `founders_data.py`, et le
+    reste de `cookies_data.py` lui-même) — corrigé en « La vostra privacy, la nostra
+    attenzione. » pour rester cohérent avec le reste du site. Aucune autre incohérence de
+    registre détectée (espagnol : aucun tutoiement nulle part ; allemand : aucun « du »
+    informel, uniquement « Sie »). Fidélité aux informations contractuelles (tarifs,
+    dimensions, horaires, conditions d'annulation, dates, notes, distinctions) non affectée
+    par ce lot, qui ne touche à aucune donnée commerciale chiffrée. Aucune réécriture
+    systématique des textes déjà satisfaisants, aucune remise en cause du lot commercial
+    validé.
+  - **§12.1/§12.2 — Organisation des sources et reproductibilité** : déjà respectées tout au
+    long du lot — chaque nouveau contenu a sa propre source dédiée (`legal_data.py`,
+    `cgv_data.py`, `privacy_data.py`, `cookies_data.py`), noms cohérents avec
+    l'architecture existante (`rooms_data.py`, `founders_data.py`, `reviews_data.py`,
+    etc.), aucune donnée dupliquée, le générateur statique (`build.py`) reste la source
+    unique de vérité. Vérifié à ce stade que `tools/build-sources/build/` (sauvegarde des
+    sources sur la branche source) contient bien l'ensemble des fichiers nécessaires à la
+    reconstruction complète du site : `build.py`, `style.css`, `main.js`,
+    `cookie_consent.js.tmpl`, et tous les modules de données multilingues ajoutés dans ce
+    lot — confirmé identique aux fichiers de travail (`/home/claude/build/`) après chaque
+    commit. Le dossier `tools/` n'a jamais été supprimé ni altéré sur aucune des deux
+    branches (vérifié par `git log` sur les deux branches).
+  - **§12.3 — Configuration ultérieure (documentation uniquement, aucune démarche
+    engagée)** : conformément au cahier, les opérations suivantes restent hors périmètre de
+    ce lot de développement et seront réalisées dans une phase indépendante après livraison
+    de la V8. Elles sont documentées ici à titre de préparation, sans qu'aucun compte réel
+    n'ait été créé ni modifié :
+    - **Hébergement OVH** : souscription OVH Startup (ou équivalent), dépôt du build
+      production (`python3 build.py ../src ../site` puis suppression de `js/account.js`)
+      à la racine — procédure déjà détaillée dans `docs/DEPLOYMENT.md`.
+    - **Environnement de préproduction** et **certificat HTTPS** (Let's Encrypt ou
+      équivalent côté OVH) — la redirection HTTP→HTTPS dans `.htaccess` est déjà prête mais
+      restera inactive tant que le certificat n'est pas activé.
+    - **Messagerie** : création des adresses e-mail définitives (ex. contact@, remplaçant
+      l'actuel relais `legrandalcazar@gmail.com`), configuration IMAP/SMTP, DNS MX/SPF/
+      DKIM/DMARC, puis configuration des clients Thunderbird/Apple Mail.
+    - **Formulaires PHP** : activation réelle de `api/contact.php` et `api/subscribe.php`
+      sur l'hébergement définitif (déjà fonctionnels en l'état, simplement à redéployer).
+    - **Cloudflare Turnstile** : clés site/secrète réelles à générer et renseigner (aucune
+      clé n'existe ni n'est inventée actuellement — voir `docs/TURNSTILE-SETUP.md`).
+    - **Brevo** : création du compte, clé API stockée côté serveur (variable
+      d'environnement OVH, jamais dans le dépôt ni le frontend), mise en place du double
+      opt-in réel — spécification déjà documentée au §10.1 ci-dessus.
+    - **Google Analytics 4 / Google Ads / Meta Pixel** : création des comptes/tags, aucun
+      identifiant inventé à ce stade ; le mécanisme de chargement conditionnel post-
+      consentement est déjà prêt côté code (§8.4, §10.2 — `dataLayer` initialisé,
+      événements poussés, tags `data-consent-category` prêts à activer).
+    - **HotelRunner** : paramétrage final du moteur de réservation (hors périmètre —
+      compte et configuration déjà existants côté riad, aucune modification nécessaire
+      pour ce lot).
+    - **Paiements** : configuration des moyens de paiement réels sur HotelRunner/
+      passerelle — hors périmètre de développement.
+    - **Redirections des anciennes URL Wix** : liste à établir une fois l'ancien site
+      toujours en ligne comparé au nouveau sitemap — procédure déjà détaillée dans
+      `docs/DEPLOYMENT.md` (§2-3).
+    - **Google Search Console** et **sitemap de production** : soumission après bascule
+      DNS — `sitemap.xml` déjà régénéré automatiquement par `build.py` (234 URL en
+      simulation production à ce jour).
+    - **Recette technique avant publication**, **bascule du domaine** et **plan de retour
+      arrière** : procédure déjà détaillée dans `docs/DEPLOYMENT.md` (DNS repointable vers
+      Wix en quelques minutes, abonnement Wix actif jusqu'en mai 2028, branche
+      `backup-before-redesign` et zip de sauvegarde conservés comme point de restauration).
+    Aucune démarche administrative, souscription, création de compte ou vérification
+    externe n'a été engagée pendant ce lot, conformément au cahier.
+  - Build revérifié après la correction du §11 : 162 pages en préview, 153 en simulation
+    production, **0 lien cassé et 0 asset manquant** (29225 liens contrôlés).
+  - Poursuite immédiate : §13 (recette ciblée et clôture du lot).
