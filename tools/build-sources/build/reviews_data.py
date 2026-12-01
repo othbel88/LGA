@@ -42,6 +42,9 @@ SEE_ON_TA = _t('Voir sur Tripadvisor', 'View on Tripadvisor', 'Ver en Tripadviso
 SEE_ON_BK = _t('Voir sur Booking.com', 'View on Booking.com', 'Ver en Booking.com', 'Vedi su Booking.com',
                 'Auf Booking.com ansehen', 'مشاهدة على Booking.com', '在Booking.com上查看', 'Booking.com에서 보기',
                 'Смотреть на Booking.com')
+SEE_ON = {'Tripadvisor': SEE_ON_TA, 'Booking.com': SEE_ON_BK}
+RATINGS_H = _t('Les notes des voyageurs', 'Guest ratings', 'Puntuaciones de los viajeros', 'Le valutazioni dei viaggiatori',
+                'Bewertungen unserer Gäste', 'تقييمات المسافرين', '旅客评分', '여행객 평점', 'Оценки путешественников')
 
 # ---------------------------------------------------------------------------
 # Distinctions 2026 (3 exclusivement, cahier §3.2) — images : voir ASSET ci-dessous
@@ -159,20 +162,6 @@ SECTION_RECOGNISED_P = _t(
     "2026년, Le Grand Alcazar는 다시 한번 환대의 품격을 인정받았습니다. Booking.com으로부터 수상하고, Restaurant Guru의 추천을 받았으며, Tripadvisor 여행자의 선택 어워드에서 전 세계 평점 상위 10% 숙소로 선정된 Le Grand Alcazar는 진실되고 세심하며 너그러운 환대의 정신을 계속 이어가고 있습니다. 이러한 영예는 무엇보다 저희 팀과, 저희를 믿고 찾아주신 여행객들의 몫입니다.",
     "В 2026 году Le Grand Alcazar вновь отмечен за качество своего гостеприимства. Удостоенный награды Booking.com, рекомендованный Restaurant Guru и вошедший в число 10% лучших объектов размещения в мире по версии Tripadvisor Travellers' Choice Awards, Le Grand Alcazar продолжает воплощать искреннее, внимательное и щедрое искусство гостеприимства. Эти награды принадлежат прежде всего нашей команде и путешественникам, которые оказывают нам доверие.",
 )
-
-SECTION_LIVED_H = _t("Ils ont vécu l'expérience Alcazar", 'They have lived the Alcazar experience',
-                      'Vivieron la experiencia Alcazar', "Hanno vissuto l'esperienza Alcazar",
-                      'Sie haben die Alcazar-Erfahrung erlebt', 'عاشوا تجربة Le Grand Alcazar',
-                      '他们亲历了Alcazar的体验', 'Le Grand Alcazar를 경험한 분들', 'Они пережили опыт Alcazar')
-SECTION_LIVED_P = _t('Découvrez les témoignages de celles et ceux qui ont partagé un instant de leur voyage avec nous, au cœur de la médina de Fès.',
-                      'Discover the accounts of those who shared a moment of their journey with us, in the heart of the Fez medina.',
-                      'Descubra los testimonios de quienes compartieron un instante de su viaje con nosotros, en el corazón de la medina de Fez.',
-                      'Scoprite le testimonianze di coloro che hanno condiviso con noi un momento del loro viaggio, nel cuore della medina di Fès.',
-                      'Entdecken Sie die Erfahrungsberichte derer, die einen Moment ihrer Reise mit uns geteilt haben, im Herzen der Medina von Fès.',
-                      'اكتشفوا شهادات أولئك الذين تقاسموا معنا لحظة من رحلتهم، في قلب مدينة فاس العتيقة.',
-                      '探寻那些曾与我们共度旅途片刻的旅人心声，就在非斯老城的核心地带。',
-                      '페스 메디나 한가운데에서 저희와 여행의 한순간을 함께한 이들의 이야기를 만나보세요.',
-                      'Откройте для себя рассказы тех, кто разделил с нами частицу своего путешествия в самом сердце медины Феса.')
 
 SECTION_CTA_H = _t('À votre tour d’écrire votre histoire', "Now it's your turn to write your story",
                     'Ahora le toca a usted escribir su historia', 'Ora tocca a voi scrivere la vostra storia',

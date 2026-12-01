@@ -103,19 +103,20 @@ function buildCategoryRow(id, label, desc, checked, locked){
   var row = el('div', { 'class': 'ck-cat' });
   var top = el('div', { 'class': 'ck-cat-top' });
   var lbl = el('label', { 'class': 'ck-switch' });
-  var input = el('input', { type: 'checkbox', 'data-cat': id });
+  var input = el('input', { type: 'checkbox', 'data-cat': id, id: 'ck-' + id,
+    'aria-labelledby': 'ck-' + id + '-label', 'aria-describedby': 'ck-' + id + '-desc' });
   input.checked = checked;
   if (locked){ input.disabled = true; }
   lbl.appendChild(input);
   lbl.appendChild(el('span', { 'class': 'ck-switch-track' }));
-  top.appendChild(el('p', { 'class': 'ck-cat-label' }, label + (locked ? ' <span class="ck-always">— ' + STR.alwaysOn + '</span>' : '')));
+  top.appendChild(el('p', { 'class': 'ck-cat-label', id: 'ck-' + id + '-label' }, label + (locked ? ' <span class="ck-always">— ' + STR.alwaysOn + '</span>' : '')));
   top.appendChild(lbl);
   row.appendChild(top);
-  row.appendChild(el('p', { 'class': 'ck-cat-desc' }, desc));
+  row.appendChild(el('p', { 'class': 'ck-cat-desc', id: 'ck-' + id + '-desc' }, desc));
   return row;
 }
 
-var banner, manager, backdrop;
+var banner, manager, backdrop, opener;
 
 function currentCatsFromManager(){
   var cats = { necessary: true };
@@ -132,8 +133,18 @@ function closeAll(){
   if (backdrop) backdrop.classList.remove('show');
 }
 
-function openManager(){
-  if (banner) banner.classList.remove('show');
+/* Ferme le gestionnaire et rend le focus à l'élément qui l'a ouvert. */
+function closeManager(){
+  var back = opener; opener = null;
+  /* fermer sans choisir n'enregistre rien : tant qu'aucun choix n'existe, le bandeau revient */
+  closeAll();
+  if (!readConsent()) banner.classList.add('show');
+  if (back && back.focus && D.contains(back)) back.focus();
+}
+
+function openManager(e){
+  opener = (e && e.currentTarget) || D.activeElement;
+  banner.classList.remove('show');
   var saved = readConsent();
   var cats = (saved && saved.categories) || { necessary: true, preferences: false, statistics: false, advertising: false };
   CATS.forEach(function(c){
@@ -142,13 +153,26 @@ function openManager(){
   });
   manager.classList.add('show');
   backdrop.classList.add('show');
+  manager.querySelector('.ck-close').focus();
+}
+
+/* Clavier : Échap ferme, Tab reste dans la fenêtre tant qu'elle est ouverte. */
+function onKeys(e){
+  if (!manager.classList.contains('show')) return;
+  if (e.key === 'Escape'){ e.preventDefault(); closeManager(); return; }
+  if (e.key !== 'Tab') return;
+  var f = manager.querySelectorAll('button, a[href], input:not([disabled])');
+  var first = f[0], last = f[f.length - 1];
+  if (!manager.contains(D.activeElement)){ e.preventDefault(); first.focus(); }
+  else if (e.shiftKey && D.activeElement === first){ e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && D.activeElement === last){ e.preventDefault(); first.focus(); }
 }
 
 function buildUI(){
   backdrop = el('div', { 'class': 'ck-backdrop', 'data-ck-backdrop': '' });
   D.body.appendChild(backdrop);
 
-  banner = el('div', { 'class': 'ck-banner', role: 'dialog', 'aria-live': 'polite', 'aria-label': STR.title });
+  banner = el('div', { 'class': 'ck-banner', role: 'region', 'aria-label': STR.title });
   banner.innerHTML =
     '<div class="ck-banner-in">' +
       '<p class="ck-title">' + STR.title + '</p>' +
@@ -159,7 +183,9 @@ function buildUI(){
         '<button type="button" class="btn ck-accept">' + STR.accept + '</button>' +
       '</div>' +
     '</div>';
-  D.body.appendChild(banner);
+  /* placé juste après le lien d'évitement : atteint dès les premières tabulations */
+  var skip = D.querySelector('.skip');
+  D.body.insertBefore(banner, skip ? skip.nextSibling : D.body.firstChild);
 
   manager = el('div', { 'class': 'ck-manager', role: 'dialog', 'aria-modal': 'true', 'aria-label': STR.managerTitle });
   var head = el('div', { 'class': 'ck-manager-head' });
@@ -195,12 +221,13 @@ function buildUI(){
     writeConsent(cats); applyConsent(cats); closeAll();
   });
   banner.querySelector('.ck-customize').addEventListener('click', openManager);
-  closeBtn.addEventListener('click', closeAll);
-  backdrop.addEventListener('click', closeAll);
+  closeBtn.addEventListener('click', closeManager);
+  backdrop.addEventListener('click', closeManager);
   saveBtn.addEventListener('click', function(){
     var cats = currentCatsFromManager();
-    writeConsent(cats); applyConsent(cats); closeAll();
+    writeConsent(cats); applyConsent(cats); closeManager();
   });
+  D.addEventListener('keydown', onKeys);
 
   var manageTrigger = D.querySelectorAll('[data-cookie-manage]');
   for (var i = 0; i < manageTrigger.length; i++){

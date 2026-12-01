@@ -60,6 +60,10 @@ LIGHTBOX = {
     'next': _t('Photo suivante', 'Next photo', 'Foto siguiente', 'Foto successiva', 'Nächstes Foto', 'الصورة التالية',
                '下一张', '다음 사진', 'Следующее фото'),
 }
+QUICK_CONTACT = _t('Réservation et contact rapides', 'Quick booking and contact', 'Reserva y contacto rápidos', 'Prenotazione e contatto rapidi',
+                   'Schnell buchen und Kontakt', 'الحجز والتواصل السريع', '快速预订与联系', '빠른 예약 및 문의', 'Быстрое бронирование и связь')
+PHOTO_N = _t('Agrandir la photo {n}', 'Enlarge photo {n}', 'Ampliar la foto {n}', 'Ingrandire la foto {n}', 'Foto {n} vergrößern',
+             'تكبير الصورة {n}', '放大第{n}张照片', '사진 {n} 확대', 'Увеличить фото {n}')
 PAUSE = _t('Mettre le diaporama en pause', 'Pause the slideshow', 'Pausar el pase de fotos', 'Mettere in pausa lo scorrimento',
            'Diashow anhalten', 'إيقاف عرض الصور مؤقتًا', '暂停轮播', '슬라이드 일시정지', 'Приостановить слайд-шоу')
 PLAY = _t('Reprendre le diaporama', 'Resume the slideshow', 'Reanudar el pase de fotos', 'Riprendere lo scorrimento',

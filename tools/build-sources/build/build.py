@@ -528,8 +528,6 @@ SIG_AVIS = {'fr': 'Les mots de nos voyageurs', 'en': 'The words of our traveller
 # pub, réseau) et laisser un encart vide. On ajoute un repli statique réel (aucune note ni
 # chiffre inventés) : 2 liens déjà utilisés ailleurs sur le site (pied de page pour
 # TripAdvisor, encart avis pour Booking.com) vers les pages d'avis authentiques.
-AVIS_TA_URL = 'https://www.tripadvisor.fr/Hotel_Review-g293733-d16805556-Reviews-Le_Grand_Alcazar-Fes_Fes_Boulemane_Region.html'
-AVIS_BK_URL = C.BOOKING_COM
 
 SIG_CONTACT = {'fr': 'Au plaisir de vous recevoir', 'en': 'We look forward to welcoming you', 'es': 'Será un placer recibirles',
                 'it': 'Sarà un piacere accogliervi', 'de': 'Wir freuen uns, Sie zu empfangen', 'ar': 'يسعدنا استقبالكم',
@@ -681,7 +679,7 @@ def header(d, solid, active_href):
         cls = ' class="on"' if on else ''
         items += f'<a href="{href}" hreflang="{l}" lang="{l}"{cls}><img src="{flag_url(l)}" alt="" width="24" height="24"><span>{NATIVE[l]}</span></a>'
         chips += f'<a href="{href}" hreflang="{l}" lang="{l}"{cls}><img src="{flag_url(l)}" alt="" width="20" height="20">{NATIVE[l]}</a>'
-    langbtn = f'<button class="lang-b" type="button" aria-haspopup="true" aria-expanded="false" aria-label="{H.escape(UI.LANGUAGE[cur].replace('{n}', NATIVE[cur]))}"><img src="{flag_url(cur)}" alt="" width="20" height="20"><span>{cur.upper()}</span>{ICON_SVG["chev"]}</button>'
+    langbtn = f'<button class="lang-b" type="button" aria-haspopup="true" aria-expanded="false" aria-label="{cur.upper()} — {H.escape(UI.LANGUAGE[cur].replace('{n}', NATIVE[cur]))}"><img src="{flag_url(cur)}" alt="" width="20" height="20"><span>{cur.upper()}</span>{ICON_SVG["chev"]}</button>'
     return f'''<a class="skip" href="#main">{H.escape(UI.SKIP[cur])}</a>
 <header class="hdr{" solid" if solid else ""}"><div class="hdr-in">
 <a class="logo" href="{d['logo']}" aria-label="Le Grand Alcazar"><img src="/assets/media/a0420c_011a87d4883b44b4bb8ab301d964b423_mv2.png" alt="Le Grand Alcazar" width="1600" height="1302"></a>
@@ -765,7 +763,7 @@ def footer(d):
         f'<a href="{HOT}" target="_blank" rel="noopener">{H.escape(FTR_RESERVER.get(l, FTR_RESERVER["fr"]))}</a>',
         flink('home'),
     ])
-    ftr_nav = f'<div class="ftr-col ftrnav"><p class="ftrh">{H.escape(col1_h)}</p><nav>{nav1}</nav></div><div class="ftr-col ftrnav"><p class="ftrh">{H.escape(col2_h)}</p><nav>{nav2}</nav></div>'
+    ftr_nav = f'<div class="ftr-col ftrnav"><p class="ftrh">{H.escape(col1_h)}</p><nav aria-label="{H.escape(col1_h)}">{nav1}</nav></div><div class="ftr-col ftrnav"><p class="ftrh">{H.escape(col2_h)}</p><nav aria-label="{H.escape(col2_h)}">{nav2}</nav></div>'
     priv_mention = priv_footer_mention_html(l, U)
     # cahier v8 §4/§5/§7/§8 : rangée de liens légaux (mentions légales, CGV, confidentialité,
     # cookies + ouverture du gestionnaire de préférences) — nouvelle, absente de l'ancien site.
@@ -788,8 +786,8 @@ def footer(d):
 {ftr_legal}
 <div class="ftr-sub"><p class="copy">{H.escape(UI.COPYRIGHT[l])}</p></div>
 </div></footer>
-<a class="wa" href="{WA}" target="_blank" rel="noopener" aria-label="WhatsApp">{ICON_SVG['wa']}</a>
-<div class="stick"><a class="btn hot" href="{HOT}" target="_blank" rel="noopener">{d['book']}</a><a class="w" href="{WA}" target="_blank" rel="noopener" aria-label="WhatsApp">{ICON_SVG['wa']}</a></div>'''
+<aside class="floating" aria-label="{H.escape(UI.QUICK_CONTACT[l])}"><a class="wa" href="{WA}" target="_blank" rel="noopener" aria-label="WhatsApp">{ICON_SVG['wa']}</a>
+<div class="stick"><a class="btn hot" href="{HOT}" target="_blank" rel="noopener">{d['book']}</a><a class="w" href="{WA}" target="_blank" rel="noopener" aria-label="WhatsApp">{ICON_SVG['wa']}</a></div></aside>'''
 
 def font_preloads(l):
     """Préchargement des seules polices nécessaires au premier affichage (par écriture)."""
@@ -1092,7 +1090,8 @@ def reviews_ratings_html(l, compact=False):
         if l in ('en', 'zh', 'ko', 'ar'):
             score = score.replace(',', '.')  # séparateur décimal de la langue
         inner = f'<span class="rt-score">{H.escape(score)}</span><span class="rt-name">{H.escape(name)}</span><span class="rt-count">{count} {H.escape(RV.REVIEWS_COUNT_LABEL[l])}</span>'
-        cards += f'<a class="rt-card" href="{url}" target="_blank" rel="noopener">{inner}</a>' if url else f'<div class="rt-card">{inner}</div>'
+        more = '' if compact or name not in RV.SEE_ON else f'<span class="rt-more">{H.escape(RV.SEE_ON[name][l])}</span>'
+        cards += f'<a class="rt-card" href="{url}" target="_blank" rel="noopener">{inner}{more}</a>' if url else f'<div class="rt-card">{inner}</div>'
     cls = 'rt-grid compact' if compact else 'rt-grid'
     return f'<div class="{cls}">{cards}</div>'
 
@@ -1127,15 +1126,11 @@ def reviews_full_html(l):
     ratings = reviews_ratings_html(l)
     rated_meta = f'<p class="rt-meta">{H.escape(RV.RATED_ON[l])} <time datetime="{RV.RATED_DATE_ISO}">{H.escape(RV.RATED_DATE_DISPLAY[l])}</time></p>'
     awards = reviews_awards_html(l)
-    links = (f'<div class="avis-fallback-lnk"><a class="btn" href="{AVIS_TA_URL}" target="_blank" rel="noopener">{H.escape(RV.SEE_ON_TA[l])}</a>'
-             f'<a class="btn" href="{AVIS_BK_URL}" target="_blank" rel="noopener">{H.escape(RV.SEE_ON_BK[l])}</a></div>')
     return f'''<section class="page resto avis-page">
-<div class="txt rv"><i class="orn"></i><p class="eyebrow">{H.escape(RV.SURTITLE[l])}</p><h2 class="txt-title">{H.escape(RV.PAGE_TITLE[l])}</h2>
-<p class="sig">{H.escape(RV.SIGNATURE[l])}</p>{intro_html}</div>
-<div class="resto-section rv"><h2 class="sr-only">{H.escape(RV.SECTION_RECOGNISED_H[l])}</h2>{ratings}{rated_meta}<p class="rt-claim">{H.escape(RV.MARKETING_CLAIM[l])}</p></div>
+<div class="txt rv"><i class="orn"></i><p class="sig">{H.escape(RV.SIGNATURE[l])}</p>{intro_html}</div>
+<div class="resto-section rv"><h2 class="sr-only">{H.escape(RV.RATINGS_H[l])}</h2>{ratings}{rated_meta}<p class="rt-claim">{H.escape(RV.MARKETING_CLAIM[l])}</p></div>
 <div class="resto-section rv"><h2>{H.escape(RV.SECTION_RECOGNISED_H[l])}</h2><p>{H.escape(RV.SECTION_RECOGNISED_P[l])}</p>{awards}</div>
-<div class="resto-section rv"><h2>{H.escape(RV.SECTION_LIVED_H[l])}</h2><p>{H.escape(RV.SECTION_LIVED_P[l])}</p>{links}</div>
-<div class="resto-section rv"><h2>{H.escape(RV.SECTION_CTA_H[l])}</h2>{links}</div>
+<div class="resto-section rv"><h2>{H.escape(RV.SECTION_CTA_H[l])}</h2><p><a class="btn hot" href="{HOT}" target="_blank" rel="noopener">{H.escape(UI.BOOK[l])}</a></p></div>
 </section>'''
 
 def restaurant_full_html(l):
@@ -1422,7 +1417,7 @@ def build_offers_page(l):
     surt_page, sig_page = OD.PAGE_SURTITLE[l], OD.PAGE_SIGNATURE[l]
     d = chrome(l, 'offres-et-sejours', 'offres')
     d['links'] += breadcrumb_ld(l, title, C.SITE + d['url'])
-    photo_html, _band_pre = _band_photo_html('/assets/media/bo-tour.jpg', surt_page)
+    photo_html, _band_pre = _band_photo_html('/assets/media/a0420c_a064c58532b2415b84111338f48d2160_mv2.jpg', surt_page)
     d['links'] += _band_pre
     band = (f'<header class="pagehead ph-b ph-b-r"><div class="ph-grid">'
             f'<div class="ph-txt"><i class="orn c"></i><p class="kicker">{H.escape(surt_page)}</p><h1>{H.escape(tag)}</h1></div>{photo_html}</div></header>')
@@ -1451,7 +1446,7 @@ def build_offers_page(l):
 <div class="offer-grid">{cards_html}</div>
 {tariff}
 </div></section>{priv_offers}</main>'''
-    return emit(d, 'offres-et-sejours', main, ['offres-et-sejours'], page_image='/assets/media/bo-tour.jpg')
+    return emit(d, 'offres-et-sejours', main, ['offres-et-sejours'], page_image='/assets/media/a0420c_a064c58532b2415b84111338f48d2160_mv2.jpg')
 
 def _desert_itin_html(l, itin, cls):
     days = ''
@@ -1600,7 +1595,7 @@ def _legal_row(label, value):
 def _legal_dl(rows):
     return f'<div class="legal-dl">{"".join(_legal_row(a, b) for a, b in rows)}</div>'
 
-def build_legal_page(l, slug, surtitre, title_d, tag_d, body_html, bg_img='/assets/media/bo-tour.jpg'):
+def build_legal_page(l, slug, surtitre, title_d, tag_d, body_html, bg_img='/assets/media/a0420c_7bf871177cf3449a9fbb51e6d9d56a04_mv2.jpg'):
     """Construit une page légale générique (même échafaudage que build_carnet_page) : bandeau
     éditorial Type B, corps fourni par l'appelant (déjà en HTML, texte déjà échappé), footer/header
     inchangés. Pas de contenu nouveau au-delà de celui préparé par l'appelant depuis le cahier."""
@@ -1679,15 +1674,15 @@ def _cgv_article_html(num, title, blocks, l):
             body += '<ul>' + ''.join(f'<li>{H.escape(item[l])}</li>' for item in payload) + '</ul>'
         elif kind == 'table':
             rows = ''.join(f'<tr><td>{H.escape(a[l])}</td><td>{H.escape(b[l])}</td></tr>' for a, b in payload)
-            body += f'<table class="legal-table"><tbody>{rows}</tbody></table>'
+            body += f'<table class="legal-table" tabindex="0"><tbody>{rows}</tbody></table>'
     anchor = f'art-{num}'
     return (f'<div class="legal-art" id="{anchor}"><h3>{H.escape(CD.ART[l])} {num} — '
             f'{H.escape(title[l])}</h3>{body}</div>')
 
-def _cgv_sommaire_html(articles_with_nums, l):
+def _cgv_sommaire_html(articles_with_nums, l, part):
     items = ''.join(f'<li><a href="#art-{num}">{H.escape(CD.ART[l])} {num} — {H.escape(title[l])}</a></li>'
                      for num, title in articles_with_nums)
-    return f'<nav class="legal-sommaire" aria-label="{H.escape(CD.CGV_SOMMAIRE_H[l])}"><ol>{items}</ol></nav>'
+    return f'<nav class="legal-sommaire" aria-label="{H.escape(CD.CGV_SOMMAIRE_H[l] + " — " + part)}"><ol>{items}</ol></nav>'
 
 def cgv_body_html(l):
     """Cahier v8 §5 — CGV hébergement (1-25) + prestations complémentaires (26-44) + synthèse
@@ -1699,8 +1694,8 @@ def cgv_body_html(l):
     else:
         prest = CD.production_edition()  # sans le circuit désert, numérotation continue (P1-08)
         part2 = CD.PART2_H_PROD[l]
-    sommaire1 = _cgv_sommaire_html([(n, t) for n, t, _ in CD.ARTICLES_HEBERGEMENT], l)
-    sommaire2 = _cgv_sommaire_html([(n, t) for n, t, _ in prest], l)
+    sommaire1 = _cgv_sommaire_html([(n, t) for n, t, _ in CD.ARTICLES_HEBERGEMENT], l, CD.CGV_PART1_H[l])
+    sommaire2 = _cgv_sommaire_html([(n, t) for n, t, _ in prest], l, part2)
     arts1 = ''.join(_cgv_article_html(n, t, b, l) for n, t, b in CD.ARTICLES_HEBERGEMENT)
     arts2 = ''.join(_cgv_article_html(n, t, b, l) for n, t, b in prest)
     synth = (f'<div class="legal-sec"><h2>{H.escape(CD.SYNTH_H[l])}</h2>'
@@ -1739,7 +1734,7 @@ def confidentialite_body_html(l):
         f'<tr><td>{H.escape(name[l])}</td><td>{H.escape((PRV.P5_ACTIVE_LABEL if status == "active" else PRV.P5_PLANNED_LABEL)[l])}</td><td>{H.escape(role[l])}</td></tr>'
         for status, name, role in PRV.P5_ITEMS)
     s5 = (f'<div class="legal-sec"><h2>{H.escape(PRV.P5_H[l])}</h2><p>{H.escape(PRV.P5_INTRO[l])}</p>'
-          f'<table class="legal-table"><tbody>{rows5}</tbody></table></div>')
+          f'<table class="legal-table" tabindex="0"><tbody>{rows5}</tbody></table></div>')
     s6 = (f'<div class="legal-sec"><h2>{H.escape(PRV.P6_H[l])}</h2>'
           + ''.join(f'<p>{H.escape(p[l])}</p>' for p in PRV.P6_P) + '</div>')
     s7 = (f'<div class="legal-sec"><h2>{H.escape(PRV.P7_H[l])}</h2>'
@@ -2282,6 +2277,31 @@ def place_names(html, lang):
         return html
     return _PLACES.sub(lambda m: m.group('keep') or ('Fez' if m.group('fez') else 'Meknes'), html)
 
+def name_gallery_links(html, lang):
+    """Chaque lien photo (visionneuse) reçoit un nom accessible quand son image est décorative."""
+    count = [0]
+    def fix(m):
+        attrs, inner = m.group(1), m.group(2)
+        count[0] += 1
+        if 'aria-label=' in attrs or re.search(r'<img[^>]*\balt="[^"]+"', inner) or re.sub(r'<[^>]+>', '', inner).strip():
+            return m.group(0)
+        t = re.search(r'\bdata-t="([^"]+)"', attrs)
+        label = t.group(1) if t else H.escape(UI.PHOTO_N[lang].replace('{n}', str(count[0])))
+        return f'<a{attrs} aria-label="{label}">{inner}</a>'
+    return re.sub(r'<a(\s[^>]*\bclass="(?:[^"]* )?gi(?: [^"]*)?"[^>]*)>(.*?)</a>', fix, html, flags=re.S)
+
+def size_collage_photos(html):
+    """Mosaïques : chaque photo reçoit son rapport largeur/hauteur réel (rangées équilibrées, sans saut)."""
+    from PIL import Image
+    def fix(m):
+        tag, src = m.group(1), m.group(2)
+        path = os.path.join(OUT, src.lstrip('/'))
+        if 'style="--r:' in tag or not os.path.exists(path):
+            return m.group(0)
+        w, h = Image.open(path).size
+        return f'{tag} style="--r:{round(w / h, 3)}"><img width="{w}" height="{h}" '
+    return re.sub(r'(<a class="gi" data-cat="[^"]*"[^>]*href="(/assets/[^"]+)"[^>]*?)><img ', fix, html)
+
 def finalize():
     """Passe finale sur toutes les pages construites :
     - adresses internes avec barre oblique finale (liens, canonical, hreflang, Open Graph, données structurées) ;
@@ -2298,7 +2318,10 @@ def finalize():
     for f in glob.glob(os.path.join(OUT, '**', '*.html'), recursive=True):
         x = open(f, encoding='utf-8').read()
         y = href.sub(slash, x)
-        y = place_names(y, os.path.relpath(f, OUT).split(os.sep)[0])
+        first = os.path.relpath(f, OUT).split(os.sep)[0]
+        y = place_names(y, first)
+        y = name_gallery_links(y, first if first in LANGS else 'fr')
+        y = size_collage_photos(y)
         if re.search(r'<header class="pagehead ph-[bc]', y):
             y = y.replace('<header class="hdr"><div class="hdr-in">', '<header class="hdr onlight"><div class="hdr-in">', 1)
         if y != x:
