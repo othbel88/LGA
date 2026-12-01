@@ -1,34 +1,170 @@
+# Le Grand Alcazar — configuration Apache (hébergement mutualisé OVHcloud ou équivalent).
+# Même fichier pour tous les environnements : les redirections vers https://www. ne s'appliquent
+# qu'au domaine officiel ; une adresse temporaire ou locale reste utilisable telle quelle.
 DirectoryIndex index.html
 Options -Indexes -MultiViews
 ServerSignature Off
+AddDefaultCharset utf-8
 
-# --- HTTPS obligatoire (à activer une fois le certificat SSL actif sur OVH) ---
 RewriteEngine On
+
+# --- Domaine officiel : base des redirections ---
+RewriteCond %{HTTP_HOST} ^(www\.)?legrandalcazar\.com\.?(:\d+)?$ [NC]
+RewriteRule ^ - [E=LGA_BASE:https://www.legrandalcazar.com]
+
+# --- Anciennes adresses Wix (généré par redirects.py — ne pas modifier à la main) ---
+# Destination en un seul saut ; sur le domaine officiel, directement en https://www.
+RewriteRule ^zh-cn/suites/rubis-suite-honeymoon-suite/?$ %{ENV:LGA_BASE}/zh/suites-chambres-1/suite-rubis/ [NC,R=301,L]
+RewriteRule ^pages-sitemap\.xml/?$ %{ENV:LGA_BASE}/sitemap.xml [NC,R=301,L]
+RewriteRule ^booking-services-sitemap\.xml/?$ %{ENV:LGA_BASE}/sitemap.xml [NC,R=301,L]
+RewriteRule ^llms\.txt/?$ - [NC,G,L]
+RewriteRule ^(?:fr/)?suites-chambres/?$ %{ENV:LGA_BASE}/suites-chambres-1/ [NC,R=301,L]
+RewriteRule ^(en|es|it|de|ar|zh|ko|ru)/suites-chambres/?$ %{ENV:LGA_BASE}/$1/suites-chambres-1/ [NC,R=301,L]
+RewriteRule ^zh-cn/suites-chambres/?$ %{ENV:LGA_BASE}/zh/suites-chambres-1/ [NC,R=301,L]
+RewriteRule ^(?:fr/)?services/?$ %{ENV:LGA_BASE}/experiences/ [NC,R=301,L]
+RewriteRule ^(en|es|it|de|ar|zh|ko|ru)/services/?$ %{ENV:LGA_BASE}/$1/experiences/ [NC,R=301,L]
+RewriteRule ^zh-cn/services/?$ %{ENV:LGA_BASE}/zh/experiences/ [NC,R=301,L]
+RewriteRule ^(?:fr/)?book-online/?$ %{ENV:LGA_BASE}/experiences/ [NC,R=301,L]
+RewriteRule ^(en|es|it|de|ar|zh|ko|ru)/book-online/?$ %{ENV:LGA_BASE}/$1/experiences/ [NC,R=301,L]
+RewriteRule ^zh-cn/book-online/?$ %{ENV:LGA_BASE}/zh/experiences/ [NC,R=301,L]
+RewriteRule ^(?:fr/)?fès-gourmet/?$ %{ENV:LGA_BASE}/restaurant/ [NC,R=301,L]
+RewriteRule ^(en|es|it|de|ar|zh|ko|ru)/fès-gourmet/?$ %{ENV:LGA_BASE}/$1/restaurant/ [NC,R=301,L]
+RewriteRule ^zh-cn/fès-gourmet/?$ %{ENV:LGA_BASE}/zh/restaurant/ [NC,R=301,L]
+RewriteRule ^(?:fr/)?fes-gourmet/?$ %{ENV:LGA_BASE}/restaurant/ [NC,R=301,L]
+RewriteRule ^(en|es|it|de|ar|zh|ko|ru)/fes-gourmet/?$ %{ENV:LGA_BASE}/$1/restaurant/ [NC,R=301,L]
+RewriteRule ^zh-cn/fes-gourmet/?$ %{ENV:LGA_BASE}/zh/restaurant/ [NC,R=301,L]
+RewriteRule ^(?:fr/)?service-page/massage-1-h/?$ %{ENV:LGA_BASE}/bien-etre/ [NC,R=301,L]
+RewriteRule ^(en|es|it|de|ar|zh|ko|ru)/service-page/massage-1-h/?$ %{ENV:LGA_BASE}/$1/bien-etre/ [NC,R=301,L]
+RewriteRule ^zh-cn/service-page/massage-1-h/?$ %{ENV:LGA_BASE}/zh/bien-etre/ [NC,R=301,L]
+RewriteRule ^(?:fr/)?service-page/massage-30-min/?$ %{ENV:LGA_BASE}/bien-etre/ [NC,R=301,L]
+RewriteRule ^(en|es|it|de|ar|zh|ko|ru)/service-page/massage-30-min/?$ %{ENV:LGA_BASE}/$1/bien-etre/ [NC,R=301,L]
+RewriteRule ^zh-cn/service-page/massage-30-min/?$ %{ENV:LGA_BASE}/zh/bien-etre/ [NC,R=301,L]
+RewriteRule ^(?:fr/)?service-page/massage/?$ %{ENV:LGA_BASE}/bien-etre/ [NC,R=301,L]
+RewriteRule ^(en|es|it|de|ar|zh|ko|ru)/service-page/massage/?$ %{ENV:LGA_BASE}/$1/bien-etre/ [NC,R=301,L]
+RewriteRule ^zh-cn/service-page/massage/?$ %{ENV:LGA_BASE}/zh/bien-etre/ [NC,R=301,L]
+RewriteRule ^(?:fr/)?service-page/table-d-hôtes-de-spécialités-maison/?$ %{ENV:LGA_BASE}/restaurant/ [NC,R=301,L]
+RewriteRule ^(en|es|it|de|ar|zh|ko|ru)/service-page/table-d-hôtes-de-spécialités-maison/?$ %{ENV:LGA_BASE}/$1/restaurant/ [NC,R=301,L]
+RewriteRule ^zh-cn/service-page/table-d-hôtes-de-spécialités-maison/?$ %{ENV:LGA_BASE}/zh/restaurant/ [NC,R=301,L]
+RewriteRule ^(?:fr/)?service-page/visite-guidée-médina-demi-journée/?$ %{ENV:LGA_BASE}/experiences/ [NC,R=301,L]
+RewriteRule ^(en|es|it|de|ar|zh|ko|ru)/service-page/visite-guidée-médina-demi-journée/?$ %{ENV:LGA_BASE}/$1/experiences/ [NC,R=301,L]
+RewriteRule ^zh-cn/service-page/visite-guidée-médina-demi-journée/?$ %{ENV:LGA_BASE}/zh/experiences/ [NC,R=301,L]
+RewriteRule ^(?:fr/)?service-page/visite-guidée-médina-journée-complète/?$ %{ENV:LGA_BASE}/experiences/ [NC,R=301,L]
+RewriteRule ^(en|es|it|de|ar|zh|ko|ru)/service-page/visite-guidée-médina-journée-complète/?$ %{ENV:LGA_BASE}/$1/experiences/ [NC,R=301,L]
+RewriteRule ^zh-cn/service-page/visite-guidée-médina-journée-complète/?$ %{ENV:LGA_BASE}/zh/experiences/ [NC,R=301,L]
+RewriteRule ^(?:fr/)?service-page/visite-guidée-de-la-médina/?$ %{ENV:LGA_BASE}/experiences/ [NC,R=301,L]
+RewriteRule ^(en|es|it|de|ar|zh|ko|ru)/service-page/visite-guidée-de-la-médina/?$ %{ENV:LGA_BASE}/$1/experiences/ [NC,R=301,L]
+RewriteRule ^zh-cn/service-page/visite-guidée-de-la-médina/?$ %{ENV:LGA_BASE}/zh/experiences/ [NC,R=301,L]
+RewriteRule ^(?:fr/)?service-page/visite-des-remparts-de-la-médina/?$ %{ENV:LGA_BASE}/experiences/ [NC,R=301,L]
+RewriteRule ^(en|es|it|de|ar|zh|ko|ru)/service-page/visite-des-remparts-de-la-médina/?$ %{ENV:LGA_BASE}/$1/experiences/ [NC,R=301,L]
+RewriteRule ^zh-cn/service-page/visite-des-remparts-de-la-médina/?$ %{ENV:LGA_BASE}/zh/experiences/ [NC,R=301,L]
+RewriteRule ^(?:fr/)?service-page/cours-de-cuisine-by-le-grand-alcazar/?$ %{ENV:LGA_BASE}/experiences/ [NC,R=301,L]
+RewriteRule ^(en|es|it|de|ar|zh|ko|ru)/service-page/cours-de-cuisine-by-le-grand-alcazar/?$ %{ENV:LGA_BASE}/$1/experiences/ [NC,R=301,L]
+RewriteRule ^zh-cn/service-page/cours-de-cuisine-by-le-grand-alcazar/?$ %{ENV:LGA_BASE}/zh/experiences/ [NC,R=301,L]
+RewriteRule ^(?:fr/)?accueil/?$ %{ENV:LGA_BASE}/ [NC,R=301,L]
+RewriteRule ^(en|es|it|de|ar|zh|ko|ru)/accueil/?$ %{ENV:LGA_BASE}/$1/ [NC,R=301,L]
+RewriteRule ^zh-cn/accueil/?$ %{ENV:LGA_BASE}/zh/ [NC,R=301,L]
+RewriteRule ^(?:(?:fr|zh-cn|en|es|it|de|ar|zh|ko|ru)/)?covid-19/?$ - [NC,G,L]
+RewriteRule ^(?:(?:fr|zh-cn|en|es|it|de|ar|zh|ko|ru)/)?post/covid-19/?$ - [NC,G,L]
+RewriteRule ^(?:(?:fr|zh-cn|en|es|it|de|ar|zh|ko|ru)/)?compte/?$ - [NC,G,L]
+# anciens préfixes de langue : uniquement vers une page qui existe
+RewriteRule ^fr/?$ %{ENV:LGA_BASE}/ [R=301,L]
+RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
+RewriteRule ^fr/(.+?)/?$ %{ENV:LGA_BASE}/$1/ [R=301,L]
+RewriteRule ^zh-cn/?$ %{ENV:LGA_BASE}/zh/ [R=301,L]
+RewriteCond %{DOCUMENT_ROOT}/zh/$1/index.html -f
+RewriteRule ^zh-cn/(.+?)/?$ %{ENV:LGA_BASE}/zh/$1/ [R=301,L]
+
+# Les adresses sans barre finale restent valides (un seul saut)
+RewriteCond %{REQUEST_FILENAME}/index.html -f
+RewriteRule ^(.+[^/])$ %{ENV:LGA_BASE}/$1/ [R=301,L]
+
+# --- Domaine officiel : https://www.legrandalcazar.com uniquement ---
+RewriteCond %{HTTP_HOST} ^legrandalcazar\.com\.?(:\d+)?$ [NC]
+RewriteRule ^ https://www.legrandalcazar.com%{REQUEST_URI} [R=301,L]
+RewriteCond %{HTTP_HOST} ^www\.legrandalcazar\.com\.?(:\d+)?$ [NC]
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !=https
-RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1|192\.168\.|10\.)
-RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+RewriteRule ^ https://www.legrandalcazar.com%{REQUEST_URI} [R=301,L]
 
-# Les adresses d'origine sans slash final restent valides
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME}/index.html -f
-RewriteRule ^(.+[^/])$ /$1/ [R=301,L]
+# --- Pages d’erreur dans la langue du chemin demandé (statut 404/410 conservé) ---
+ErrorDocument 404 /404.html
+ErrorDocument 410 /404.html
+<If "%{REQUEST_URI} =~ m#^/(en)(/|$)#">
+  ErrorDocument 404 /en/404.html
+  ErrorDocument 410 /en/404.html
+</If>
+<If "%{REQUEST_URI} =~ m#^/(es)(/|$)#">
+  ErrorDocument 404 /es/404.html
+  ErrorDocument 410 /es/404.html
+</If>
+<If "%{REQUEST_URI} =~ m#^/(it)(/|$)#">
+  ErrorDocument 404 /it/404.html
+  ErrorDocument 410 /it/404.html
+</If>
+<If "%{REQUEST_URI} =~ m#^/(de)(/|$)#">
+  ErrorDocument 404 /de/404.html
+  ErrorDocument 410 /de/404.html
+</If>
+<If "%{REQUEST_URI} =~ m#^/(ar)(/|$)#">
+  ErrorDocument 404 /ar/404.html
+  ErrorDocument 410 /ar/404.html
+</If>
+<If "%{REQUEST_URI} =~ m#^/(zh|zh-cn)(/|$)#">
+  ErrorDocument 404 /zh/404.html
+  ErrorDocument 410 /zh/404.html
+</If>
+<If "%{REQUEST_URI} =~ m#^/(ko)(/|$)#">
+  ErrorDocument 404 /ko/404.html
+  ErrorDocument 410 /ko/404.html
+</If>
+<If "%{REQUEST_URI} =~ m#^/(ru)(/|$)#">
+  ErrorDocument 404 /ru/404.html
+  ErrorDocument 410 /ru/404.html
+</If>
 
-# Fichiers cachés et sauvegardes inaccessibles
-<FilesMatch "(^\.|\.(bak|sql|sqlite|csv|log|sh|md|ini|env|sample\.php)$|~$)">
+# --- Fichiers jamais servis ---
+<FilesMatch "(^\.|\.(bak|old|sql|sqlite|csv|log|sh|py|md|ini|env|dist|sample\.php)$|~$)">
   Require all denied
 </FilesMatch>
-<FilesMatch "^\.htaccess$">
+<FilesMatch "^(config|guard|lga-config)\.php$">
   Require all denied
 </FilesMatch>
 
 AddType video/mp4 .mp4
+AddType font/woff2 .woff2
+AddType image/webp .webp
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml application/javascript text/javascript application/json image/svg+xml
+</IfModule>
 
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
-  Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-+5PAEgX33QsC6K/UOmX9h2waH+pSBI02DcsSmGDeAxI=' 'sha256-/T78bSDQ7yqZCqGmTFOkZBoBxaLZSBHtAl3UNWDinLI=' 'sha256-0sw4JR0qIzFE/42Bl5OCCU/Eb2+xcNRAHkN7BXwRuzg=' 'sha256-17UxUKU1Fldc3uRdJ31PIUqc3EcWsPVA/ozeOilEptY=' 'sha256-26Jo3NFWRFmoSiA2/3sAoLqouyZkWoMcDGhSuYXOgYU=' 'sha256-3UOi65i2/7Ogkf2/8d9+Jj5cUgSURrRFtSq4TKNSyr8=' 'sha256-7YEBr45JFe+c/3M0WS5NM8s1EvLNaZ8Qia5Otdg27oc=' 'sha256-BRG+NEiTQVDOT6pSRju2wOO5Z1XX5rZABvki7V2U0aw=' 'sha256-DHVGXkFpDO07Gm7KHrrwtc7yuig6PhBp7MPNu2QQuhs=' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-GNPGjlEHniUoCYaR+L2DysHqe5IweNLdeSLL57T7VmU=' 'sha256-H5iwJ9WeVcg4gc1di3fCWzKw98PXWLQ1Y8pglybxRJ8=' 'sha256-JJ7jUXQnRoe1PiTSw1f9SBD7DUh2QwB1OFQpt5r03GU=' 'sha256-M83XYzv5qrvd3X3JQJneIn9jN14XxQZvEuYlFzpsp+4=' 'sha256-OlKbPGQgOW2pBlXMw4qvbqo0byin0zwEsBid7yY3oDM=' 'sha256-PnUUc+PN4bx+WVxCgbs/MK6GzFODdV5uBQXwNFeBa3Q=' 'sha256-WJaAaDsmyN+Ye7JJ5QhpOEZJdIUMrOznmq4hxop5EBE=' 'sha256-Zfh/6DwjzOTpdCYKxFDLZmLS2oiYWNr3wYVmm5t4lnk=' 'sha256-f5v0S+RugC+TgGXQbuQsnAJm85O1R0xcG1lAaMxkVfo=' 'sha256-gpDSvUVvhWUMiU0SjPEJ1SMBQMoRNAs9w3z1DkV0dUM=' 'sha256-hLLJJjs15kXZO9BpQBRCcQw/NtQjfTx0MRmBa5L40v8=' 'sha256-hLklqaLkfT0cLv/OXiPmiXaJJMLrUe2/Wvs+QOG8cF8=' 'sha256-id/ovKN8SzbjZNenV8CPGn9n3NlORSXvMSo29Ihjt2I=' 'sha256-kOYAnMJFmvOyR+T64ZBwMGkhb0GCc/sw00rP/m4v+pE=' 'sha256-lpvUuBBOfWCfTSesX/jJ39fV264oSxkT3a6BwwEXk8c=' 'sha256-sUAX7dTq61jwketkVVbrjt1+JD8VZE8nWOmo7mIrecU=' 'sha256-yRWlEYRJy+OAbz70Zyboe2vsXzPPvnnM43Zw4VtAGdc=' 'sha256-zPpM6x07gpmSzRRnWOy2lR8xeQEBxcpMe0wEuoagxOY=' https://www.jscache.com https://*.tacdn.com https://www.tripadvisor.com https://www.tripadvisor.fr https://www.tripadvisor.co.uk; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://awards.infcdn.net https://*.tacdn.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; media-src 'self'; frame-src 'self' https://maps.google.com https://www.google.com; connect-src 'self' https://www.jscache.com https://*.tripadvisor.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'"
+  # HSTS uniquement en HTTPS
+  Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on' || req('X-Forwarded-Proto') == 'https'"
+  # CSP : tout est servi par le site. Seule la carte (chargée après un clic) vient de Google Maps.
+  # Ajouts futurs documentés dans tools/CSP.md — n'ouvrir un domaine que lorsque l'outil est activé.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-/1S6MNGT64kDEr70m/K4lVj7kUNty+XGVmrq6e7bNc4=' 'sha256-2HE5y3hU8nc92VN6J0Si7sXFN3TtlvZxtGER70iBrss=' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-GixpQNlxuJrD+08xFIenm2+FUKPTtUG4hd6q/r0thys=' 'sha256-QuQ+Q9cLkrnv4m1A8p2xzpi3pomUnL5UG0a8OdYdZ7c=' 'sha256-XiVVhUMoQ8g6tSDOtGbbSNFGM1/2rbl9rif/135HYOA=' 'sha256-bLR88BHuoXJWjHGoewSLaBm3VGHzE9WqsoJTioPbpUU=' 'sha256-f5LYRikNWuNzqQiLBI/V/nC0n2dWy/wd019KHZN95gg=' 'sha256-kZESGigUMa2CFoCvYg6QId387DzSip/QXmzTuHtjcV0=' 'sha256-ly8Hq4becDDw0XcJFx+u5qw7oicpCmdWGnvjxJNLD/0='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; frame-src https://maps.google.com https://www.google.com; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'"
+
+  # Cache : pages toujours revalidées ; fichiers versionnés (?v=) et polices conservés longtemps
+  <FilesMatch "\.(html|xml|txt)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=31536000" "expr=%{QUERY_STRING} =~ /(^|&)v=/"
+    Header set Cache-Control "no-cache" "expr=!(%{QUERY_STRING} =~ /(^|&)v=/)"
+  </FilesMatch>
+  <FilesMatch "\.woff2$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(jpe?g|png|webp|avif|gif|svg|ico|mp4)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  # Dérivés d'images : le nom contient l'empreinte du contenu, ils sont conservés un an
+  <If "%{REQUEST_URI} =~ m#^/assets/media/_resp/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
 </IfModule>
