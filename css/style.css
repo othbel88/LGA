@@ -389,6 +389,51 @@ body.l-ar .intro-txt p:first-of-type:first-letter,body.l-ar .resto-h .rv p:first
 .collage{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px}
 .collage:after{content:"";flex-grow:9999}
 .collage a.gi{flex:var(--r) 1 calc(var(--r)*200px);aspect-ratio:var(--r);border-radius:14px}
+/* v8 addendum §1 (01/12/2026) : section additive "Patios, galeries & terrasses" — grille propre
+   et indépendante (n'hérite pas de --r, posé par le balisage hérité existant ailleurs) */
+.pt-sec{margin-top:clamp(40px,6vw,80px)}
+.pt-sec h2{text-align:center}
+.pt-intro{color:var(--muted);max-width:640px;margin:0 auto 24px;text-align:center}
+.pt-collage.collage{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.pt-collage.collage a.gi{flex:none;aspect-ratio:4/3;border-radius:14px;overflow:hidden;display:block}
+.pt-collage.collage a.gi img{width:100%;height:100%;object-fit:cover;display:block}
+/* cahier §2 (01/12/2026) : section additive "Les fondateurs" (page Histoire) — réutilise la
+   grille responsive .wb-terrasse-grid (texte/photo côte à côte desktop, empilés mobile) */
+.fd-sec{margin-top:clamp(40px,6vw,80px);text-align:center}
+.fd-sec>.eyebrow,.fd-sec>h2,.fd-sec>.sig{text-align:center}
+.fd-grid{margin-top:32px;text-align:left}
+.fd-txt h3{margin:22px 0 8px;font-size:18px}
+.fd-txt h3:first-child{margin-top:0}
+.fd-txt p{margin-top:8px;color:var(--ink-60,#666)}
+.fd-caption{margin-top:10px;font-size:13px;color:var(--muted);text-align:center;font-style:italic}
+.fd-word{max-width:760px;margin:40px auto 0;text-align:center}
+.fd-word blockquote{margin:0 0 18px;font-family:var(--fd,var(--fb));font-style:italic;font-size:clamp(19px,2.2vw,24px);color:var(--ink);line-height:1.5}
+.fd-word p{margin-top:10px;color:var(--muted)}
+.fd-signoff{margin-top:18px;font-weight:600;color:var(--gold-d)}
+.fd-role{display:block;font-weight:400;font-size:14px;color:var(--muted);margin-top:2px}
+.fd-tagline{margin-top:14px;font-style:italic;color:var(--terra)}
+.fd-press{max-width:720px;margin:40px auto 0;padding-top:24px;border-top:1px solid var(--line);text-align:center}
+.fd-press h3{margin-bottom:6px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.fd-press-meta{font-size:13px;color:var(--muted);margin-bottom:10px}
+.fd-press p:not(.fd-press-meta){color:var(--ink-60,#666)}
+@media(max-width:860px){.fd-grid{text-align:center}.fd-txt{text-align:left}}
+/* cahier §3 (01/12/2026) : notes officielles + distinctions (page Avis & Distinctions + bloc
+   compact accueil) — aucun widget tiers, intégration HTML native légère (cf. cahier §3.6) */
+.rt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:18px 0}
+.rt-grid.compact{max-width:680px;margin:0 auto 18px}
+.rt-card{display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 10px;border:1px solid var(--line);border-radius:var(--rad);text-decoration:none;color:inherit;background:var(--ivory);transition:border-color .3s,transform .3s}
+a.rt-card:hover{border-color:var(--gold-d);transform:translateY(-2px)}
+.rt-score{font:700 22px var(--fd,var(--fb));color:var(--gold-d)}
+.rt-name{font-size:13px;font-weight:600;margin-top:2px}
+.rt-count{font-size:12px;color:var(--muted)}
+.rt-meta{text-align:center;font-size:13px;color:var(--muted);margin-top:4px}
+.rt-claim{text-align:center;font-weight:600;color:var(--terra);margin-top:6px}
+.award-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-top:24px}
+.award-card{display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;color:inherit;padding:18px;border-radius:var(--rad);background:var(--ivory);border:1px solid var(--line);cursor:zoom-in}
+.award-card img{max-height:120px;width:auto;object-fit:contain;margin-bottom:12px}
+.award-name{font-weight:700;font-size:14px}
+.award-desc{font-size:13px;color:var(--muted);margin-top:4px}
+.avis-page .resto-section{text-align:center}
 a.gi{display:block;position:relative;overflow:hidden;cursor:zoom-in;background:var(--sand);border-radius:14px}
 a.gi img{width:100%;height:100%;object-fit:cover;margin:0;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 a.gi:hover img,a.gi:focus-visible img{transform:scale(1.06)}
@@ -467,6 +512,10 @@ a.gi:after{content:"";position:absolute;inset:0;background:linear-gradient(180de
    cette page .page (même piège de spécificité que Bien-être v8 et Restaurant §2). */
 .wb-page .wb-intro{max-width:720px;margin:0 auto clamp(40px,5vw,64px);text-align:center}
 .wb-card{background:#fff;border-radius:var(--rad);box-shadow:var(--shadow-s);padding:clamp(28px,4vw,40px) clamp(24px,4vw,36px);text-align:center;max-width:560px;margin:0 auto}
+/* v8 addendum §1 (01/12/2026) : bloc photo(s) optionnel en tête de carte wb-card (ex. Hammam) —
+   image principale + complémentaire, sans toucher au reste de la carte (bullets/CTA inchangés) */
+.wb-hammam-photos{margin:-28px -24px 18px;display:grid;grid-template-columns:2fr 1fr;gap:4px;border-radius:var(--rad) var(--rad) 0 0;overflow:hidden}
+.wb-hammam-photos img{width:100%;height:170px;object-fit:cover;display:block}
 .wb-card .eyebrow{color:var(--gold-d)}
 .wb-card .sig{color:var(--gold-d);font-family:var(--fb);font-style:italic;margin:4px 0 22px}
 .wb-card-list{list-style:none;margin:0 0 26px;padding:0;display:flex;flex-direction:column;gap:8px;text-align:start;max-width:380px;margin-inline:auto}
@@ -487,6 +536,8 @@ a.gi:after{content:"";position:absolute;inset:0;background:linear-gradient(180de
 .wb-page .exp-access-note{text-align:center;color:var(--muted);font-size:14px;max-width:680px;margin:0 auto clamp(40px,5vw,56px)}
 .exp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .exp-card{text-align:start;max-width:none}
+.exp-card-img{margin:-28px -24px 18px;border-radius:var(--rad) var(--rad) 0 0;overflow:hidden}
+.exp-card-img img{width:100%;height:190px;object-fit:cover;display:block}
 .exp-card h3{margin:0 0 6px;font-size:19px}
 .exp-card .sig{color:var(--gold-d);font-family:var(--fb);font-style:italic;margin:0 0 10px;display:block;text-align:start}
 .exp-sec .exp-desc{color:var(--muted);font-size:14.5px;line-height:1.55;margin:0 0 14px}
@@ -800,6 +851,7 @@ body.l-ar .rtxt .dc:first-letter,body.l-zh .rtxt .dc:first-letter,body.l-ko .rtx
 .rcombo-box .orn{margin:0 0 16px}
 .rcombo-box .rlink{margin:0 0 10px;font-weight:500}
 .rcombo-box .rcombo{margin:0;font-size:16px;line-height:1.8;color:var(--ink)}
+.rcombo-box .rcombo-img{display:block;width:100%;max-width:320px;height:auto;border-radius:calc(var(--r) - 6px);margin:0 0 18px;object-fit:cover}
 .ramen{max-width:780px;margin:clamp(34px,5vw,54px) auto 0;padding-top:clamp(26px,4vw,40px);border-top:1px solid var(--line)}
 .ramen h3{font-size:clamp(26px,3vw,34px);margin:0 0 18px}
 .ramen ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px 22px}
@@ -936,6 +988,48 @@ body.preview .mnav{inset:28px 0 0 0}
 .ftr-priv{margin:0 0 18px;font-size:13.5px}
 .ftr-priv .link{margin-top:0;color:var(--gold-l);border-color:var(--gold-l)}
 .ftr-priv .link:hover{color:#fff;border-color:#fff}
+
+/* Liens légaux footer (cahier v8 §4/§5/§7/§8) */
+.ftr-legal{grid-column:1/-1;margin-top:4px}
+.ftr-legal nav{display:flex;flex-wrap:wrap;gap:8px 22px}
+.ftr-legal nav a,.ftr-legal nav .cookie-manage{color:rgba(255,255,255,.62);font-size:12.5px;background:none;border:0;padding:0;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.ftr-legal nav a:hover,.ftr-legal nav .cookie-manage:hover{color:#fff}
+@media(max-width:980px){.ftr-legal{justify-self:stretch}.ftr-legal nav{justify-content:center}}
+
+/* Pages légales (cahier v8 §4/§5/§7/§8) — mentions légales, CGV, confidentialité, cookies */
+.legal-page{text-align:start}
+.legal-sec{margin:0 0 44px}
+.legal-sec:last-child{margin-bottom:0}
+.legal-sec h2{font:600 22px/1.3 var(--fd);margin:0 0 16px}
+.legal-sec h3{font:600 16px/1.4 var(--fb);margin:26px 0 8px;color:var(--ink)}
+.legal-sec h3:first-of-type{margin-top:0}
+.legal-sec p{color:var(--muted);line-height:1.7;margin:0 0 10px;max-width:68ch}
+.legal-sec .legal-note{font-style:italic;font-size:14px}
+.legal-dl{display:grid;grid-template-columns:minmax(180px,260px) 1fr;gap:8px 20px;margin:14px 0 18px;max-width:68ch}
+.legal-row{display:contents}
+.legal-row dt{font-weight:600;color:var(--ink);margin:0}
+.legal-row dd{margin:0;color:var(--muted)}
+.legal-sec .link.arrow{display:inline-block;margin-top:0}
+@media(max-width:620px){.legal-dl{grid-template-columns:1fr}.legal-row dt{margin-top:10px}}
+
+/* CGV (cahier v8 §5) — sommaire, articles, tableau d'annulation */
+.legal-sommaire-h{margin-top:0}
+.legal-sommaire{margin:0 0 22px;max-width:68ch}
+.legal-sommaire ol{margin:0;padding-inline-start:1.3em;color:var(--muted);line-height:1.9;columns:1;font-size:14.5px}
+.legal-sommaire a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.legal-sommaire a:hover{color:var(--gold-d)}
+.legal-art{margin:0 0 30px;scroll-margin-top:100px}
+.legal-art:last-child{margin-bottom:0}
+.legal-art h3{font:600 16.5px/1.4 var(--fb);margin:0 0 8px;color:var(--ink)}
+.legal-art p,.legal-art ul{color:var(--muted);line-height:1.7;max-width:68ch;margin:0 0 10px}
+.legal-art ul{padding-inline-start:1.3em}
+.legal-art li{margin-bottom:4px}
+.legal-table{border-collapse:collapse;margin:10px 0 16px;max-width:68ch;width:100%;font-size:14.5px}
+.legal-table td{border:1px solid var(--line);padding:8px 12px;color:var(--muted)}
+.legal-table tr:first-child td{font-weight:600;color:var(--ink);background:#faf7f2}
+@media(max-width:620px){.legal-table{display:block;overflow-x:auto;white-space:nowrap}}
+body.l-ar .legal-sommaire ol{padding-inline-start:0;padding-inline-end:1.3em}
+body.l-ar .legal-art ul{padding-inline-start:0;padding-inline-end:1.3em}
 
 body.l-ar .pv-room ul li{padding-inline-start:0;padding-inline-end:1.3em}
 body.l-ar .pv-room ul li::before{inset-inline-start:auto;inset-inline-end:0}

@@ -70,8 +70,8 @@ l'hôtellerie de charme au Maroc, aussi performante commercialement que soignée
 | §3 | Avis clients / distinctions | **Fait** — 4 notes officielles, 3 distinctions 2026 (badges réels), texte éditorial, bloc accueil, `reviews_data.py`, 9 langues. Témoignages individuels (§3.4) non intégrés, clause de repli du cahier (non bloquant) |
 | §4 | Mentions légales | **Fait** — `legal_data.py`, page `mentions-legales`, 9 langues, identité éditeur/classement/autorisation/direction publication/hébergement OVH futur/autres dispositions |
 | §5 | CGV (44 articles) | **Fait** — `cgv_data.py`, page unique `conditions-generales-de-vente` (sommaire cliquable, 2 parties, tableau d'annulation), 9 langues. Article 37 (circuit désert) respecte `DESERT_CIRCUIT_PUBLISHED` (absent en production) |
-| §6 | Préservation des contenus commerciaux validés (vérification uniquement, pas de refonte) | À faire |
-| §7 | Politique de confidentialité | À faire |
+| §6 | Préservation des contenus commerciaux validés (vérification uniquement, pas de refonte) | **Fait** — vérification effectuée (pas de refonte) : Privilèges Alcazar, horaires/menus restaurant, 4 offres de séjour, 5 univers d'expériences tous intacts après §4/§5 |
+| §7 | Politique de confidentialité | **Fait** — `privacy_data.py`, page `politique-de-confidentialite`, 9 langues : responsable du traitement, cadre légal, données collectées, finalités, prestataires (actifs vs prévus), HotelRunner, newsletter The Fez Journal, destinataires/sécurité, enfants, conservation (durées indicatives), droits et contact |
 | §8 | Politique de cookies et consentement | À faire |
 | §9 | Hébergement, messagerie et formulaires (préparation/documentation uniquement) | À faire |
 | §10 | Newsletter et outils marketing (préparation/documentation uniquement) | À faire |
@@ -292,3 +292,60 @@ l'hôtellerie de charme au Maroc, aussi performante commercialement que soignée
     manquant.
   - Poursuite immédiate : §6 (vérification des contenus commerciaux validés), §7
     (confidentialité), §8 (cookies + bandeau de consentement), puis §9 à §13.
+
+- **01/12/2026 — §6 et §7 réalisés** (poursuite autonome, sans arrêt intermédiaire pour
+  validation) :
+  - **§6 — Vérification des contenus commerciaux validés** : conformément au cahier (§6 =
+    vérification, pas refonte), contrôle direct sur le build que les contenus déjà validés
+    restent intacts et non régressés après les ajouts §4/§5 : section Privilèges Alcazar,
+    horaires et menus du restaurant Saveurs de Fès, les 4 offres de séjour, les 5 univers
+    d'expériences. Tous confirmés inchangés. Le garde-fou `DESERT_CIRCUIT_PUBLISHED` reste
+    également vérifié correct (page circuit-désert et article CGV 37 absents en simulation
+    production, présents en préview).
+  - **§7 — Politique de confidentialité** : nouveau module `privacy_data.py` (9 langues),
+    nouvelle page `politique-de-confidentialite` construite via `build_legal_page` (même
+    architecture que mentions-légales/CGV). Contenu : responsable du traitement (LE GRAND
+    ALCAZAR S.A.R.L., contact actuel legrandalcazar@gmail.com, adresse privacy@
+    future mentionnée comme à venir) ; cadre légal (loi marocaine 09-08) ; données collectées
+    (13 catégories, distinction champs obligatoires/facultatifs) ; finalités (9 finalités,
+    dont 3 soumises à consentement explicite — newsletter, mesure d'audience, mesure
+    publicitaire) ; prestataires présentés avec distinction explicite actif/prévu (Gmail,
+    HotelRunner, Cloudflare Turnstile = actifs ; OVHcloud, GA4, Google Ads, Meta Pixel,
+    WhatsApp Business, Brevo = prévus, non encore activés) ; section dédiée HotelRunner
+    (moteur de réservation/PMS/Channel Manager, transmission de données par les plateformes
+    partenaires) ; newsletter « The Fez Journal » (inscription volontaire, double opt-in,
+    lien de désabonnement systématique, pas d'inscription automatique des clients
+    HotelRunner) ; destinataires et sécurité (personnel autorisé, autorités compétentes,
+    minimisation des données, aucune collecte de numéro de carte complet par canal non
+    sécurisé) ; enfants et informations particulières (usage limité au nécessaire, aucune
+    exploitation publicitaire des données d'allergies) ; durées de conservation (12 mois
+    demandes/devis, 3 ans historique commercial, durées légales comptables, newsletter
+    jusqu'à désabonnement ou 3 ans d'inactivité, 90 jours logs techniques, 14 mois GA4,
+    6 mois préférences cookies — avec mention explicite que ces durées sont indicatives et
+    seront confirmées lors de la configuration effective, non déjà appliquées) ; droits et
+    contact (accès, rectification, opposition, retrait du consentement, contact
+    legrandalcazar@gmail.com, vérification d'identité raisonnable, renvoi vers la future
+    politique de cookies).
+  - Build vérifié : 153 pages (+9 vs lot précédent), 0 lien cassé ni asset manquant en dehors
+    des liens vers `/politique-de-cookies` (normal, page §8 pas encore construite — 297
+    occurrences attendues, toutes de ce type uniquement, sur les 27934 liens contrôlés).
+  - **Constat et correctif important — synchronisation du HTML racine de
+    `redesign-grand-alcazar-v2`** : en préparant ce commit, il est apparu que les commits
+    précédents de ce lot (§2+§3 et §4+§5) n'avaient synchronisé que les **sources**
+    (`tools/build-sources/`) et les médias bruts, jamais le **HTML/assets construits à la
+    racine du dépôt** (ce que `tools/sync_generic.py` est censé faire à chaque lot). La
+    racine du dépôt était donc restée figée à un état antérieur : pages mentions-légales et
+    CGV absentes du site réel malgré leur présence dans les sources, nouvelle rangée de liens
+    légaux du footer absente de toutes les pages, et retard d'affichage sur les photos déjà
+    validées en §1 (recadrages/retraits déjà faits dans les sources mais non répercutés).
+    Corrigé dans ce commit : rebuild complet en mode production (144 pages, sans circuit
+    désert ni article 37 — garde-fou vérifié) + `sync_generic.py` vers la racine du dépôt.
+    Conséquence visible dans ce commit : en plus du contenu §6/§7, le diff rattrape
+    rétroactivement la mise en ligne réelle (sur cette branche de travail uniquement, jamais
+    publiée) du contenu déjà validé des lots §1 à §5 (photos, mentions légales, CGV, liens
+    de footer). Aucune donnée nouvelle n'est introduite par ce rattrapage ; il s'agit
+    uniquement de faire correspondre le HTML construit à ce qui était déjà dans les sources
+    validées. Point de vigilance noté pour la suite : vérifier après chaque lot que
+    `sync_generic.py` a bien été exécuté vers la racine du dépôt, pas seulement vers
+    `tools/build-sources/`.
+  - Poursuite immédiate : §8 (politique de cookies + bandeau de consentement), puis §9 à §13.
