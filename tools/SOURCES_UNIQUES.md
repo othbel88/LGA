@@ -17,6 +17,7 @@ Dossier : `tools/build-sources/build/`. Après toute modification : reconstruire
 | Libellés d'interface et formulaires | `ui_data.py` | |
 | Titres et descriptions pour les moteurs de recherche | `seo_data.py` | |
 | Avis et distinctions | `reviews_data.py` | Notes à dater lors de chaque mise à jour |
+| Photographies | originaux dans `src/assets/media/` et `build/rooms/` ; dérivés WebP générés par `respimg.py` | Ne jamais retoucher un dérivé ; fichiers non publiés listés dans `build/media_hors_public.txt` ; doublons de chambres dans `ROOM_DUPLICATE_PHOTOS` (`build.py`) |
 | Redirections des anciennes adresses | `redirects.py` | Le `.htaccess` et `tools/REDIRECTIONS.md` en sont générés |
 
 ## Changer un tarif sans modifier rétroactivement les CGV

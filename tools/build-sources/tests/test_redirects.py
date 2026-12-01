@@ -112,6 +112,11 @@ import re  # noqa: E402
 css = re.search(r'href="(/css/style\.css\?v=[^"]+)"', page).group(1)
 _s, _l, h, _b = get(css, {**PROD, 'Accept-Encoding': 'gzip'})
 expect('cache et compression CSS', 'max-age=31536000' in h.get('cache-control', '') and h.get('content-encoding') == 'gzip', str(h))
+resp = re.search(r'(/assets/media/_resp/[^" ,]+\.webp)', page).group(1)
+_s, _l, h, _b = get(resp)
+expect('cache d’un an des images dérivées', _s == 200 and 'immutable' in h.get('cache-control', ''), h.get('cache-control'))
+_s, _l, h, _b = get('/assets/img/favicon-512.png')
+expect('cache de 30 jours des autres images', h.get('cache-control') == 'public, max-age=2592000', h.get('cache-control'))
 expect('robots.txt', b'Sitemap: https://www.legrandalcazar.com/sitemap.xml' in get('/robots.txt')[3])
 
 if REPORT:

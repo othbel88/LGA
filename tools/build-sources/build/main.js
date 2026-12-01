@@ -129,7 +129,9 @@
     cur=im;k=next;
     if(dots){var d=qa('i',dots);d.forEach(function(x){x.classList.remove('on')});void dots.offsetWidth;if(d[k])d[k].classList.add('on')}
    };
-   im.src=urls[next]; // onerror ignoré : le tour suivant retentera simplement
+   var it=urls[next],o=typeof it==='string'?{s:it}:it;
+   if(o.ss){im.sizes=s.getAttribute('data-sizes')||'100vw';im.srcset=o.ss}
+   im.src=o.s; // onerror ignoré : le tour suivant retentera simplement
   }
   D.addEventListener('visibilitychange',function(){if(D.hidden){clearInterval(timer)}else run()});
  }

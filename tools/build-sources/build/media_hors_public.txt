@@ -1,0 +1,51 @@
+# Fichiers conservés dans les sources mais NON publiés (lot correctif V8, P3-01).
+# Chaque fichier a été contrôlé visuellement ; la construction échoue si l'un d'eux redevient référencé.
+# Pour en réutiliser un : retirer sa ligne.
+
+# Anciennes icônes (téléphone, plan, réseaux sociaux) de la version Wix
+assets/media/035244_6baafa34ad22400fb8be751380550043_mv2.png
+assets/media/035244_84bf70a186044233b6d73970eb010512_mv2.png
+assets/media/035244_af94f47ae8df4aa2bc69c99760146fce_mv2.png
+assets/media/035244_daf103d6eddb4328bb84a9dc7cd3a0fb_mv2.png
+assets/media/9f9c321c774844b793180620472aa4f1.png
+assets/media/a4ca7e38c044461588a427842b1f09d5.png
+assets/media/e316f544f9094143b9eac01f1f19e697.png
+
+# Ancien menu « Fès Gourmet » 2022
+assets/media/a0420c_50faa6b857ac40e892e7bab88b88f8db_mv2.jpg
+assets/media/a0420c_5ffd1bbf45474728882c4564abd3bb69_mv2.jpg
+
+# Visuel Covid-19
+assets/media/a0420c_e870ad2beccf434682b2a6369048325f_mv2.jpg
+
+# Récompenses non retenues sur la page Distinctions
+assets/media/a0420c_332b9cfc5f2b460e8efa9812d1271671_mv2.jpg
+assets/media/a0420c_9801635e1b2f421ebc59e76690d5b96f_mv2.jpg
+assets/media/a0420c_fb17dadb280741dba3c63ca8fdd50049_mv2.jpg
+
+# Photographies non utilisées par la V8
+assets/media/a0420c_1a73e7ebf45a4c75b93c8a221e1d948f_mv2.jpg
+assets/media/a0420c_27b5b82ba5404fc991d5b9e98d703765_mv2.jpg
+assets/media/a0420c_2fed708ffb2e47d7aaca291204b07444f000.jpg
+assets/media/a0420c_3b186ee6b0924498820ac0c5663bb7be_mv2.jpg
+assets/media/a0420c_458340b98ab845e9abf5ab4dc0c15eea_mv2.jpg
+assets/media/a0420c_45b98a8387564b49bf6bebd3475fe3ed_mv2.jpg
+assets/media/a0420c_50b7eee0ef8249169b5d7578e0c65157_mv2.jpg
+assets/media/a0420c_561fdae6f0f24ae5a118e6abbd35151a_mv2.jpg
+assets/media/a0420c_575150ddddb94c34987273cded6ee37a_mv2.jpg
+assets/media/a0420c_946321fb9f9f4f41ba126bc5218ee39a_mv2.jpg
+assets/media/a0420c_9d1047f3305b4ffa90c2c607d4fa0542_mv2.jpg
+assets/media/a0420c_9eb0b857a23f4828b5efd40c1e0db03e_mv2.jpg
+assets/media/a0420c_b1023e9154a5410a91fa37201b7399da_mv2.jpg
+assets/media/a0420c_b59183788680473b8a17fcd7b8d62825_mv2.jpg
+assets/media/bo-remparts.jpg
+assets/media/lga-assortiment-marocain.jpg
+assets/media/lga-bassin-couverture.jpg
+assets/media/lga-bassin-detail.jpg
+assets/media/lga-bassin-frontal.jpg
+assets/media/lga-dessert.jpg
+assets/media/lga-petit-dejeuner-assortiment.jpg
+assets/media/lga-petit-dejeuner.jpg
+assets/media/lga-table-detail.jpg
+assets/media/lga-table-vue-dessus.jpg
+assets/media/lga-tajine.jpg

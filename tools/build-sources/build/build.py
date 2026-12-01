@@ -11,6 +11,7 @@ import commercial as C
 import native as N
 import redirects as RDR
 import hashlib
+import urllib.parse
 import ui_data as UI
 import seo_data as SEO
 import carnet_data as CN
@@ -71,8 +72,8 @@ def responsive_band(bg_img):
     (--bg, background-image plein format) pesait jusqu'à 338 Ko et se chargeait en même
     temps que les 14 vignettes de la grille des chambres sur mobile, saturant la bande
     passante simulée — même avec fetchpriority=high. On sert désormais une variante bien
-    plus légère sur mobile (≤960px, q68) et une variante desktop recompressée (≤1920px,
-    q74), chacune préchargée seulement pour la largeur d'écran concernée (media sur le
+    plus légère sur mobile (≤960px, WebP q72) et une variante desktop recompressée (≤1920px,
+    WebP q78), chacune préchargée seulement pour la largeur d'écran concernée (media sur le
     <link rel=preload>), avec bascule CSS équivalente via --bg/--bg-m (cf. style.css).
     Retourne (style_attr, preload_links_html). Retombe silencieusement sur le fichier
     d'origine si la source est introuvable (ne casse jamais le build)."""
@@ -882,13 +883,31 @@ def breadcrumb_ld(l, label, url):
     ]}
     return f'<script type="application/ld+json">{json.dumps(crumb_ld, ensure_ascii=False)}</script>'
 
-def _band_photo_html(img, alt=''):
-    st, pre = responsive_band(img)
-    # pour les familles b/c, la photo est un vrai <img> (pas un ::before CSS) : meilleure
-    # légibilité du HTML, et le preload existant continue de cibler le bon fichier.
-    m = re.search(r"--bg:url\(([^)]*)\)", st)
-    desktop = m.group(1) if m else img
-    return f'<div class="ph-photo"><img src="{desktop}" alt="{H.escape(alt)}" fetchpriority="high"></div>', pre
+BAND_SIZES = {'b': '(max-width: 900px) calc(100vw - 42px), 600px', 'c': '(max-width: 1180px) calc(100vw - 42px), 1120px'}
+BAND_WIDTHS = (480, 720, 960, 1280, 1600)
+
+def _band_photo_html(img, alt='', fam='b'):
+    """Photographie de bandeau (élément LCP) : variantes WebP, préchargement unique identique à l'image."""
+    disk = media_file(img)
+    if not disk:
+        return f'<div class="ph-photo"><img src="{img}" alt="{H.escape(alt)}" fetchpriority="high"></div>', ''
+    v = respimg.delivery_set(disk, BAND_WIDTHS, img)
+    sizes = BAND_SIZES['c' if fam == 'c' else 'b']
+    from PIL import Image
+    with Image.open(disk) as im:
+        w, h = im.size
+    pre = (f'<link rel="preload" as="image" href="{v[-1][0]}" imagesrcset="{respimg.srcset(v)}" '
+           f'imagesizes="{sizes}" fetchpriority="high">')
+    return (f'<div class="ph-photo"><img src="{v[-1][0]}" srcset="{respimg.srcset(v)}" sizes="{sizes}" '
+            f'alt="{H.escape(alt)}" width="{w}" height="{h}" fetchpriority="high"></div>'), pre
+
+def media_file(url):
+    """Fichier source d'une adresse /assets/… (sources du site ou photos des chambres)."""
+    rel = urllib.parse.unquote(url.split('?')[0]).lstrip('/')
+    cands = [os.path.join(OUT, rel), os.path.join(SRC, rel)]
+    if rel.startswith('assets/media/rooms/'):
+        cands.insert(0, os.path.join(BUILD, 'rooms', rel[len('assets/media/rooms/'):]))
+    return next((c for c in cands if os.path.isfile(c)), None)
 
 def page_head_band(key, main):
     """Sort le(s) titre(s) de la section pour en faire un bandeau de page.
@@ -924,7 +943,7 @@ def page_head_band(key, main):
                 f'<div class="ph-txt"><i class="orn c"></i>{kick_html}<h1>{h1_html}</h1></div>{photo_html}</div></header>')
         return band, main, pre, img
     if fam == 'c' and img:
-        photo_html, pre = _band_photo_html(img, re.sub('<[^>]+>', '', h1_html))
+        photo_html, pre = _band_photo_html(img, re.sub('<[^>]+>', '', h1_html), 'c')
         band = f'<header class="pagehead ph-c"><i class="orn c"></i>{kick_html}<h1>{h1_html}</h1>{photo_html}</header>'
         return band, main, pre, img
     cls = 'pagehead ph-img' if img else 'pagehead'
@@ -1227,7 +1246,7 @@ def home_main(l, d):
     slides = json.load(open(os.path.join(SRC, 'js/slides.json')))
     first = slides[0]
     # 1. carrousel d'images — signature de marque « L'âme de Fès. L'art de recevoir. »
-    hero = f'''<section class="hero" id="hero"><div class="hero-slides" data-slides="/js/slides.json"><img src="{first}" class="on" alt="" fetchpriority="high" decoding="async"></div>
+    hero = f'''<section class="hero" id="hero"><div class="hero-slides" data-slides="/js/slides.json" data-sizes="(orientation: portrait) 140vw, 100vw"><img src="{first}" class="on" alt="" fetchpriority="high" decoding="async"></div>
 <div class="hero-in"><span class="kicker">{H.escape(kick)}</span><h1>{H.escape(h_hero)}</h1><p class="hero-desc">{H.escape(h_desc)}</p>
 <div class="hero-cta"><a class="btn light" href="{U('notre-histoire')}">{H.escape(btn_discover)}</a><a class="btn hot" href="{HOT}" target="_blank" rel="noopener">{H.escape(btn_book)}</a></div></div>
 <div class="hero-meta"><span class="hero-dots"><i class="on"></i></span></div><span class="scrollcue" aria-hidden="true"></span></section>'''
@@ -1989,6 +2008,10 @@ def build_page(l, slug):
 
 
 # ---------------------------------------------------------------- suites & chambres (pages détail + grille)
+# prises de vue identiques à la photo n°1 (comparées une à une, lot correctif V8, P2-13) :
+# retirées de l'affichage ; les fichiers restent dans les sources.
+ROOM_DUPLICATE_PHOTOS = {'chambre-grenadine/3.jpg', 'suite-diamant/3.jpg', 'suite-emeraude/3.jpg', 'suite-moulay-driss/3.jpg'}
+
 def room_photos(slug):
     """Photos déposées dans build/rooms/<slug>/ (1.jpg, 2.jpg…), triées numériquement.
     v8 (dernières corrections) : exclut les vignettes générées (1-card.jpg, 1-card-420.jpg,
@@ -1996,7 +2019,8 @@ def room_photos(slug):
     ici et se glissaient dans la galerie de la fiche comme autant de quasi-doublons de la
     photo n°1 (plusieurs fois, en plus de la répétition bandeau/galerie déjà corrigée)."""
     fs = glob.glob(os.path.join(BUILD, 'rooms', slug, '*.jpg'))
-    fs = [f for f in fs if '-card' not in os.path.basename(f)]
+    fs = [f for f in fs if '-card' not in os.path.basename(f)
+          and f'{slug}/{os.path.basename(f)}' not in ROOM_DUPLICATE_PHOTOS]
     fs.sort(key=lambda f: int(re.sub(r'\D', '', os.path.basename(f)) or 0))
     return [f'/assets/media/rooms/{slug}/{os.path.basename(f)}' for f in fs]
 
@@ -2154,7 +2178,7 @@ def build_room_page(l, slug):
     # page_head_band pour les autres pages de famille C.
     sub = tag or kind
     if ph:
-        photo_html, _band_pre = _band_photo_html(ph[0], name)
+        photo_html, _band_pre = _band_photo_html(ph[0], name, 'c')
         d['links'] += _band_pre
     else:
         photo_html = ''
@@ -2169,7 +2193,7 @@ def build_room_page(l, slug):
         num_offset = 2 if len(ph) > 1 else 1
         thumbs = ''
         for i, p in enumerate(gal_photos):
-            thumbs += f'<a class="gi rgal-{"m" if i == 0 else "s"}" href="{p}" data-g="room" data-t="{H.escape(name)}"><img src="{p}" alt="{H.escape(name)} – {i+num_offset}" loading="{"eager" if i == 0 else "lazy"}" width="1200" height="900"></a>'
+            thumbs += f'<a class="gi rgal-{"m" if i == 0 else "s"}" href="{p}" data-g="room" data-t="{H.escape(name)}"><img src="{p}" alt="{H.escape(name)} – {i+num_offset}" {'fetchpriority="high" ' if i == 0 else 'loading="lazy" fetchpriority="low" '}decoding="async" width="1200" height="900"></a>'
         gal = f'<div class="rgal">{thumbs}</div>'
         fl = ''.join(f'<div><dt>{H.escape(k)}</dt><dd>{H.escape(v)}</dd></div>' for k, v in facts)
         am = ''.join(f'<li>{H.escape(R.AMEN[a][l])}</li>' for a in r.get('amen', []))
@@ -2246,6 +2270,8 @@ def build_rooms():
         room_card_responsive(slug)  # génère 1-card-{420,720}.{jpg,webp} avant la copie ci-dessous
         for p in (glob.glob(os.path.join(BUILD, 'rooms', slug, '*.jpg'))
                   + glob.glob(os.path.join(BUILD, 'rooms', slug, '*.webp'))):
+            if f'{slug}/{os.path.basename(p)}' in ROOM_DUPLICATE_PHOTOS:
+                continue
             t = os.path.join(OUT, 'assets/media/rooms', slug); os.makedirs(t, exist_ok=True); shutil.copy2(p, t)
     # v8 (lot final) : build/rooms/_shared/ — visuels partagés entre fiches chambres (ex. photo
     # des chambres communicantes Grenat/Grenadine), copiés à part car hors des dossiers par slug.
@@ -2302,6 +2328,107 @@ def size_collage_photos(html):
         return f'{tag} style="--r:{round(w / h, 3)}"><img width="{w}" height="{h}" '
     return re.sub(r'(<a class="gi" data-cat="[^"]*"[^>]*href="(/assets/[^"]+)"[^>]*?)><img ', fix, html)
 
+HERO_WIDTHS = (960, 1600, 2000)
+HERO_SIZES = '(orientation: portrait) 140vw, 100vw'
+LIGHTBOX_WIDTHS = (480, 960, 1600)
+
+def write_slides():
+    """Diaporama d'accueil : chaque diapositive reçoit ses variantes (la liste source reste une simple liste d'adresses)."""
+    p = os.path.join(OUT, 'js', 'slides.json')
+    out = []
+    for u in json.load(open(os.path.join(SRC, 'js', 'slides.json'))):
+        disk = media_file(u)
+        v = respimg.delivery_set(disk, HERO_WIDTHS, u) if disk else None
+        out.append({'s': v[-1][0], 'ss': respimg.srcset(v)} if v else {'s': u})
+    with open(p, 'w', encoding='utf-8') as fh:
+        json.dump(out, fh, indent=0)
+
+def lightbox_variants(html):
+    """Visionneuse : version WebP plein écran (≤1920 px) des photos lourdes ; le lien garde l'original.
+    Les certificats et distinctions restent servis tels quels."""
+    def fix(m):
+        tag = m.group(0)
+        if 'award-card' in tag or 'data-lg=' in tag:
+            return tag
+        h = re.search(r'\shref="(/assets/media/[^"]+\.(?:jpe?g|png))"', tag, re.I)
+        disk = h and media_file(h.group(1))
+        if not disk or os.path.getsize(disk) < 300_000:
+            return tag
+        url, _ = respimg.delivery_set(disk, LIGHTBOX_WIDTHS, h.group(1))[-1]
+        if '/_resp/' not in url:
+            return tag
+        return tag[:2] + f' data-lg="{url}"' + tag[2:]
+    return re.sub(r'<a\b[^>]*\bclass="gi\b[^>]*>', fix, html)
+
+IMG_SIZES = (
+    ('class="bg"', '100vw'),
+    ('rgal-m', '(max-width: 900px) calc(100vw - 42px), 740px'),
+    ('rgal-s', '(max-width: 900px) 34vw, 250px'),
+    ('class="gi"', '(max-width: 560px) 60vw, 420px'),
+    ('pimg', '(max-width: 560px) calc(100vw - 42px), (max-width: 900px) 50vw, 380px'),
+    ('pt-collage', '(max-width: 560px) calc(100vw - 42px), 300px'),
+    ('arches', '(max-width: 900px) 50vw, 330px'),
+)
+IMG_SIZES_DEFAULT = '(max-width: 760px) calc(100vw - 42px), 640px'
+
+def responsive_images(html):
+    """Chaque photographie reçoit ses dimensions réelles et des variantes adaptées à l'écran.
+    L'adresse d'origine reste dans src (et dans la visionneuse) : aucun original n'est modifié."""
+    from PIL import Image
+    def fix(m):
+        tag = m.group(0)
+        src = re.search(r'\ssrc="(/assets/media/[^"]+)"', tag)
+        if tag.find('src="/assets/flags/') > 0 and 'loading=' not in tag:  # drapeaux du menu des langues (repliés)
+            return tag[:4] + ' loading="lazy"' + tag[4:]
+        if not src or ' srcset=' in tag:
+            return tag
+        url = src.group(1)
+        before = html[max(0, m.start() - 600):m.start()]
+        if before.rfind('<picture') > before.rfind('</picture>'):
+            return tag
+        disk = media_file(url)
+        if not disk or url.lower().endswith(('.svg', '.gif')):
+            return tag
+        with Image.open(disk) as im:
+            w, h = im.size
+        if 'a0420c_011a87d4883b44b4bb8ab301d964b423' in url:  # logo : copie sans perte, plus légère
+            tag = tag.replace(url, respimg.lossless_webp(disk, 640))
+            return tag
+        tag = re.sub(r'\s(?:width|height)="[^"]*"', '', tag)
+        extra = f' width="{w}" height="{h}"'
+        if 'data-slides=' in before[-200:]:  # première diapositive de l'accueil
+            v = respimg.delivery_set(disk, HERO_WIDTHS, url)
+            tag = tag.replace(url, v[-1][0])
+            extra += f' srcset="{respimg.srcset(v)}" sizes="{HERO_SIZES}"'
+        elif os.path.getsize(disk) > 60_000 and w > 420:
+            near = before[-260:] + tag
+            sizes = next((s for key, s in IMG_SIZES if key in near), IMG_SIZES_DEFAULT)
+            extra += f' srcset="{respimg.srcset(respimg.delivery_set(disk, orig_url=url))}" sizes="{sizes}"'
+        return tag[:4] + extra + tag[4:]
+    html = re.sub(r'<img\b[^>]*>', fix, html)
+    if 'poster="/assets/img/tour-poster.jpg"' in html:  # image d'attente de la vidéo : copie WebP
+        v = respimg.delivery_set(media_file('/assets/img/tour-poster.jpg'), (1600,), '/assets/img/tour-poster.jpg')
+        html = html.replace('poster="/assets/img/tour-poster.jpg"', f'poster="{v[-1][0]}"')
+    return html
+
+def prune_unpublished():
+    """Retire de la version publique les fichiers listés dans build/media_hors_public.txt
+    (les originaux restent dans les sources). Échoue si l'un d'eux est encore référencé."""
+    names = [l.strip() for l in open(os.path.join(BUILD, 'media_hors_public.txt'), encoding='utf-8')
+             if l.strip() and not l.startswith('#')]
+    texts = []
+    for root, _, files in os.walk(OUT):
+        for f in files:
+            if f.endswith(('.html', '.css', '.js', '.json', '.php', '.xml', '.txt')) or f == '.htaccess':
+                texts.append(open(os.path.join(root, f), encoding='utf-8', errors='ignore').read())
+    blob = urllib.parse.unquote('\n'.join(texts)).replace('\\/', '/')
+    used = [n for n in names if os.path.basename(n) in blob]
+    assert not used, f'fichiers écartés mais encore référencés : {used}'
+    for n in names:
+        p = os.path.join(OUT, n)
+        if os.path.isfile(p):
+            os.remove(p)
+
 def finalize():
     """Passe finale sur toutes les pages construites :
     - adresses internes avec barre oblique finale (liens, canonical, hreflang, Open Graph, données structurées) ;
@@ -2322,6 +2449,8 @@ def finalize():
         y = place_names(y, first)
         y = name_gallery_links(y, first if first in LANGS else 'fr')
         y = size_collage_photos(y)
+        y = responsive_images(y)
+        y = lightbox_variants(y)
         if re.search(r'<header class="pagehead ph-[bc]', y):
             y = y.replace('<header class="hdr"><div class="hdr-in">', '<header class="hdr onlight"><div class="hdr-in">', 1)
         if y != x:
@@ -2462,13 +2591,14 @@ def main():
     # perf (25/11/2026) : variantes mobile/desktop des images de bandeau (cf. responsive_band()),
     # générées pendant build_page()/build_extra_page()/etc. ci-dessus, mises en cache sous
     # build/_bandcache/ entre deux builds — copiées vers la sortie une fois toutes générées.
-    if os.path.isdir(respimg.BAND_CACHE_DIR):
-        resp_out = os.path.join(OUT, 'assets', 'media', '_resp')
-        os.makedirs(resp_out, exist_ok=True)
-        for f in glob.glob(os.path.join(respimg.BAND_CACHE_DIR, '*')):
-            shutil.copy2(f, resp_out)
     write_htaccess()
+    write_slides()
     finalize()
+    resp_out = os.path.join(OUT, 'assets', 'media', '_resp')
+    os.makedirs(resp_out, exist_ok=True)
+    for name in sorted(respimg.USED):  # uniquement les dérivés référencés par ce build
+        shutil.copy2(os.path.join(respimg.BAND_CACHE_DIR, name), resp_out)
+    prune_unpublished()
     harden_csp()
     if not PREVIEW:
         generate_sitemap()

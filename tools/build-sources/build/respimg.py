@@ -13,6 +13,7 @@ source a changé), pour ne pas ralentir les builds répétés.
 """
 import os
 import hashlib
+from urllib.parse import quote
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -20,13 +21,64 @@ BAND_CACHE_DIR = os.path.join(HERE, '_bandcache')
 os.makedirs(BAND_CACHE_DIR, exist_ok=True)
 
 
+# à incrémenter si les réglages d'encodage changent : les dérivés sont mis en cache un an
+ENCODING = b'webp80-bande72-78-logo-sans-perte-1'
+
+
 def _content_tag(disk_path):
-    """Empreinte du contenu : noms de fichiers identiques d'une reconstruction à l'autre."""
+    """Empreinte du contenu et des réglages : noms identiques d'une reconstruction à l'autre."""
     try:
         with open(disk_path, 'rb') as fh:
-            return hashlib.md5(fh.read()).hexdigest()[:10]
+            return hashlib.md5(fh.read() + ENCODING).hexdigest()[:10]
     except OSError:
         return '0'
+
+
+USED = set()  # dérivés réellement référencés par ce build (seuls ceux-là sont publiés)
+DELIVERY_WIDTHS = (480, 720, 960, 1600)
+DELIVERY_QUALITY = 80
+
+
+def delivery_set(disk_path, widths=DELIVERY_WIDTHS, orig_url=None):
+    """Variantes WebP d'affichage, toujours dérivées de l'original (jamais d'un dérivé).
+    Retourne [(url, largeur)] en ordre croissant."""
+    with Image.open(disk_path) as im:
+        full = im.width
+    wanted = sorted({min(w, full) for w in widths})
+    base = os.path.splitext(os.path.basename(disk_path))[0]
+    tag = _content_tag(disk_path)
+    out = []
+    for w in wanted:
+        name = f'{base}-{tag}-{w}.webp'
+        out_path = os.path.join(BAND_CACHE_DIR, name)
+        make_variant(disk_path, w, DELIVERY_QUALITY, out_path, 'webp')
+        if orig_url and w == full and os.path.getsize(out_path) >= os.path.getsize(disk_path):
+            # aucun gain en WebP à pleine largeur : le fichier d'origine est servi tel quel
+            out.append((quote(orig_url, safe="/%:?=&-_.~"), w))
+            continue
+        USED.add(name)
+        out.append((f'/assets/media/_resp/{name}', w))
+    return out
+
+
+def srcset(variants):
+    return ', '.join(f'{u} {w}w' for u, w in variants)
+
+
+def lossless_webp(disk_path, width):
+    """Copie d'affichage du logo : mêmes tracés et couleurs, encodage sans perte, ramenée à
+    `width` px (≥ 3 × la plus grande taille affichée). L'original n'est pas modifié."""
+    name = f'{os.path.splitext(os.path.basename(disk_path))[0]}-{_content_tag(disk_path)}-{width}.webp'
+    out = os.path.join(BAND_CACHE_DIR, name)
+    if not os.path.isfile(out):
+        with Image.open(disk_path) as im:
+            icc = im.info.get('icc_profile')  # profil colorimétrique conservé : couleurs identiques
+            im = im.convert('RGBA')
+            if im.width > width:
+                im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+            im.save(out, 'WEBP', lossless=True, quality=100, method=6, exact=True, icc_profile=icc)
+    USED.add(name)
+    return f'/assets/media/_resp/{name}'
 
 
 def make_variant(disk_path, width, quality, out_path, fmt='jpeg'):
@@ -51,15 +103,16 @@ def make_variant(disk_path, width, quality, out_path, fmt='jpeg'):
 
 
 def band_variants(disk_path):
-    """Pour un bandeau de page (background-image, cover) : variante mobile (≤960px, q68)
-    et variante desktop (≤1920px, q74), mises en cache sous build/_bandcache/ (persistant
+    """Pour un bandeau de page (background-image, cover) : variante mobile (≤960px, WebP q72)
+    et variante desktop (≤1920px, WebP q78), mises en cache sous build/_bandcache/ (persistant
     entre builds, régénéré seulement si la source a changé). Retourne un dict de chemins."""
     base = os.path.splitext(os.path.basename(disk_path))[0]
     tag = _content_tag(disk_path)
-    mobile_out = os.path.join(BAND_CACHE_DIR, f'{base}-{tag}-mobile.jpg')
-    desktop_out = os.path.join(BAND_CACHE_DIR, f'{base}-{tag}-desktop.jpg')
-    mobile, mw, mh = make_variant(disk_path, 960, 68, mobile_out, 'jpeg')
-    desktop, dw, dh = make_variant(disk_path, 1920, 74, desktop_out, 'jpeg')
+    mobile_out = os.path.join(BAND_CACHE_DIR, f'{base}-{tag}-mobile.webp')
+    desktop_out = os.path.join(BAND_CACHE_DIR, f'{base}-{tag}-desktop.webp')
+    mobile, mw, mh = make_variant(disk_path, 960, 72, mobile_out, 'webp')
+    desktop, dw, dh = make_variant(disk_path, 1920, 78, desktop_out, 'webp')
+    USED.update((os.path.basename(mobile_out), os.path.basename(desktop_out)))
     return {'mobile': mobile, 'desktop': desktop}
 
 

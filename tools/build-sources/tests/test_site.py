@@ -16,6 +16,7 @@ import sys
 from urllib.parse import unquote, urlparse, parse_qs
 
 from bs4 import BeautifulSoup
+from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'build'))
@@ -118,7 +119,7 @@ def target_exists(path):
 for url, (_, text, soup) in pages.items():
     refs = []
     for tag in soup.find_all(True):
-        for a in ('href', 'src', 'poster', 'data-slides', 'data-src', 'action'):
+        for a in ('href', 'src', 'poster', 'data-slides', 'data-src', 'data-lg', 'action'):
             if tag.get(a):
                 refs.append((a, tag[a]))
         for a in ('srcset', 'imagesrcset'):
@@ -382,6 +383,38 @@ for root, _, files in os.walk(OUT):
     probs += [f'données ou secret dans le dossier public : {os.path.relpath(os.path.join(root, f), OUT)}'
               for f in files if f.endswith(('.csv', '.env', '.sql', '.sqlite')) or f == 'lga-config.php']
 check('sitemap, robots et dossier public', probs)
+
+# ------------------------------------------------------------------ 12. images
+probs, sizes = [], {}
+
+
+def img_size(path):
+    if path not in sizes:
+        f = os.path.join(OUT, unquote(urlparse(path).path).lstrip('/'))
+        try:
+            with Image.open(f) as im:
+                sizes[path] = im.size
+        except Exception:
+            sizes[path] = None
+    return sizes[path]
+
+
+for url, (_, _t, soup) in real.items():
+    for img in soup.find_all('img', src=True):
+        src = img['src']
+        if not src.startswith('/') or src.endswith('.svg'):
+            continue
+        real_size = img_size(src)
+        if not img.get('width') or not img.get('height'):
+            probs.append(f'{url} : dimensions absentes {src}')
+        elif real_size and abs(real_size[0] / real_size[1] - int(img['width']) / int(img['height'])) > 0.02 * real_size[0] / real_size[1]:
+            probs.append(f'{url} : proportions déclarées fausses {src}')
+        if img.get('fetchpriority') == 'high' and img.get('loading') == 'lazy':
+            probs.append(f'{url} : image prioritaire en chargement différé {src}')
+    for d in ('chambre-grenadine', 'suite-diamant', 'suite-emeraude', 'suite-moulay-driss'):
+        if f'rooms/{d}/3.' in _t:
+            probs.append(f'{url} : photo en double encore affichée ({d}/3.jpg)')
+check('images : dimensions réelles, priorités et doublons', probs)
 
 # ------------------------------------------------------------------ bilan
 failed = 0

@@ -69,4 +69,8 @@ AddType image/webp .webp
   <FilesMatch "\.(jpe?g|png|webp|avif|gif|svg|ico|mp4)$">
     Header set Cache-Control "public, max-age=2592000"
   </FilesMatch>
+  # Dérivés d'images : le nom contient l'empreinte du contenu, ils sont conservés un an
+  <If "%{REQUEST_URI} =~ m#^/assets/media/_resp/#">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
 </IfModule>

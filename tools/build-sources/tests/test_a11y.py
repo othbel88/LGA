@@ -207,6 +207,7 @@ async def main():
         check('distinctions : certificats entiers (non recadrés)', certs and not cut, cut[:3])
         if certs:
             await pg.click('a.gi')
+            await pg.wait_for_function("() => {const i=document.querySelector('.lb img'); return i && i.complete && i.naturalWidth > 0}", timeout=5000)
             check('distinctions : agrandissement', await pg.is_visible('.lb img'))
         empty = await pg.evaluate("""() => [...document.querySelectorAll('main h2, main h3')].filter(h => {const s=h.closest('.resto-section')||h.parentElement; return s.textContent.trim()===h.textContent.trim() && !s.querySelector('img')}).map(h=>h.textContent)""")
         check('distinctions : aucun titre sans contenu', not empty, empty)
