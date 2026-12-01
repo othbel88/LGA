@@ -20,8 +20,8 @@ officiellement.
 
 | Section | Sujet | État |
 |---|---|---|
-| §0 | Méthode de démarrage (backup/sauvegarde du cahier) | **En cours** — cahier sauvegardé, ce fichier créé, archives à inspecter |
-| §1 | Bibliothèque photographique (chambres V2 + parties communes V2) | À faire |
+| §0 | Méthode de démarrage (backup/sauvegarde du cahier) | **Fait** — cahier sauvegardé, ce fichier créé, archives inspectées |
+| §1 | Bibliothèque photographique (chambres V2 + parties communes V2) | **En cours** — chambres/suites faites (80 photos), parties communes à faire |
 | §2 | Histoire des fondateurs / presse | À faire |
 | §3 | Avis clients / distinctions | À faire |
 | §4 | Mentions légales | À faire |
@@ -43,8 +43,21 @@ officiellement.
   Vérification de l'état git (`redesign-grand-alcazar-v2` propre, synchronisé avec origin, aucune
   modification en attente). Relecture de `COMMERCIAL_SPECIFICATIONS.md` /
   `COMMERCIAL_UPDATE_PROGRESS.md` pour continuité. Sauvegarde verbatim du cahier dans
-  `tools/FINAL_V8_SPECIFICATIONS.md`. Création de ce fichier de suivi. Prochaine étape :
-  inspection des 3 archives ZIP (manifestes, photos) avant tout travail de contenu.
+  `tools/FINAL_V8_SPECIFICATIONS.md`. Création de ce fichier de suivi.
+- **01/12/2026** — Inspection des 3 archives ZIP (manifestes JSON + LIRE-MOI.txt). §1 (volet
+  chambres/suites) réalisé : 80 des 81 photos `LGA_selection_chambres_web_V2.zip` intégrées en
+  pur ajout dans les 14 galeries (aucune suppression, aucune couverture remplacée — les
+  candidates "couverture" sont ajoutées en fin de galerie pour arbitrage ultérieur d'Othmane).
+  1 photo écartée (doublon pixel-identique confirmé par comparaison visuelle directe : Ambre,
+  `IMG_5271.JPG` vs `LeGrandAlcazar-9.jpg`, conservé `LeGrandAlcazar-9.jpg`). Les 4 TIFF
+  professionnels intégrés comme attendu (3 Moulay Driss, 1 Lalla Meriem). Nouvelle photo dédiée
+  aux chambres communicantes Grenat/Grenadine ajoutée dans l'encart `rcombo-box` des deux fiches
+  (jamais dans leurs galeries individuelles), via `build/rooms/_shared/` (nouveau mécanisme de
+  copie ajouté à `build_rooms()`). Build complet vérifié (126 pages préview, 0 lien cassé sur
+  605 liens internes). Commits : `redesign-grand-alcazar-v2@3b3ffbf`,
+  `preview-recette-v8@d30dec4` — tous deux poussés sur origin avec succès.
+  Reste pour §1 : volet parties communes (`LGA_selection_parties_communes_web_V2.zip`, 62
+  photos — portrait fondateurs, terrasses, restaurant, expériences, bien-être, patios).
 
 ## Points à ne pas redemander à Othmane (déjà fournis dans le cahier ou les archives)
 - Toutes les données légales (§4), le texte CGV intégral (§5), les tableaux d'avis/distinctions
