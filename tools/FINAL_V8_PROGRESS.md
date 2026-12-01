@@ -66,8 +66,8 @@ l'hôtellerie de charme au Maroc, aussi performante commercialement que soignée
 |---|---|---|
 | §0 | Méthode de démarrage (backup/sauvegarde du cahier) | **Fait** — cahier sauvegardé, ce fichier créé, archives inspectées |
 | §1 | Bibliothèque photographique (chambres V2 + parties communes V2) | **Fait** — 14 couvertures validées par Othmane (cadrage desktop/mobile vérifié et corrigé sur 2), chambres/suites (ordre logique, 76/132 conservées), restaurant (13/20), bassin, carrousel accueil, expériences (7 cartes photographiées), patios/terrasses (section additive, 10 photos), hammam (2 photos confirmées et affichées) faits. Seul le portrait des fondateurs reste réservé à la page Histoire (§2). |
-| §2 | Histoire des fondateurs / presse | À faire |
-| §3 | Avis clients / distinctions | À faire |
+| §2 | Histoire des fondateurs / presse | **Fait** — portrait + 5 sections éditoriales, pensée des fondateurs, frise enrichie (3 étapes ajoutées), presse (« Ils parlent de nous »), `founders_data.py`, 9 langues |
+| §3 | Avis clients / distinctions | **Fait** — 4 notes officielles, 3 distinctions 2026 (badges réels), texte éditorial, bloc accueil, `reviews_data.py`, 9 langues. Témoignages individuels (§3.4) non intégrés, clause de repli du cahier (non bloquant) |
 | §4 | Mentions légales | À faire |
 | §5 | CGV (44 articles) | À faire |
 | §6 | Préservation des contenus commerciaux validés (vérification uniquement, pas de refonte) | À faire |
@@ -220,3 +220,39 @@ l'hôtellerie de charme au Maroc, aussi performante commercialement que soignée
     général complet qu'Othmane lancera lui-même dans une conversation Cowork dédiée, à
     contexte vierge, une fois la V8 entièrement finalisée (cf. feuille de route ci-dessus) —
     **ne pas le lancer ici**.
+
+- **01/12/2026** — **§2 et §3 réalisés** (poursuite autorisée du cahier des charges, hors audit
+  général, conformément à l'instruction d'Othmane du 01/12/2026 : « Poursuis l'intégralité des
+  sections restantes [...] Ne t'arrête pas après chaque section [...] sauf en cas de véritable
+  blocage »).
+  - **§2 — Histoire, fondateurs, presse** : nouveau module `founders_data.py` (9 langues).
+    Page Histoire enrichie : portrait officiel des fondateurs (visages non retouchés) disposé
+    côte à côte avec le texte sur desktop, empilé sur mobile ; 5 sections éditoriales fidèles
+    au texte français de référence (Fès une évidence / De la passion à l'hospitalité /
+    Préserver le passé, construire l'avenir / Une complicité au service d'une ambition commune
+    / Une histoire qui continue de s'écrire) ; bloc « Un mot des fondateurs » avec la pensée
+    dans ses formulations figées par langue ; frise chronologique existante (`<ul class="chrono">`)
+    enrichie des 3 étapes manquantes (Février 2019, 2020, 2026), sans dupliquer les 4 déjà
+    présentes (1943-1944/2006/2018/2022) ; section discrète « Ils parlent de nous » (Le Temps,
+    20/11/2020, « Trajectoires jumelles » — référence et résumé éditorial uniquement, scan
+    intégral conservé à part, aucune URL inventée). Aucune nouvelle rubrique de menu créée.
+  - **§3 — Avis clients et distinctions** : nouveau module `reviews_data.py` (9 langues).
+    Page Avis & Distinctions entièrement reconstruite (remplace l'ancien widget tiers
+    jscache.com/awards.infcdn.net) : 4 notes officielles au 01/12/2026 (Booking 9,1/10 sur 254,
+    Tripadvisor 4,9/5 sur 260, Google 4,8/5 sur 229, Expedia 9,4/10 sur 96 — aucune moyenne
+    globale recalculée), 3 distinctions 2026 avec visuels officiels réels extraits de
+    `LGA_Distinctions_2026_et_Presse.zip` (Booking Traveller Review Awards, Tripadvisor
+    Travellers' Choice, Restaurant Guru), texte éditorial complet (surtitre/titre/signature/
+    3 sous-sections). Bloc compact (4 notes + lien) ajouté sur l'accueil à la place de l'ancien
+    bloc de badges scrapés devenu incohérent avec les notes réelles. **Témoignages individuels
+    (§3.4)** : la présélection de 9 avis candidats n'a pas pu être vérifiée (authenticité,
+    date, auteur, droits de réutilisation) dans un temps raisonnable sans risque d'erreur
+    d'attribution — appliqué la clause de repli explicite du cahier (« si les témoignages ne
+    sont pas accessibles ou utilisables, afficher les notes globales et des liens vers les
+    plateformes ») : liens réels vers Tripadvisor et Booking.com affichés à la place. Ne bloque
+    pas la suite, comme autorisé.
+  - Build vérifié après chaque lot : 126 pages, 0 lien cassé, 0 asset manquant (awards +
+    portrait fondateurs inclus).
+  - Poursuite en cours : §4 à §13 (mentions légales, CGV, confidentialité, cookies,
+    vérifications de non-régression, documentation hébergement/messagerie/formulaires/
+    newsletter/marketing, charte éditoriale, organisation des sources, recette finale).

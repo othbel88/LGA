@@ -15,6 +15,8 @@ import wellbeing_data as WB
 import experiences_data as ED
 import desert_data as DS
 import offers_data as OD
+import founders_data as FD
+import reviews_data as RV
 import respimg
 
 SRC, OUT = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
@@ -527,9 +529,12 @@ KICKER_AVIS = dict(PAGEH1['avis'])  # l'ancien h1 "Avis & Distinctions" devient 
 KICKER_CONTACT = {'fr': 'Contact & Conciergerie', 'en': 'Contact & Concierge', 'es': 'Contacto y Conserjería',
                    'it': 'Contatti e Concierge', 'de': 'Kontakt & Concierge', 'ar': 'التواصل وخدمة الكونسيرج',
                    'zh': '联系与礼宾服务', 'ko': '문의 및 컨시어지', 'ru': 'Контакты и консьерж-сервис'}
-SIG_AVIS = {'fr': 'Les mots de nos hôtes', 'en': 'In our guests’ words', 'es': 'En palabras de nuestros huéspedes',
-            'it': 'Nelle parole dei nostri ospiti', 'de': 'In den Worten unserer Gäste', 'ar': 'بكلمات ضيوفنا',
-            'zh': '宾客的心声', 'ko': '손님들의 이야기', 'ru': 'Словами наших гостей'}
+# cahier §3.3 (01/12/2026) : titre figé par la direction — remplace l'ancien "Les mots de nos
+# hôtes" (lot commercial précédent) par la formulation exacte du cahier, identique à RV.PAGE_TITLE.
+SIG_AVIS = {'fr': 'Les mots de nos voyageurs', 'en': 'The words of our travellers',
+            'es': 'Las palabras de nuestros viajeros', 'it': 'Le parole dei nostri viaggiatori',
+            'de': 'Die Worte unserer Reisenden', 'ar': 'كلمات مسافرينا',
+            'zh': '旅人的心声', 'ko': '여행객들의 이야기', 'ru': 'Слова наших путешественников'}
 # v8 §15 (audit externe) : les badges TripAdvisor/Restaurant Guru de .embeds dépendent de
 # scripts tiers (jscache.com, awards.infcdn.net) qui peuvent échouer à charger (bloqueurs de
 # pub, réseau) et laisser un encart vide. On ajoute un repli statique réel (aucune note ni
@@ -1161,6 +1166,59 @@ def _resto_menu_card_html(l, name, price, sections, extra_html=''):
 def _resto_dish_list_html(items, l):
     return '<ul class="menu-dishes">' + ''.join(f'<li>{H.escape(it[l])}</li>' for it in items) + '</ul>'
 
+def reviews_ratings_html(l, compact=False):
+    """Bloc des 4 notes officielles (cahier §3.1) — réutilisé en compact sur l'accueil et en
+    plein sur la page Avis & Distinctions. Aucune note globale recalculée (cahier : « ne pas
+    calculer une note globale artificielle »)."""
+    cards = ''
+    for name, score, count, url in RV.OFFICIAL_RATINGS:
+        inner = f'<span class="rt-score">{H.escape(score)}</span><span class="rt-name">{H.escape(name)}</span><span class="rt-count">{count} {H.escape(RV.REVIEWS_COUNT_LABEL[l])}</span>'
+        cards += f'<a class="rt-card" href="{url}" target="_blank" rel="noopener">{inner}</a>' if url else f'<div class="rt-card">{inner}</div>'
+    cls = 'rt-grid compact' if compact else 'rt-grid'
+    return f'<div class="{cls}">{cards}</div>'
+
+def reviews_awards_html(l):
+    """3 distinctions 2026 (cahier §3.2) — logos/certificats officiels réels, agrandissables
+    (lightbox générique js/gallery.js, même mécanisme que les autres galeries du site)."""
+    cards = ''.join(
+        f'<a class="award-card gi" href="{img}" data-g="awards" data-t="{H.escape(name[l])}">'
+        f'<img src="{img}" alt="{H.escape(name[l])}" loading="lazy">'
+        f'<span class="award-name">{H.escape(name[l])}</span><span class="award-desc">{H.escape(desc[l])}</span></a>'
+        for img, name, desc in RV.AWARDS)
+    return f'<div class="award-grid">{cards}</div>'
+
+def reviews_home_snippet_html(l, U):
+    """Bloc compact accueil (cahier §3.5) : 4 notes + lien vers la page complète. Les
+    témoignages sur l'accueil ne sont pas affichés (cf. reviews_data.py : présélection §3.4
+    non intégrée, clause de repli du cahier). Mêmes classes que l'ancien bloc (sec-head c)
+    pour conserver l'habillage visuel existant de la section."""
+    href = U('commentaires-et-distinctions')
+    ratings = reviews_ratings_html(l, compact=True)
+    return (f'<div class="sec-head c rv"><i class="orn c"></i><div class="eyebrow">{H.escape(RV.SURTITLE[l])}</div>'
+            f'<h2>{H.escape(RV.PAGE_TITLE[l])}</h2></div>{ratings}'
+            f'<div style="text-align:center" class="rv"><a class="btn ghost" href="{href}">{H.escape(RV.HOME_SNIPPET_CTA[l])}</a></div>')
+
+def reviews_full_html(l):
+    """Cahier §3 — refonte complète de la page Avis & Distinctions : notes officielles (§3.1),
+    3 distinctions 2026 (§3.2), texte éditorial (§3.3). Remplace entièrement l'ancien widget
+    d'avis intégré (scripts tiers jscache.com/awards.infcdn.net, cf. _add_avis_fallback) —
+    §3.4 (témoignages) non intégré, clause de repli du cahier (notes + liens plateformes
+    suffisent, cf. reviews_data.py)."""
+    intro_html = ''.join(f'<p>{H.escape(p[l])}</p>' for p in RV.INTRO_PARAGRAPHS)
+    ratings = reviews_ratings_html(l)
+    rated_meta = f'<p class="rt-meta">{H.escape(RV.RATED_ON[l])} <time datetime="{RV.RATED_DATE_ISO}">{H.escape(RV.RATED_DATE_DISPLAY[l])}</time></p>'
+    awards = reviews_awards_html(l)
+    links = (f'<div class="avis-fallback-lnk"><a class="btn" href="{AVIS_TA_URL}" target="_blank" rel="noopener">{H.escape(RV.SEE_ON_TA[l])}</a>'
+             f'<a class="btn" href="{AVIS_BK_URL}" target="_blank" rel="noopener">{H.escape(RV.SEE_ON_BK[l])}</a></div>')
+    return f'''<section class="page resto avis-page">
+<div class="txt rv"><i class="orn"></i><p class="eyebrow">{H.escape(RV.SURTITLE[l])}</p><h1>{H.escape(RV.PAGE_TITLE[l])}</h1>
+<p class="sig">{H.escape(RV.SIGNATURE[l])}</p>{intro_html}</div>
+<div class="resto-section rv"><h2 class="sr-only">{H.escape(RV.SECTION_RECOGNISED_H[l])}</h2>{ratings}{rated_meta}<p class="rt-claim">{H.escape(RV.MARKETING_CLAIM[l])}</p></div>
+<div class="resto-section rv"><h2>{H.escape(RV.SECTION_RECOGNISED_H[l])}</h2><p>{H.escape(RV.SECTION_RECOGNISED_P[l])}</p>{awards}</div>
+<div class="resto-section rv"><h2>{H.escape(RV.SECTION_LIVED_H[l])}</h2><p>{H.escape(RV.SECTION_LIVED_P[l])}</p>{links}</div>
+<div class="resto-section rv"><h2>{H.escape(RV.SECTION_CTA_H[l])}</h2>{links}</div>
+</section>'''
+
 def restaurant_full_html(l):
     """Cahier « LOT CONSOLIDÉ » §2 — refonte complète de la page Restaurant : identité, horaires,
     2 menus réels (325 MAD Découverte / 495 MAD Table d'Hôtes, qui remplace l'ancien tarif
@@ -1360,13 +1418,10 @@ def home_main(l, d):
     if len(terr_pics) < 2: terr_pics = [a['href'] for a in _terr_full.select('a.gi[data-g="h3"]')][:2]
     terr = f'''<section class="sec dark" id="terrasse"><div class="in intro"><div class="arches rv">{''.join(f'<img src="{p}" alt="" loading="lazy" width="1000" height="1300">' for p in terr_pics)}</div>
 <div class="intro-txt rv"><i class="orn"></i><h2>{H.escape(terr_title)}</h2><p>{H.escape(terr_desc)}</p></div></div></section>'''
-    # 9. Avis & distinctions (badges réels de la page Commentaires & Distinctions — aucun avis inventé)
-    avis_pics = [a['href'] for a in avis.select('.avis-pics a.gi')][:3] if avis else []
-    av = ''
-    if avis_pics:
-        av = f'''<section class="sec sand" id="avis"><div class="in"><div class="sec-head c rv"><i class="orn c"></i><div class="eyebrow">{H.escape(KICKER_AVIS[l])}</div><h2>{H.escape(SIG_AVIS[l])}</h2></div>
-<div class="avis-pics rv" style="display:flex;gap:18px;justify-content:center;flex-wrap:wrap">{''.join(f'<img src="{p}" alt="" loading="lazy" width="260" height="260" style="max-width:220px;height:auto">' for p in avis_pics)}</div>
-<div style="text-align:center" class="rv"><a class="btn ghost" href="{U('commentaires-et-distinctions')}">{H.escape(SEEALL[l])}</a></div></div></section>'''
+    # 9. Avis & distinctions — cahier §3.5 : bloc compact des 4 notes officielles + lien vers
+    # la page complète (remplace l'ancien bloc à base de badges scrapés de l'ancien widget Wix,
+    # devenus incohérents avec les notes réelles §3.1 désormais centralisées dans reviews_data.py).
+    av = f'<section class="sec sand" id="avis"><div class="in">{reviews_home_snippet_html(l, U)}</div></section>'
     # clôture
     closing = f'''<section class="closing"><img class="bg" src="{slides[3]}" alt="" loading="lazy"><h2 class="rv">{H.escape(h_close)}</h2>
 <a class="btn hot rv" href="{HOT}" target="_blank" rel="noopener">{d['book']}</a><a class="tel rv" href="tel:+212662460760">+212 (0) 6 62 460 760</a></section>'''
@@ -1879,6 +1934,34 @@ _PT_PHOTOS = [
     ('lga-pt-terrasse-detail.jpg', _t('Un coin de la terrasse, prêt pour un moment au calme.', 'A corner of the terrace, ready for a quiet moment.', 'Un rincón de la terraza, listo para un momento de calma.', 'Un angolo della terrazza, pronto per un momento di tranquillità.', 'Eine Ecke der Terrasse, bereit für einen ruhigen Moment.', 'ركن من السطح، جاهز للحظة هادئة.', '露台一角，静待片刻闲适时光。', '고요한 한때를 위한 테라스의 한편.', 'Уголок террасы, готовый для спокойного момента.')),
 ]
 
+def founders_press_html(l):
+    """Cahier §2 — enrichissement éditorial de la page Histoire : portrait + texte des
+    fondateurs (photo/texte côte à côte desktop, empilés mobile — réutilise .wb-terrasse-grid,
+    déjà responsive), pensée des fondateurs (§2.3, formulations figées), frise chronologique
+    (ajout additif, cf. appel ci-dessous) et section discrète presse « Ils parlent de nous »
+    (§2.5). Purement additive, ajoutée après la section fondateurs/presse existante de la page,
+    sans toucher au mécanisme de scraping existant (soup()/.gal-sec)."""
+    secs_html = ''.join(
+        f'<h3>{H.escape(h[l])}</h3>' + ''.join(f'<p>{H.escape(p[l])}</p>' for p in paras)
+        for h, paras in FD.FOUNDERS_SECTIONS)
+    word_html = (f'<div class="fd-word rv"><blockquote>{H.escape(FD.FOUNDERS_QUOTE[l])}</blockquote>'
+                 + ''.join(f'<p>{H.escape(p[l])}</p>' for p in FD.FOUNDERS_WORD_PARAGRAPHS)
+                 + f'<p class="fd-signoff">{H.escape(FD.FOUNDERS_WORD_SIGNOFF[l])}<br>'
+                 f'<span class="fd-role">{H.escape(FD.FOUNDERS_WORD_ROLE[l])}</span></p>'
+                 f'<p class="fd-tagline">{H.escape(HERO[l][1])}</p></div>')
+    press_html = (f'<div class="fd-press rv"><h3>{H.escape(FD.PRESS_HEADING[l])}</h3>'
+                  f'<p class="fd-press-meta">{H.escape(FD.PRESS_OUTLET)} '
+                  f'<time datetime="{FD.PRESS_DATE_ISO}">{H.escape(FD.PRESS_DATE_DISPLAY[l])}</time> '
+                  f'— {H.escape(FD.PRESS_TITLE[l])}</p>'
+                  f'<p>{H.escape(FD.PRESS_SUMMARY[l])}</p></div>')
+    return (f'<div class="gal-sec fd-sec rv"><p class="eyebrow">{H.escape(FD.FOUNDERS_SURTITLE[l])}</p>'
+            f'<h2>{H.escape(FD.FOUNDERS_TITLE[l])}</h2><p class="sig">{H.escape(FD.FOUNDERS_SIGNATURE[l])}</p>'
+            f'<div class="wb-terrasse-grid fd-grid"><div class="wb-terrasse-txt fd-txt">{secs_html}</div>'
+            f'<div class="wb-terrasse-img"><div class="ph-photo"><img src="{FD.FOUNDERS_PHOTO}" '
+            f'alt="{H.escape(FD.FOUNDERS_CAPTION[l])}" loading="lazy" width="1400" height="1027"></div>'
+            f'<p class="fd-caption">{H.escape(FD.FOUNDERS_CAPTION[l])}</p></div></div>'
+            f'{word_html}{press_html}</div>')
+
 def patios_terrasses_section_html(l):
     """v8 addendum §1 (01/12/2026) : section additive « Patios, galeries & terrasses ».
     Purement additive — ajoutée APRÈS .gal-sec (cf. site d'appel dans build_page) et ne modifie
@@ -1943,7 +2026,7 @@ def build_page(l, slug):
             main = re.sub(r'(<section class="page contact">)\s*<h2>.*?</h2>', r'\1', main, count=1, flags=re.S)
             main = _add_contact_extras(l, main)
         if key == 'restaurant': main = restaurant_full_html(l)  # refonte complète, cahier « LOT CONSOLIDÉ » §2
-        if key == 'avis': main = _add_avis_fallback(l, main)
+        if key == 'avis': main = reviews_full_html(l)  # cahier §3 — refonte complète
         if key == 'histoire':
             # v8 §6 (audit externe) : la galerie du bas a été resserrée en amont (source HTML,
             # 9 langues) aux seules photos histoire/architecture/artisanat ; on y ajoute ici un
@@ -1955,8 +2038,21 @@ def build_page(l, slug):
             # v8 addendum §1 (01/12/2026) : section "Patios, galeries & terrasses" ajoutée ici,
             # APRÈS gal_link — purement additive, aucune lecture/modification de .gal-sec existant.
             pt_section = patios_terrasses_section_html(l)
+            # cahier §2.4 : 3 étapes manquantes insérées dans la frise <ul class="chrono">
+            # existante (1943-1944/2006/2018/2022 déjà présents par langue), au même balisage
+            # <li><b>année</b>texte</li> — jamais de doublon des 4 étapes déjà présentes.
+            _tl_by_anchor = {}
+            for after_year, year_t, text_t in FD.TIMELINE_NEW:
+                _tl_by_anchor.setdefault(after_year, []).append(f'<li><b>{H.escape(year_t[l])}</b>{H.escape(text_t[l])}</li>')
+            for after_year, lis in _tl_by_anchor.items():
+                added = ''.join(lis)
+                main = re.sub(r'(<li><b>' + re.escape(after_year) + r'[^<]*</b>.*?</li>)',
+                               lambda m: m.group(1) + added, main, count=1, flags=re.S)
+            # cahier §2 : portrait + texte des fondateurs, pensée et presse — section additive,
+            # ajoutée ici, après la section Patios/Terrasses (elle-même déjà additive).
+            fd_section = founders_press_html(l)
             main = re.sub(r'(<div class="gal-sec"><div class="collage">.*?</div></div>)',
-                           lambda m: m.group(1) + gal_link + pt_section, main, count=1, flags=re.S)
+                           lambda m: m.group(1) + gal_link + pt_section + fd_section, main, count=1, flags=re.S)
     if _WIX_DESC in d['desc'] or not d['desc']:
         real_desc = HERO[l][2] if is_home else (auto_desc(band + main) or EXTRA_DESC.get(key, {}).get(l))
         if real_desc:
