@@ -591,6 +591,25 @@ MAP_FALLBACK = {
  'zh': '地图无法显示？', 'ko': '지도가 표시되지 않나요?', 'ru': 'Карта не отображается?',
 }
 
+# v8 §9.4 : mention de protection des données + lien vers la politique de confidentialité,
+# directement sous le formulaire de contact (en plus du lien déjà présent dans le footer).
+CONTACT_PRIVACY_NOTE = {
+    'fr': 'Vos données sont traitées conformément à notre',
+    'en': 'Your data is processed in accordance with our',
+    'es': 'Sus datos se tratan conforme a nuestra',
+    'it': 'I tuoi dati sono trattati in conformità alla nostra',
+    'de': 'Ihre Daten werden gemäß unserer',
+    'ar': 'تُعالَج بياناتكم وفقًا',
+    'zh': '您的数据将按照我们的',
+    'ko': '귀하의 데이터는 저희의',
+    'ru': 'Ваши данные обрабатываются в соответствии с нашей',
+}
+CONTACT_PRIVACY_LINK_LABEL = {
+    'fr': 'politique de confidentialité', 'en': 'privacy policy', 'es': 'política de confidencialidad',
+    'it': 'politica sulla privacy', 'de': 'Datenschutzrichtlinie', 'ar': 'سياسة الخصوصية',
+    'zh': '隐私政策', 'ko': '개인정보 보호정책', 'ru': 'политикой конфиденциальности',
+}
+
 def _add_contact_extras(l, main):
     # Ancre pour les CTA de préremplissage externes (Restaurant §2, Transferts §6, devis
     # Offres & Séjours §7) qui pointent vers /contact?...#contact-form.
@@ -602,6 +621,10 @@ def _add_contact_extras(l, main):
     select_html = (f'<select name="categorie"><option value="" selected disabled>{H.escape(opts[0])}</option>'
                    + ''.join(f'<option value="{H.escape(o)}">{H.escape(o)}</option>' for o in opts[1:]) + '</select>')
     main = main.replace('<textarea name="message"', select_html + '<textarea name="message"', 1)
+    priv_note = (f'<p class="cform-priv">{H.escape(CONTACT_PRIVACY_NOTE.get(l, CONTACT_PRIVACY_NOTE["fr"]))} '
+                 f'<a href="{_legal_url(l, "politique-de-confidentialite")}">'
+                 f'{H.escape(CONTACT_PRIVACY_LINK_LABEL.get(l, CONTACT_PRIVACY_LINK_LABEL["fr"]))}</a>.</p>')
+    main = re.sub(r'(<button type="submit" class="btn">[^<]*</button>)', r'\1' + priv_note, main, count=1)
     fb_txt = MAP_FALLBACK.get(l, MAP_FALLBACK['fr'])
     main = re.sub(r'(<div class="map">.*?</iframe>)', r'\1<p class="map-fallback">' + H.escape(fb_txt) + '</p>', main, count=1, flags=re.S)
     return main

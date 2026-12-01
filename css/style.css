@@ -1071,3 +1071,5 @@ body.l-ar .pv-room ul li::before{inset-inline-start:auto;inset-inline-end:0}
 .ck-manager-foot .ck-save{margin-top:0;min-height:44px}
 body.l-ar .ck-switch input:checked + .ck-switch-track:before{transform:translateX(-18px)}
 @media(max-width:620px){.ck-actions{flex-direction:column;align-items:stretch}.ck-actions .btn,.ck-actions .ck-customize{width:100%;text-align:center}.ck-manager{width:94vw}}
+.cform-priv{color:var(--muted);font-size:12.5px;line-height:1.6;margin:10px 0 0;max-width:46ch}
+.cform-priv a{color:var(--cobalt);text-decoration:underline;text-underline-offset:2px}
