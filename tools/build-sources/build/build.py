@@ -2020,7 +2020,13 @@ def build_room_page(l, slug, base):
                 # au lieu d'un simple paragraphe enchaîné dans le flux du texte — même contenu
                 # (47 m², 6 personnes, 2 salles de bain, balcon, literie modulable), lien
                 # réciproque et condition de disponibilité simultanée conservés à l'identique.
-                combo_html = (f'<aside class="rcombo-box"><i class="orn"></i>'
+                # v8 (lot final) : photo d'illustration des chambres communicantes Grenat/Grenadine
+                # — réservée à cette combinaison (jamais aux galeries individuelles des deux
+                # chambres), cf. manifeste photographique fourni par Othmane.
+                combo_img = ('<img class="rcombo-img" src="/assets/media/rooms/_shared/grenat-grenadine-communicantes.jpg" '
+                              f'alt="{H.escape(r["name"] + chr(32) + "/" + chr(32) + other["name"])}" '
+                              'loading="lazy" width="1350" height="1800">')
+                combo_html = (f'<aside class="rcombo-box"><i class="orn"></i>{combo_img}'
                                f'<p class="rlink"><a href="{room_url(l, r["link_room"])}">{H.escape(link_txt)} →</a></p>'
                                f'<p class="rcombo">{H.escape(R.COMBO_GRENAT_GRENADINE[l])}</p></aside>')
             body = (f'<div class="rtop">{gal}{card}</div><div class="rtxt"><p class="dc">{H.escape(r["desc"][l])}</p>{combo_html}</div>'
@@ -2072,6 +2078,13 @@ def build_rooms():
         for p in (glob.glob(os.path.join(BUILD, 'rooms', slug, '*.jpg'))
                   + glob.glob(os.path.join(BUILD, 'rooms', slug, '*.webp'))):
             t = os.path.join(OUT, 'assets/media/rooms', slug); os.makedirs(t, exist_ok=True); shutil.copy2(p, t)
+    # v8 (lot final) : build/rooms/_shared/ — visuels partagés entre fiches chambres (ex. photo
+    # des chambres communicantes Grenat/Grenadine), copiés à part car hors des dossiers par slug.
+    shared_src = os.path.join(BUILD, 'rooms', '_shared')
+    if os.path.isdir(shared_src):
+        t = os.path.join(OUT, 'assets/media/rooms/_shared'); os.makedirs(t, exist_ok=True)
+        for p in glob.glob(os.path.join(shared_src, '*')):
+            shutil.copy2(p, t)
     n, urls = 0, []
     for l in LANGS:
         base = split_page(read(l, 'suites-chambres-1'))
