@@ -24,6 +24,12 @@ VER = '500'
 # bloquant + bandeau visuel « RECETTE » dans l'en-tête — jamais activé pour le build de
 # production normal (LGA_PREVIEW absent par défaut).
 PREVIEW = os.environ.get('LGA_PREVIEW') == '1'
+# Circuit désert (cahier §5) : page + CTA commerciaux visibles en prévisualisation (validation
+# éditoriale, LGA_PREVIEW=1) mais exclus d'un build de production tant que ce commutateur n'est
+# pas explicitement passé à True par Othmane (validation commerciale distincte de la validation
+# éditoriale — noindex/robots.txt ne sont pas un contrôle d'accès, cf. clôture du lot v8). Ne
+# JAMAIS activer sans instruction explicite d'Othmane dans ce sens.
+DESERT_CIRCUIT_PUBLISHED = False
 HOT = 'https://le-grand-alcazar-riad.hotelrunner.com/bv3/search'
 WA = 'https://wa.me/212662460760'
 LANGS = ['fr', 'en', 'es', 'it', 'de', 'ar', 'zh', 'ko', 'ru']
@@ -257,11 +263,16 @@ def experiences_full_html(l, U):
           f'<div class="exp-grid">{e1}{e2}{e3}</div>'
           f'<p class="exp-note exp-note-center">{H.escape(ED.U3_CONDITIONS[l])}</p></div>')
 
-    # Univers 4 — Des dunes aux cités impériales (teaser → page dédiée §5)
-    u4 = (f'<div class="wb-sec exp-sec exp-teaser rv"><h2>{H.escape(ED.U4_TITLE[l])}</h2>'
-          f'<p class="exp-desc">{H.escape(ED.U4_TEASER[l])}</p>'
-          f'<p class="exp-price exp-price-lg">{H.escape(ED.U4_FROM_PRICE[l].format(p="4 490"))}</p>'
-          f'<a class="btn hot" href="{U("circuit-desert")}">{H.escape(ED.U4_CTA[l])}</a></div>')
+    # Univers 4 — Des dunes aux cités impériales (teaser → page dédiée §5). Page + CTA
+    # commerciaux liés au circuit désert : visibles seulement tant que PREVIEW ou
+    # DESERT_CIRCUIT_PUBLISHED (cf. définition en tête de fichier) — jamais en production avant
+    # validation commerciale explicite d'Othmane. Contenu/design inchangés par ailleurs.
+    u4 = ''
+    if PREVIEW or DESERT_CIRCUIT_PUBLISHED:
+        u4 = (f'<div class="wb-sec exp-sec exp-teaser rv"><h2>{H.escape(ED.U4_TITLE[l])}</h2>'
+              f'<p class="exp-desc">{H.escape(ED.U4_TEASER[l])}</p>'
+              f'<p class="exp-price exp-price-lg">{H.escape(ED.U4_FROM_PRICE[l].format(p="4 490"))}</p>'
+              f'<a class="btn hot" href="{U("circuit-desert")}">{H.escape(ED.U4_CTA[l])}</a></div>')
 
     # Univers 5 — Voyager en toute sérénité (contenu complet §6, transferts privés)
     wa_transfer = _wa_href(l, ED.WA_MESSAGE_TRANSFER)
@@ -2195,7 +2206,8 @@ def main():
         build_gallery_page(l); n += 1
         build_offers_page(l); n += 1
         build_carnet_page(l); n += 1
-        build_desert_page(l); n += 1
+        if PREVIEW or DESERT_CIRCUIT_PUBLISHED:
+            build_desert_page(l); n += 1
     build_rooms()
     # perf (25/11/2026) : variantes mobile/desktop des images de bandeau (cf. responsive_band()),
     # générées pendant build_page()/build_extra_page()/etc. ci-dessus, mises en cache sous

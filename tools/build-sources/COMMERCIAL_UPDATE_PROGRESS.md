@@ -80,36 +80,56 @@ un fait absent de ce fichier ou des données déjà confirmées du projet.
 - **§9 — Photographies (recensement)** : voir liste « Photos manquantes / à fournir » ci-dessous.
   Aucune photo récupérée chez des tiers ; emplacements provisoires propres (réutilisation de
   photos réelles déjà existantes sur le site, jamais d'image générique/stock).
+- **§6 — Transferts privés** : **validé par Othmane le 01/12/2026** — intégration dans l'univers
+  5 d'Expériences (aéroport 200 MAD, gare 100 MAD, rappel du privilège aller uniquement, CTA
+  WhatsApp) confirmée comme suffisante. Aucune page dédiée séparée à créer. Point définitivement
+  clos, ne pas revenir dessus.
+- **§10-§13 — Vérification ciblée + clôture** : build + sync faits (cf. ci-dessous), 9 langues/
+  RTL/hreflang/x-default/noindex vérifiés sur les 5 pages du lot, liens internes vérifiés sans
+  anomalie après correctif, `main` confirmé inchangé, tag `v8-commercial-validated` posé sur le
+  commit final de `redesign-grand-alcazar-v2`.
+- **Correctif définitif du bug de synchronisation `tools/`** : nouveau script versionné
+  `tools/sync_generic.py` (remplace l'ancienne copie non versionnée de `/tmp`, recréée de
+  mémoire à chaque session et donc systématiquement fautive) — `tools/` ajouté à l'ensemble
+  `KEEP` protégé à la racine, donc plus jamais descendu ni supprimé par la synchronisation, quel
+  que soit son contenu. Testé (dossier `tools/` simulé avec sous-dossiers, confirmé intact après
+  synchronisation, suppression réelle d'une page obsolète testée en parallèle et toujours
+  fonctionnelle). Le `git checkout -- tools/` manuel après chaque sync n'est plus nécessaire.
+  Détails dans `tools/README.md`.
+- **Circuit désert — garde-fou commercialisation** : `build.py` comporte désormais un
+  commutateur explicite `DESERT_CIRCUIT_PUBLISHED` (= `False` par défaut, en tête de fichier).
+  Tant qu'il reste à `False` : la page `/circuit-desert` n'est PAS générée dans un build de
+  production (`LGA_PREVIEW` absent) et son CTA commercial dans l'univers 4 d'Expériences
+  (teaser + prix + bouton vers la page) ne s'affiche pas non plus — testé (build sans
+  `LGA_PREVIEW` : 117 pages contre 126 en préview, aucune occurrence de « circuit-desert » sur la
+  page Expériences en production, capture visuelle confirmant l'enchaînement propre des sections
+  sans trou ni lien mort). En préview (`LGA_PREVIEW=1`), page et CTA restent visibles à
+  l'identique pour validation éditoriale — design et contenu de la page non modifiés. **Pour
+  publier commercialement cette page sur OVH** : passer `DESERT_CIRCUIT_PUBLISHED = True` dans
+  `build.py` (et dans la copie `tools/build-sources/build/build.py`) sur instruction explicite
+  d'Othmane, puis relancer un build de production normal.
 
-## En cours / à faire (dans cet ordre)
-- [ ] **§6 — Transferts privés** : contenu déjà intégré dans l'univers 5 d'Expériences
-  (aéroport 200 MAD, gare 100 MAD, rappel du privilège aller uniquement, CTA WhatsApp). Vérifier
-  s'il faut aussi une page dédiée séparée ou si l'intégration dans Expériences suffit (cahier
-  ambigu sur ce point — à confirmer si besoin, sinon considérer §6 comme satisfait par §4).
-- [ ] **§10-§13 — Vérification ciblée + livraison** : 9 langues, RTL, hreflang/x-default, SEO/OG/
-  structured data, sitemap (nouvelle page désert exclue du sitemap car noindex en préview — fait
-  automatiquement), build + sync (attention à la suppression de `tools/` par `sync_generic.py` —
-  `git checkout -- tools/` après chaque sync, puis **réappliquer toute modification de ce
-  fichier de suivi après ce checkout, jamais avant** — piège rencontré deux fois dans ce lot :
-  une modification de ce fichier faite avant le `checkout -- tools/` a été perdue à chaque fois,
-  car ce checkout restaure tools/ depuis le dernier commit, écrasant toute modification non
-  encore committée de ce fichier), copie des sources mises à jour dans
-  `tools/build-sources/build/`, commit + push sur `redesign-grand-alcazar-v2`, sync unique vers
-  `preview-recette-v8`, confirmation `main` inchangée, résumé final + SHAs + captures ciblées +
-  liste photos manquantes + points bloquants.
+## Lot clos (01/12/2026, tag `v8-commercial-validated`)
+Tous les points du cahier `COMMERCIAL_SPECIFICATIONS.md` (§1 à §9, §6 inclus) sont traités et
+validés. Aucun point en cours ne reste ouvert dans ce lot. Les prochains lots (contenus
+juridiques, confidentialité, avis clients, distinctions, derniers contenus éditoriaux) sont
+préparés séparément par Othmane — ne pas les anticiper ici.
 
-## Points bloquants identifiés
+## Points de vigilance avant déploiement OVH
+- **Circuit désert non commercialisé** : `DESERT_CIRCUIT_PUBLISHED = False` — la page et son CTA
+  resteront absents de tout build de production tant que ce commutateur n'est pas levé (voir
+  ci-dessus). Ne pas déployer sur OVH en s'attendant à y trouver cette page tant qu'elle n'a pas
+  été explicitement validée commercialement.
 - Calendrier précis basse/moyenne/haute saison : non communiqué (formulation qualitative
-  utilisée en attendant, validée par Othmane pour le §1 ; s'applique aussi à présent au §4/§6
-  — transferts — par cohérence, même texte source).
+  utilisée en attendant, validée par Othmane pour le §1 ; s'applique aussi au §4/§6 — transferts
+  — par cohérence, même texte source).
 - Photographies complémentaires (hammam, bassin de fraîcheur, brushing, circuit désert) : en
-  cours de sélection par Othmane — ne pas bloquer, utiliser emplacements provisoires + lister les
-  manques en livraison finale.
+  cours de sélection par Othmane — voir liste exacte ci-dessous, ne bloque pas le déploiement.
 - Aspects juridiques du circuit désert (identité du prestataire contractuel) : explicitement
   renvoyés à un prochain lot — mention obligatoire déjà intégrée sur la page (§5), ne pas rédiger
-  de garantie/agrément non confirmé.
-- §6 (Transferts privés) : ambiguïté sur « page dédiée » vs « contenu intégré dans Expériences »
-  — actuellement traité comme intégré (univers 5) ; à confirmer si Othmane veut une page séparée.
+  de garantie/agrément non confirmé. Sans objet tant que la page n'est pas commercialisée.
+- Dépendances encore spécifiques à l'environnement de travail actuel (non refondues, documentées
+  uniquement) : voir section dédiée ci-dessous.
 
 ## Photos manquantes / à fournir (§9 — recensement final)
 Aucune de ces prestations n'a aujourd'hui de photo dédiée et authentique ; en attendant, les
@@ -132,3 +152,26 @@ ailleurs sur le site (jamais de photo inventée, générique ou récupérée che
   illustrer chaque séjour (ex. ambiance romantique pour l'Escapade à deux) serait plus fidèle à
   terme.
 Ne bloque pas la livraison — à traiter dès que les photos seront fournies par Othmane.
+
+## Dépendances spécifiques à l'environnement de travail actuel (documentation seule, aucune refonte)
+Ce qui suit fonctionne dans l'environnement de travail utilisé pour produire ce lot, mais n'est
+ni commité dans ce dépôt ni nécessaire à la reconstruction du site décrite dans `tools/README.md`
+(build + déploiement). À recréer manuellement (ou à ignorer) dans un environnement différent :
+- **Playwright** (QA visuelle uniquement — captures d'écran desktop/mobile/RTL, vérification du
+  calculateur JS du circuit désert) : non listé dans `requirements.txt` car non nécessaire au
+  build lui-même, seulement aux vérifications manuelles faites pendant ce lot. Absent, les
+  pages se construisent et fonctionnent normalement ; seules les captures automatisées de QA ne
+  sont pas reproductibles telles quelles.
+- **Serveur HTTP local** (`python3 -m http.server`) : utilisé pour servir un build généré en
+  local le temps des vérifications visuelles (Playwright ne peut pas lire `file://`). Aucune
+  dépendance au-delà de la bibliothèque standard Python.
+- **`git worktree`** : utilisé pour synchroniser la branche `preview-recette-v8` sans quitter le
+  checkout principal (`redesign-grand-alcazar-v2`) de ce dépôt — évite d'avoir un second clone
+  physique permanent. Méthode, pas un script : `git worktree add <chemin> preview-recette-v8`,
+  synchronisation, commit, push, puis `git worktree remove <chemin> --force`. Reproductible dans
+  n'importe quel clone de ce dépôt, aucune dépendance externe.
+- **Accès réseau sortant** (proxy d'agent, résolution GitHub) : spécifique au bac à sable de
+  l'environnement de travail actuel ; sans incidence sur le site lui-même, qui ne fait aucun
+  appel réseau à la construction (build 100 % local, fichiers statiques).
+Aucun de ces points ne nécessite de modification du pipeline de build : ils concernent
+uniquement la manière dont ce lot a été vérifié et synchronisé dans cette session de travail.
