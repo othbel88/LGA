@@ -150,9 +150,29 @@
   targets.forEach(function(e){io.observe(e)});
  }else targets.forEach(function(e){e.classList.add('in')});
 
+ /* --- v8 §10.2 : préparation des événements marketing (dataLayer), sans outil réel actif ---
+    dataLayer existe déjà (initialisé par cookie-consent.js, mode Basic de Google Consent
+    Mode v2) : pousser des événements ici ne transmet rien tant qu'aucune balise GA4/Ads/
+    Meta Pixel réelle n'est chargée — ce sont ces futures balises qui liraient le dataLayer,
+    chacune respectant alors le consentement via Consent Mode. Aucun identifiant, aucune
+    clé, aucune donnée personnelle (nom, e-mail, téléphone, contenu de message) n'est
+    poussée ici — uniquement des noms d'événement et des paramètres non personnels. Un clic
+    n'est jamais confondu avec une confirmation réelle (ex. réservation) : seuls les
+    événements suffixés _click correspondent à un clic, les autres à une réussite serveur
+    effective. */
+ function track(name,params){window.dataLayer=window.dataLayer||[];window.dataLayer.push(Object.assign({event:name},params||{}))}
+ if(room){var rt=q('h1');track('room_view',{room_title:rt?rt.textContent.trim():null})}
+ qa('a.book,a.btn.hot').forEach(function(a){a.addEventListener('click',function(){track('cta_reserve_click',{href:a.getAttribute('href')})})});
+ qa('a.wa,a.w').forEach(function(a){a.addEventListener('click',function(){track('whatsapp_click')})});
+
  /* --- formulaires (contact + newsletter) -> endpoints PHP --- */
- function ajax(f){f.addEventListener('submit',function(e){e.preventDefault();var ok=f.querySelector('.ok')||f.parentNode.querySelector('.ok');
-  fetch(f.action,{method:'POST',body:new FormData(f)}).then(function(r){if(!r.ok)throw 0;f.reset();if(ok)ok.hidden=false}).catch(function(){
+ function ajax(f){var isNews=f.classList.contains('newsletter');f.addEventListener('submit',function(e){e.preventDefault();var ok=f.querySelector('.ok')||f.parentNode.querySelector('.ok');
+  fetch(f.action,{method:'POST',body:new FormData(f)}).then(function(r){if(!r.ok)throw 0;f.reset();if(ok)ok.hidden=false;
+   /* v8 §10.2 : un événement n'est poussé qu'après une réponse HTTP 200 réelle du serveur —
+      jamais au moment du clic sur "Envoyer"/"S'inscrire". La catégorie (si présente) est
+      transmise en paramètre plutôt que multipliée en noms d'événements par langue. */
+   if(isNews){track('newsletter_signup_confirmed')}else{var c=f.querySelector('[name=categorie]');track('contact_form_submitted',{category:c?c.value:null})}
+  }).catch(function(){
    var m=f.querySelector('[name=message]');var c=f.querySelector('[name=categorie]');var sub=(c&&c.value)?c.value:'Le Grand Alcazar';location.href='mailto:'+'legrandalcazar@gmail.com'+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(m?m.value:'')})})}
  qa('.cform,.newsletter').forEach(ajax);
 

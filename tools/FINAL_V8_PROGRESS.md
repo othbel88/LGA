@@ -74,7 +74,7 @@ l'hôtellerie de charme au Maroc, aussi performante commercialement que soignée
 | §7 | Politique de confidentialité | **Fait** — `privacy_data.py`, page `politique-de-confidentialite`, 9 langues : responsable du traitement, cadre légal, données collectées, finalités, prestataires (actifs vs prévus), HotelRunner, newsletter The Fez Journal, destinataires/sécurité, enfants, conservation (durées indicatives), droits et contact |
 | §8 | Politique de cookies et consentement | **Fait** — `cookies_data.py`, page `politique-de-cookies`, 9 langues ; bandeau de consentement + gestionnaire de préférences (`cookie-consent.js`) ; Google Consent Mode v2 Basic (valeurs par défaut refusées) ; mécanisme de déblocage conditionnel préparé pour Meta Pixel/GA4/Ads (aucun ID inventé, rien d'actif) |
 | §9 | Hébergement, messagerie et formulaires (préparation/documentation uniquement) | **Fait** — architecture documentée (ni commande OVH, ni compte créé, ni MX modifié) ; formulaires déjà conformes (vérifiés) + lien politique de confidentialité ajouté sous le formulaire de contact |
-| §10 | Newsletter et outils marketing (préparation/documentation uniquement) | À faire |
+| §10 | Newsletter et outils marketing (préparation/documentation uniquement) | **Fait** — design/texte newsletter déjà conformes (vérifiés) ; double opt-in Brevo documenté (non activé) ; événements marketing préparés via `dataLayer.push` dans `main.js` (inertes, aucun outil réel chargé) |
 | §11 | Charte éditoriale multilingue (application transverse) | À faire |
 | §12 | Organisation des sources / reproductibilité | À faire |
 | §13 | Recette ciblée et clôture du lot | À faire |
@@ -454,4 +454,51 @@ l'hôtellerie de charme au Maroc, aussi performante commercialement que soignée
     asset manquant** (28999 liens contrôlés).
   - Poursuite immédiate : §10 (newsletter/marketing, documentation), §11 (déjà appliqué),
     §12 (organisation des sources), §13 (recette finale et clôture du lot).
+
+- **01/12/2026 — §10 réalisé** (poursuite autonome, sans arrêt intermédiaire pour
+  validation) :
+  - **§10.1 — The Fez Journal** : vérifié déjà conforme — solution retenue Brevo
+    (documentée, non activée), design existant conservé, texte français exact du cahier
+    (« Nos invitations, nos offres privilégiées et nos carnets d'inspiration pour découvrir
+    Fès autrement. ») déjà présent dans `FTR_NEWS_TAGLINE`, largeur du champ e-mail
+    inchangée. Spécification documentée ici pour la future intégration Brevo réelle (double
+    opt-in) : (1) inscription volontaire via le formulaire existant ; (2) e-mail de
+    confirmation envoyé dans la langue de la page d'inscription (9 langues déjà
+    disponibles) ; (3) l'inscription ne devient effective qu'après clic sur le lien de
+    confirmation — pas avant ; (4) lien de désabonnement à sens unique, sans ré-
+    authentification, présent dans chaque communication ; (5) le consentement
+    (catégorie « statistiques »/« publicité » du bandeau cookies, cf. §8) reste distinct de
+    ce consentement marketing propre à la newsletter ; (6) gestion des erreurs : en cas
+    d'échec serveur, repli `mailto:` déjà implémenté (`main.js`) ; (7) intégration côté
+    serveur sécurisée : la clé API Brevo, une fois disponible, sera stockée côté serveur
+    uniquement (variable d'environnement OVH), jamais dans le dépôt ni le frontend — aucune
+    clé n'existe ni n'est inventée à ce stade. `api/subscribe.php` actuel (validation,
+    anti-spam, pas de confirmation affichée avant écriture réussie) reste la base de départ
+    de cette future intégration ; aucun import automatique des clients HotelRunner, aucune
+    campagne réelle créée.
+  - **§10.2 — Statistiques et suivi marketing** : préparation des événements dans
+    `main.js`, via `window.dataLayer.push(...)` (le `dataLayer` est déjà initialisé par
+    `cookie-consent.js`, cf. §8.3) — mécanisme totalement inerte tant qu'aucune balise GA4/
+    Google Ads/Meta Pixel réelle n'est chargée (rien n'est transmis à l'extérieur du
+    navigateur). Événements préparés : `room_view` (consultation d'une fiche chambre/
+    suite), `cta_reserve_click` (clic sur un lien Réserver — qui, sur ce site, mène
+    directement au moteur HotelRunner, couvrant ainsi aussi « accès au moteur HotelRunner »
+    par le même clic), `whatsapp_click`, `contact_form_submitted` (poussé uniquement après
+    réponse HTTP 200 réelle du serveur — jamais au clic — avec la catégorie du formulaire en
+    paramètre, ce qui couvre restaurant/bien-être/expériences/devis de séjour/autre demande
+    sans multiplier les noms d'événements par langue), `newsletter_signup_confirmed` (même
+    principe, poussé seulement après succès serveur réel). Non préparés, par choix délibéré
+    et documenté : la demande de circuit désert (page non publiée en production, cf.
+    garde-fou `DESERT_CIRCUIT_PUBLISHED`) et la confirmation de réservation HotelRunner
+    (techniquement impossible dans ce lot sans intégration webhook/retour HotelRunner — à
+    revoir lors d'une future intégration réelle, cf. cahier « si techniquement possible »).
+    Aucun événement ne confond un clic avec une confirmation réelle. Aucune donnée
+    personnelle (nom, e-mail, téléphone, passeport, contenu de message, données de santé)
+    n'est jamais poussée dans le dataLayer — seuls des noms d'événements et des paramètres
+    non personnels (catégorie, titre de page). Aucun identifiant ou clé GA4/Ads/Meta Pixel
+    installé ni inventé ; aucun outil réel activé pendant ce lot.
+  - Build vérifié : 162 pages en préview, 153 en simulation production, 0 lien cassé/asset
+    manquant (28999 liens contrôlés), syntaxe JS de `main.js` validée.
+  - Poursuite immédiate : §11 (déjà appliqué en continu — vérification finale), §12
+    (organisation des sources), §13 (recette ciblée et clôture du lot).
 
