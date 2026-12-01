@@ -71,19 +71,21 @@ un fait absent de ce fichier ou des données déjà confirmées du projet.
   AR RTL — grille et alignement corrects), capture validée. URLs WhatsApp/contact vérifiées
   distinctes par offre (encodage correct, apostrophes/accents ok).
 
+- **§8 — Corrections graphiques (re-vérification)** : newsletter footer — re-contrôlé par capture
+  Playwright (page Contact) : icônes sociales correctement alignées sous le formulaire
+  d'inscription, aucun chevauchement, espacement propre — RAS. Montant+MAD massages sur une
+  ligne — re-contrôlé, toujours correct (« À partir de 350 MAD » sur une seule ligne). Contraste
+  header foncé — re-contrôlé par capture (page d'accueil, bandeau photo) : nav en texte foncé sur
+  fond clair solide, lisible, aucune régression. Aucun nouveau correctif nécessaire.
+- **§9 — Photographies (recensement)** : voir liste « Photos manquantes / à fournir » ci-dessous.
+  Aucune photo récupérée chez des tiers ; emplacements provisoires propres (réutilisation de
+  photos réelles déjà existantes sur le site, jamais d'image générique/stock).
+
 ## En cours / à faire (dans cet ordre)
 - [ ] **§6 — Transferts privés** : contenu déjà intégré dans l'univers 5 d'Expériences
   (aéroport 200 MAD, gare 100 MAD, rappel du privilège aller uniquement, CTA WhatsApp). Vérifier
   s'il faut aussi une page dédiée séparée ou si l'intégration dans Expériences suffit (cahier
   ambigu sur ce point — à confirmer si besoin, sinon considérer §6 comme satisfait par §4).
-- [ ] **§8 — Corrections graphiques** : newsletter footer (icônes sociales sous le formulaire si
-  pertinent) — à revérifier (déjà traité dans un lot antérieur « AJUSTEMENTS FINAUX », non
-  re-vérifié dans ce lot) ; montant+MAD massages sur une ligne — FAIT (§3) ; contraste header
-  foncé — à revérifier (non re-travaillé, juste ne pas régresser).
-- [ ] **§9 — Photographies** : recenser les manques (hammam, bassin de fraîcheur, brushing,
-  circuit désert — bannière réutilise actuellement une photo médina existante, pas de nouvelle
-  photo dédiée disponible), emplacements provisoires propres, ne pas bloquer la livraison, ne
-  rien récupérer chez des tiers.
 - [ ] **§10-§13 — Vérification ciblée + livraison** : 9 langues, RTL, hreflang/x-default, SEO/OG/
   structured data, sitemap (nouvelle page désert exclue du sitemap car noindex en préview — fait
   automatiquement), build + sync (attention à la suppression de `tools/` par `sync_generic.py` —
@@ -108,3 +110,25 @@ un fait absent de ce fichier ou des données déjà confirmées du projet.
   de garantie/agrément non confirmé.
 - §6 (Transferts privés) : ambiguïté sur « page dédiée » vs « contenu intégré dans Expériences »
   — actuellement traité comme intégré (univers 5) ; à confirmer si Othmane veut une page séparée.
+
+## Photos manquantes / à fournir (§9 — recensement final)
+Aucune de ces prestations n'a aujourd'hui de photo dédiée et authentique ; en attendant, les
+emplacements provisoires ci-dessous réutilisent uniquement des photos réelles déjà présentes
+ailleurs sur le site (jamais de photo inventée, générique ou récupérée chez un tiers) :
+- **Hammam** (Bien-être) : carte texte uniquement (`.wb-card`), aucune image. Une photo réelle du
+  hammam du riad permettrait d'illustrer la prestation.
+- **Brushing** (Bien-être) : carte texte uniquement (`.wb-card`), aucune image. Idem — une photo
+  réelle du service/espace beauté manque.
+- **Bassin de fraîcheur** (Bien-être) : dispose déjà d'une photo réelle scrapée du site Wix
+  (`/assets/media/a0420c_2914afb2862b46a68e9c98afb97b416e_mv2.jpg`) — à confirmer avec Othmane que
+  cette photo représente bien le bassin actuel (renommage « piscine » → « bassin de fraîcheur »
+  fait au §3, photo non changée).
+- **Circuit désert** (page `/circuit-desert`, §5) : bannière réutilise `/assets/media/bo-tour.jpg`
+  (photo médina déjà utilisée sur plusieurs autres pages) à défaut d'une photo dédiée au désert/
+  Merzouga/dunes. Une photo réelle du circuit (dunes, bivouac, 4x4) manque.
+- **Offres & Séjours** (page `/offres-et-sejours`, §7) : les 4 cartes réutilisent des photos
+  réelles déjà existantes sur le site (suites Moulay Driss/Grenat, `bo-tour.jpg`, `bo-cuisine.jpg`)
+  — aucune photo manquante bloquante ici, mais une photo par offre spécifiquement prise pour
+  illustrer chaque séjour (ex. ambiance romantique pour l'Escapade à deux) serait plus fidèle à
+  terme.
+Ne bloque pas la livraison — à traiter dès que les photos seront fournies par Othmane.
