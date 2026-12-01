@@ -46,7 +46,7 @@ supposerait de dégrader les images ou de changer la mise en page, ce qui n'a pa
 - Visionneuse : version plein écran allégée, le lien garde l'original ; certificats servis tels quels.
 - Logo : copie d'affichage sans perte (640 px, profil colorimétrique conservé) ; fichier d'origine inchangé.
 - Photo n° 3 identique à la n° 1 retirée de l'affichage (Grenadine, Diamant, Émeraude, Moulay Driss).
-- 38 fichiers inutilisés écartés de la version publique (liste : `build-sources/build/media_hors_public.txt`).
+- 50 fichiers inutilisés écartés de la version publique (dont 12 ajoutés au contre-audit, après les mesures du lot photos) (liste : `build-sources/build/media_hors_public.txt`).
 - Contrôle visuel avant/après : mise en page identique hors retrait des doublons ; écart de luminosité
   maximal mesuré entre variantes et originaux : 1,4 niveau sur 255.
 
@@ -56,3 +56,36 @@ supposerait de dégrader les images ou de changer la mise en page, ce qui n'a pa
   contenu) : 1 an, `immutable`. Autres images et vidéo : 30 jours. Compression des fichiers texte.
 - Sur l'hébergement : vérifier les en-têtes `Cache-Control` et `Content-Encoding`, l'activation de HTTP/2,
   puis relancer Lighthouse.
+
+## Contre-audit : mesures finales (01/12/2026)
+
+Lighthouse 13.6.0, mêmes conditions pour les deux colonnes : serveur Apache local, mode simulé, un passage,
+polices Google et carte bloquées, bandeau de consentement affiché. « Avant » = état du dépôt avant le lot photos
+(`ba5ee766`) ; « après » = version finale. Mesures de laboratoire, pas des données de visiteurs. Les écarts avec
+l’annexe du rapport d’audit viennent d’une autre séance de mesure.
+
+### Mobile (avant → après)
+
+| Page | Perf. | LCP (s) | FCP (s) | CLS | TBT (ms) | Poids (Ko) | Requêtes | Accessibilité |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Accueil | 100 → 100 | 0,9 → 1,0 | 0,9 → 1,0 | 0,000 → 0,000 | 30 → 39 | 3216 → 1466 | 40 → 32 | 100 → 100 |
+| Suites & Chambres | 79 → 94 | 5,9 → 3,1 | 0,9 → 0,9 | 0,000 → 0,000 | 54 → 0 | 882 → 380 | 26 → 17 | 100 → 100 |
+| Moulay Driss | 75 → 82 | 30,8 → 4,9 | 0,9 → 0,9 | 0,000 → 0,000 | 20 → 0 | 6607 → 828 | 30 → 21 | 100 → 100 |
+| Restaurant | 83 → 97 | 4,7 → 2,6 | 0,9 → 1,0 | 0,000 → 0,000 | 17 → 39 | 985 → 309 | 22 → 13 | 100 → 100 |
+| Expériences | 76 → 91 | 7,1 → 3,5 | 0,9 → 0,9 | 0,000 → 0,000 | 21 → 0 | 3727 → 662 | 26 → 17 | 100 → 100 |
+| La Maison | 77 → 80 | 6,5 → 5,4 | 0,9 → 0,9 | 0,000 → 0,000 | 33 → 22 | 8636 → 1505 | 35 → 27 | 100 → 100 |
+| Contact | 92 → 99 | 3,3 → 2,0 | 1,0 → 0,9 | 0,000 → 0,000 | 1 → 0 | 427 → 202 | 23 → 15 | 100 → 100 |
+
+### Ordinateur (avant → après)
+
+| Page | Perf. | LCP (s) | FCP (s) | CLS | TBT (ms) | Poids (Ko) | Requêtes | Accessibilité |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Accueil | 100 → 100 | 0,3 → 0,2 | 0,3 → 0,2 | 0,004 → 0,004 | 0 → 0 | 2970 → 1220 | 41 → 33 | 100 → 100 |
+| Suites & Chambres | 98 → 100 | 1,2 → 0,7 | 0,2 → 0,3 | 0,000 → 0,000 | 0 → 0 | 1116 → 741 | 34 → 26 | 100 → 100 |
+| Moulay Driss | 80 → 97 | 3,9 → 1,3 | 0,3 → 0,3 | 0,000 → 0,000 | 0 → 0 | 6668 → 1238 | 34 → 25 | 100 → 100 |
+| Restaurant | 98 → 100 | 1,1 → 0,6 | 0,2 → 0,2 | 0,000 → 0,000 | 0 → 0 | 5654 → 755 | 33 → 25 | 100 → 100 |
+| Expériences | 98 → 100 | 1,1 → 0,7 | 0,3 → 0,3 | 0,000 → 0,000 | 0 → 0 | 5086 → 829 | 27 → 19 | 100 → 100 |
+| La Maison | 84 → 92 | 2,9 → 1,9 | 0,2 → 0,3 | 0,000 → 0,000 | 0 → 0 | 15489 → 2447 | 45 → 37 | 100 → 100 |
+| Contact | 100 → 100 | 0,2 → 0,3 | 0,2 → 0,3 | 0,000 → 0,000 | 0 → 0 | 427 → 202 | 23 → 15 | 100 → 100 |
+
+La Maison sur ordinateur : trois passages supplémentaires, 92 à chaque fois (LCP 1,8 à 1,9 s).

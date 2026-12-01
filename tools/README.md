@@ -8,6 +8,7 @@ le site à mettre en ligne est le résultat du build.
 | `PROJECT_MASTER.md` | Repères du projet |
 | `V8_CORRECTIONS_SPECIFICATIONS.md` / `V8_CORRECTIONS_PROGRESS.md` | Lot correctif et suivi des 60 constats |
 | `V8_AUDIT_REPORT.md` | Rapport d'audit avant corrections |
+| `V8_CONTRE_AUDIT.md` | Contrôles finaux et évaluation des 14 domaines |
 | `SOURCES_UNIQUES.md` | Où modifier prix, horaires, coordonnées et textes |
 | `V8_SEO_MIGRATION.md`, `REDIRECTIONS.md` | Référencement et bascule |
 | `V8_PERFORMANCE.md` | Images et performance |
