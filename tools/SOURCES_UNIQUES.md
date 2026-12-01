@@ -5,7 +5,7 @@ Dossier : `tools/build-sources/build/`. Après toute modification : reconstruire
 | Information | Fichier | Remarque |
 | --- | --- | --- |
 | Tarifs, durées, capacités des prestations, horaires d'arrivée et de départ | `commercial.py` (`VALUES`, `HOURS`, `MINUTES`, `CHECKIN`, `CHECKOUT`) | Les textes des 9 langues reprennent ces valeurs par jetons `⟦clé⟧` ; ne jamais écrire un prix dans une traduction |
-| Nom, adresse, téléphone, e-mail, liens (réservation, WhatsApp, réseaux, Booking.com, carte) | `commercial.py` | L'adresse e-mail de réception des formulaires se règle côté serveur (`lga-config.php`) |
+| Nom, adresse, téléphone, e-mail, liens (réservation, WhatsApp, réseaux, Booking.com, carte) | `commercial.py` | L'adresse e-mail de réception des formulaires se règle côté serveur (`lga-config.php`, voir `V8_SECURITE_FORMULAIRES.md`) |
 | Chambres : noms, catégories, superficies, capacités, literie, équipements, étage, descriptions, photos, couvertures | `rooms_data.py` | Les fiches, la liste, le carrousel d'accueil et les données structurées en dérivent |
 | Restaurant (menus, composition, conditions) | `restaurant_data.py` | |
 | Bien-être | `wellbeing_data.py` | |

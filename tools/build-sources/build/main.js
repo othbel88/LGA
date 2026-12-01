@@ -178,6 +178,11 @@
  var EV={reservation:'booking_request',restaurant:'restaurant_request','bien-etre':'wellbeing_request',experiences:'experience_request',transfert:'transfer_request',offre:'quote_request'};
  function sent(cat,item){track(EV[cat]||'contact_request',{category:cat,item:item||null})}
  D.addEventListener('lga:request-sent',function(e){sent(e.detail.category,e.detail.item)});
+ /* inscription confirmée : uniquement au retour du lien de double confirmation (adresse de redirection Brevo) */
+ if(/[?&]newsletter=confirmed(&|$)/.test(location.search)){
+  track('newsletter_confirmed');
+  try{var u=new URL(location.href);u.searchParams.delete('newsletter');history.replaceState(null,'',u.pathname+u.search+u.hash)}catch(e){}
+ }
 
  /* --- formulaire de contact --- */
  var EMAIL='legrandalcazar@gmail.com',MAILRE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -185,8 +190,13 @@
  if(cf){
   var busy=false,cat=cf.elements.categorie,st=q('.form-status',cf),btn=q('button[type=submit]',cf),fb=q('.mailto-fb',cf),label=btn.textContent;
   var DATED=['reservation','restaurant','bien-etre','experiences','transfert','offre','tarif'];
-  var extra=['date','people'].map(function(n){return cf.elements[n].closest('.fld')});
-  function toggle(){var on=DATED.indexOf(cat.value)>-1;extra.forEach(function(x){x.hidden=!on})}
+  var STAY=['reservation','offre','tarif'],dIn=cf.elements.date,dOut=cf.elements.date_fin,dLabel=q('label[for="f-date"]',cf);
+  var extra=['date','people'].map(function(n){return cf.elements[n].closest('.fld')}),outBox=dOut.closest('.fld');
+  function toggle(){
+   var on=DATED.indexOf(cat.value)>-1,stay=STAY.indexOf(cat.value)>-1;extra.forEach(function(x){x.hidden=!on});
+   outBox.hidden=!stay;dLabel.textContent=stay?cf.dataset.dateIn:cf.dataset.date;
+   if(!stay){var p=q('#e-date_fin',cf);p.hidden=true;dOut.removeAttribute('aria-invalid')}
+  }
   cat.addEventListener('change',toggle);
   try{var qs=new URLSearchParams(location.search),c=qs.get('cat'),msg=qs.get('msg')||qs.get('service');
    if(c&&[].some.call(cat.options,function(o){return o.value===c}))cat.value=c;
@@ -195,11 +205,12 @@
   function check(f){
    var v=f.value.trim(),msg='';
    if(f.required&&!v)msg=cf.dataset.required;else if(f.type==='email'&&v&&!MAILRE.test(v))msg=cf.dataset.invalid;
+   else if(f===dOut&&!outBox.hidden&&v&&dIn.value&&v<=dIn.value)msg=cf.dataset.dates;
    var p=q('#e-'+f.name,cf);if(p){p.textContent=msg;p.hidden=!msg}
    if(msg)f.setAttribute('aria-invalid','true');else f.removeAttribute('aria-invalid');
    return !msg;
   }
-  var checked=['categorie','prenom','email','message'];
+  var checked=['categorie','prenom','email','date_fin','message'];
   checked.forEach(function(n){var f=cf.elements[n];f.addEventListener('input',function(){if(f.hasAttribute('aria-invalid'))check(f)});f.addEventListener('change',function(){if(f.hasAttribute('aria-invalid'))check(f)})});
   cf.addEventListener('submit',function(e){
    e.preventDefault();if(busy)return;
@@ -208,9 +219,12 @@
    if(bad.length){st.textContent=cf.dataset.summary;st.className='form-status full err';bad[0].focus();return}
    var data=new FormData(cf);
    if(extra[0].hidden){data.delete('date');data.delete('people')}
+   if(outBox.hidden)data.delete('date_fin');
    busy=true;btn.disabled=true;btn.textContent=cf.dataset.sending;st.textContent='';st.className='form-status full';
    fetch(cf.action,{method:'POST',body:data}).then(function(r){
-    if(!r.ok)throw 0;var c=cat.value;cf.reset();toggle();st.textContent=cf.dataset.ok;st.className='form-status full ok';sent(c);
+    if(!r.ok)throw 0;return r.json().catch(function(){return {}});
+   }).then(function(j){
+    var c=cat.value;cf.reset();toggle();st.textContent=cf.dataset.ok;st.className='form-status full ok';if(!j.duplicate)sent(c);
    }).catch(function(){
     st.textContent=cf.dataset.err;st.className='form-status full err';
     var lines=[];data.forEach(function(v,k){if(v&&k!=='website'&&k!=='lang')lines.push((q('label[for="f-'+k+'"]',cf)||{textContent:k}).textContent.replace('*','').trim()+' : '+(k==='categorie'?cat.options[cat.selectedIndex].text:v))});

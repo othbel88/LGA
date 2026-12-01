@@ -11,6 +11,7 @@ import asyncio
 import json
 import os
 import sys
+import urllib.parse
 
 from playwright.async_api import async_playwright
 
@@ -41,16 +42,19 @@ async def consent(page):
 async def main():
     async with async_playwright() as p:
         browser = await p.chromium.launch(executable_path=CHROME if os.path.exists(CHROME) else None, args=['--no-sandbox'])
-        errors, posts, api = [], [], {'status': 200, 'body': {'status': 'not_configured'}}
+        errors, posts, bodies, external, api = [], [], [], [], {'status': 200, 'body': {'status': 'not_configured'}}
 
         async def route(r):
             u = r.request.url
             if '/api/' in u:
                 posts.append(u)
+                bodies.append(r.request.post_data or '')
+                await asyncio.sleep(api.get('delay', 0))
                 await r.fulfill(status=api['status'], content_type='application/json', body=json.dumps(api['body']))
             elif u.startswith(BASE):
                 await r.continue_()
             else:
+                external.append(u)
                 await r.abort()
 
         async def new(width=1280, height=800, accepted=False, **kw):
@@ -173,6 +177,80 @@ async def main():
         check('demande de prestation : Échap et retour du focus', 'bk' in await pg.evaluate(ACTIVE) and not await pg.is_visible('.bkm'))
         hidden = await pg.evaluate(HIDDEN_FOCUS)
         check('demande de prestation : rien de focalisable une fois fermée', not hidden, hidden[:4])
+        await ctx.close()
+
+        # ------------------------------------------------------------ envois, événements préparés, carte (API simulée)
+        EVENTS = "() => (window.dataLayer||[]).map(e => e.event).filter(e => e && !e.startsWith('consent'))"
+        ctx, pg = await new(accepted=True)
+        external.clear()
+        await pg.goto(BASE + '/contact/')
+        await pg.wait_for_timeout(600)
+        check('carte : aucun appel à Google avant la demande', not any('google.' in u and 'maps' in u for u in external) and await pg.locator('.mapf iframe').count() == 0, external[:3])
+        shown = "() => ['date','date_fin','people'].map(n => !document.querySelector('form.cform').elements[n].closest('.fld').hidden)"
+        seen = {}
+        for cat in ('general', 'partenariat', 'restaurant', 'transfert', 'reservation', 'offre', 'tarif'):
+            await pg.select_option('#f-categorie', cat)
+            seen[cat] = await pg.evaluate(shown)
+        check('contact : champs selon le sujet', seen['general'] == seen['partenariat'] == [False] * 3 and seen['restaurant'] == seen['transfert'] == [True, False, True]
+              and seen['reservation'] == seen['offre'] == seen['tarif'] == [True] * 3, seen)
+        await pg.select_option('#f-categorie', 'reservation')
+        await pg.fill('#f-prenom', 'Essai Local')
+        await pg.fill('#f-email', 'essai@example.test')
+        await pg.fill('#f-message', 'Contrôle')
+        await pg.fill('#f-date', '2027-03-10')
+        await pg.fill('#f-date_fin', '2027-03-08')
+        before = len(posts)
+        await pg.click('form.cform button[type=submit]')
+        check('contact : départ avant arrivée signalé, rien envoyé', len(posts) == before and (await pg.inner_text('#e-date_fin')).strip())
+        await pg.fill('#f-date_fin', '2027-03-12')
+        api.update(status=500, body={'ok': False})
+        await pg.click('form.cform button[type=submit]')
+        await pg.wait_for_selector('.mailto-fb:not([hidden])')
+        href = urllib.parse.unquote(await pg.get_attribute('form.cform .mailto-fb', 'href'))
+        check('contact : échec — saisie conservée, message complet proposé par e-mail',
+              await pg.input_value('#f-prenom') == 'Essai Local' and all(t in href for t in ('Essai Local', 'essai@example.test', '2027-03-10', '2027-03-12', 'Contrôle')), href)
+        check('contact : aucun événement de succès après un échec', 'booking_request' not in await pg.evaluate(EVENTS))
+        api.update(status=200, body={'ok': True}, delay=0.6)
+        before = len(posts)
+        await pg.click('form.cform button[type=submit]')
+        check('contact : bouton désactivé pendant l’envoi', await pg.is_disabled('form.cform button[type=submit]'))
+        await pg.evaluate("() => document.querySelector('form.cform').requestSubmit()")
+        await pg.wait_for_selector('form.cform .form-status.ok')
+        api.update(delay=0)
+        events = await pg.evaluate(EVENTS)
+        check('contact : un seul envoi, un événement après succès', len(posts) == before + 1 and events.count('booking_request') == 1 and await pg.input_value('#f-prenom') == '', events)
+        await pg.select_option('#f-categorie', 'reservation')
+        await pg.fill('#f-prenom', 'Essai Local')
+        await pg.fill('#f-email', 'essai@example.test')
+        await pg.fill('#f-message', 'Contrôle')
+        api.update(body={'ok': True, 'duplicate': True})
+        await pg.click('form.cform button[type=submit]')
+        await pg.wait_for_selector('form.cform .form-status.ok')
+        check('contact : envoi répété non compté deux fois', (await pg.evaluate(EVENTS)).count('booking_request') == 1)
+        await pg.evaluate("""() => { document.addEventListener('click', e => e.preventDefault());
+            for (const h of ['https://wa.me/212000000000', 'tel:+212000000000', 'mailto:a@example.test', 'https://exemple.hotelrunner.com/bv3/search']) {
+              const a = document.createElement('a'); a.href = h; a.textContent = 'x'; document.body.appendChild(a); a.click(); a.remove(); } }""")
+        events = await pg.evaluate(EVENTS)
+        check('événements distincts : WhatsApp, téléphone, e-mail, moteur', events[-4:] == ['whatsapp_click', 'phone_click', 'email_click', 'hotelrunner_click'], events)
+        layer = await pg.evaluate('() => JSON.stringify(window.dataLayer)')
+        check('événements : aucune donnée personnelle', 'example.test' not in layer and 'Essai' not in layer and '212000' not in layer, layer[:200])
+        api.update(status=503, body={'status': 'not_configured'})
+        await pg.goto(BASE + '/?newsletter=confirmed&x=1')
+        await pg.wait_for_timeout(300)
+        check('newsletter confirmée : un événement, paramètre retiré', (await pg.evaluate(EVENTS)).count('newsletter_confirmed') == 1 and pg.url == BASE + '/?x=1', pg.url)
+        await pg.goto(BASE + '/bien-etre/')
+        api.update(status=200, body={'ok': True})
+        await pg.click('button.bk')
+        await pg.locator('.bkg button:not([disabled])').last.click()
+        await pg.locator('.bkt button').first.click()
+        await pg.fill('#bk-prenom', 'Essai Local')
+        await pg.fill('#bk-email', 'essai@example.test')
+        before = len(posts)
+        await pg.click('.bkf button[type=submit]')
+        await pg.wait_for_selector('.bkf .form-status.ok')
+        check('demande de prestation : envoi, événement, bouton bloqué ensuite',
+              len(posts) == before + 1 and 'bien-etre' in bodies[-1] and (await pg.evaluate(EVENTS)).count('wellbeing_request') == 1 and await pg.is_disabled('.bkf button[type=submit]'))
+        api.update(status=200, body={'status': 'not_configured'})
         await ctx.close()
 
         # ------------------------------------------------------------ visionneuse, diaporamas, certificats

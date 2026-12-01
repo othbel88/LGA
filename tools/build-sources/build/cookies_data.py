@@ -74,44 +74,15 @@ C2_H = _t('Les cookies strictement nécessaires', 'Strictly necessary cookies',
           'Las cookies estrictamente necesarias', 'I cookie strettamente necessari',
           'Unbedingt erforderliche Cookies', 'ملفات تعريف الارتباط الضرورية للغاية',
           '严格必要类Cookie', '엄격히 필요한 쿠키', 'Строго необходимые файлы cookie')
-C2_P = _t(
-    "Ces cookies et équivalents de stockage local sont indispensables au fonctionnement du site "
-    "et ne peuvent pas être désactivés : mémorisation de vos choix de consentement, protection "
-    "des formulaires contre les soumissions automatisées (Cloudflare Turnstile), et, lors d'une "
-    "réservation, les éléments techniques nécessaires au bon déroulement du parcours sur le "
-    "moteur de réservation HotelRunner.",
-    'These cookies and equivalent local storage are essential for the site to function and '
-    'cannot be disabled: remembering your consent choices, protecting forms against automated '
-    'submissions (Cloudflare Turnstile), and, when booking, the technical elements necessary '
-    'for the booking journey on the HotelRunner booking engine to work properly.',
-    'Estas cookies y los equivalentes de almacenamiento local son indispensables para el '
-    'funcionamiento del sitio y no pueden desactivarse: memorización de sus opciones de '
-    'consentimiento, protección de los formularios contra envíos automatizados (Cloudflare '
-    'Turnstile) y, durante una reserva, los elementos técnicos necesarios para el buen '
-    'desarrollo del recorrido en el motor de reservas HotelRunner.',
-    "Questi cookie e gli equivalenti di archiviazione locale sono indispensabili per il "
-    "funzionamento del sito e non possono essere disattivati: memorizzazione delle scelte di "
-    "consenso, protezione dei moduli contro gli invii automatizzati (Cloudflare Turnstile) e, "
-    "durante una prenotazione, gli elementi tecnici necessari al corretto svolgimento del "
-    "percorso sul motore di prenotazione HotelRunner.",
-    'Diese Cookies und gleichwertige lokale Speicherfunktionen sind für den Betrieb der Website '
-    'unerlässlich und können nicht deaktiviert werden: Speicherung Ihrer Einwilligungsentscheidungen, '
-    'Schutz der Formulare vor automatisierten Übermittlungen (Cloudflare Turnstile) und, bei einer '
-    'Buchung, die technischen Elemente, die für den reibungslosen Ablauf auf der Buchungsmaschine '
-    'HotelRunner erforderlich sind.',
-    'لا غنى عن ملفات تعريف الارتباط هذه وما يعادلها من تخزين محلي لتشغيل الموقع، ولا يمكن تعطيلها: '
-    'حفظ خيارات موافقتك، وحماية الاستمارات من عمليات الإرسال الآلية (Cloudflare Turnstile)، وكذلك، '
-    'عند الحجز، العناصر التقنية اللازمة لحسن سير مسار الحجز على محرك الحجز HotelRunner.',
-    '这些Cookie及同等的本地存储功能对网站的正常运行必不可少，且无法关闭：记住您的同意选择、保护表单'
-    '免受自动化提交的影响（Cloudflare Turnstile），以及在预订过程中，确保HotelRunner预订引擎流程顺利'
-    '运行所需的技术要素。',
-    '이러한 쿠키 및 이에 상응하는 로컬 스토리지는 웹사이트 운영에 필수적이며 비활성화할 수 없습니다. '
-    '동의 선택 사항 저장, 자동화된 제출로부터 양식 보호(Cloudflare Turnstile), 그리고 예약 시 '
-    'HotelRunner 예약 엔진에서 예약 절차가 원활히 진행되는 데 필요한 기술 요소가 이에 해당합니다.',
-    'Эти файлы cookie и аналогичные средства локального хранения необходимы для работы сайта и '
-    'не могут быть отключены: запоминание ваших решений о согласии, защита форм от '
-    'автоматизированных отправок (Cloudflare Turnstile), а также, при бронировании, технические '
-    'элементы, необходимые для корректной работы процесса на системе бронирования HotelRunner.')
+C2_P = _t("Ces cookies et équivalents de stockage local sont indispensables au fonctionnement du site et ne peuvent pas être désactivés : mémorisation de vos choix de consentement et, lors d'une réservation, les éléments techniques nécessaires au bon déroulement du parcours sur le moteur de réservation HotelRunner. La protection anti-robots Cloudflare Turnstile est prévue pour les formulaires mais n'est pas encore en service ; cette politique sera mise à jour lors de son activation.",
+       'These cookies and equivalent local storage are essential for the site to function and cannot be disabled: remembering your consent choices and, when booking, the technical elements necessary for the booking journey on the HotelRunner booking engine to work properly. The Cloudflare Turnstile anti-bot protection is planned for the forms but is not yet in service; this policy will be updated when it is activated.',
+       'Estas cookies y los equivalentes de almacenamiento local son indispensables para el funcionamiento del sitio y no pueden desactivarse: memorización de sus opciones de consentimiento y, durante una reserva, los elementos técnicos necesarios para el buen desarrollo del proceso en el motor de reservas HotelRunner. La protección antibots Cloudflare Turnstile está prevista para los formularios, pero aún no está en servicio; esta política se actualizará cuando se active.',
+       'Questi cookie e gli equivalenti di archiviazione locale sono indispensabili al funzionamento del sito e non possono essere disattivati: memorizzazione delle scelte di consenso e, durante una prenotazione, gli elementi tecnici necessari al corretto svolgimento del percorso sul motore di prenotazione HotelRunner. La protezione anti-bot Cloudflare Turnstile è prevista per i moduli ma non è ancora in servizio; questa informativa sarà aggiornata alla sua attivazione.',
+       'Diese Cookies und vergleichbaren lokalen Speicher sind für den Betrieb der Website unerlässlich und können nicht deaktiviert werden: Speicherung Ihrer Einwilligungsentscheidungen und, bei einer Buchung, die technischen Elemente, die für den reibungslosen Ablauf auf der Buchungsmaschine HotelRunner erforderlich sind. Der Bot-Schutz Cloudflare Turnstile ist für die Formulare vorgesehen, aber noch nicht in Betrieb; diese Richtlinie wird bei seiner Aktivierung aktualisiert.',
+       'ملفات تعريف الارتباط هذه وما يعادلها من التخزين المحلي ضرورية لتشغيل الموقع ولا يمكن تعطيلها: حفظ خيارات موافقتك، وعند الحجز، العناصر التقنية اللازمة لحسن سير العملية على محرك الحجز HotelRunner. أما الحماية من الروبوتات Cloudflare Turnstile فمُزمَعة للاستمارات لكنها لم تدخل الخدمة بعد، وسيتم تحديث هذه السياسة عند تفعيلها.',
+       '这些Cookie及类似的本地存储是网站运行所必需的，无法停用：用于记住您的同意选择，以及在预订时保证HotelRunner预订引擎流程正常进行所需的技术要素。计划为表单启用Cloudflare Turnstile反机器人防护，但目前尚未投入使用；启用时本政策将相应更新。',
+       '이 쿠키와 이에 준하는 로컬 저장소는 사이트 운영에 필수적이며 비활성화할 수 없습니다. 동의 선택 사항을 저장하고, 예약 시 HotelRunner 예약 엔진의 절차가 정상적으로 진행되는 데 필요한 기술 요소를 처리합니다. 양식용 Cloudflare Turnstile 봇 방지 기능은 도입 예정이며 아직 운영되지 않습니다. 활성화되면 본 방침을 갱신합니다.',
+       'Эти файлы cookie и аналогичное локальное хранилище необходимы для работы сайта и не могут быть отключены: они запоминают ваш выбор согласия, а при бронировании обеспечивают технические элементы, нужные для корректной работы системы бронирования HotelRunner. Защита от ботов Cloudflare Turnstile запланирована для форм, но пока не введена в действие; настоящая политика будет обновлена при её подключении.')
 
 C3_H = _t('Les préférences facultatives', 'Optional preferences', 'Las preferencias facultativas',
           'Le preferenze facoltative', 'Optionale Präferenzen', 'التفضيلات الاختيارية',
@@ -222,40 +193,15 @@ C5_P = _t(
 C6_H = _t('Les services externes', 'External services', 'Los servicios externos',
           'I servizi esterni', 'Externe Dienste', 'الخدمات الخارجية', '第三方服务',
           '외부 서비스', 'Внешние сервисы')
-C6_P = _t(
-    "Certains éléments du site font appel à des services externes pour fonctionner (par exemple "
-    "le moteur de réservation HotelRunner ou la protection anti-robots Cloudflare Turnstile) et "
-    "peuvent, à ce titre, déposer leurs propres cookies strictement nécessaires à leur "
-    "fonctionnement. Le détail des prestataires est présenté dans la politique de "
-    "confidentialité.",
-    'Certain elements of the site rely on external services to function (for example the '
-    'HotelRunner booking engine or the Cloudflare Turnstile anti-bot protection) and may, in '
-    'that capacity, set their own cookies strictly necessary for their operation. Details of the '
-    'providers are presented in the privacy policy.',
-    'Algunos elementos del sitio recurren a servicios externos para funcionar (por ejemplo el '
-    'motor de reservas HotelRunner o la protección antibots Cloudflare Turnstile) y pueden, en '
-    'ese carácter, depositar sus propias cookies estrictamente necesarias para su funcionamiento. '
-    'El detalle de los proveedores se presenta en la política de confidencialidad.',
-    "Alcuni elementi del sito ricorrono a servizi esterni per funzionare (ad esempio il motore "
-    "di prenotazione HotelRunner o la protezione anti-bot Cloudflare Turnstile) e possono, a "
-    "questo titolo, depositare i propri cookie strettamente necessari al loro funzionamento. Il "
-    "dettaglio dei fornitori è presentato nella politica sulla privacy.",
-    'Bestimmte Elemente der Website greifen zur Funktion auf externe Dienste zurück (zum Beispiel '
-    'die Buchungsmaschine HotelRunner oder den Bot-Schutz Cloudflare Turnstile) und können in '
-    'dieser Eigenschaft eigene, für ihren Betrieb unbedingt erforderliche Cookies setzen. Die '
-    'Einzelheiten zu den Dienstleistern finden sich in der Datenschutzrichtlinie.',
-    'تعتمد بعض عناصر الموقع على خدمات خارجية لتشغيلها (مثل محرك الحجز HotelRunner أو الحماية من '
-    'الروبوتات Cloudflare Turnstile)، وقد تضع بهذه الصفة ملفات تعريف ارتباط خاصة بها ضرورية للغاية '
-    'لتشغيلها. وترد تفاصيل مقدمي الخدمات في سياسة الخصوصية.',
-    '网站的某些功能依赖外部服务运行（例如HotelRunner预订引擎或Cloudflare Turnstile反机器人防护），这'
-    '些服务可能因此设置其自身运行所严格必需的Cookie。相关服务提供方的详情见隐私政策。',
-    '사이트의 일부 요소는 작동을 위해 외부 서비스(예: HotelRunner 예약 엔진 또는 Cloudflare '
-    'Turnstile 봇 방지 보호 기능)에 의존하며, 이러한 자격으로 해당 서비스 운영에 엄격히 필요한 자체 '
-    '쿠키를 설정할 수 있습니다. 제공업체에 대한 자세한 내용은 개인정보 보호정책에 안내되어 있습니다.',
-    'Некоторые элементы сайта используют внешние сервисы для работы (например, систему '
-    'бронирования HotelRunner или защиту от ботов Cloudflare Turnstile) и могут в этом качестве '
-    'устанавливать собственные файлы cookie, строго необходимые для их работы. Подробности о '
-    'поставщиках услуг представлены в политике конфиденциальности.')
+C6_P = _t("Certains éléments du site font appel à des services externes pour fonctionner (par exemple le moteur de réservation HotelRunner, ou la carte Google Maps lorsque vous choisissez de l'afficher) et peuvent, à ce titre, déposer leurs propres cookies. Le détail des prestataires, utilisés ou prévus, est présenté dans la politique de confidentialité.",
+       'Certain elements of the site rely on external services to function (for example the HotelRunner booking engine, or the Google Maps map when you choose to display it) and may, in that capacity, set their own cookies. Details of the providers, in use or planned, are presented in the privacy policy.',
+       'Algunos elementos del sitio recurren a servicios externos para funcionar (por ejemplo, el motor de reservas HotelRunner o el mapa de Google Maps cuando usted decide mostrarlo) y pueden, en consecuencia, instalar sus propias cookies. El detalle de los proveedores, utilizados o previstos, figura en la política de privacidad.',
+       "Alcuni elementi del sito si avvalgono di servizi esterni per funzionare (ad esempio il motore di prenotazione HotelRunner o la mappa di Google Maps quando si sceglie di visualizzarla) e possono, a tale titolo, installare i propri cookie. Il dettaglio dei fornitori, utilizzati o previsti, è riportato nell'informativa sulla privacy.",
+       'Einige Elemente der Website nutzen für ihren Betrieb externe Dienste (zum Beispiel die Buchungsmaschine HotelRunner oder die Google-Maps-Karte, wenn Sie sie anzeigen lassen) und können dabei eigene Cookies setzen. Einzelheiten zu den genutzten oder geplanten Anbietern finden Sie in der Datenschutzerklärung.',
+       'تعتمد بعض عناصر الموقع على خدمات خارجية لكي تعمل (مثل محرك الحجز HotelRunner أو خريطة Google Maps عندما تختارون عرضها)، وقد تضع بهذه الصفة ملفات تعريف ارتباط خاصة بها. وترد تفاصيل مقدمي الخدمات، المستخدَمين أو المُزمَعين، في سياسة الخصوصية.',
+       '网站的某些功能依赖外部服务运行（例如HotelRunner预订引擎，或在您选择显示时的Google地图），这些服务可能因此设置自身的Cookie。已使用或计划使用的服务提供商详见隐私政策。',
+       '사이트의 일부 요소는 외부 서비스(예: HotelRunner 예약 엔진, 또는 표시를 선택한 경우의 Google 지도)를 이용하며, 이에 따라 해당 서비스가 자체 쿠키를 설정할 수 있습니다. 사용 중이거나 도입 예정인 제공업체의 상세 내용은 개인정보처리방침에 안내되어 있습니다.',
+       'Некоторые элементы сайта используют внешние сервисы (например, систему бронирования HotelRunner или карту Google Maps, если вы решите её отобразить) и в связи с этим могут устанавливать собственные файлы cookie. Сведения об используемых и запланированных поставщиках приведены в политике конфиденциальности.')
 
 C7_H = _t('Gestion et retrait du consentement', 'Managing and withdrawing consent',
           'Gestión y retirada del consentimiento', 'Gestione e revoca del consenso',

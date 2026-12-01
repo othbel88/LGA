@@ -191,6 +191,7 @@ def contact_main(l):
     form = (
         f'<form class="cform" id="contact-form" action="/api/contact.php" method="post" novalidate '
         f'data-required="{esc(U.F_ERR_REQUIRED[l])}" data-invalid="{esc(U.EMAIL_INVALID[l])}" data-summary="{esc(U.F_ERR_SUMMARY[l])}" '
+        f'data-date="{esc(U.F_DATE[l])}" data-date-in="{esc(U.F_DATE_IN[l])}" data-dates="{esc(U.F_ERR_DATES[l])}" '
         f'data-ok="{esc(U.F_OK[l])}" data-err="{esc(U.F_FAIL[l])}" data-sending="{esc(U.F_SENDING[l])}">'
         f'<h2>{esc(U.F_TITLE[l])}</h2><p class="req-note">{esc(U.F_REQUIRED_NOTE[l])}</p>'
         + field('categorie', U.F_CATEGORY[l], f'<select {attrs("categorie", True)}>{options}</select>', True, 'full')
@@ -198,6 +199,7 @@ def contact_main(l):
         + field('email', U.F_EMAIL[l], f'<input type="email" {attrs("email", True)} autocomplete="email" maxlength="180" dir="ltr">', True)
         + field('phone', U.F_PHONE[l], f'<input type="tel" {attrs("phone")} autocomplete="tel" maxlength="40" dir="ltr">', False, 'full')
         + field('date', U.F_DATE[l], f'<input type="date" {attrs("date")}>')
+        + field('date_fin', U.F_DATE_OUT[l], f'<input type="date" {attrs("date_fin")}>')
         + field('people', U.F_PEOPLE[l], f'<input type="number" {attrs("people")} min="1" max="30" inputmode="numeric">')
         + field('message', U.F_MESSAGE[l], f'<textarea {attrs("message", True)} rows="6" maxlength="5000"></textarea>', True, 'full')
         + f'<input type="hidden" name="lang" value="{l}">'

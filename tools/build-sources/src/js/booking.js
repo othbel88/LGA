@@ -96,9 +96,10 @@ function submit(e){
  var st=q('.form-status'),btn=form.querySelector('button[type=submit]'),fb=q('.mailto-fb');
  busy=true;btn.disabled=true;btn.textContent=L.sending;fb.hidden=true;st.textContent='';st.className='form-status';
  fetch('/api/contact.php',{method:'POST',body:body}).then(function(r){
-  if(!r.ok)throw 0;
+  if(!r.ok)throw 0;return r.json().catch(function(){return {}});
+ }).then(function(j){
   busy=false;btn.textContent=L.send;st.textContent=L.ok;st.className='form-status ok';
-  D.dispatchEvent(new CustomEvent('lga:request-sent',{detail:{category:svc.cat,item:svc.id}}));
+  if(!j.duplicate)D.dispatchEvent(new CustomEvent('lga:request-sent',{detail:{category:svc.cat,item:svc.id}}));
  }).catch(function(){
   busy=false;btn.disabled=false;btn.textContent=L.send;st.textContent=L.err;st.className='form-status err';
   fb.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('['+svc.cat+'] '+svc.s)+'&body='+encodeURIComponent(msg+'\n'+name+'\n'+mail+'\n'+f.phone.value);fb.hidden=false;

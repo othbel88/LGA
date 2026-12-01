@@ -28,6 +28,9 @@ $phone = field('phone', 40);
 $message = isset($_POST['message']) && is_string($_POST['message']) ? mb_substr(trim(strip_tags($_POST['message'])), 0, 5000) : '';
 $item = preg_replace('/[^a-z0-9-]/', '', field('prestation', 60));
 $date = field('date', 10); if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) $date = '';
+$dateEnd = field('date_fin', 10); if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $dateEnd)) $dateEnd = '';
+$stay = in_array($cat, ['reservation', 'offre', 'tarif'], true); // demandes de séjour : arrivée et départ
+if (!$stay) $dateEnd = '';
 $time = field('heure', 5); if (!preg_match('/^\d{2}:\d{2}$/', $time)) $time = '';
 $people = (int)field('people', 3); if ($people < 1 || $people > 30) $people = 0;
 $lang = field('lang', 2); if (!in_array($lang, ['fr','en','es','it','de','ar','zh','ko','ru'], true)) $lang = '';
@@ -36,6 +39,7 @@ $errors = [];
 if ($name === '') $errors[] = 'prenom';
 if (!$email || strlen($email) > 254) $errors[] = 'email';
 if ($message === '') $errors[] = 'message';
+if ($date !== '' && $dateEnd !== '' && $dateEnd <= $date) $errors[] = 'date_fin';
 if ($errors) { http_response_code(422); echo json_encode(['ok' => false, 'fields' => $errors]); exit; }
 
 $config = lga_config();
@@ -48,13 +52,18 @@ if ($item !== '') $lines[] = 'Prestation : ' . $item;
 $lines[] = 'Nom : ' . $name;
 $lines[] = 'E-mail : ' . $email;
 if ($phone !== '') $lines[] = 'Téléphone : ' . $phone;
-if ($date !== '') $lines[] = 'Date souhaitée : ' . $date . ($time !== '' ? ' à ' . $time : '');
+if ($date !== '') $lines[] = ($stay ? 'Arrivée : ' : 'Date souhaitée : ') . $date . ($time !== '' ? ' à ' . $time : '');
+if ($dateEnd !== '') $lines[] = 'Départ : ' . $dateEnd;
 if ($people) $lines[] = 'Nombre de personnes : ' . $people;
 if ($lang !== '') $lines[] = 'Langue du site : ' . $lang;
 $lines[] = '';
 $lines[] = $message;
 $headers = "From: Site Le Grand Alcazar <no-reply@legrandalcazar.com>\r\nReply-To: $email\r\nMIME-Version: 1.0\r\n"
          . "Content-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit\r\nX-LGA-Category: $cat";
+// Envoi répété à l'identique (double clic, retour arrière) : confirmé au visiteur, mais non renvoyé pendant 10 minutes.
+$seen = __DIR__ . '/.rl/dup_' . hash('sha256', implode("\x1f", [$cat, $item, $name, $email, $phone, $date, $dateEnd, $time, $people, $message]));
+if (is_file($seen) && filemtime($seen) > time() - 600) { echo json_encode(['ok' => true, 'duplicate' => true]); exit; }
 $ok = mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', implode("\n", $lines), $headers);
+if ($ok) @touch($seen);
 http_response_code($ok ? 200 : 500);
 echo json_encode(['ok' => (bool)$ok]);

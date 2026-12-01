@@ -1071,8 +1071,8 @@ body.l-ar .pv-room ul li::before{inset-inline-start:auto;inset-inline-end:0}
 .ck-manager-foot .ck-save{margin-top:0;min-height:44px}
 body.l-ar .ck-switch input:checked + .ck-switch-track:before{transform:translateX(-18px)}
 @media(max-width:620px){.ck-actions{flex-direction:column;align-items:stretch}.ck-actions .btn,.ck-actions .ck-customize{width:100%;text-align:center}.ck-manager{width:94vw}}
-.cform-priv{color:var(--muted);font-size:12.5px;line-height:1.6;margin:10px 0 0;max-width:46ch}
-.cform-priv a{color:var(--cobalt);text-decoration:underline;text-underline-offset:2px}
+.cform .cform-priv,.bkf .cform-priv{color:var(--muted);font-size:12.5px;line-height:1.6;margin:10px 0 0;max-width:46ch}
+.cform .cform-priv a,.bkf .cform-priv a{color:var(--cobalt);text-decoration:underline;text-underline-offset:2px}
 
 /* En-tête transparent sur un bandeau clair (ivoire ou sable) : texte et logo foncés tant que la page n'a pas
    défilé. Sur les bandeaux photo, l'en-tête reste blanc. */
@@ -1087,13 +1087,13 @@ html:not(.menu-open) .hdr.onlight:not(.solid) .book:hover{color:var(--night)}
 .cform>*,.cform .full{grid-column:1/-1}
 .cform>.fld:not(.full){grid-column:auto}
 .cform h2{margin:0;font-size:clamp(28px,4vw,34px)}
-.req-note{margin:0;font-size:13px;color:var(--muted)}
+.cform .req-note,.bkb .req-note{margin:0;font-size:13px;color:var(--muted)}
 .fld{display:flex;flex-direction:column;gap:6px;min-width:0}
 .fld[hidden]{display:none}
 .fld label{font-size:14px;font-weight:700;color:var(--ink)}
 .req{color:#9a1c14}
-.fld-err{margin:0;font-size:13.5px;line-height:1.45;color:#9a1c14;font-weight:700}
-.fld-err[hidden]{display:none}
+.cform .fld-err,.bkm .fld-err{margin:0;font-size:13.5px;line-height:1.45;color:#9a1c14;font-weight:700}
+.cform .fld-err[hidden],.bkm .fld-err[hidden]{display:none}
 [aria-invalid="true"]{border-color:#9a1c14!important}
 .form-status{font-size:15px;line-height:1.5}
 .form-status:empty{display:none}
