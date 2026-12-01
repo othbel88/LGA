@@ -288,13 +288,13 @@ TARIFS_NOTE = _t('Identiques dans les deux sens.', 'Identical in both directions
                   'Idénticas en ambos sentidos.', 'Identiche nei due sensi.',
                   'In beide Richtungen identisch.', 'متماثلة في كلا الاتجاهين.',
                   '双向价格一致。', '양방향 동일 요금.', 'Одинаковы в обоих направлениях.')
-TARIFS_ROWS = [  # (nb voyageurs, prix/pers MAD)
+TARIFS_ROWS = [  # (nb voyageurs, clé du tarif par personne dans commercial.VALUES)
     (_t('2 voyageurs', '2 travellers', '2 viajeros', '2 viaggiatori', '2 Reisende', 'مسافران',
-        '2名旅客', '2인', '2 путешественника'), '5 990'),
+        '2名旅客', '2인', '2 путешественника'), 'desert.pax2'),
     (_t('3 voyageurs', '3 travellers', '3 viajeros', '3 viaggiatori', '3 Reisende', '3 مسافرين',
-        '3名旅客', '3인', '3 путешественника'), '4 990'),
+        '3名旅客', '3인', '3 путешественника'), 'desert.pax3'),
     (_t('4 à 6 voyageurs', '4 to 6 travellers', '4 a 6 viajeros', 'da 4 a 6 viaggiatori',
-        '4 bis 6 Reisende', 'من 4 إلى 6 مسافرين', '4至6名旅客', '4~6인', 'от 4 до 6 путешественников'), '4 490'),
+        '4 bis 6 Reisende', 'من 4 إلى 6 مسافرين', '4至6名旅客', '4~6인', 'от 4 до 6 путешественников'), 'desert.pax4'),
 ]
 TARIFS_UNIT = _t('MAD/personne', 'MAD/person', 'MAD/persona', 'MAD/persona', 'MAD/Person',
                   'درهم/شخص', '迪拉姆/人', 'MAD/1인', 'MAD/человек')

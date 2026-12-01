@@ -1501,7 +1501,7 @@ def build_desert_page(l):
 
     rows_html = ''.join(
         f'<div class="desert-tarif-row"><span>{H.escape(lbl[l])}</span>'
-        f'<span class="desert-tarif-p">{H.escape(p)}&nbsp;<span class="cur">{H.escape(DS.TARIFS_UNIT[l].split("/")[0])}</span>/{H.escape(DS.TARIFS_UNIT[l].split("/")[1])}</span></div>'
+        f'<span class="desert-tarif-p">{H.escape(C.num(l, C.VALUES[p]))}&nbsp;<span class="cur">{H.escape(DS.TARIFS_UNIT[l].split("/")[0])}</span>/{H.escape(DS.TARIFS_UNIT[l].split("/")[1])}</span></div>'
         for lbl, p in DS.TARIFS_ROWS)
     tarifs = (f'<div class="desert-tarifs rv"><h2>{H.escape(DS.TARIFS_TITLE[l])}</h2>'
               f'<p class="exp-note">{H.escape(DS.TARIFS_NOTE[l])}</p>'

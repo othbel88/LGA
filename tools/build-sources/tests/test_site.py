@@ -279,6 +279,10 @@ for l in LANGS:
                 probs.append(f'{url} : prix {k} = {C.VALUES[k]} absent')
 check('prix attendus présents (accueil, restaurant, bien-être, expériences)', probs)
 
+probs = [f'{k} : tarif courant {C.VALUES[k]} ≠ CGV {C.CGV_VERSION} ({v}) — ajouter une version dans CGV_VERSIONS'
+         for k, v in C.CGV_VERSIONS[C.CGV_VERSION].items() if C.VALUES.get(k) != v]
+check('tarifs courants conformes à la version de CGV publiée', probs)
+
 # ------------------------------------------------------------------ 8. durées et horaires
 probs = []
 for l in LANGS:
