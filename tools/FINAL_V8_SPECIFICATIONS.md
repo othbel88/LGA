@@ -2562,3 +2562,112 @@ curation). Remplace et précise les attentes du §1 ci-dessus. Verbatim :
 Conséquence opérationnelle : les photos « écartées » lors de la curation ne sont jamais
 supprimées — déplacées dans un sous-dossier `_retired/` (hors du glob utilisé par le site),
 jamais effacées du disque ni de l'historique git.
+## RÉSULTAT — Curation photographique réalisée le 01/12/2026
+
+### 1. Chambres & suites — couvertures (ancienne → nouvelle) et comptage final
+
+| Chambre/Suite | Ancienne couverture | Nouvelle couverture | Gardées | Écartées | Total avant |
+|---|---|---|---|---|---|
+| Suite Lalla Meriem | `1.jpg` (ancien) | `4.jpg` (ancien, angle plus large, mieux cadré) | 7 | 2 | 9 |
+| Suite Diamant | `1.jpg` (ancien) | `4.jpg` (ancien, cadrage plus net) | 5 | 2 | 7 |
+| Suite Ambre | `1.jpg` (ancien) | `6.jpg` (ancien, meilleure lumière) | 4 | 7 | 11 |
+| Suite Émeraude | `1.jpg` (ancien) | `3.jpg` (ancien, vue d'ensemble supérieure) | 6 | 8 | 14 |
+| Suite Grenat | `1.jpg` (ancien) | `4.jpg` (ancien, plafond peint mieux visible) | 6 | 5 | 11 |
+| Suite Junior Violette | `1.jpg` (ancien) | `10.jpg` (**nouveau** — cadrage lit+banquette combiné, supérieur à l'existant) | 4 | 7 | 11 |
+| Chambre Grenadine | `1.jpg` (ancien) | `7.jpg` (**nouveau** — vue complète chandelier+lit+bureau) | 5 | 5 | 10 |
+| Chambre Lilas | `1.jpg` (ancien) | `1.jpg` (**conservée** — lumière chaude déjà optimale, aucune nouvelle photo ne fait mieux) | 4 | 5 | 9 |
+| Chambre Lotus | `1.jpg` (ancien) | `1.jpg` (**conservée** — quasi-identique à la candidate `4.jpg`, aucun gain réel) | 3 | 3 | 6 |
+| Suite Rubis | `1.jpg` (ancien) | `4.jpg` (ancien, pétales de rose sur la table de chevet — détail romantique distinctif conservé) | 7 | 5 | 12 |
+| Suite Saphir | `1.jpg` (ancien) | `3.jpg` (ancien, plafond sculpté + salon + lit dans un seul cadre) | 6 | 5 | 11 |
+| Suite Turquoise | `1.jpg` (ancien) | `7.jpg` (ancien, vue combinée lit + salon + tapisserie — la pièce la plus spacieuse) | 7 | 11 | 18 |
+| Suite Moulay Driss | `1.jpg` (ancien) | `8.jpg` (**nouveau** — vue d'ensemble lit+salon, meilleure que toutes les vues ancien/nouveau prises séparément) | 8 | 5 | 13 |
+| Suite Dahlia | `1.jpg` (ancien) | `3.jpg` (ancien, salon+chevet+TV dans un cadrage équilibré) | 4 | 5 | 9 |
+
+**Bilan couvertures** : 11 des 14 couvertures restent une photo *déjà existante* (ancien
+fonds), mieux choisie parmi les 3 à 12 angles disponibles sur chaque chambre plutôt que la
+première photo du dossier par défaut ; 3 couvertures (Suite Junior Violette, Chambre
+Grenadine, Suite Moulay Driss) passent à une photo du nouveau lot, dans chaque cas parce
+qu'elle combine plusieurs éléments (lit + salon + élément distinctif) dans un seul cadrage que
+n'offrait aucune photo de l'ancien fonds. **Ces 14 choix sont soumis à la validation d'Othmane
+— aucune mise en avant commerciale n'est définitive tant qu'il ne les a pas confirmés.**
+
+### 2. Chambres & suites — principe de curation appliqué
+
+Pour chacune des 14 galeries : comparaison visuelle directe (planches-contact) de l'ensemble
+ancien+nouveau, élimination des quasi-doublons (même angle répété 2 à 4 fois dans le nouveau
+lot), conservation des angles réellement complémentaires (vue d'ensemble, détail du lit, salle
+de bain), et nouvel ordre logique : couverture → vues générales → angles complémentaires →
+détails/salle de bain. Total toutes chambres confondues : **132 photos candidates (ancien+
+nouveau) → 76 conservées, 56 écartées** (jamais supprimées, déplacées dans
+`build/rooms/_retired/<chambre>/`).
+
+### 3. Galerie restaurant
+
+20 photos candidates (4 anciennes, validées commercialement et toutes conservées sans
+exception conformément au §6 ; 16 nouvelles) → **13 conservées, 7 écartées** pour redondance
+(même plat/cadrage déjà représenté). Nouvel ordre logique : ambiance de la salle (2 photos) →
+petit-déjeuner en terrasse (1) → entrées (2) → plats (3, dont les 2 anciennes tajines/kefta
+validées) → desserts (2, dont la Jawhara validée) → service du thé (2, clôture sur une note
+conviviale). Les 7 écartées (vues de dessus/assortiments quasi identiques à une photo déjà
+retenue, tajine et dessert génériques redondants avec les versions nommées) restent dans le
+code source, dans une liste `_RESTO_RETIRED_PHOTOS` clairement commentée, pour traçabilité et
+réintégration éventuelle.
+
+### 4. Hammam — photo nécessitant confirmation
+
+Deux photos candidates existent dans le lot "Bien-être" (`hammam-principal.webp`,
+`hammam-complement.webp`). **Aucune des deux n'a été affichée** : la section Hammam de la page
+Bien-être reste volontairement en texte seul, comme choisi dans le lot précédent, tant
+qu'Othmane n'a pas confirmé que ces photos représentent bien l'installation hammam actuelle du
+riad (texte du manifeste : « confirmer installation actuelle »). Les deux photos ont été
+envoyées à Othmane en pièces jointes le 01/12/2026 pour identification.
+
+### 5. Expériences — photos ajoutées sans toucher au mécanisme existant
+
+La page dédiée **Expériences & Découvertes** (`/experiences`, générée par
+`experiences_full_html()`) est un gabarit entièrement réécrit lors d'un lot antérieur à partir
+du cahier (§4), indépendant de l'ancien mécanisme de scraping `book-online`/`prestation_groups` —
+celui-ci reste strictement intact et inchangé (il n'alimente que le teaser de la page d'accueil,
+non modifié). Une photo a été ajoutée à 7 des 8 cartes d'activité via une référence statique
+locale directe (nouveau paramètre `img=` de `_exp_activity_card_html()`) :
+
+| Carte | Photo ajoutée |
+|---|---|
+| Médina — demi-journée | `lga-exp-medina-ruelle.jpg` |
+| Médina — journée complète | `lga-exp-souk-cuivre.jpg` |
+| Remparts | `lga-exp-fes-panorama.jpg` |
+| Cours de cuisine | `lga-exp-cuisine-pate.jpg` |
+| Atelier zellige | `lga-exp-artisan-geste.jpg` |
+| Volubilis | `lga-exp-volubilis-arc.jpg` (site réellement photographié) |
+| Moyen Atlas | `lga-exp-paysage-hiver.jpg` (paysage régional, illustratif) |
+| Chefchaouen | **Aucune photo** — le lot fourni ne contient aucune photo de Chefchaouen ; par
+principe de ne jamais présenter une photo d'un lieu non confirmé comme en étant la
+représentation, cette carte reste sans image plutôt que d'emprunter une photo d'un autre lieu. |
+
+Les 11 photos "Expériences" restantes (artisan-bois, artisan-cuir, cour-traditionnelle,
+métier à tisser, passage médina, porte décorée, toits verts, ville-colline, Volubilis paysage,
+Volubilis ruines) ne sont pas utilisées sur cette page — conservées disponibles, aucune
+obligation d'utiliser les 18.
+
+### 6. Patios & terrasses — nouvelle section additive (sans toucher à l'existant)
+
+Nouvelle section **« Patios, galeries & terrasses »**, ajoutée sur la page *Notre Histoire*,
+strictement **après** la fermeture de la galerie existante (`.gal-sec`) — technique déjà
+utilisée pour le lien "voir la galerie complète" d'un lot précédent, donc éprouvée et sans
+risque : aucune ligne du mécanisme de scraping existant (`soup()`, fusion avec la page
+Galerie) n'est lue ni modifiée. 10 photos choisies parmi les 18 patios + 4 terrasses (hors les
+5 déjà utilisées dans le carrousel d'accueil lors du lot précédent) :
+`lga-pt-patio-bleu.jpg`, `lga-pt-patio-historique.jpg`, `lga-pt-galerie-etage.jpg`,
+`lga-pt-luminaire.jpg`, `lga-pt-platre-sculpte.jpg`, `lga-pt-salon-rose.jpg`,
+`lga-pt-passage-bois.jpg`, `lga-pt-verriere.jpg`, `lga-pt-terrasse-panorama.jpg`,
+`lga-pt-terrasse-detail.jpg`. La case lightbox (clic pour agrandir) fonctionne immédiatement,
+réutilisant le mécanisme générique déjà en place (`js/gallery.js`, classe `a.gi` + `data-g`),
+avec son propre groupe `data-g="patios"` totalement indépendant des galeries chambres/collage
+existantes — design, grille et fonctionnalités actuelles intégralement préservés, aucune
+refonte. Les 12 photos patios/terrasses restantes ne sont pas utilisées — disponibles sans
+obligation d'utiliser les 22.
+
+### 7. Build de vérification
+
+Build complet relancé après curation : **126 pages générées, 0 lien cassé, 0 asset manquant**
+(vérifié par script sur l'ensemble des fichiers HTML produits).

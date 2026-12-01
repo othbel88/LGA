@@ -21,7 +21,7 @@ officiellement.
 | Section | Sujet | État |
 |---|---|---|
 | §0 | Méthode de démarrage (backup/sauvegarde du cahier) | **Fait** — cahier sauvegardé, ce fichier créé, archives inspectées |
-| §1 | Bibliothèque photographique (chambres V2 + parties communes V2) | **En cours** — chambres/suites + restaurant + bassin + carrousel accueil faits (101 photos) ; expériences/patios(galerie)/portrait fondateurs restants |
+| §1 | Bibliothèque photographique (chambres V2 + parties communes V2) | **En cours — curation terminée, en attente de validation des 14 couvertures par Othmane.** Chambres/suites (curation réelle, ordre logique, 76/132 conservées), restaurant (13/20, ordre logique), bassin, carrousel accueil, expériences (7 cartes photographiées), patios/terrasses (nouvelle section additive, 10 photos) faits. Reste : portrait fondateurs (réservé §2) et validation des couvertures. |
 | §2 | Histoire des fondateurs / presse | À faire |
 | §3 | Avis clients / distinctions | À faire |
 | §4 | Mentions légales | À faire |
@@ -103,3 +103,45 @@ officiellement.
   informations, seulement les intégrer fidèlement.
 - Le calendrier interne 2027 des saisons (usage interne uniquement, non publié) est dans le
   cahier §6.1.
+
+- **01/12/2026** — **Correctif §1 complet suite au retour d'Othmane** (le "bilan §1" du
+  paragraphe précédent, qui décrivait un pur ajout sans curation pour les chambres et un
+  renoncement sur expériences/patios/terrasses, est **superseded** par le travail ci-dessous —
+  conservé ci-dessus uniquement pour traçabilité de la démarche initiale, incorrecte, et de sa
+  correction) :
+  - **Curation réelle des 14 galeries chambres/suites** : comparaison visuelle directe
+    (planches-contact générées une par chambre) de l'ensemble ancien+nouveau, élimination des
+    quasi-doublons, conservation des angles complémentaires, nouvel ordre logique
+    (couverture → vues générales → angles complémentaires → détails/salle de bain). 132 photos
+    candidates → 76 conservées, 56 écartées (déplacées dans `build/rooms/_retired/<chambre>/`,
+    jamais supprimées). 14 nouvelles couvertures sélectionnées (détail photo par photo dans
+    `FINAL_V8_SPECIFICATIONS.md` §RÉSULTAT) — **en attente de validation d'Othmane**, rien n'est
+    présenté comme définitif. `1-card.jpg` régénéré (redimensionnement seul, même ratio) pour
+    chacune des 14 chambres ; variantes `1-card-420/720` purgées pour régénération propre par
+    `respimg.py` au prochain build.
+  - **Galerie restaurant curée** : 20 → 13 photos (ordre logique : ambiance → petit-déjeuner →
+    entrées → plats → desserts → thé), 7 écartées conservées dans `_RESTO_RETIRED_PHOTOS`
+    (code commenté, jamais supprimées). Les 4 photos anciennes validées commercialement sont
+    toutes conservées sans exception (§6).
+  - **Hammam** : les 2 photos candidates envoyées à Othmane en pièces jointes pour
+    identification ; section toujours en texte seul tant que non confirmées.
+  - **Expériences** : 7 des 8 cartes d'activité de la page dédiée `/experiences`
+    (`experiences_full_html()`, gabarit déjà réécrit lors d'un lot antérieur, indépendant du
+    scraping `book-online`) illustrées par une photo via référence statique locale directe
+    (nouveau paramètre `img=` sur `_exp_activity_card_html()`). Carte Chefchaouen laissée sans
+    photo (aucune photo de ce lieu dans le lot fourni — pas de photo empruntée à un autre
+    lieu). Le mécanisme de scraping existant (teaser page d'accueil) n'est ni lu ni modifié.
+  - **Patios & terrasses** : nouvelle section additive « Patios, galeries & terrasses » sur la
+    page *Notre Histoire*, insérée strictement après la fermeture de `.gal-sec` existant (même
+    technique que le lien "voir la galerie complète" d'un lot précédent). 10 photos, lightbox
+    fonctionnelle via le mécanisme générique déjà en place (`js/gallery.js`, groupe
+    `data-g="patios"` indépendant). Design/galeries/fonctionnalités existants intégralement
+    préservés — aucune refonte.
+  - **Build de vérification** : 126 pages générées, 0 lien cassé, 0 asset manquant (script de
+    vérification sur l'ensemble des fichiers HTML produits).
+  - Rapport comparatif détaillé (couvertures ancien/nouveau, images conservées/remplacées/
+    écartées, comptages définitifs par galerie) : voir `FINAL_V8_SPECIFICATIONS.md`, section
+    « RÉSULTAT — Curation photographique réalisée le 01/12/2026 ».
+  - **Reste à faire avant clôture définitive du §1** : présenter à Othmane les 14 couvertures
+    retenues pour validation (cf. tableau du rapport) ; une fois validées (ou ajustées selon son
+    retour), §1 pourra passer à **Fait**.

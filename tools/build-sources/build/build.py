@@ -206,11 +206,18 @@ def _wa_href(l, wa_msg):
     import urllib.parse
     return f'{WA}?text={urllib.parse.quote(wa_msg.get(l, wa_msg["fr"]))}'
 
-def _exp_activity_card_html(l, title, sig, desc, price_line, dur_line, extra_html=''):
+def _exp_activity_card_html(l, title, sig, desc, price_line, dur_line, extra_html='', img=None, img_alt=''):
     """Carte d'activité Expériences §4 — même composition visuelle que .wb-card, avec une
-    ligne tarif + une ligne durée toujours sur la même ligne chacune (pas de prix inventé)."""
+    ligne tarif + une ligne durée toujours sur la même ligne chacune (pas de prix inventé).
+    v8 addendum §1 (01/12/2026) : photo optionnelle en tête de carte — référence statique locale
+    directe (img), sans dépendre du mécanisme d'extraction existant (book-online/prestation_groups),
+    qui reste intact et inchangé. N'utilise que des photos réellement fournies ; aucune carte
+    n'affiche une photo d'un lieu qu'elle ne représente pas réellement (ex. pas de photo Volubilis
+    sur la carte Chefchaouen)."""
     sig_html = f'<p class="sig">{H.escape(sig)}</p>' if sig else ''
-    return (f'<div class="wb-card exp-card rv"><h3>{H.escape(title)}</h3>{sig_html}'
+    img_html = (f'<div class="exp-card-img"><img src="{img}" alt="{H.escape(img_alt)}" loading="lazy" width="400" height="260"></div>'
+                if img else '')
+    return (f'<div class="wb-card exp-card rv">{img_html}<h3>{H.escape(title)}</h3>{sig_html}'
             f'<p class="exp-desc">{H.escape(desc)}</p>'
             f'<p class="exp-meta"><span class="exp-price">{H.escape(price_line)}</span>'
             f'<span class="exp-dur">{H.escape(dur_line)}</span></p>{extra_html}</div>')
@@ -233,30 +240,40 @@ def experiences_full_html(l, U):
 
     # Univers 1 — Découvrir Fès
     c1 = _exp_activity_card_html(l, ED.U1_MEDINA_HALF_TITLE[l], ED.U1_MEDINA_HALF_SIG[l], ED.U1_MEDINA_HALF_DESC[l],
-                                  ED.U_PRICE_GROUP[l].format(p='500'), '2-3h')
+                                  ED.U_PRICE_GROUP[l].format(p='500'), '2-3h',
+                                  img='/assets/media/lga-exp-medina-ruelle.jpg', img_alt=ED.U1_MEDINA_HALF_TITLE[l])
     c2 = _exp_activity_card_html(l, ED.U1_MEDINA_FULL_TITLE[l], '', ED.U1_MEDINA_FULL_DESC[l],
-                                  ED.U_PRICE_GROUP[l].format(p='800'), '4-6h')
+                                  ED.U_PRICE_GROUP[l].format(p='800'), '4-6h',
+                                  img='/assets/media/lga-exp-souk-cuivre.jpg', img_alt=ED.U1_MEDINA_FULL_TITLE[l])
     c3 = _exp_activity_card_html(l, ED.U1_RAMPARTS_TITLE[l], ED.U1_RAMPARTS_SIG[l], ED.U1_RAMPARTS_DESC[l],
                                   ED.U_PRICE_VEHICLE[l].format(p='400'), '2-3h',
-                                  extra_html=_exp_stops_html(ED.U1_RAMPARTS_STOPS[l]))
+                                  extra_html=_exp_stops_html(ED.U1_RAMPARTS_STOPS[l]),
+                                  img='/assets/media/lga-exp-fes-panorama.jpg', img_alt=ED.U1_RAMPARTS_TITLE[l])
     u1 = (f'<div class="wb-sec exp-sec rv"><h2>{H.escape(ED.U1_TITLE[l])}</h2>'
           f'<div class="exp-grid">{c1}{c2}{c3}</div></div>')
 
     # Univers 2 — Vivre les traditions
     cook = _exp_activity_card_html(l, ED.U2_COOKING_TITLE[l], ED.U2_COOKING_SIG[l], ED.U2_COOKING_DESC[l],
                                     ED.U_PRICE_PERSON[l].format(p='600'), '3-4h',
-                                    extra_html=f'<p class="exp-eyebrow">{H.escape(ED.U2_COOKING_SURTITLE[l])}</p>' + _exp_steps_html(ED.U2_COOKING_STEPS[l]))
+                                    extra_html=f'<p class="exp-eyebrow">{H.escape(ED.U2_COOKING_SURTITLE[l])}</p>' + _exp_steps_html(ED.U2_COOKING_STEPS[l]),
+                                    img='/assets/media/lga-exp-cuisine-pate.jpg', img_alt=ED.U2_COOKING_TITLE[l])
     zell = _exp_activity_card_html(l, ED.U2_ZELLIGE_TITLE[l], ED.U2_ZELLIGE_SIG[l], ED.U2_ZELLIGE_DESC[l],
                                     ED.U_PRICE_PERSON[l].format(p='300'), '2h',
-                                    extra_html=f'<p class="exp-note">{H.escape(ED.U2_ZELLIGE_NOTE[l])}</p>')
+                                    extra_html=f'<p class="exp-note">{H.escape(ED.U2_ZELLIGE_NOTE[l])}</p>',
+                                    img='/assets/media/lga-exp-artisan-geste.jpg', img_alt=ED.U2_ZELLIGE_TITLE[l])
     u2 = (f'<div class="wb-sec exp-sec rv"><h2>{H.escape(ED.U2_TITLE[l])}</h2>'
           f'<div class="exp-grid">{cook}{zell}</div></div>')
 
-    # Univers 3 — Explorer les horizons
+    # Univers 3 — Explorer les horizons. v8 addendum §1 : Volubilis dispose de photos réelles du
+    # site (volubilis-arc.webp) ; l'Atlas est illustré par un paysage hivernal réel de la région
+    # (aucune photo de Chefchaouen n'étant disponible dans le lot fourni, sa carte reste sans
+    # photo plutôt que d'en emprunter une à un autre lieu — aucun fait visuel inventé).
     e1 = _exp_activity_card_html(l, ED.U3_VOLUBILIS_TITLE[l], '', ED.U3_VOLUBILIS_DESC[l],
-                                  ED.U_PRICE_MINIVAN[l].format(p='1 490'), '')
+                                  ED.U_PRICE_MINIVAN[l].format(p='1 490'), '',
+                                  img='/assets/media/lga-exp-volubilis-arc.jpg', img_alt=ED.U3_VOLUBILIS_TITLE[l])
     e2 = _exp_activity_card_html(l, ED.U3_ATLAS_TITLE[l], '', ED.U3_ATLAS_DESC[l],
-                                  ED.U_PRICE_MINIVAN[l].format(p='1 490'), '')
+                                  ED.U_PRICE_MINIVAN[l].format(p='1 490'), '',
+                                  img='/assets/media/lga-exp-paysage-hiver.jpg', img_alt=ED.U3_ATLAS_TITLE[l])
     e3 = _exp_activity_card_html(l, ED.U3_CHEFCHAOUEN_TITLE[l], '', ED.U3_CHEFCHAOUEN_DESC[l],
                                   ED.U_PRICE_MINIVAN[l].format(p='2 590'), '')
     u3 = (f'<div class="wb-sec exp-sec rv"><h2>{H.escape(ED.U3_TITLE[l])}</h2>'
@@ -994,7 +1011,25 @@ def page_head_band(key, main):
 # Photos réelles existantes (scrapées de l'ancienne page « Nos Services », déjà en ligne), dont
 # les légendes d'origine (data-t/data-d) correspondent authentiquement aux plats du nouveau
 # contenu §2 — aucune photo nouvelle, aucun recadrage de légende inventé. Cahier §9.
-_RESTO_REAL_PHOTOS = [
+_RESTO_CURATED_PHOTOS = [
+    ('/assets/media/lga-table-hotes.jpg',
+     _t('Table dressée pour le dîner, dans une alcôve du riad.', 'The table set for dinner, in one of the riad’s alcoves.',
+        'Mesa dispuesta para la cena, en una alcoba del riad.', 'Tavola apparecchiata per la cena, in un’alcova del riad.',
+        'Der zum Abendessen gedeckte Tisch in einer Alkoven-Nische des Riads.', 'طاولة العشاء المُعدّة في إحدى غرف الرياض.',
+        '为晚餐布置的餐桌，位于里亚德的一处凹室。', '리아드의 알코브 공간에 차려진 저녁 식사 테이블.',
+        'Накрытый к ужину стол в одной из ниш риада.')),
+    ('/assets/media/lga-table-salon.jpg',
+     _t('Service à table, entre zellige et mobilier traditionnel.', 'Table service amid zellige tilework and traditional furniture.',
+        'Servicio de mesa entre zellige y mobiliario tradicional.', 'Servizio al tavolo tra zellige e mobili tradizionali.',
+        'Tischservice inmitten von Zellige-Fliesen und traditionellem Mobiliar.', 'خدمة المائدة وسط الزليج والأثاث التقليدي.',
+        '瓷砖拼花与传统家具映衬下的餐桌服务。', '젤리지 타일과 전통 가구 속에서 펼쳐지는 테이블 서비스.',
+        'Сервировка стола среди зеллиджа и традиционной мебели.')),
+    ('/assets/media/lga-petit-dejeuner-patio.jpg',
+     _t('Petit-déjeuner au bord du bassin du patio.', 'Breakfast by the patio pool.',
+        'Desayuno junto al estanque del patio.', 'Colazione accanto alla vasca del patio.',
+        'Frühstück am Wasserbecken des Patios.', 'فطور بجانب بركة الصحن.',
+        '庭院水池畔的早餐时光。', '파티오 연못 곁에서 즐기는 아침 식사.',
+        'Завтрак у бассейна патио.')),
     ('/assets/media/a0420c_068dca474c824e65a9acac7b3c64701b_mv2.jpg',
      _t("Assortiment d'entrées marocaines préparées avec passion.",
         "An assortment of Moroccan starters, prepared with passion.",
@@ -1003,15 +1038,33 @@ _RESTO_REAL_PHOTOS = [
         "Eine Auswahl marokkanischer Vorspeisen, mit Leidenschaft zubereitet.",
         "تشكيلة من المقبلات المغربية المُعدّة بشغف.", "一系列用心烹制的摩洛哥前菜。",
         "정성스럽게 준비한 모로코 전채 요리 모음.", "Ассорти марокканских закусок, приготовленных с любовью.")),
-    ('/assets/media/a0420c_c80e9efa578c4df9b666e792db03f09a_mv2.jpg',
-     _t('Tajine d’agneau aux pruneaux.', 'Lamb tagine with prunes.', 'Tajín de cordero con ciruelas pasas.',
-        'Tajine di agnello alle prugne.', 'Lamm-Tajine mit Pflaumen.', 'طاجين الحمل بالبرقوق.',
-        '李子炖羊肉塔吉锅。', '자두를 곁들인 양고기 타진.', 'Тажин из баранины с черносливом.')),
+    ('/assets/media/lga-salade.jpg',
+     _t('Salade colorée, parmi la diversité des entrées marocaines.', 'A colourful salad, among the variety of Moroccan starters.',
+        'Ensalada colorida, entre la diversidad de entrantes marroquíes.', 'Insalata colorata, tra la varietà degli antipasti marocchini.',
+        'Bunter Salat, inmitten der Vielfalt marokkanischer Vorspeisen.', 'سلطة ملونة من بين تنوع المقبلات المغربية.',
+        '色彩缤纷的沙拉，摩洛哥多样前菜之一。', '다채로운 모로코 전채 요리 중 하나인 색감 가득한 샐러드.',
+        'Яркий салат среди разнообразия марокканских закусок.')),
     ('/assets/media/a0420c_0044bfbf11c24fc0bd8ffbe1ccf9c221_mv2.jpg',
      _t('Boulettes de viande (kefta) à la sauce tomate.', 'Meatballs (kefta) in tomato sauce.',
         'Albóndigas (kefta) en salsa de tomate.', 'Polpette (kefta) in salsa di pomodoro.',
         'Hackfleischbällchen (Kefta) in Tomatensauce.', 'كفتة باللحم بصلصة الطماطم.',
         '番茄酱肉丸（Kefta）。', '토마토 소스 미트볼(케프타).', 'Фрикадельки (кефта) в томатном соусе.')),
+    ('/assets/media/a0420c_c80e9efa578c4df9b666e792db03f09a_mv2.jpg',
+     _t('Tajine d’agneau aux pruneaux.', 'Lamb tagine with prunes.', 'Tajín de cordero con ciruelas pasas.',
+        'Tajine di agnello alle prugne.', 'Lamm-Tajine mit Pflaumen.', 'طاجين الحمل بالبرقوق.',
+        '李子炖羊肉塔吉锅。', '자두를 곁들인 양고기 타진.', 'Тажин из баранины с черносливом.')),
+    ('/assets/media/lga-tajine-pruneaux.jpg',
+     _t('Tajine mijoté, servi dans sa vaisselle traditionnelle.', 'A slow-cooked tajine, served in its traditional dish.',
+        'Tajín cocinado a fuego lento, servido en su vajilla tradicional.', 'Tajine cotto lentamente, servito nel suo piatto tradizionale.',
+        'Langsam geschmorte Tajine, serviert im traditionellen Tongeschirr.', 'طاجين مطهو ببطء، يُقدَّم في إنائه التقليدي.',
+        '慢炖塔吉锅菜肴，盛放于传统器皿中。', '전통 그릇에 담겨 나오는 은근히 졸인 타진.',
+        'Тажин долгого томления, поданный в традиционной посуде.')),
+    ('/assets/media/lga-tajine-tomate.jpg',
+     _t('Tajine mijoté à la tomate, à la façon marocaine.', 'A tomato-based tajine, cooked the Moroccan way.',
+        'Tajín de tomate, cocinado a la manera marroquí.', 'Tajine al pomodoro, cotto alla maniera marocchina.',
+        'Tomaten-Tajine nach marokkanischer Art.', 'طاجين بالطماطم على الطريقة المغربية.',
+        '摩洛哥风味番茄塔吉锅。', '모로코식으로 조리한 토마토 타진.',
+        'Тажин с томатами, приготовленный по-марокkански.')),
     ('/assets/media/a0420c_07c2111253d04245b53d9efc4213e497_mv2.jpg',
      _t('Jawhara — la pastilla au lait, dessert fassi par excellence.',
         'Jawhara — milk pastilla, the quintessential Fassi dessert.',
@@ -1020,20 +1073,32 @@ _RESTO_REAL_PHOTOS = [
         'Jawhara — die Milch-Pastilla, das typische Dessert aus Fès.',
         'جوهرة — بسطيلة الحليب، الحلوى الفاسية بامتياز.', 'Jawhara——牛奶帕斯提拉，非斯最具代表性的甜点。',
         'Jawhara — 밀크 파스티야, 페즈를 대표하는 디저트.', 'Джухара — молочная пастилья, фирменный десерт Феса.')),
+    ('/assets/media/lga-pastilla.jpg',
+     _t('Pastilla, délicatement poudrée de sucre et de cannelle.', 'Pastilla, delicately dusted with sugar and cinnamon.',
+        'Pastilla, delicadamente espolvoreada con azúcar y canela.', 'Pastilla, delicatamente spolverata di zucchero e cannella.',
+        'Pastilla, zart mit Zucker und Zimt bestäubt.', 'بسطيلة مرشوشة برفق بالسكر والقرفة.',
+        '轻撒糖霜与肉桂粉的帕斯提拉。', '설탕과 계피가 사뿐히 뿌려진 파스티야.',
+        'Пастилья, слегка присыпанная сахаром и корицей.')),
+    ('/assets/media/lga-service-the.jpg',
+     _t('Le geste du service du thé à la menthe.', 'The gesture of pouring mint tea.',
+        'El gesto de servir el té a la menta.', 'Il gesto del servizio del tè alla menta.',
+        'Die Geste des Minztee-Ausschanks.', 'لحظة تقديم الشاي بالنعناع.',
+        '斟倒薄荷茶的动人瞬间。', '민트 티를 따르는 손길.',
+        'Момент подачи мятного чая.')),
+    ('/assets/media/lga-the-gateaux.jpg',
+     _t('Thé et pâtisseries, pour un moment de partage.', 'Tea and pastries, for a moment to share.',
+        'Té y pastelería, para un momento para compartir.', 'Tè e pasticcini, per un momento di condivisione.',
+        'Tee und Gebäck, für einen gemeinsamen Moment.', 'شاي وحلويات، للحظة مشتركة.',
+        '茶与点心，共享温馨时刻。', '함께 나누는 티타임, 차와 디저트.',
+        'Чай и выпечка — для момента, проведённого вместе.')),
 ]
 
-# v8 (lot final) : 16 photos authentiques fournies par Othmane (LGA_selection_parties_communes_
-# web_V2.zip, catégorie « Restaurant et gastronomie »). Légendes volontairement génériques —
-# jamais de nom de recette ou de garniture non confirmé par la direction (cf. manifeste :
-# plusieurs photos marquées « confirmer la recette/le nom exact avant légendage » ou « sans
-# identifier la garniture ») : aucun fait inventé, conformément à la consigne absolue du cahier.
-_RESTO_NEW_PHOTOS = [
-    ('/assets/media/lga-table-hotes.jpg',
-     _t('Table dressée pour le dîner, dans une alcôve du riad.', 'The table set for dinner, in one of the riad’s alcoves.',
-        'Mesa dispuesta para la cena, en una alcoba del riad.', 'Tavola apparecchiata per la cena, in un’alcova del riad.',
-        'Der zum Abendessen gedeckte Tisch in einer Alkoven-Nische des Riads.', 'طاولة العشاء المُعدّة في إحدى غرف الرياض.',
-        '为晚餐布置的餐桌，位于里亚德的一处凹室。', '리아드의 알코브 공간에 차려진 저녁 식사 테이블.',
-        'Накрытый к ужину стол в одной из ниш риада.')),
+# Réserve — v8 addendum §1 (01/12/2026) : photos examinées individuellement et volontairement
+# écartées de la galerie publiée pour éviter la redondance avec une vue déjà retenue
+# (même cadrage/plat déjà représenté ailleurs dans la sélection ci-dessus). Jamais supprimées :
+# conservées ici pour traçabilité et réintégration éventuelle — cf. rapport comparatif dans
+# FINAL_V8_SPECIFICATIONS.md / FINAL_V8_PROGRESS.md.
+_RESTO_RETIRED_PHOTOS = [
     ('/assets/media/lga-table-detail.jpg',
      _t('Table garnie, dans les couleurs et le décor du riad.', 'A table set with the riad’s own colours and décor.',
         'Mesa dispuesta con los colores y la decoración del riad.', 'Tavola apparecchiata nei colori e nell’arredamento del riad.',
@@ -1055,80 +1120,33 @@ _RESTO_NEW_PHOTOS = [
         'Ein großzügiges Frühstücksangebot.', 'تشكيلة وفيرة لوجبة الفطور.',
         '丰盛多样的早餐组合。', '푸짐하게 차려진 아침 식사 구성.',
         'Щедрый ассортимент блюд на завтрак.')),
-    ('/assets/media/lga-petit-dejeuner-patio.jpg',
-     _t('Petit-déjeuner au bord du bassin du patio.', 'Breakfast by the patio pool.',
-        'Desayuno junto al estanque del patio.', 'Colazione accanto alla vasca del patio.',
-        'Frühstück am Wasserbecken des Patios.', 'فطور بجانب بركة الصحن.',
-        '庭院水池畔的早餐时光。', '파티오 연못 곁에서 즐기는 아침 식사.',
-        'Завтрак у бассейна патио.')),
     ('/assets/media/lga-table-vue-dessus.jpg',
      _t('Plats et accompagnements, vus de dessus.', 'Dishes and sides, seen from above.',
         'Platos y acompañamientos, vistos desde arriba.', 'Piatti e contorni, visti dall’alto.',
         'Gerichte und Beilagen aus der Vogelperspektive.', 'أطباق ومرافقات من الأعلى.',
         '俯瞰视角下的菜肴与配菜。', '위에서 내려다본 요리와 곁들임 음식.',
         'Блюда и гарниры, снятые сверху.')),
-    ('/assets/media/lga-table-salon.jpg',
-     _t('Service à table, entre zellige et mobilier traditionnel.', 'Table service amid zellige tilework and traditional furniture.',
-        'Servicio de mesa entre zellige y mobiliario tradicional.', 'Servizio al tavolo tra zellige e mobili tradizionali.',
-        'Tischservice inmitten von Zellige-Fliesen und traditionellem Mobiliar.', 'خدمة المائدة وسط الزليج والأثاث التقليدي.',
-        '瓷砖拼花与传统家具映衬下的餐桌服务。', '젤리지 타일과 전통 가구 속에서 펼쳐지는 테이블 서비스.',
-        'Сервировка стола среди зеллиджа и традиционной мебели.')),
     ('/assets/media/lga-assortiment-marocain.jpg',
      _t('Assortiment marocain, présentation soignée vue de dessus.', 'A Moroccan assortment, carefully presented, seen from above.',
         'Surtido marroquí, con una presentación cuidada vista desde arriba.', 'Assortimento marocchino, presentazione curata vista dall’alto.',
         'Marokkanisches Sortiment, sorgfältig präsentiert, von oben gesehen.', 'تشكيلة مغربية بعرض أنيق من الأعلى.',
         '精心摆盘的摩洛哥什锦小食，俯视呈现。', '위에서 바라본, 정성껏 담아낸 모로코식 모둠 요리.',
         'Марокканское ассорти, аккуратно поданное, вид сверху.')),
-    ('/assets/media/lga-salade.jpg',
-     _t('Salade colorée, parmi la diversité des entrées marocaines.', 'A colourful salad, among the variety of Moroccan starters.',
-        'Ensalada colorida, entre la diversidad de entrantes marroquíes.', 'Insalata colorata, tra la varietà degli antipasti marocchini.',
-        'Bunter Salat, inmitten der Vielfalt marokkanischer Vorspeisen.', 'سلطة ملونة من بين تنوع المقبلات المغربية.',
-        '色彩缤纷的沙拉，摩洛哥多样前菜之一。', '다채로운 모로코 전채 요리 중 하나인 색감 가득한 샐러드.',
-        'Яркий салат среди разнообразия марокканских закусок.')),
-    ('/assets/media/lga-pastilla.jpg',
-     _t('Pastilla, délicatement poudrée de sucre et de cannelle.', 'Pastilla, delicately dusted with sugar and cinnamon.',
-        'Pastilla, delicadamente espolvoreada con azúcar y canela.', 'Pastilla, delicatamente spolverata di zucchero e cannella.',
-        'Pastilla, zart mit Zucker und Zimt bestäubt.', 'بسطيلة مرشوشة برفق بالسكر والقرفة.',
-        '轻撒糖霜与肉桂粉的帕斯提拉。', '설탕과 계피가 사뿐히 뿌려진 파스티야.',
-        'Пастилья, слегка присыпанная сахаром и корицей.')),
-    ('/assets/media/lga-tajine-pruneaux.jpg',
-     _t('Tajine mijoté, servi dans sa vaisselle traditionnelle.', 'A slow-cooked tajine, served in its traditional dish.',
-        'Tajín cocinado a fuego lento, servido en su vajilla tradicional.', 'Tajine cotto lentamente, servito nel suo piatto tradizionale.',
-        'Langsam geschmorte Tajine, serviert im traditionellen Tongeschirr.', 'طاجين مطهو ببطء، يُقدَّم في إنائه التقليدي.',
-        '慢炖塔吉锅菜肴，盛放于传统器皿中。', '전통 그릇에 담겨 나오는 은근히 졸인 타진.',
-        'Тажин долгого томления, поданный в традиционной посуде.')),
     ('/assets/media/lga-tajine.jpg',
      _t('Tajine servi dans sa vaisselle traditionnelle en terre cuite.', 'A tajine served in its traditional terracotta dish.',
         'Tajín servido en su vajilla tradicional de barro.', 'Tajine servito nel tradizionale piatto in terracotta.',
         'Tajine, serviert im traditionellen Tongefäß.', 'طاجين يُقدَّم في إنائه الفخاري التقليدي.',
         '盛放于传统陶制塔吉锅中的菜肴。', '전통 토기에 담아낸 타진.',
         'Тажин в традиционной глиняной посуде.')),
-    ('/assets/media/lga-service-the.jpg',
-     _t('Le geste du service du thé à la menthe.', 'The gesture of pouring mint tea.',
-        'El gesto de servir el té a la menta.', 'Il gesto del servizio del tè alla menta.',
-        'Die Geste des Minztee-Ausschanks.', 'لحظة تقديم الشاي بالنعناع.',
-        '斟倒薄荷茶的动人瞬间。', '민트 티를 따르는 손길.',
-        'Момент подачи мятного чая.')),
-    ('/assets/media/lga-the-gateaux.jpg',
-     _t('Thé et pâtisseries, pour un moment de partage.', 'Tea and pastries, for a moment to share.',
-        'Té y pastelería, para un momento para compartir.', 'Tè e pasticcini, per un momento di condivisione.',
-        'Tee und Gebäck, für einen gemeinsamen Moment.', 'شاي وحلويات، للحظة مشتركة.',
-        '茶与点心，共享温馨时刻。', '함께 나누는 티타임, 차와 디저트.',
-        'Чай и выпечка — для момента, проведённого вместе.')),
     ('/assets/media/lga-dessert.jpg',
      _t('Pâtisserie feuilletée maison, en fin de repas.', 'A house-made flaky pastry, to end the meal.',
         'Hojaldre casero, para terminar la comida.', 'Pasticcino sfogliato fatto in casa, a fine pasto.',
         'Hausgemachtes Blätterteiggebäck zum Ausklang des Essens.', 'حلوى مورقة مُعدّة في الرياض، في ختام الوجبة.',
         '餐后自制酥皮甜点。', '식사 마무리를 장식하는 리아드 수제 페이스트리.',
         'Домашняя слоёная выпечка в завершение трапезы.')),
-    ('/assets/media/lga-tajine-tomate.jpg',
-     _t('Tajine mijoté à la tomate, à la façon marocaine.', 'A tomato-based tajine, cooked the Moroccan way.',
-        'Tajín de tomate, cocinado a la manera marroquí.', 'Tajine al pomodoro, cotto alla maniera marocchina.',
-        'Tomaten-Tajine nach marokkanischer Art.', 'طاجين بالطماطم على الطريقة المغربية.',
-        '摩洛哥风味番茄塔吉锅。', '모로코식으로 조리한 토마토 타진.',
-        'Тажин с томатами, приготовленный по-марокkански.')),
 ]
-_RESTO_REAL_PHOTOS = _RESTO_REAL_PHOTOS + _RESTO_NEW_PHOTOS
+
+_RESTO_REAL_PHOTOS = _RESTO_CURATED_PHOTOS
 
 def _resto_menu_card_html(l, name, price, sections, extra_html=''):
     """sections : liste de (label, contenu_html) pour une carte menu (cahier §2)."""
@@ -1816,6 +1834,54 @@ def build_carnet_page(l):
     return dest
 
 # ---------------------------------------------------------------- construction
+_PT_TITLE = _t('Patios, galeries & terrasses', 'Patios, galleries & terraces', 'Patios, galerías y terrazas',
+               'Patii, gallerie e terrazze', 'Patios, Galerien & Terrassen', 'الصحن والأروقة والسطوح',
+               '庭院、回廊与露台', '파티오, 회랑 그리고 테라스', 'Дворики, галереи и террасы')
+_PT_INTRO = _t("Un aperçu complémentaire de l'architecture du riad — zelliges, bois sculpté, "
+               "ferronnerie — et de ses terrasses.",
+               "A further glimpse of the riad's architecture — zellige, carved wood, wrought iron — and its terraces.",
+               "Una mirada complementaria a la arquitectura del riad — zellige, madera tallada, "
+               "forja — y sus terrazas.",
+               "Uno sguardo complementare sull'architettura del riad — zellige, legno intagliato, "
+               "ferro battuto — e le sue terrazze.",
+               "Ein weiterer Einblick in die Architektur des Riads — Zellije, geschnitztes Holz, "
+               "Schmiedeeisen — und seine Terrassen.",
+               "لمحة إضافية عن عمارة الرياض — الزليج والخشب المنحوت والحديد المطروق — وسطوحه.",
+               "里亚德建筑的更多风貌——瓷砖拼花、雕花木作、锻铁工艺——及其露台。",
+               "리아드 건축의 또 다른 모습 — 젤리지 타일, 조각 목공, 단조 철공 — 그리고 테라스.",
+               "Ещё один взгляд на архитектуру риада — зеллидж, резное дерево, кованое железо — и его террасы.")
+
+# v8 addendum §1 (01/12/2026) : (fichier, légende FR brève, alt) — références statiques locales
+# directes vers des photos déjà optimisées (converties/copiées dans assets/media), sans dépendre
+# du mécanisme d'extraction existant (soup()/.gal-sec), qui reste intact et inchangé ailleurs.
+_PT_PHOTOS = [
+    ('lga-pt-patio-bleu.jpg', _t('Le patio central, entre zelliges et galeries.', "The central patio, amid zellige tilework and galleries.", 'El patio central, entre zellige y galerías.', 'Il patio centrale, tra zellige e gallerie.', 'Der zentrale Patio, zwischen Zellije und Galerien.', 'الصحن المركزي بين الزليج والأروقة.', '庭院中央，瓷砖拼花与回廊相映。', '젤리지 타일과 회랑으로 둘러싸인 중앙 파티오.', 'Центральный дворик среди зеллиджа и галерей.')),
+    ('lga-pt-patio-historique.jpg', _t('Une autre perspective sur le patio historique.', 'Another view of the historic patio.', 'Otra perspectiva del patio histórico.', "Un'altra prospettiva sul patio storico.", 'Eine weitere Perspektive auf den historischen Patio.', 'منظور آخر للصحن التاريخي.', '历史庭院的另一视角。', '역사적인 파티오의 또 다른 시점.', 'Другой ракурс исторического дворика.')),
+    ('lga-pt-galerie-etage.jpg', _t("La galerie de l'étage, ouverte sur le patio.", 'The upper gallery, open onto the patio.', 'La galería del piso superior, abierta al patio.', 'La galleria del piano superiore, aperta sul patio.', 'Die Galerie im Obergeschoss, zum Patio hin offen.', 'الرواق العلوي المطل على الصحن.', '面向庭院的楼上回廊。', '파티오로 열린 위층 회랑.', 'Галерея верхнего этажа, выходящая во дворик.')),
+    ('lga-pt-luminaire.jpg', _t('Un luminaire traditionnel en verre coloré.', 'A traditional coloured-glass lamp.', 'Una lámpara tradicional de vidrio de color.', 'Una lampada tradizionale in vetro colorato.', 'Eine traditionelle Lampe aus buntem Glas.', 'مصباح تقليدي من الزجاج الملون.', '彩色玻璃制成的传统灯饰。', '전통 색유리 조명.', 'Традиционный светильник из цветного стекла.')),
+    ('lga-pt-platre-sculpte.jpg', _t('Détail de plâtre sculpté, savoir-faire des artisans fassis.', "Detail of carved plasterwork, the craft of Fès's artisans.", 'Detalle de yeso tallado, saber hacer de los artesanos fasíes.', 'Dettaglio di gesso scolpito, il saper fare degli artigiani fassi.', 'Detail geschnitzten Stucks, Handwerkskunst der Fès-Handwerker.', 'تفصيل من الجبس المنحوت، من حرفية الصناع الفاسيين.', '雕花灰泥细节，展现非斯工匠的技艺。', '페스 장인의 솜씨가 담긴 조각 회반죽 디테일.', 'Деталь резной лепнины — мастерство фесских ремесленников.')),
+    ('lga-pt-salon-rose.jpg', _t('Un salon traditionnel, aux couleurs chaleureuses.', 'A traditional sitting room, in warm colours.', 'Un salón tradicional, de colores cálidos.', 'Un salotto tradizionale, dai colori caldi.', 'Ein traditionelles Wohnzimmer in warmen Farben.', 'صالون تقليدي بألوان دافئة.', '色调温暖的传统客厅。', '따뜻한 색감의 전통 응접실.', 'Традиционная гостиная в тёплых тонах.')),
+    ('lga-pt-passage-bois.jpg', _t('Un passage boisé, entre portes et miroirs anciens.', 'A wood-panelled passage, between old doors and mirrors.', 'Un pasillo de madera, entre puertas y espejos antiguos.', 'Un passaggio in legno, tra porte e specchi antichi.', 'Ein holzvertäfelter Durchgang zwischen alten Türen und Spiegeln.', 'ممر خشبي بين أبواب ومرايا قديمة.', '古老门窗与镜子之间的木饰通道。', '오래된 문과 거울 사이로 이어지는 목재 통로.', 'Деревянный проход среди старинных дверей и зеркал.')),
+    ('lga-pt-verriere.jpg', _t('La verrière qui laisse entrer la lumière du jour.', 'The skylight that lets the daylight in.', 'El tragaluz que deja entrar la luz del día.', 'Il lucernario che lascia entrare la luce del giorno.', 'Das Oberlicht, durch das Tageslicht einfällt.', 'السقف الزجاجي الذي يسمح بدخول ضوء النهار.', '引入日光的玻璃天棚。', '햇빛이 스며드는 채광창.', 'Стеклянная крыша, пропускающая дневной свет.')),
+    ('lga-pt-terrasse-panorama.jpg', _t('Vue panoramique depuis la terrasse.', 'A panoramic view from the terrace.', 'Vista panorámica desde la terraza.', 'Vista panoramica dalla terrazza.', 'Panoramablick von der Terrasse.', 'إطلالة بانورامية من السطح.', '露台上的全景视野。', '테라스에서 바라본 파노라마 전망.', 'Панорамный вид с террасы.')),
+    ('lga-pt-terrasse-detail.jpg', _t('Un coin de la terrasse, prêt pour un moment au calme.', 'A corner of the terrace, ready for a quiet moment.', 'Un rincón de la terraza, listo para un momento de calma.', 'Un angolo della terrazza, pronto per un momento di tranquillità.', 'Eine Ecke der Terrasse, bereit für einen ruhigen Moment.', 'ركن من السطح، جاهز للحظة هادئة.', '露台一角，静待片刻闲适时光。', '고요한 한때를 위한 테라스의 한편.', 'Уголок террасы, готовый для спокойного момента.')),
+]
+
+def patios_terrasses_section_html(l):
+    """v8 addendum §1 (01/12/2026) : section additive « Patios, galeries & terrasses ».
+    Purement additive — ajoutée APRÈS .gal-sec (cf. site d'appel dans build_page) et ne modifie
+    ni ne lit aucune donnée issue de soup()/scraping existant. Réutilise le mécanisme de lightbox
+    générique déjà présent (js/gallery.js, classe a.gi + data-g), avec son propre groupe
+    data-g="patios" indépendant des galeries chambres/collage existantes — préserve intégralement
+    design et fonctionnalités actuelles (pas de refonte)."""
+    cards = ''.join(
+        f'<a class="gi" href="/assets/media/{fn}" data-g="patios" data-t="{H.escape(cap[l])}">'
+        f'<img src="/assets/media/{fn}" alt="{H.escape(cap[l])}" loading="lazy" width="400" height="300"></a>'
+        for fn, cap in _PT_PHOTOS)
+    return (f'<div class="gal-sec pt-sec rv"><h2>{H.escape(_PT_TITLE[l])}</h2>'
+            f'<p class="pt-intro">{H.escape(_PT_INTRO[l])}</p>'
+            f'<div class="collage pt-collage">{cards}</div></div>')
+
 def build_page(l, slug):
     h = read(l, slug)
     if h is None: return
@@ -1874,8 +1940,11 @@ def build_page(l, slug):
             # build_gallery_page(), qui réutilise .gal-sec tel quel.
             gal_pre = '' if l == 'fr' else f'/{l}'
             gal_link = f'<a class="btn" href="{gal_pre}/galerie" style="margin-top:20px">{H.escape(GAL_LINK[l])}</a>'
+            # v8 addendum §1 (01/12/2026) : section "Patios, galeries & terrasses" ajoutée ici,
+            # APRÈS gal_link — purement additive, aucune lecture/modification de .gal-sec existant.
+            pt_section = patios_terrasses_section_html(l)
             main = re.sub(r'(<div class="gal-sec"><div class="collage">.*?</div></div>)',
-                           lambda m: m.group(1) + gal_link, main, count=1, flags=re.S)
+                           lambda m: m.group(1) + gal_link + pt_section, main, count=1, flags=re.S)
     if _WIX_DESC in d['desc'] or not d['desc']:
         real_desc = HERO[l][2] if is_home else (auto_desc(band + main) or EXTRA_DESC.get(key, {}).get(l))
         if real_desc:
