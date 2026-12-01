@@ -156,6 +156,16 @@
    var m=f.querySelector('[name=message]');var c=f.querySelector('[name=categorie]');var sub=(c&&c.value)?c.value:'Le Grand Alcazar';location.href='mailto:'+'legrandalcazar@gmail.com'+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(m?m.value:'')})})}
  qa('.cform,.newsletter').forEach(ajax);
 
+ /* --- Lot commercial §2/§6/§7 : préremplissage du formulaire de contact depuis un lien
+    (Restaurant, Transferts, demandes de devis Offres & Séjours) via ?cat=...&msg=... --- */
+ (function(){
+  var cf=q('.cform');if(!cf)return;
+  var p;try{p=new URLSearchParams(location.search)}catch(e){return}
+  var cat=p.get('cat'),msg=p.get('msg');
+  if(cat){var sel=cf.querySelector('[name=categorie]');if(sel){var ok=false;qa('option',sel).forEach(function(o){if(o.value===cat)ok=true});if(ok)sel.value=cat}}
+  if(msg){var ta=cf.querySelector('[name=message]');if(ta&&!ta.value)ta.value=msg}
+ })();
+
  /* --- v8 §12 : filtre de la Galerie (Tout / La Maison / Suites & Chambres / La Table) --- */
  var galF=q('.gal-filter');
  if(galF){
