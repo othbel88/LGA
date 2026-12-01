@@ -174,7 +174,13 @@ function buildUI(){
   body.appendChild(buildCategoryRow('advertising', STR.catAdvertising, STR.catAdvertisingDesc, false, false));
   manager.appendChild(body);
   var foot = el('div', { 'class': 'ck-manager-foot' });
-  foot.innerHTML = '<a class="link" href="/' + (lang === 'fr' ? '' : lang + '/') + 'politique-de-cookies">' + STR.policyLink + '</a>';
+  /* le lien de la politique de cookies déjà présent dans le footer (rangée ftr-legal) porte
+     le bon chemin absolu, y compris le préfixe de base en préview (réécrit par
+     tools/prev.py) : on le réutilise tel quel plutôt que de reconstruire un chemin qui
+     serait faux en préview. */
+  var existingCookiesLink = D.querySelector('.ftr-legal a[href*="politique-de-cookies"]');
+  var policyHref = existingCookiesLink ? existingCookiesLink.getAttribute('href') : '/politique-de-cookies';
+  foot.appendChild(el('a', { 'class': 'link', href: policyHref }, STR.policyLink));
   var saveBtn = el('button', { type: 'button', 'class': 'btn ck-save' }, STR.save);
   foot.appendChild(saveBtn);
   manager.appendChild(foot);
