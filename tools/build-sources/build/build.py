@@ -17,6 +17,8 @@ import desert_data as DS
 import offers_data as OD
 import founders_data as FD
 import reviews_data as RV
+import legal_data as LD
+import cgv_data as CD
 import respimg
 
 SRC, OUT = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
@@ -868,6 +870,16 @@ def footer(d):
     ])
     ftr_nav = f'<div class="ftr-col ftrnav"><p class="ftrh">{H.escape(col1_h)}</p><nav>{nav1}</nav></div><div class="ftr-col ftrnav"><p class="ftrh">{H.escape(col2_h)}</p><nav>{nav2}</nav></div>'
     priv_mention = priv_footer_mention_html(l, U)
+    # cahier v8 §4/§5/§7/§8 : rangée de liens légaux (mentions légales, CGV, confidentialité,
+    # cookies + ouverture du gestionnaire de préférences) — nouvelle, absente de l'ancien site.
+    legal_links = (
+        f'<a href="{U("mentions-legales")}">{H.escape(LD.FOOTER_LEGAL_MENTIONS[l])}</a>'
+        f'<a href="{U("conditions-generales-de-vente")}">{H.escape(LD.FOOTER_LEGAL_CGV[l])}</a>'
+        f'<a href="{U("politique-de-confidentialite")}">{H.escape(LD.FOOTER_LEGAL_CONFIDENTIALITE[l])}</a>'
+        f'<a href="{U("politique-de-cookies")}">{H.escape(LD.FOOTER_LEGAL_COOKIES[l])}</a>'
+        f'<button type="button" class="link cookie-manage" data-cookie-manage>{H.escape(LD.FOOTER_LEGAL_MANAGE_COOKIES[l])}</button>'
+    )
+    ftr_legal = f'<div class="ftr-legal"><p class="ftrh">{H.escape(LD.FOOTER_LEGAL_H[l])}</p><nav>{legal_links}</nav></div>'
     return f'''<footer class="ftr"><div class="ftr-in">
 <div class="ftr-col"><a class="flogo" href="{d['logo']}" aria-label="Le Grand Alcazar"><img src="/assets/media/a0420c_011a87d4883b44b4bb8ab301d964b423_mv2.png" alt="" width="1600" height="1302" loading="lazy"></a></div>
 {ftr_nav}
@@ -877,6 +889,7 @@ def footer(d):
 <div class="ftr-col"><div class="soc">{soc}</div></div>
 <div class="ftr-info"><address><span class="it">{I_PIN}<span>{addr}</span></span><span class="it">{I_TEL}{tel}</span><span class="it">{I_MAIL}{mail}</span></address><a class="ctc" href="{d['f_ctc'][0]}">{d['f_ctc'][1]}</a></div>
 {priv_mention}
+{ftr_legal}
 <div class="ftr-sub"><p class="copy">{d['f_copy']}</p></div>
 </div></footer>
 <a class="wa" href="{WA}" target="_blank" rel="noopener" aria-label="WhatsApp">{ICON_SVG['wa']}</a>
@@ -1900,6 +1913,155 @@ def build_carnet_page(l):
     open(dest, 'w', encoding='utf8').write(out)
     return dest
 
+# ------------------------------------------------------------- pages légales (cahier v8 §4/§5/§7/§8)
+# Scaffold générique partagé par toutes les pages légales (mentions légales, CGV, confidentialité,
+# cookies) — même principe que build_carnet_page (reprise de la structure header/footer via le
+# gabarit 'book-online', bandeau Type B éditorial), mais contenu 100% généré depuis des dict/listes
+# fournies par l'appelant plutôt que par scraping, puisqu'il n'existe aucune page Wix équivalente.
+LEGAL_PAGES = []  # rempli plus bas : (slug, surtitre_dict, titre_dict, tag_dict)
+
+def _legal_row(label, value):
+    return f'<div class="legal-row"><dt>{H.escape(label)}</dt><dd>{H.escape(value)}</dd></div>'
+
+def _legal_dl(rows):
+    return f'<div class="legal-dl">{"".join(_legal_row(a, b) for a, b in rows)}</div>'
+
+def build_legal_page(l, slug, surtitre, title_d, tag_d, body_html, bg_img='/assets/media/bo-tour.jpg'):
+    """Construit une page légale générique (même échafaudage que build_carnet_page) : bandeau
+    éditorial Type B, corps fourni par l'appelant (déjà en HTML, texte déjà échappé), footer/header
+    inchangés. Pas de contenu nouveau au-delà de celui préparé par l'appelant depuis le cahier."""
+    h = read(l, 'book-online') or read('fr', 'book-online')
+    d = split_page(h)
+    pre = '' if l == 'fr' else f'/{l}'
+    url = f'{pre}/{slug}'
+    title, tag = title_d[l], tag_d[l]
+    d['title'] = f'<title>{H.escape(title)} | Le Grand Alcazar</title>'
+    d['desc'] = f'<meta name="description" content="{H.escape(tag)}">'
+    can = f'https://www.legrandalcazar.com{url}'
+    alts = ''
+    for x in LANGS:
+        xpre = '' if x == 'fr' else f'/{x}'
+        alts += f'<link rel="alternate" hreflang="{x}" href="https://www.legrandalcazar.com{xpre}/{slug}">'
+    alts += f'<link rel="alternate" hreflang="x-default" href="https://www.legrandalcazar.com/{slug}">'
+    d['links'] = (f'<link rel="canonical" href="{can}">' + alts + breadcrumb_ld(l, title, can)
+                  + '<meta name="robots" content="noindex, follow">')
+    d['body'] = f'p-legal l-{l}'
+    d['flags'] = [((('' if x == 'fr' else f'/{x}') + f'/{slug}'), ' on' if x == l else '', x) for x in LANGS]
+    photo_html, _band_pre = _band_photo_html(bg_img, title)
+    d['links'] += _band_pre
+    band = (f'<header class="pagehead ph-b"><div class="ph-grid">'
+            f'<div class="ph-txt"><i class="orn c"></i><p class="kicker">{H.escape(surtitre[l])}</p>'
+            f'<h1>{H.escape(title)}</h1></div>{photo_html}</div></header>')
+    main = f'''<main id="main">{band}<section class="page suites legal-page"><div class="in" style="max-width:860px;margin:0 auto">
+{body_html}
+</div></section></main>'''
+    out = head(d, slug, url, page_image=None) + header(d, solid=False, active_href=url) + '\n' + main + '\n' + footer(d)
+    out += d['tail'].replace('?v=451', f'?v={VER}').replace('<script src="/js/account.js"></script>', '')
+    dest = os.path.join(OUT, '' if l == 'fr' else l, slug, 'index.html')
+    os.makedirs(os.path.dirname(dest), exist_ok=True)
+    open(dest, 'w', encoding='utf8').write(out)
+    return dest
+
+def mentions_legales_body_html(l):
+    """Cahier §4 — Mentions légales : identité de l'éditeur, classement, autorisation,
+    direction de la publication, hébergement, autres dispositions. Contenu intégralement repris
+    de legal_data.py (aucune donnée inventée)."""
+    rows41 = [(LD.L4_1_LABELS[k][l], LD.L4_1_VALUES[k]) for k in LD.L4_1_ORDER]
+    s41 = (f'<div class="legal-sec"><h2>{H.escape(LD.L4_1_H[l])}</h2>'
+           f'<p>{H.escape(LD.L4_1_COMPANY_TYPE[l])}</p>{_legal_dl(rows41)}</div>')
+    rows42 = [(LD.L4_2_LABELS['type'][l], '')]
+    # le type (maison d'hôtes 1ère catégorie) est un intitulé, pas une paire libellé/valeur —
+    # traité à part en <p>, puis les 3 vraies paires libellé/valeur.
+    rows42 = [(LD.L4_2_LABELS['decision'][l], LD.L4_2_VALUES['decision']),
+              (LD.L4_2_LABELS['date'][l], LD.L4_2_VALUES['date']),
+              (LD.L4_2_LABELS['autorite'][l], LD.L4_2_VALUES['autorite'])]
+    s42 = (f'<div class="legal-sec"><h2>{H.escape(LD.L4_2_H[l])}</h2>'
+           f'<p>{H.escape(LD.L4_2_LABELS["type"][l])}</p>{_legal_dl(rows42)}</div>')
+    rows43 = [(LD.L4_3_LABELS['num'][l], LD.L4_3_VALUES['num']),
+              (LD.L4_3_LABELS['date'][l], LD.L4_3_VALUES['date']),
+              (LD.L4_3_LABELS['autorite'][l], LD.L4_3_VALUES['autorite'])]
+    s43 = f'<div class="legal-sec"><h2>{H.escape(LD.L4_3_H[l])}</h2>{_legal_dl(rows43)}</div>'
+    s44 = f'<div class="legal-sec"><h2>{H.escape(LD.L4_4_H[l])}</h2><p>{H.escape(LD.L4_4_P[l])}</p></div>'
+    rows45 = [(LD.L4_5_LABELS['nom'][l], LD.L4_5_VALUES['nom']),
+              (LD.L4_1_LABELS['capital'][l], LD.L4_5_VALUES['capital']),
+              (LD.L4_5_LABELS['rc'][l], LD.L4_5_VALUES['rc']),
+              (LD.L4_5_LABELS['adresse'][l], LD.L4_5_VALUES['adresse']),
+              (LD.L4_5_LABELS['site'][l], LD.L4_5_VALUES['site']),
+              (LD.L4_5_LABELS['contact'][l], LD.L4_5_VALUES['contact']),
+              (LD.L4_5_LABELS['retenu'][l], LD.L4_5_VALUES['retenu'])]
+    s45 = (f'<div class="legal-sec"><h2>{H.escape(LD.L4_5_H[l])}</h2>'
+           f'<p>{H.escape(LD.L4_5_INTRO[l])}</p>'
+           f'<p>{H.escape(LD.L4_5_LABELS["type"][l])}</p>{_legal_dl(rows45)}'
+           f'<p class="legal-note">{H.escape(LD.L4_5_NOTE[l])}</p></div>')
+    sub46 = (
+        f'<h3>{H.escape(LD.L4_6_PI_H[l])}</h3>' + ''.join(f'<p>{H.escape(p[l])}</p>' for p in LD.L4_6_PI_P)
+        + f'<h3>{H.escape(LD.L4_6_INFO_H[l])}</h3>' + ''.join(f'<p>{H.escape(p[l])}</p>' for p in LD.L4_6_INFO_P)
+        + f'<h3>{H.escape(LD.L4_6_EXT_H[l])}</h3><p>{H.escape(LD.L4_6_EXT_P[l])}</p>'
+        + f'<h3>{H.escape(LD.L4_6_RGPD_H[l])}</h3><p>{H.escape(LD.L4_6_RGPD_P[l])} '
+        f'<a class="link arrow" href="{_legal_url(l, "politique-de-confidentialite")}">{H.escape(LD.L4_6_RGPD_LINK[l])}</a></p>'
+        + f'<h3>{H.escape(LD.L4_6_COOKIES_H[l])}</h3><p><a class="link arrow" href="{_legal_url(l, "politique-de-cookies")}">{H.escape(LD.L4_6_COOKIES_LINK[l])}</a></p>'
+        + f'<h3>{H.escape(LD.L4_6_CGV_H[l])}</h3><p><a class="link arrow" href="{_legal_url(l, "conditions-generales-de-vente")}">{H.escape(LD.L4_6_CGV_LINK[l])}</a></p>'
+        + f'<h3>{H.escape(LD.L4_6_LAW_H[l])}</h3><p>{H.escape(LD.L4_6_LAW_P[l])}</p>'
+        + f'<h3>{H.escape(LD.L4_6_CONTACT_H[l])}</h3><p>{H.escape(LD.L4_6_CONTACT_P[l])}</p>')
+    s46 = f'<div class="legal-sec"><h2>{H.escape(LD.L4_6_H[l])}</h2>{sub46}</div>'
+    return s41 + s42 + s43 + s44 + s45 + s46
+
+def _legal_url(l, slug):
+    pre = '' if l == 'fr' else f'/{l}'
+    return f'{pre}/{slug}'
+
+def build_mentions_legales(l):
+    return build_legal_page(l, 'mentions-legales', LD.LEGAL_SURTITRE, LD.LEGAL_TITLE, LD.LEGAL_TAG,
+                             mentions_legales_body_html(l))
+
+# ------------------------------------------------------------- CGV (cahier v8 §5)
+def _cgv_article_html(num, title, blocks, l):
+    body = ''
+    for kind, payload in blocks:
+        if kind == 'p':
+            body += f'<p>{H.escape(payload[l])}</p>'
+        elif kind == 'ul':
+            body += '<ul>' + ''.join(f'<li>{H.escape(item[l])}</li>' for item in payload) + '</ul>'
+        elif kind == 'table':
+            rows = ''.join(f'<tr><td>{H.escape(a[l])}</td><td>{H.escape(b[l])}</td></tr>' for a, b in payload)
+            body += f'<table class="legal-table"><tbody>{rows}</tbody></table>'
+    anchor = f'art-{num}'
+    return (f'<div class="legal-art" id="{anchor}"><h3>{H.escape(CD.ART[l])} {num} — '
+            f'{H.escape(title[l])}</h3>{body}</div>')
+
+def _cgv_sommaire_html(articles_with_nums, l):
+    items = ''.join(f'<li><a href="#art-{num}">{H.escape(CD.ART[l])} {num} — {H.escape(title[l])}</a></li>'
+                     for num, title in articles_with_nums)
+    return f'<nav class="legal-sommaire" aria-label="{H.escape(CD.CGV_SOMMAIRE_H[l])}"><ol>{items}</ol></nav>'
+
+def cgv_body_html(l):
+    """Cahier v8 §5 — CGV hébergement (1-25) + prestations complémentaires (26-44) + synthèse
+    tarifaire (§5.3). L'article 37 (circuit désert) respecte le garde-fou DESERT_CIRCUIT_PUBLISHED :
+    visible uniquement en prévisualisation ou une fois le circuit activé en production (cf. §6.5)."""
+    prest = list(CD.ARTICLES_PRESTATIONS)
+    if PREVIEW or DESERT_CIRCUIT_PUBLISHED:
+        prest = sorted(prest + [CD.ARTICLE_37], key=lambda a: a[0])
+    sommaire1 = _cgv_sommaire_html([(n, t) for n, t, _ in CD.ARTICLES_HEBERGEMENT], l)
+    sommaire2 = _cgv_sommaire_html([(n, t) for n, t, _ in prest], l)
+    arts1 = ''.join(_cgv_article_html(n, t, b, l) for n, t, b in CD.ARTICLES_HEBERGEMENT)
+    arts2 = ''.join(_cgv_article_html(n, t, b, l) for n, t, b in prest)
+    synth = (f'<div class="legal-sec"><h2>{H.escape(CD.SYNTH_H[l])}</h2>'
+             f'<h3>{H.escape(CD.SYNTH_FLEX_H[l])}</h3><p>{H.escape(CD.SYNTH_FLEX_P[l])}</p>'
+             f'<h3>{H.escape(CD.SYNTH_NONREF_H[l])}</h3><p>{H.escape(CD.SYNTH_NONREF_P[l])}</p></div>')
+    version = (f'<p class="legal-note">{H.escape(CD.CGV_VERSION_LABEL[l])} : '
+               f'{H.escape(CD.CGV_VERSION_DATE_DISPLAY[l])}</p>')
+    return (f'<div class="legal-sec"><p>{H.escape(CD.CGV_INTRO[l])}</p>{version}'
+            f'<h2 class="legal-sommaire-h">{H.escape(CD.CGV_SOMMAIRE_H[l])}</h2>'
+            f'<h3>{H.escape(CD.CGV_PART1_H[l])}</h3>{sommaire1}'
+            f'<h3>{H.escape(CD.CGV_PART2_H[l])}</h3>{sommaire2}</div>'
+            f'<div class="legal-sec"><h2>{H.escape(CD.CGV_PART1_H[l])}</h2>{arts1}</div>'
+            f'<div class="legal-sec"><h2>{H.escape(CD.CGV_PART2_H[l])}</h2>{arts2}</div>'
+            + synth)
+
+def build_cgv(l):
+    return build_legal_page(l, 'conditions-generales-de-vente', CD.CGV_SURTITRE, CD.CGV_TITLE, CD.CGV_TAG,
+                             cgv_body_html(l))
+
 # ---------------------------------------------------------------- construction
 _PT_TITLE = _t('Patios, galeries & terrasses', 'Patios, galleries & terraces', 'Patios, galerías y terrazas',
                'Patii, gallerie e terrazze', 'Patios, Galerien & Terrassen', 'الصحن والأروقة والسطوح',
@@ -2522,6 +2684,8 @@ def main():
         build_gallery_page(l); n += 1
         build_offers_page(l); n += 1
         build_carnet_page(l); n += 1
+        build_mentions_legales(l); n += 1
+        build_cgv(l); n += 1
         if PREVIEW or DESERT_CIRCUIT_PUBLISHED:
             build_desert_page(l); n += 1
     build_rooms()

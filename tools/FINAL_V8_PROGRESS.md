@@ -68,8 +68,8 @@ l'hôtellerie de charme au Maroc, aussi performante commercialement que soignée
 | §1 | Bibliothèque photographique (chambres V2 + parties communes V2) | **Fait** — 14 couvertures validées par Othmane (cadrage desktop/mobile vérifié et corrigé sur 2), chambres/suites (ordre logique, 76/132 conservées), restaurant (13/20), bassin, carrousel accueil, expériences (7 cartes photographiées), patios/terrasses (section additive, 10 photos), hammam (2 photos confirmées et affichées) faits. Seul le portrait des fondateurs reste réservé à la page Histoire (§2). |
 | §2 | Histoire des fondateurs / presse | **Fait** — portrait + 5 sections éditoriales, pensée des fondateurs, frise enrichie (3 étapes ajoutées), presse (« Ils parlent de nous »), `founders_data.py`, 9 langues |
 | §3 | Avis clients / distinctions | **Fait** — 4 notes officielles, 3 distinctions 2026 (badges réels), texte éditorial, bloc accueil, `reviews_data.py`, 9 langues. Témoignages individuels (§3.4) non intégrés, clause de repli du cahier (non bloquant) |
-| §4 | Mentions légales | À faire |
-| §5 | CGV (44 articles) | À faire |
+| §4 | Mentions légales | **Fait** — `legal_data.py`, page `mentions-legales`, 9 langues, identité éditeur/classement/autorisation/direction publication/hébergement OVH futur/autres dispositions |
+| §5 | CGV (44 articles) | **Fait** — `cgv_data.py`, page unique `conditions-generales-de-vente` (sommaire cliquable, 2 parties, tableau d'annulation), 9 langues. Article 37 (circuit désert) respecte `DESERT_CIRCUIT_PUBLISHED` (absent en production) |
 | §6 | Préservation des contenus commerciaux validés (vérification uniquement, pas de refonte) | À faire |
 | §7 | Politique de confidentialité | À faire |
 | §8 | Politique de cookies et consentement | À faire |
@@ -256,3 +256,39 @@ l'hôtellerie de charme au Maroc, aussi performante commercialement que soignée
   - Poursuite en cours : §4 à §13 (mentions légales, CGV, confidentialité, cookies,
     vérifications de non-régression, documentation hébergement/messagerie/formulaires/
     newsletter/marketing, charte éditoriale, organisation des sources, recette finale).
+
+- **01/12/2026 — §4 et §5 réalisés** (poursuite autonome, validation définitive du §1 reçue,
+  consigne de ne plus s'arrêter entre sections sauf blocage réel) :
+  - **§4 — Mentions légales** : nouveau module `legal_data.py` (9 langues). Nouvelle page
+    `mentions-legales` construite par un gabarit générique (`build_legal_page`, réutilisable
+    pour les pages légales suivantes) : identité complète de l'éditeur (SARL, capital, RC/ICE/
+    IF/TP/CNSS, siège, gérants, contact), classement touristique (maison d'hôtes 1ère
+    catégorie, décision n°17 du 20/05/2021), autorisation d'exploitation (n°19/65 474 du
+    31/01/2019), direction de la publication, informations d'hébergement OVHcloud pour la
+    future version officielle (avec précision explicite que la prévisualisation actuelle n'est
+    pas hébergée chez OVHcloud), et les 8 sous-rubriques d'« autres dispositions » (propriété
+    intellectuelle, informations du site, services externes, protection des données loi 09-08,
+    cookies, CGV, droit applicable, contact), chacune avec un lien vers la page correspondante
+    une fois construite. Aucune donnée inventée ; tous les numéros/dates/adresses repris tels
+    que communiqués.
+  - **Nouvelle rangée de liens légaux dans le footer** (absente jusqu'ici) : mentions légales,
+    CGV, confidentialité, cookies + bouton « Gérer mes cookies » (ouverture du futur
+    gestionnaire de préférences, `data-cookie-manage`), 9 langues, sur les 9 pages/126+
+    gabarits du site.
+  - **§5 — CGV** : nouveau module `cgv_data.py` (9 langues), les 44 articles complets
+    (25 hébergement + 19 prestations complémentaires) rédigés en clair à partir des conditions
+    communiquées et validées par la direction, sans audit juridique/fiscal et sans mention de
+    travail. Page unique `conditions-generales-de-vente` : sommaire cliquable par ancre, deux
+    parties (hébergement / prestations), tableau récapitulatif des délais d'annulation
+    (article 30), synthèse tarifaire finale (§5.3 — tarif flexible vs non remboursable), date
+    de version affichée (1er décembre 2026), présentation mobile vérifiée (colonnes empilées
+    sous 620px). **Article 37 (circuit désert Fès–Marrakech)** : rendu conditionnel au garde-fou
+    `DESERT_CIRCUIT_PUBLISHED` déjà en place dans `build.py` — absent des 44 articles en
+    production tant que le circuit n'est pas activé commercialement, présent uniquement en
+    prévisualisation (vérifié : 44/44 articles en préview, 43/43 en simulant la production).
+    Aucune rubrique nominative sur l'organisateur du circuit.
+  - Build vérifié : 144 pages (+9 vs lot précédent), 0 lien cassé en dehors des 2 pages
+    légales restantes (confidentialité, cookies — normal, pas encore construites), 0 asset
+    manquant.
+  - Poursuite immédiate : §6 (vérification des contenus commerciaux validés), §7
+    (confidentialité), §8 (cookies + bandeau de consentement), puis §9 à §13.
