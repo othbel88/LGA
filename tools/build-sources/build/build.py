@@ -19,6 +19,7 @@ import founders_data as FD
 import reviews_data as RV
 import legal_data as LD
 import cgv_data as CD
+import privacy_data as PRV
 import respimg
 
 SRC, OUT = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
@@ -2062,6 +2063,46 @@ def build_cgv(l):
     return build_legal_page(l, 'conditions-generales-de-vente', CD.CGV_SURTITRE, CD.CGV_TITLE, CD.CGV_TAG,
                              cgv_body_html(l))
 
+# ------------------------------------------------------- Politique de confidentialité (cahier v8 §7)
+def confidentialite_body_html(l):
+    """Cahier v8 §7 — Politique de confidentialité : responsable du traitement, cadre général,
+    données collectées, finalités, prestataires (actifs vs prévus), HotelRunner, newsletter,
+    destinataires/sécurité, enfants, conservation (durées indicatives, non encore appliquées),
+    droits et contact. Contenu intégralement repris de privacy_data.py (aucune donnée inventée)."""
+    updated = (f'<p class="legal-note">{H.escape(PRV.PRIV_UPDATED_LABEL[l])} : '
+               f'{H.escape(PRV.PRIV_UPDATED_DATE[l])}</p>')
+    s1 = f'<div class="legal-sec"><h2>{H.escape(PRV.P1_H[l])}</h2><p>{H.escape(PRV.P1_P[l])}</p></div>'
+    s2 = f'<div class="legal-sec"><h2>{H.escape(PRV.P2_H[l])}</h2><p>{H.escape(PRV.P2_P[l])}</p></div>'
+    s3 = (f'<div class="legal-sec"><h2>{H.escape(PRV.P3_H[l])}</h2><p>{H.escape(PRV.P3_INTRO[l])}</p>'
+          f'<ul>' + ''.join(f'<li>{H.escape(it[l])}</li>' for it in PRV.P3_ITEMS) + '</ul>'
+          f'<p class="legal-note">{H.escape(PRV.P3_NOTE[l])}</p></div>')
+    s4 = (f'<div class="legal-sec"><h2>{H.escape(PRV.P4_H[l])}</h2><p>{H.escape(PRV.P4_INTRO[l])}</p>'
+          f'<ul>' + ''.join(f'<li>{H.escape(it[l])}</li>' for it in PRV.P4_ITEMS) + '</ul></div>')
+    rows5 = ''.join(
+        f'<tr><td>{H.escape(name[l])}</td><td>{H.escape((PRV.P5_ACTIVE_LABEL if status == "active" else PRV.P5_PLANNED_LABEL)[l])}</td><td>{H.escape(role[l])}</td></tr>'
+        for status, name, role in PRV.P5_ITEMS)
+    s5 = (f'<div class="legal-sec"><h2>{H.escape(PRV.P5_H[l])}</h2><p>{H.escape(PRV.P5_INTRO[l])}</p>'
+          f'<table class="legal-table"><tbody>{rows5}</tbody></table></div>')
+    s6 = (f'<div class="legal-sec"><h2>{H.escape(PRV.P6_H[l])}</h2>'
+          + ''.join(f'<p>{H.escape(p[l])}</p>' for p in PRV.P6_P) + '</div>')
+    s7 = (f'<div class="legal-sec"><h2>{H.escape(PRV.P7_H[l])}</h2>'
+          + ''.join(f'<p>{H.escape(p[l])}</p>' for p in PRV.P7_P) + '</div>')
+    s8 = (f'<div class="legal-sec"><h2>{H.escape(PRV.P8_H[l])}</h2>'
+          + ''.join(f'<p>{H.escape(p[l])}</p>' for p in PRV.P8_P) + '</div>')
+    s9 = (f'<div class="legal-sec"><h2>{H.escape(PRV.P9_H[l])}</h2>'
+          + ''.join(f'<p>{H.escape(p[l])}</p>' for p in PRV.P9_P) + '</div>')
+    s10 = (f'<div class="legal-sec"><h2>{H.escape(PRV.P10_H[l])}</h2><p>{H.escape(PRV.P10_INTRO[l])}</p>'
+           f'<ul>' + ''.join(f'<li>{H.escape(it[l])}</li>' for it in PRV.P10_ITEMS) + '</ul></div>')
+    s11 = (f'<div class="legal-sec"><h2>{H.escape(PRV.P11_H[l])}</h2>'
+           + ''.join(f'<p>{H.escape(p[l])}</p>' for p in PRV.P11_P)
+           + f'<p><a class="link arrow" href="{_legal_url(l, "politique-de-cookies")}">'
+           f'{H.escape(PRV.P11_COOKIES_LINK[l])}</a></p></div>')
+    return updated + s1 + s2 + s3 + s4 + s5 + s6 + s7 + s8 + s9 + s10 + s11
+
+def build_confidentialite(l):
+    return build_legal_page(l, 'politique-de-confidentialite', PRV.PRIV_SURTITRE, PRV.PRIV_TITLE,
+                             PRV.PRIV_TAG, confidentialite_body_html(l))
+
 # ---------------------------------------------------------------- construction
 _PT_TITLE = _t('Patios, galeries & terrasses', 'Patios, galleries & terraces', 'Patios, galerías y terrazas',
                'Patii, gallerie e terrazze', 'Patios, Galerien & Terrassen', 'الصحن والأروقة والسطوح',
@@ -2686,6 +2727,7 @@ def main():
         build_carnet_page(l); n += 1
         build_mentions_legales(l); n += 1
         build_cgv(l); n += 1
+        build_confidentialite(l); n += 1
         if PREVIEW or DESERT_CIRCUIT_PUBLISHED:
             build_desert_page(l); n += 1
     build_rooms()
