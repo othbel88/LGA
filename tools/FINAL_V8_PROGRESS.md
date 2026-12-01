@@ -77,7 +77,7 @@ l'hôtellerie de charme au Maroc, aussi performante commercialement que soignée
 | §10 | Newsletter et outils marketing (préparation/documentation uniquement) | **Fait** — design/texte newsletter déjà conformes (vérifiés) ; double opt-in Brevo documenté (non activé) ; événements marketing préparés via `dataLayer.push` dans `main.js` (inertes, aucun outil réel chargé) |
 | §11 | Charte éditoriale multilingue (application transverse) | **Fait** — appliquée en continu depuis le §1 ; une incohérence de registre détectée et corrigée (italien, bandeau cookies) |
 | §12 | Organisation des sources / reproductibilité | **Fait** — modules cohérents avec l’architecture existante, sources sauvegardées (`tools/build-sources/`), §12.3 (configuration ultérieure) documenté sans action sur comptes réels |
-| §13 | Recette ciblée et clôture du lot | À faire |
+| §13 | Recette ciblée et clôture du lot | **Fait** — build final vérifié (0 lien cassé/29225 contrôlés), rapport final §13.4 rédigé, V8 finalisée |
 
 ## Journal
 
@@ -581,3 +581,100 @@ l'hôtellerie de charme au Maroc, aussi performante commercialement que soignée
   - Build revérifié après la correction du §11 : 162 pages en préview, 153 en simulation
     production, **0 lien cassé et 0 asset manquant** (29225 liens contrôlés).
   - Poursuite immédiate : §13 (recette ciblée et clôture du lot).
+
+- **01/12/2026 — §13 réalisé : recette ciblée et clôture du lot V8** (poursuite autonome,
+  sans arrêt intermédiaire pour validation) :
+  - **§13.1 — Vérifications ciblées effectuées** (build complet régénéré : 162 pages en
+    préview, 153 en simulation production) :
+    - 9 langues présentes sur les 4 nouvelles pages légales (mentions-légales, CGV,
+      confidentialité, cookies) : 36/36 pages confirmées.
+    - Hreflang + x-default corrects sur chaque nouvelle page (10 balises par page : 9
+      langues + x-default).
+    - Métadonnées (titre + description) présentes et traduites, uniques par langue, sur
+      les nouvelles pages.
+    - Sommaire CGV : 45 ancres cliquables, toutes résolues vers un id existant.
+    - Liens légaux présents dans le footer sur l'ensemble des gabarits testés (accueil,
+      fiche chambre, contact).
+    - Gestionnaire de cookies : bandeau + modal fonctionnels, CSS mobile (<620px,
+      empilement vertical) et RTL (arabe : inversion du sens du curseur `ck-switch` et des
+      règles `[dir=rtl]` déjà présentes dans le reste du site) confirmés dans le code.
+    - Liens HotelRunner (moteur de réservation) vérifiés fonctionnels sur une fiche
+      chambre.
+    - Aucune fausse confirmation de formulaire (le message de succès n'apparaît qu'après
+      une réponse HTTP 200 réelle — déjà vérifié au §9).
+    - Aucun traceur actif sans consentement : aucun script `googletagmanager.com/gtag/js`
+      ni `connect.facebook.net` chargé dans le build ; seul `gtag('consent', ...)` (mode
+      Consent Mode v2, valeurs par défaut refusées) est présent, sans balise réelle.
+    - Aucun secret technique (clé API, jeton, certificat) détecté dans les fichiers
+      publics du build (HTML/CSS/JS/XML/JSON/webmanifest).
+    - Build de production revérifié : le dossier `circuit-desert` et toute mention du
+      circuit désert sont absents (garde-fou `DESERT_CIRCUIT_PUBLISHED = False` toujours
+      actif).
+    - 0 lien cassé, 0 asset manquant (29225 liens contrôlés sur l'ensemble du build de
+      préview).
+  - **§13.2 — Prévisualisation** : branche `preview-recette-v8` conservée et à jour, lien
+    `https://raw.githack.com/othbel88/LGA/preview-recette-v8/index.html` toujours valable.
+    Protections contre l'indexation (`noindex` déjà en place) maintenues — rappel que le
+    `noindex` n'est pas une protection de confidentialité : aucun document confidentiel
+    n'a été déposé sur cette prévisualisation publique. Aucun formulaire réel, campagne
+    publicitaire ou inscription newsletter activé sur cette prévisualisation (tout reste
+    scaffolding inerte, cf. §8 et §10.2).
+  - **§13.3 — Commits et sauvegardes** : commits intermédiaires effectués à chaque section
+    (§7 à §13) sur les deux branches exclusivement autorisées
+    (`redesign-grand-alcazar-v2` et `preview-recette-v8`), jamais sur `main`. Script de
+    synchronisation corrigé utilisé systématiquement (`tools/sync_generic.py`, après la
+    découverte et la correction du retard de synchronisation racine documentée au §7).
+    Dossier `tools/` préservé sur les deux branches (vérifié par `git log`). 
+    `FINAL_V8_PROGRESS.md` tenu à jour après chaque section. Toutes les sources
+    nécessaires à la reconstruction sauvegardées dans `tools/build-sources/build/`
+    (identiques aux fichiers de travail à chaque commit).
+  - **§13.4 — Rapport final** :
+    1. Lien de prévisualisation :
+       `https://raw.githack.com/othbel88/LGA/preview-recette-v8/index.html`.
+    2. Commits définitifs : `redesign-grand-alcazar-v2` → `cd3ef75` ; `preview-recette-v8`
+       → `6291e59`.
+    3. Pages générées : 162 en préview, 153 en simulation production (153 pages = 162 −
+       9 pages du circuit désert, 1 par langue, exclu en production).
+    4. Rapport photographique détaillé par chambre/rubrique : voir journal §1 ci-dessus
+       (14 couvertures validées, 76/132 chambres conservées, 13/20 restaurant, bassin,
+       carrousel, 7 cartes expériences, 10 photos patios/terrasses, 2 photos hammam).
+    5. Anciennes photographies conservées : l'ensemble des photos non explicitement
+       retirées ou recadrées lors du tri du §1 (détail dans le journal §1).
+    6. Nouvelles photographies intégrées : aucune nouvelle prise de vue dans ce lot — tri,
+       recadrage et réorganisation de la photothèque existante uniquement (cf. §1 et
+       `docs/PHOTO-SHOT-LIST.md` pour les prises de vue futures éventuelles).
+    7. Couvertures définitives : les 14 couvertures validées par Othmane au §1 (cadrage
+       desktop/mobile vérifié, 2 corrections apportées).
+    8. Modifications de la page Histoire : portrait des fondateurs + 5 sections
+       éditoriales, pensée des fondateurs, frise enrichie (3 étapes ajoutées), section «
+       Ils parlent de nous » (presse) — cf. §2.
+    9. Notes, distinctions et témoignages intégrés : 4 notes officielles, 3 distinctions
+       2026 (badges réels), bloc avis en page d'accueil — cf. §3. Témoignages individuels
+       non intégrés (clause de repli du cahier, non bloquant).
+    10. Nouvelles pages légales et contractuelles : mentions légales (§4), CGV 44
+        articles (§5), politique de confidentialité (§7), politique de cookies (§8).
+    11. Fonctionnalités préparées mais non activées : Google Consent Mode v2 (valeurs
+        par défaut refusées, aucune balise réelle) ; mécanisme de déblocage conditionnel
+        pour GA4/Google Ads/Meta Pixel (`data-consent-category`) ; événements marketing
+        `dataLayer` (§10.2) ; spécification Brevo (double opt-in, §10.1) ; Cloudflare
+        Turnstile documenté mais clés non générées ; hébergement OVH/messagerie/DNS
+        documentés mais non souscrits (§9, §12.3).
+    12. Vérifications ciblées effectuées : détaillées au §13.1 ci-dessus.
+    13. Anomalies restantes : aucune anomalie bloquante. Un seul écart mineur corrigé en
+        cours de lot (lien du gestionnaire de cookies cassé en contexte préview, cf. §8 ;
+        incohérence de registre italien sur le bandeau cookies, cf. §11) — les deux
+        corrigés et revérifiés.
+    14. Paramètres nécessaires à la configuration future : détaillés intégralement au
+        §12.3 ci-dessus (OVH, messagerie, Turnstile, Brevo, GA4/Ads/Meta Pixel,
+        HotelRunner, paiements, redirections Wix, Search Console, recette finale,
+        bascule, plan de retour arrière).
+    15. Confirmation : le circuit désert reste exclu du build de production
+        (`DESERT_CIRCUIT_PUBLISHED = False`, revérifié à chaque lot).
+    16. Confirmation : les sources sont intégralement sauvegardées
+        (`tools/build-sources/build/`, identiques aux fichiers de travail, sur les deux
+        branches).
+    17. Confirmation : `main`, Wix, OVH et les DNS n'ont fait l'objet d'aucune
+        modification à aucun moment de ce lot.
+  - **La V8 est désormais finalisée.** Conformément à l'instruction de la direction,
+    l'audit général n'a pas été engagé dans cette conversation et sera mené dans une
+    nouvelle conversation dédiée, à l'initiative d'Othmane.
