@@ -72,7 +72,7 @@ l'hôtellerie de charme au Maroc, aussi performante commercialement que soignée
 | §5 | CGV (44 articles) | **Fait** — `cgv_data.py`, page unique `conditions-generales-de-vente` (sommaire cliquable, 2 parties, tableau d'annulation), 9 langues. Article 37 (circuit désert) respecte `DESERT_CIRCUIT_PUBLISHED` (absent en production) |
 | §6 | Préservation des contenus commerciaux validés (vérification uniquement, pas de refonte) | **Fait** — vérification effectuée (pas de refonte) : Privilèges Alcazar, horaires/menus restaurant, 4 offres de séjour, 5 univers d'expériences tous intacts après §4/§5 |
 | §7 | Politique de confidentialité | **Fait** — `privacy_data.py`, page `politique-de-confidentialite`, 9 langues : responsable du traitement, cadre légal, données collectées, finalités, prestataires (actifs vs prévus), HotelRunner, newsletter The Fez Journal, destinataires/sécurité, enfants, conservation (durées indicatives), droits et contact |
-| §8 | Politique de cookies et consentement | À faire |
+| §8 | Politique de cookies et consentement | **Fait** — `cookies_data.py`, page `politique-de-cookies`, 9 langues ; bandeau de consentement + gestionnaire de préférences (`cookie-consent.js`) ; Google Consent Mode v2 Basic (valeurs par défaut refusées) ; mécanisme de déblocage conditionnel préparé pour Meta Pixel/GA4/Ads (aucun ID inventé, rien d'actif) |
 | §9 | Hébergement, messagerie et formulaires (préparation/documentation uniquement) | À faire |
 | §10 | Newsletter et outils marketing (préparation/documentation uniquement) | À faire |
 | §11 | Charte éditoriale multilingue (application transverse) | À faire |
@@ -349,3 +349,56 @@ l'hôtellerie de charme au Maroc, aussi performante commercialement que soignée
     `sync_generic.py` a bien été exécuté vers la racine du dépôt, pas seulement vers
     `tools/build-sources/`.
   - Poursuite immédiate : §8 (politique de cookies + bandeau de consentement), puis §9 à §13.
+
+- **01/12/2026 — §8 réalisé** (poursuite autonome, sans arrêt intermédiaire pour validation) :
+  - **§8.1 — Politique de cookies** : nouveau module `cookies_data.py` (9 langues), nouvelle
+    page `politique-de-cookies` (via `build_legal_page`, même gabarit que les 3 pages légales
+    précédentes). Contenu : cookies et technologies similaires, cookies strictement
+    nécessaires (consentement, Cloudflare Turnstile, parcours HotelRunner), préférences
+    facultatives (aucune technologie active), statistiques (GA4 prévu, non configuré),
+    publicité (Google Ads/Meta Pixel prévus, non configurés — le consentement aux statistiques
+    n'autorise jamais automatiquement la publicité), services externes, gestion et retrait du
+    consentement, durée de conservation des choix (6 mois), paramètres du navigateur,
+    coordonnées de contact. Aucun nom de cookie ni durée inventés pour les services non encore
+    configurés.
+  - **§8.2 — Bandeau de consentement** : nouveau fichier `cookie_consent.js.tmpl`, compilé par
+    build.py en un unique `/js/cookie-consent.js` (identique sur toutes les pages/langues — les
+    9 langues sont injectées en JSON, la langue active étant déterminée côté client via
+    l'attribut `lang` de `<html>`). Titre exact du cahier (« Votre vie privée, notre
+    attention. »), texte exact (deux phrases), trois choix à visibilité équivalente (Tout
+    accepter / Tout refuser — tous deux en `.btn`/`.btn.ghost` même gabarit — / Personnaliser
+    mes choix), quatre catégories (strictement nécessaires — toujours active, non
+    désactivable — préférences, statistiques, publicité), aucune catégorie facultative
+    présélectionnée, aucun consentement implicite par simple navigation (le bandeau reste
+    affiché tant qu'aucun choix n'est fait), aucun blocage de la réservation en cas de refus.
+    Choix conservé 6 mois (`localStorage`, horodatage vérifié à chaque chargement). Lien «
+    Gérer mes cookies » du footer (ajouté en §5) relié au gestionnaire de préférences modal.
+    Retrait du consentement : interruption des traitements facultatifs concernés et
+    suppression des cookies de mesure/publicité accessibles lorsque techniquement possible
+    (mécanisme préparé, aucun cookie de ce type n'existe actuellement puisque ces outils ne
+    sont pas encore activés). Design V8 respecté (variables CSS du système existant, pas de
+    nouvelle palette).
+  - **§8.3 — Google Consent Mode v2** : mode Basic préparé (`gtag('consent','default',...)`
+    avec `analytics_storage`/`ad_storage`/`ad_user_data`/`ad_personalization` tous `denied` par
+    défaut), mis à jour (`consent update`) selon les choix de l'utilisateur. Aucun identifiant
+    GA4 ou Google Ads inventé ; aucun script gtag.js chargé (scaffolding inerte tant que ces
+    outils ne sont pas réellement configurés).
+  - **§8.4 — Meta Pixel** : aucun Pixel ID inventé, aucun chargement automatique d'Advanced
+    Matching ou de Conversions API, aucune transmission de données de formulaire préparée.
+    Seul le mécanisme générique de déblocage conditionnel (balises `<script type="text/plain"
+    data-consent-category="...">` activées uniquement après consentement de la catégorie
+    correspondante) est en place, prêt à accueillir une future balise Meta Pixel réelle sans
+    modification du cœur du bandeau.
+  - **§8.5 — Prévisualisation** : aucun traceur réel actif dans la préview (aucun script GA4/
+    Ads/Meta Pixel n'existe dans le code à ce stade) ; seule l'interface de consentement
+    (bandeau + gestionnaire) est fonctionnellement testable.
+  - Build vérifié : 153 pages en préview (+9 vs lot précédent), 153 pages en simulation
+    production (circuit désert et article CGV 37 toujours absents — garde-fou
+    `DESERT_CIRCUIT_PUBLISHED` reconfirmé), **0 lien cassé et 0 asset manquant** sur
+    l'intégralité du site en préview (28990 liens contrôlés) — toutes les pages légales sont
+    désormais présentes, plus aucune page en attente.
+  - Le lot V8 §1 à §8 est maintenant intégralement terminé. Poursuite immédiate : §9
+    (hébergement/messagerie/formulaires, documentation uniquement), §10 (newsletter/marketing,
+    documentation uniquement), §11 (charte éditoriale — déjà appliquée en continu), §12
+    (organisation des sources), §13 (recette ciblée et clôture du lot).
+

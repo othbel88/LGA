@@ -20,6 +20,7 @@ import reviews_data as RV
 import legal_data as LD
 import cgv_data as CD
 import privacy_data as PRV
+import cookies_data as CKD
 import respimg
 
 SRC, OUT = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
@@ -1586,7 +1587,7 @@ def build_extra_page(l, kind):
 <div class="pgrid" style="margin-top:32px">{cards}</div>
 </div></section></main>'''
     out = head(d, kind, url, page_image=bg_img) + header(d, solid=False, active_href=url) + '\n' + main + '\n' + footer(d)
-    out += d['tail'].replace('?v=451', f'?v={VER}').replace('<script src="/js/account.js"></script>', '')
+    out += d['tail'].replace('?v=451', f'?v={VER}').replace('<script src="/js/account.js"></script>', '') + '<script defer src="/js/cookie-consent.js"></script>'
     bk = re.search(r'<script>window\.__bkL=.*?</script>', h, re.S).group(0)
     out = out.replace('<script src="/js/gallery.js', bk + f'<script src="/js/booking.js?v={VER}"></script><script src="/js/gallery.js', 1)
     dest = os.path.join(OUT, '' if l == 'fr' else l, kind, 'index.html')
@@ -1646,7 +1647,7 @@ def build_gallery_page(l):
         for c, lbl in cats) + '</div>'
     main = f'<main id="main">{band}<section class="page">{filter_html}<div class="gal-sec" style="margin-top:0">{gal_inner}<div class="collage">{legacy_room_pics}{resto_collage}</div></div></section></main>'
     out = head(d, 'galerie', url, page_image=bg_img) + header(d, solid=False, active_href=url) + '\n' + main + '\n' + footer(d)
-    out += d['tail'].replace('?v=451', f'?v={VER}').replace('<script src="/js/account.js"></script>', '')
+    out += d['tail'].replace('?v=451', f'?v={VER}').replace('<script src="/js/account.js"></script>', '') + '<script defer src="/js/cookie-consent.js"></script>'
     dest = os.path.join(OUT, '' if l == 'fr' else l, 'galerie', 'index.html')
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     open(dest, 'w', encoding='utf8').write(out)
@@ -1726,7 +1727,7 @@ def build_offers_page(l):
 {tariff}
 </div></section>{priv_offers}</main>'''
     out = head(d, 'offres-et-sejours', url, page_image='/assets/media/bo-tour.jpg') + header(d, solid=False, active_href=url) + '\n' + main + '\n' + footer(d)
-    out += d['tail'].replace('?v=451', f'?v={VER}').replace('<script src="/js/account.js"></script>', '')
+    out += d['tail'].replace('?v=451', f'?v={VER}').replace('<script src="/js/account.js"></script>', '') + '<script defer src="/js/cookie-consent.js"></script>'
     dest = os.path.join(OUT, '' if l == 'fr' else l, 'offres-et-sejours', 'index.html')
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     open(dest, 'w', encoding='utf8').write(out)
@@ -1846,7 +1847,7 @@ sel.addEventListener('change',upd);upd();}})();</script>'''
 {legal}
 </div></section></main>'''
     out = head(d, 'circuit-desert', url, page_image=bg_img) + header(d, solid=False, active_href=url) + '\n' + main + '\n' + footer(d)
-    out += d['tail'].replace('?v=451', f'?v={VER}').replace('<script src="/js/account.js"></script>', '')
+    out += d['tail'].replace('?v=451', f'?v={VER}').replace('<script src="/js/account.js"></script>', '') + '<script defer src="/js/cookie-consent.js"></script>'
     dest = os.path.join(OUT, '' if l == 'fr' else l, 'circuit-desert', 'index.html')
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     open(dest, 'w', encoding='utf8').write(out)
@@ -1908,7 +1909,7 @@ def build_carnet_page(l):
 <div class="wb-sec carnet-articles"><h2>{H.escape(CARNET_ARTICLES_H[l])}</h2>{article_html}</div>
 </div></section></main>'''
     out = head(d, 'carnet-de-fes', url, page_image=bg_img) + header(d, solid=False, active_href=url) + '\n' + main + '\n' + footer(d)
-    out += d['tail'].replace('?v=451', f'?v={VER}').replace('<script src="/js/account.js"></script>', '')
+    out += d['tail'].replace('?v=451', f'?v={VER}').replace('<script src="/js/account.js"></script>', '') + '<script defer src="/js/cookie-consent.js"></script>'
     dest = os.path.join(OUT, '' if l == 'fr' else l, 'carnet-de-fes', 'index.html')
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     open(dest, 'w', encoding='utf8').write(out)
@@ -1957,7 +1958,7 @@ def build_legal_page(l, slug, surtitre, title_d, tag_d, body_html, bg_img='/asse
 {body_html}
 </div></section></main>'''
     out = head(d, slug, url, page_image=None) + header(d, solid=False, active_href=url) + '\n' + main + '\n' + footer(d)
-    out += d['tail'].replace('?v=451', f'?v={VER}').replace('<script src="/js/account.js"></script>', '')
+    out += d['tail'].replace('?v=451', f'?v={VER}').replace('<script src="/js/account.js"></script>', '') + '<script defer src="/js/cookie-consent.js"></script>'
     dest = os.path.join(OUT, '' if l == 'fr' else l, slug, 'index.html')
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     open(dest, 'w', encoding='utf8').write(out)
@@ -2102,6 +2103,50 @@ def confidentialite_body_html(l):
 def build_confidentialite(l):
     return build_legal_page(l, 'politique-de-confidentialite', PRV.PRIV_SURTITRE, PRV.PRIV_TITLE,
                              PRV.PRIV_TAG, confidentialite_body_html(l))
+
+# ------------------------------------------------------- Politique de cookies (cahier v8 §8.1)
+def politique_de_cookies_body_html(l):
+    """Cahier v8 §8.1 — Politique de cookies : cookies/technologies similaires, catégories
+    (nécessaires/préférences/statistiques/publicité), services externes, gestion et retrait du
+    consentement, durée de conservation des choix (6 mois), paramètres du navigateur, contact.
+    Contenu intégralement repris de cookies_data.py — aucun nom de cookie ni durée propre à un
+    service non encore configuré n'est inventé (cahier §8.1)."""
+    secs = [
+        (CKD.C1_H, CKD.C1_P), (CKD.C2_H, CKD.C2_P), (CKD.C3_H, CKD.C3_P), (CKD.C4_H, CKD.C4_P),
+        (CKD.C5_H, CKD.C5_P), (CKD.C6_H, CKD.C6_P), (CKD.C7_H, CKD.C7_P), (CKD.C8_H, CKD.C8_P),
+        (CKD.C9_H, CKD.C9_P), (CKD.C10_H, CKD.C10_P),
+    ]
+    return ''.join(
+        f'<div class="legal-sec"><h2>{H.escape(h[l])}</h2><p>{H.escape(p[l])}</p></div>'
+        for h, p in secs)
+
+def build_cookies(l):
+    return build_legal_page(l, 'politique-de-cookies', CKD.COOKIES_SURTITRE, CKD.COOKIES_TITLE,
+                             CKD.COOKIES_TAG, politique_de_cookies_body_html(l))
+
+def build_cookie_consent_js():
+    """Génère /js/cookie-consent.js à partir du gabarit cookie_consent.js.tmpl : un seul
+    fichier, identique pour toutes les pages/langues, avec les chaînes des 9 langues du bandeau
+    de consentement et du gestionnaire de préférences (cookies_data.py) injectées en JSON. La
+    langue active est déterminée côté client via l'attribut lang de <html> (cf. le gabarit)."""
+    i18n = {}
+    for l in LANGS:
+        i18n[l] = {
+            'title': CKD.BANNER_TITLE[l], 'text1': CKD.BANNER_TEXT_1[l], 'text2': CKD.BANNER_TEXT_2[l],
+            'accept': CKD.BTN_ACCEPT_ALL[l], 'reject': CKD.BTN_REJECT_ALL[l], 'customize': CKD.BTN_CUSTOMIZE[l],
+            'catNecessary': CKD.CAT_NECESSARY_LABEL[l], 'catNecessaryDesc': CKD.CAT_NECESSARY_DESC[l],
+            'catPreferences': CKD.CAT_PREFERENCES_LABEL[l], 'catPreferencesDesc': CKD.CAT_PREFERENCES_DESC[l],
+            'catStatistics': CKD.CAT_STATS_LABEL[l], 'catStatisticsDesc': CKD.CAT_STATS_DESC[l],
+            'catAdvertising': CKD.CAT_ADS_LABEL[l], 'catAdvertisingDesc': CKD.CAT_ADS_DESC[l],
+            'managerTitle': CKD.MANAGER_TITLE[l], 'alwaysOn': CKD.MANAGER_ALWAYS_ON[l],
+            'save': CKD.MANAGER_SAVE[l], 'close': CKD.MANAGER_CLOSE[l], 'policyLink': CKD.MANAGER_POLICY_LINK[l],
+        }
+    tmpl = open(os.path.join(BUILD, 'cookie_consent.js.tmpl'), encoding='utf8').read()
+    out = tmpl.replace('__LGA_COOKIE_I18N__', json.dumps(i18n, ensure_ascii=False))
+    dest = os.path.join(OUT, 'js', 'cookie-consent.js')
+    os.makedirs(os.path.dirname(dest), exist_ok=True)
+    open(dest, 'w', encoding='utf8').write(out)
+    return dest
 
 # ---------------------------------------------------------------- construction
 _PT_TITLE = _t('Patios, galeries & terrasses', 'Patios, galleries & terraces', 'Patios, galerías y terrazas',
@@ -2301,7 +2346,7 @@ def build_page(l, slug):
         d['links'] += f'<script type="application/ld+json">{json.dumps(resto_ld, ensure_ascii=False)}</script>'
     out = head(d, 'home' if is_home else key, active, page_image=band_img) + header(d, solid=not (is_home or band), active_href=active)
     out += f'\n<main id="main">{band}{main}</main>\n' + footer(d)
-    tail = d['tail'].replace('?v=451', f'?v={VER}').replace('<script src="/js/account.js"></script>', '')
+    tail = d['tail'].replace('?v=451', f'?v={VER}').replace('<script src="/js/account.js"></script>', '') + '<script defer src="/js/cookie-consent.js"></script>'
     if is_home:
         bo = read(l, 'book-online') or read('fr', 'book-online')
         bk = re.search(r'<script>window\.__bkL=.*?</script>', bo, re.S).group(0)
@@ -2568,7 +2613,7 @@ def build_room_page(l, slug, base):
     # fond ivoire ; header(solid=True) applique la variante lisible déjà utilisée sur les
     # autres pages sans hero plein format (cf. build_page, l. ~1358).
     out = head(d, 'room', active, page_image=(ph[0] if ph else None)) + header(d, solid=True, active_href=active) + '\n' + main + '\n' + footer(d)
-    out += d['tail'].replace('?v=451', f'?v={VER}').replace('<script src="/js/account.js"></script>', '')
+    out += d['tail'].replace('?v=451', f'?v={VER}').replace('<script src="/js/account.js"></script>', '') + '<script defer src="/js/cookie-consent.js"></script>'
     dest = os.path.join(OUT, '' if l == 'fr' else l, 'suites-chambres-1', *r['path'].split('/'), 'index.html')
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     open(dest, 'w', encoding='utf8').write(out)
@@ -2716,6 +2761,7 @@ def main():
     os.makedirs(os.path.join(OUT, 'css'), exist_ok=True)
     shutil.copy2(os.path.join(BUILD, 'style.css'), os.path.join(OUT, 'css/style.css'))
     shutil.copy2(os.path.join(BUILD, 'main.js'), os.path.join(OUT, 'js/main.js'))
+    build_cookie_consent_js()
     n = 0
     for l in LANGS:
         for slug in [None] + SLUGS:
@@ -2728,6 +2774,7 @@ def main():
         build_mentions_legales(l); n += 1
         build_cgv(l); n += 1
         build_confidentialite(l); n += 1
+        build_cookies(l); n += 1
         if PREVIEW or DESERT_CIRCUIT_PUBLISHED:
             build_desert_page(l); n += 1
     build_rooms()
