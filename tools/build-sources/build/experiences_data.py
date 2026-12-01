@@ -6,7 +6,7 @@ français (langue source autorisée) vers les 8 autres langues du site, même re
 restaurant_data.py / wellbeing_data.py."""
 
 LANGS = ['fr', 'en', 'es', 'it', 'de', 'ar', 'zh', 'ko', 'ru']
-def _t(*v): return dict(zip(LANGS, v))
+from commercial import t as _t
 
 # ---------------------------------------------------------------------------
 # Identité éditoriale de la page
@@ -369,15 +369,15 @@ U5_INTRO = _t(
 U5_AIRPORT_LABEL = _t('Aéroport (Fès-Saïss)', 'Airport (Fès-Saïss)', 'Aeropuerto (Fez-Saïss)',
                        'Aeroporto (Fès-Saïss)', 'Flughafen (Fès-Saïss)', 'المطار (فاس-سايس)',
                        '机场（非斯-赛斯机场）', '공항 (페스-사이스)', 'Аэропорт (Фес-Саис)')
-U5_AIRPORT_PRICE = _t('200 MAD/trajet/véhicule', '200 MAD/trip/vehicle', '200 MAD/trayecto/vehículo',
-                       '200 MAD/tragitto/veicolo', '200 MAD/Fahrt/Fahrzeug', '200 درهم/رحلة/سيارة',
-                       '200迪拉姆/单程/车', '200 MAD/편도/차량', '200 MAD/поездка/автомобиль')
+U5_AIRPORT_PRICE = _t('⟦transfer.airport⟧ MAD/trajet/véhicule', '⟦transfer.airport⟧ MAD/trip/vehicle', '⟦transfer.airport⟧ MAD/trayecto/vehículo',
+                       '⟦transfer.airport⟧ MAD/tragitto/veicolo', '⟦transfer.airport⟧ MAD/Fahrt/Fahrzeug', '⟦transfer.airport⟧ درهم/رحلة/سيارة',
+                       '⟦transfer.airport⟧迪拉姆/单程/车', '⟦transfer.airport⟧ MAD/편도/차량', '⟦transfer.airport⟧ MAD/поездка/автомобиль')
 U5_TRAIN_LABEL = _t('Gare ferroviaire (Fès)', 'Railway station (Fès)', 'Estación de tren (Fez)',
                      'Stazione ferroviaria (Fès)', 'Bahnhof (Fès)', 'محطة القطار (فاس)',
                      '火车站（非斯）', '기차역 (페스)', 'Железнодорожный вокзал (Фес)')
-U5_TRAIN_PRICE = _t('100 MAD/trajet/véhicule', '100 MAD/trip/vehicle', '100 MAD/trayecto/vehículo',
-                     '100 MAD/tragitto/veicolo', '100 MAD/Fahrt/Fahrzeug', '100 درهم/رحلة/سيارة',
-                     '100迪拉姆/单程/车', '100 MAD/편도/차량', '100 MAD/поездка/автомобиль')
+U5_TRAIN_PRICE = _t('⟦transfer.station⟧ MAD/trajet/véhicule', '⟦transfer.station⟧ MAD/trip/vehicle', '⟦transfer.station⟧ MAD/trayecto/vehículo',
+                     '⟦transfer.station⟧ MAD/tragitto/veicolo', '⟦transfer.station⟧ MAD/Fahrt/Fahrzeug', '⟦transfer.station⟧ درهم/رحلة/سيارة',
+                     '⟦transfer.station⟧迪拉姆/单程/车', '⟦transfer.station⟧ MAD/편도/차량', '⟦transfer.station⟧ MAD/поездка/автомобиль')
 
 U5_PRIV_SURTITLE = _t('Les Privilèges Alcazar', 'The Alcazar Privileges', 'Los Privilegios Alcazar',
                        'I Privilegi Alcazar', 'Die Alcazar-Privilegien', 'امتيازات الكازار',

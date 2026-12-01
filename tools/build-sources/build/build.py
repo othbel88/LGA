@@ -7,6 +7,13 @@ import sys, os, re, json, shutil, glob, html as H
 from functools import lru_cache
 from bs4 import BeautifulSoup
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import commercial as C
+import native as N
+import redirects as RDR
+import hashlib
+import ui_data as UI
+import seo_data as SEO
+import carnet_data as CN
 import rooms_data as R
 from rooms_data import _t
 import privileges_data as PV
@@ -25,7 +32,14 @@ import respimg
 
 SRC, OUT = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
 BUILD = os.path.dirname(os.path.abspath(__file__))
-VER = '500'
+def _asset_version():
+    """Version des fichiers CSS/JS, calculée à partir de leur contenu : le cache long ne sert jamais un ancien fichier."""
+    h = hashlib.sha256()
+    for f in ('style.css', 'fonts/fonts.css', 'main.js', 'cookie_consent.js.tmpl', 'cookies_data.py', '../src/js/booking.js', '../src/js/gallery.js'):
+        h.update(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f), 'rb').read())
+    return h.hexdigest()[:10]
+
+VER = _asset_version()
 # build de prévisualisation (recette v6) : LGA_PREVIEW=1 ajoute noindex partout + robots.txt
 # bloquant + bandeau visuel « RECETTE » dans l'en-tête — jamais activé pour le build de
 # production normal (LGA_PREVIEW absent par défaut).
@@ -36,20 +50,19 @@ PREVIEW = os.environ.get('LGA_PREVIEW') == '1'
 # éditoriale — noindex/robots.txt ne sont pas un contrôle d'accès, cf. clôture du lot v8). Ne
 # JAMAIS activer sans instruction explicite d'Othmane dans ce sens.
 DESERT_CIRCUIT_PUBLISHED = False
-HOT = 'https://le-grand-alcazar-riad.hotelrunner.com/bv3/search'
-WA = 'https://wa.me/212662460760'
+HOT = C.BOOKING_ENGINE
+WA = C.WHATSAPP
 LANGS = ['fr', 'en', 'es', 'it', 'de', 'ar', 'zh', 'ko', 'ru']
 NATIVE = {'fr': 'Français', 'en': 'English', 'es': 'Español', 'it': 'Italiano', 'de': 'Deutsch',
           'ar': 'العربية', 'zh': '中文', 'ko': '한국어', 'ru': 'Русский'}
 FLAG = {'fr': 'FRA', 'en': 'USA', 'es': 'ESP', 'it': 'ITA', 'de': 'DEU', 'ar': 'SAU', 'zh': 'CHN', 'ko': 'KOR', 'ru': 'RUS'}
-SLUGS = ['notre-histoire', 'suites-chambres-1', 'restaurant', 'services', 'commentaires-et-distinctions', 'contact',
-         'book-online']
+SLUGS = ['notre-histoire', 'suites-chambres-1', 'restaurant', 'commentaires-et-distinctions', 'contact']
 # images de bandeau (déjà présentes dans le site) pour les pages principales
 BAND = {
     'histoire': '/assets/media/a0420c_d2fc2f46d8ed46af9432c61e78a296ba_mv2.jpg',
     'suites': '/assets/media/a0420c_8151b30e980a4f7799deabba3e7d8624_mv2.jpg',
     'restaurant': '/assets/media/bo-table.jpg',
-    'book-online': '/assets/media/bo-tour.jpg',
+    
 }
 RESP_URL_PREFIX = '/assets/media/_resp/'
 
@@ -176,27 +189,23 @@ def priv_offers_block_html(l, U):
             f'</div></section>')
 
 def priv_wellness_block_html(l, U):
-    """Cahier §14 — avantage massage -10 % sur la page Bien-être. Tarifs standards
-    (350/500 MAD) confirmés dans /home/claude/src/book-online/index.html (cf. docstring
-    de privileges_data.py) — réduction calculée une seule fois dans privileges_data.py.
-    Ajustement du 30/11/2026 (retour Othmane) : -10 % plus visible (badge), présentation
-    centrée et équilibrée, 2 cartes tarifaires (au lieu d'un petit tableau), tarifs
-    standards NON barrés (image haut de gamme), bouton vers le parcours /book-online."""
+    """Avantage massage -10 % en réservation directe (page Bien-être). Tarifs : commercial.py."""
     surtitle = H.escape(PV.WELLNESS_SURTITLE[l]); title = H.escape(PV.WELLNESS_TITLE[l])
     display = H.escape(PV.WELLNESS_DISPLAY[l]); text = H.escape(PV.WELLNESS_TEXT[l])
     std_lbl, priv_lbl = H.escape(PV.RATE_STANDARD_LABEL[l]), H.escape(PV.RATE_PRIVILEGE_LABEL[l])
     cta = H.escape(PV.WELLNESS_CTA[l])
     def card(dur, std, priv):
         return (f'<div class="pv-rate-card"><p class="pv-rate-dur">{H.escape(dur)}</p>'
-                f'<p class="pv-rate-std">{std_lbl} : {std}&nbsp;<span class="cur">MAD</span></p>'
-                f'<p class="pv-rate-priv">{priv_lbl} : {priv}&nbsp;<span class="cur">MAD</span></p></div>')
-    cards = card(PV.DUR_30[l], PV.MASSAGE_30_STD, PV.MASSAGE_30_PRIV) + card(PV.DUR_60[l], PV.MASSAGE_60_STD, PV.MASSAGE_60_PRIV)
+                f'<p class="pv-rate-std">{std_lbl} : <span class="cur">{std}</span></p>'
+                f'<p class="pv-rate-priv">{priv_lbl} : <span class="cur">{priv}</span></p></div>')
+    cards = (card(PV.DUR_30[l], C.money(l, 'well.m30'), C.money(l, 'well.m30_direct'))
+             + card(PV.DUR_60[l], C.money(l, 'well.m60'), C.money(l, 'well.m60_direct')))
     mention = H.escape(PV.WELLNESS_MENTION[l])
     return (f'<div class="pv-wellness rv"><p class="eyebrow">{surtitle}</p><h3>{title}</h3>'
             f'<p class="pv-wellness-badge">{display}</p><p class="pv-wellness-text">{text}</p>'
             f'<div class="pv-rate-cards">{cards}</div>'
             f'<p class="pv-mention">{mention}</p>'
-            f'<a class="btn hot" href="{U("book-online")}">{cta}</a></div>')
+            f'<a class="btn hot" href="{N.path(l, "contact")}?cat=bien-etre#contact-form">{cta}</a></div>')
 
 def _wb_service_card_html(l, surtitle, title, signature, bullets, cta_label, wa_msg, top_html=''):
     """Carte de service bien-être générique (Hammam / Brushing), cahier « LOT CONSOLIDÉ » §3 —
@@ -246,16 +255,17 @@ def experiences_full_html(l, U):
     univers dans l'ordre impératif du cahier, contenu/tarifs/étapes exacts, aucune donnée
     héritée de l'ancien système générique de prestations (book-online)."""
     intro_html = ''.join(f'<p>{H.escape(p)}</p>' for p in ED.PAGE_INTRO[l].split('\n\n'))
+    V = lambda key: C.num(l, C.VALUES[key])
 
     # Univers 1 — Découvrir Fès
     c1 = _exp_activity_card_html(l, ED.U1_MEDINA_HALF_TITLE[l], ED.U1_MEDINA_HALF_SIG[l], ED.U1_MEDINA_HALF_DESC[l],
-                                  ED.U_PRICE_GROUP[l].format(p='500'), '2-3h',
+                                  ED.U_PRICE_GROUP[l].format(p=V('exp.medina_half')), C.hours(l, 'exp.medina_half'),
                                   img='/assets/media/lga-exp-medina-ruelle.jpg', img_alt=ED.U1_MEDINA_HALF_TITLE[l])
     c2 = _exp_activity_card_html(l, ED.U1_MEDINA_FULL_TITLE[l], '', ED.U1_MEDINA_FULL_DESC[l],
-                                  ED.U_PRICE_GROUP[l].format(p='800'), '4-6h',
+                                  ED.U_PRICE_GROUP[l].format(p=V('exp.medina_full')), C.hours(l, 'exp.medina_full'),
                                   img='/assets/media/lga-exp-souk-cuivre.jpg', img_alt=ED.U1_MEDINA_FULL_TITLE[l])
     c3 = _exp_activity_card_html(l, ED.U1_RAMPARTS_TITLE[l], ED.U1_RAMPARTS_SIG[l], ED.U1_RAMPARTS_DESC[l],
-                                  ED.U_PRICE_VEHICLE[l].format(p='400'), '2-3h',
+                                  ED.U_PRICE_VEHICLE[l].format(p=V('exp.ramparts')), C.hours(l, 'exp.ramparts'),
                                   extra_html=_exp_stops_html(ED.U1_RAMPARTS_STOPS[l]),
                                   img='/assets/media/lga-exp-fes-panorama.jpg', img_alt=ED.U1_RAMPARTS_TITLE[l])
     u1 = (f'<div class="wb-sec exp-sec rv"><h2>{H.escape(ED.U1_TITLE[l])}</h2>'
@@ -263,11 +273,11 @@ def experiences_full_html(l, U):
 
     # Univers 2 — Vivre les traditions
     cook = _exp_activity_card_html(l, ED.U2_COOKING_TITLE[l], ED.U2_COOKING_SIG[l], ED.U2_COOKING_DESC[l],
-                                    ED.U_PRICE_PERSON[l].format(p='600'), '3-4h',
+                                    ED.U_PRICE_PERSON[l].format(p=V('exp.cooking')), C.hours(l, 'exp.cooking'),
                                     extra_html=f'<p class="exp-eyebrow">{H.escape(ED.U2_COOKING_SURTITLE[l])}</p>' + _exp_steps_html(ED.U2_COOKING_STEPS[l]),
                                     img='/assets/media/lga-exp-cuisine-pate.jpg', img_alt=ED.U2_COOKING_TITLE[l])
     zell = _exp_activity_card_html(l, ED.U2_ZELLIGE_TITLE[l], ED.U2_ZELLIGE_SIG[l], ED.U2_ZELLIGE_DESC[l],
-                                    ED.U_PRICE_PERSON[l].format(p='300'), '2h',
+                                    ED.U_PRICE_PERSON[l].format(p=V('exp.zellige')), C.hours(l, 'exp.zellige'),
                                     extra_html=f'<p class="exp-note">{H.escape(ED.U2_ZELLIGE_NOTE[l])}</p>',
                                     img='/assets/media/lga-exp-artisan-geste.jpg', img_alt=ED.U2_ZELLIGE_TITLE[l])
     u2 = (f'<div class="wb-sec exp-sec rv"><h2>{H.escape(ED.U2_TITLE[l])}</h2>'
@@ -278,13 +288,13 @@ def experiences_full_html(l, U):
     # (aucune photo de Chefchaouen n'étant disponible dans le lot fourni, sa carte reste sans
     # photo plutôt que d'en emprunter une à un autre lieu — aucun fait visuel inventé).
     e1 = _exp_activity_card_html(l, ED.U3_VOLUBILIS_TITLE[l], '', ED.U3_VOLUBILIS_DESC[l],
-                                  ED.U_PRICE_MINIVAN[l].format(p='1 490'), '',
+                                  ED.U_PRICE_MINIVAN[l].format(p=V('exp.volubilis')), '',
                                   img='/assets/media/lga-exp-volubilis-arc.jpg', img_alt=ED.U3_VOLUBILIS_TITLE[l])
     e2 = _exp_activity_card_html(l, ED.U3_ATLAS_TITLE[l], '', ED.U3_ATLAS_DESC[l],
-                                  ED.U_PRICE_MINIVAN[l].format(p='1 490'), '',
+                                  ED.U_PRICE_MINIVAN[l].format(p=V('exp.atlas')), '',
                                   img='/assets/media/lga-exp-paysage-hiver.jpg', img_alt=ED.U3_ATLAS_TITLE[l])
     e3 = _exp_activity_card_html(l, ED.U3_CHEFCHAOUEN_TITLE[l], '', ED.U3_CHEFCHAOUEN_DESC[l],
-                                  ED.U_PRICE_MINIVAN[l].format(p='2 590'), '')
+                                  ED.U_PRICE_MINIVAN[l].format(p=V('exp.chefchaouen')), '')
     u3 = (f'<div class="wb-sec exp-sec rv"><h2>{H.escape(ED.U3_TITLE[l])}</h2>'
           f'<div class="exp-grid">{e1}{e2}{e3}</div>'
           f'<p class="exp-note exp-note-center">{H.escape(ED.U3_CONDITIONS[l])}</p></div>')
@@ -297,7 +307,7 @@ def experiences_full_html(l, U):
     if PREVIEW or DESERT_CIRCUIT_PUBLISHED:
         u4 = (f'<div class="wb-sec exp-sec exp-teaser rv"><h2>{H.escape(ED.U4_TITLE[l])}</h2>'
               f'<p class="exp-desc">{H.escape(ED.U4_TEASER[l])}</p>'
-              f'<p class="exp-price exp-price-lg">{H.escape(ED.U4_FROM_PRICE[l].format(p="4 490"))}</p>'
+              f'<p class="exp-price exp-price-lg">{H.escape(ED.U4_FROM_PRICE[l].format(p=V('desert.pax4')))}</p>'
               f'<a class="btn hot" href="{U("circuit-desert")}">{H.escape(ED.U4_CTA[l])}</a></div>')
 
     # Univers 5 — Voyager en toute sérénité (contenu complet §6, transferts privés)
@@ -321,21 +331,18 @@ def priv_footer_mention_html(l, U):
     return f'<p class="ftr-priv"><a class="link arrow" href="{U("home")}#alcazar-privileges">{H.escape(PV.FOOTER_MENTION[l])}</a></p>'
 
 # Libellés des sections (menu, accueil, titres de pages) — mêmes noms dans toutes les langues
-SL = ['home', 'notre-histoire', 'suites-chambres-1', 'restaurant', 'services', 'commentaires-et-distinctions', 'contact']
+SL = ['home', 'notre-histoire', 'suites-chambres-1', 'restaurant', 'commentaires-et-distinctions', 'contact']
 _N = {
- # v6 : nouvelle arborescence éditoriale — La Maison / La Table / Avis & Distinctions /
- # Contact & Conciergerie remplacent les intitulés génériques précédents. 'Nos Services'
- # n'apparaît plus dans le menu principal (contenu repris par les sections Bien-être /
- # Expériences, cf. WELLBEING/EXPERIENCES) mais la page reste en ligne et accessible.
- 'fr': ['Accueil', 'La Maison', 'Suites & Chambres', 'La Table', 'Nos Services', 'Avis', 'Contact'],
- 'en': ['Home', 'The House', 'Suites & Rooms', 'The Table', 'Our Services', 'Reviews', 'Contact'],
- 'es': ['Inicio', 'La Casa', 'Suites y Habitaciones', 'La Mesa', 'Nuestros Servicios', 'Opiniones', 'Contacto'],
- 'it': ['Home', 'La Dimora', 'Suite e Camere', 'La Tavola', 'I Nostri Servizi', 'Recensioni', 'Contatti'],
- 'de': ['Startseite', 'Das Haus', 'Suiten & Zimmer', 'Die Tafel', 'Unsere Services', 'Bewertungen', 'Kontakt'],
- 'ar': ['الرئيسية', 'دارنا', 'الأجنحة والغرف', 'مائدتنا', 'خدماتنا', 'التقييمات', 'التواصل'],
- 'zh': ['首页', '宅邸故事', '套房和客房', '餐桌', '我们的服务', '评价', '联系'],
- 'ko': ['홈', '저택 이야기', '스위트 & 객실', '다이닝', '저희 서비스', '후기', '문의'],
- 'ru': ['Главная', 'Наш дом', 'Люксы и номера', 'Стол', 'Наши услуги', 'Отзывы', 'Контакты'],
+ # Menu principal ; Bien-être et Expériences sont insérés après les suites (cf. header()).
+ 'fr': ['Accueil', 'La Maison', 'Suites & Chambres', 'La Table', 'Avis', 'Contact'],
+ 'en': ['Home', 'The House', 'Suites & Rooms', 'The Table', 'Reviews', 'Contact'],
+ 'es': ['Inicio', 'La Casa', 'Suites y Habitaciones', 'La Mesa', 'Opiniones', 'Contacto'],
+ 'it': ['Home', 'La Dimora', 'Suite e Camere', 'La Tavola', 'Recensioni', 'Contatti'],
+ 'de': ['Startseite', 'Das Haus', 'Suiten & Zimmer', 'Die Tafel', 'Bewertungen', 'Kontakt'],
+ 'ar': ['الرئيسية', 'دارنا', 'الأجنحة والغرف', 'مائدتنا', 'التقييمات', 'التواصل'],
+ 'zh': ['首页', '宅邸故事', '套房和客房', '餐桌', '评价', '联系'],
+ 'ko': ['홈', '저택 이야기', '스위트 & 객실', '다이닝', '후기', '문의'],
+ 'ru': ['Главная', 'Наш дом', 'Люксы и номера', 'Стол', 'Отзывы', 'Контакты'],
 }
 # Titres de page (H1) plus longs / signatures, distincts des libellés courts du menu ci-dessus —
 # utilisés uniquement comme <h1> de la page concernée (via H1KEY), jamais dans le menu.
@@ -346,29 +353,6 @@ PAGEH1 = {
  'avis': {'fr': 'Avis & Distinctions', 'en': 'Reviews & Awards', 'es': 'Opiniones y Distinciones',
           'it': 'Recensioni e Riconoscimenti', 'de': 'Bewertungen & Auszeichnungen', 'ar': 'التقييمات والتكريمات',
           'zh': '评价与荣誉', 'ko': '후기 및 수상 내역', 'ru': 'Отзывы и награды'},
-}
-# audit SEO (phase 11/N) : méta-descriptions des 2 pages sans paragraphe de contenu long
-# (Avis & Distinctions, Nos Services) — simple association titre de page réel + nom + ville,
-# aucun fait inventé (pas de note, pas de nombre d'avis, pas de liste de prestations).
-EXTRA_DESC = {
- 'avis': {'fr': 'Avis clients et distinctions du Riad Le Grand Alcazar, à Fès.',
-          'en': 'Guest reviews and awards of Le Grand Alcazar, a Riad in Fez.',
-          'es': 'Opiniones de huéspedes y distinciones de Le Grand Alcazar, un Riad en Fez.',
-          'it': 'Recensioni degli ospiti e riconoscimenti di Le Grand Alcazar, un Riad a Fès.',
-          'de': 'Gästebewertungen und Auszeichnungen von Le Grand Alcazar, einem Riad in Fès.',
-          'ar': 'آراء الضيوف وتكريمات لو غران ألكازار، رياض في فاس.',
-          'zh': 'Le Grand Alcazar（费斯里亚德）的客户评价与所获荣誉。',
-          'ko': '페스의 리아드, Le Grand Alcazar의 고객 후기와 수상 내역.',
-          'ru': 'Отзывы гостей и награды Le Grand Alcazar — риада в Фесе.'},
- 'services': {'fr': "Services et prestations du Riad Le Grand Alcazar, à Fès : bien-être, expériences et table d'hôtes.",
-              'en': 'Services and amenities of Le Grand Alcazar, a Riad in Fez: wellness, experiences and table d’hôtes dining.',
-              'es': 'Servicios y prestaciones de Le Grand Alcazar, un Riad en Fez: bienestar, experiencias y mesa compartida.',
-              'it': "Servizi e prestazioni di Le Grand Alcazar, un Riad a Fès: benessere, esperienze e table d'hôtes.",
-              'de': 'Services und Leistungen von Le Grand Alcazar, einem Riad in Fès: Wellness, Erlebnisse und Table d’hôtes.',
-              'ar': 'خدمات لو غران ألكازار، رياض في فاس: الاسترخاء والعناية، والتجارب، والمائدة المشتركة.',
-              'zh': 'Le Grand Alcazar（费斯里亚德）的服务项目：养生理疗、特色体验与家庭风味餐桌。',
-              'ko': '페스의 리아드, Le Grand Alcazar의 서비스: 웰니스, 체험 프로그램, 가정식 테이블 도트.',
-              'ru': 'Услуги Le Grand Alcazar — риада в Фесе: велнес, впечатления и табльдот.'},
 }
 NAV = {l: dict(zip(SL, v)) for l, v in _N.items()}
 # titres d'accueil : bienvenue / découvrir / réserver
@@ -384,7 +368,7 @@ TXT = {
  'ko': ('Le Grand Alcazar에 오신 것을 환영합니다', 'Le Grand Alcazar를 만나보세요', '당신의 페스 휴식이 여기서 시작됩니다'),
  'ru': ('Добро пожаловать в Le Grand Alcazar', 'Откройте для себя Le Grand Alcazar', 'Ваш отдых в Фесе начинается здесь'),
 }
-H1KEY = {'suites': 'suites-chambres-1', 'restaurant': 'restaurant', 'services': 'services', 'avis': 'commentaires-et-distinctions', 'contact': 'contact'}
+H1KEY = {'suites': 'suites-chambres-1', 'restaurant': 'restaurant', 'avis': 'commentaires-et-distinctions', 'contact': 'contact'}
 
 # --- v6 « L'âme de Fès » : signature de marque + copy du hero (refonte 2026) -------------
 # surtitre, titre-signature, chapeau, bouton 1 (découvrir), bouton 2 (réserver)
@@ -544,90 +528,12 @@ SIG_AVIS = {'fr': 'Les mots de nos voyageurs', 'en': 'The words of our traveller
 # pub, réseau) et laisser un encart vide. On ajoute un repli statique réel (aucune note ni
 # chiffre inventés) : 2 liens déjà utilisés ailleurs sur le site (pied de page pour
 # TripAdvisor, encart avis pour Booking.com) vers les pages d'avis authentiques.
-AVIS_FALLBACK = {
- 'fr': ('Nos avis sont aussi consultables directement sur TripAdvisor et Booking.com.', 'Voir sur TripAdvisor', 'Voir sur Booking.com'),
- 'en': ('Our reviews can also be read directly on TripAdvisor and Booking.com.', 'View on TripAdvisor', 'View on Booking.com'),
- 'es': ('Nuestras opiniones también pueden consultarse directamente en TripAdvisor y Booking.com.', 'Ver en TripAdvisor', 'Ver en Booking.com'),
- 'it': ('Le nostre recensioni sono consultabili anche direttamente su TripAdvisor e Booking.com.', 'Vedi su TripAdvisor', 'Vedi su Booking.com'),
- 'de': ('Unsere Bewertungen können auch direkt auf TripAdvisor und Booking.com eingesehen werden.', 'Auf TripAdvisor ansehen', 'Auf Booking.com ansehen'),
- 'ar': ('يمكن الاطلاع على تقييماتنا أيضًا مباشرة على TripAdvisor و Booking.com.', 'عرض على TripAdvisor', 'عرض على Booking.com'),
- 'zh': ('您也可以直接在 TripAdvisor 和 Booking.com 上查看我们的评价。', '在 TripAdvisor 上查看', '在 Booking.com 上查看'),
- 'ko': ('저희 후기는 TripAdvisor와 Booking.com에서도 직접 확인하실 수 있습니다.', 'TripAdvisor에서 보기', 'Booking.com에서 보기'),
- 'ru': ('Наши отзывы также можно посмотреть напрямую на TripAdvisor и Booking.com.', 'Смотреть на TripAdvisor', 'Смотреть на Booking.com'),
-}
 AVIS_TA_URL = 'https://www.tripadvisor.fr/Hotel_Review-g293733-d16805556-Reviews-Le_Grand_Alcazar-Fes_Fes_Boulemane_Region.html'
-AVIS_BK_URL = 'https://www.booking.com/reviews/ma/hotel/le-grand-alcazar.html?aid=356980&lang=en-us&order=featuredreviews&page=1&r_lang=fr&rows=75'
+AVIS_BK_URL = C.BOOKING_COM
 
-def _add_avis_fallback(l, main):
-    txt, ta_lbl, bk_lbl = AVIS_FALLBACK.get(l, AVIS_FALLBACK['fr'])
-    fallback_html = (f'<div class="avis-fallback rv"><p>{H.escape(txt)}</p>'
-                      f'<div class="avis-fallback-lnk"><a class="btn" href="{AVIS_TA_URL}" target="_blank" rel="noopener">{H.escape(ta_lbl)}</a>'
-                      f'<a class="btn" href="{AVIS_BK_URL}" target="_blank" rel="noopener">{H.escape(bk_lbl)}</a></div></div>')
-    return main.replace('<div class="embeds">', fallback_html + '<div class="embeds">', 1)
 SIG_CONTACT = {'fr': 'Au plaisir de vous recevoir', 'en': 'We look forward to welcoming you', 'es': 'Será un placer recibirles',
                 'it': 'Sarà un piacere accogliervi', 'de': 'Wir freuen uns, Sie zu empfangen', 'ar': 'يسعدنا استقبالكم',
                 'zh': '期待您的光临', 'ko': '여러분을 맞이하게 되어 기쁩니다', 'ru': 'Будем рады принять вас'}
-# v8 §16 (audit externe) : le formulaire de contact n'avait aucun moyen de catégoriser la
-# demande (le texte de la page évoque pourtant déjà chambre/table/visite/massage). On ajoute
-# un <select> réel, dont la valeur devient l'objet du message (cf. main.js, repli mailto) —
-# catégories reprises des prestations déjà réelles du site (book-online), aucune inventée.
-CONTACT_CATEGORY = {
- 'fr': ['Sujet de la demande', 'Réservation (chambre/suite)', 'Table / repas', 'Visite guidée ou excursion', 'Bien-être (massage)', 'Autre demande'],
- 'en': ['Subject of your request', 'Room/suite booking', 'Table / meal', 'Guided tour or excursion', 'Wellness (massage)', 'Other request'],
- 'es': ['Motivo de su solicitud', 'Reserva de habitación/suite', 'Mesa / comida', 'Visita guiada o excursión', 'Bienestar (masaje)', 'Otra solicitud'],
- 'it': ['Oggetto della richiesta', 'Prenotazione camera/suite', 'Tavola / pasto', 'Visita guidata o escursione', 'Benessere (massaggio)', 'Altra richiesta'],
- 'de': ['Betreff Ihrer Anfrage', 'Zimmer-/Suitenbuchung', 'Tisch / Essen', 'Geführte Tour oder Ausflug', 'Wellness (Massage)', 'Sonstige Anfrage'],
- 'ar': ['موضوع طلبكم', 'حجز غرفة/جناح', 'مائدة / وجبة', 'جولة مرشدة أو رحلة', 'استرخاء وعناية (تدليك)', 'طلب آخر'],
- 'zh': ['咨询主题', '客房/套房预订', '餐桌用餐', '导览游览或短途游', '养生理疗（按摩）', '其他咨询'],
- 'ko': ['문의 주제', '객실/스위트 예약', '식사', '가이드 투어 또는 여행', '웰니스(마사지)', '기타 문의'],
- 'ru': ['Тема обращения', 'Бронирование номера/люкса', 'Стол / трапеза', 'Экскурсия с гидом', 'Велнес (массаж)', 'Другой запрос'],
-}
-# v8 §16 : repli réel si la carte Google Maps (iframe) ne charge pas — même adresse et même
-# lien "Voir sur Google Maps" déjà présents sur la page, répétés sous la carte pour rester
-# visibles même si l'iframe reste vide (réseau restreint, bloqueur).
-MAP_FALLBACK = {
- 'fr': 'La carte ne s’affiche pas ?', 'en': 'Map not displaying?', 'es': '¿No se ve el mapa?',
- 'it': 'La mappa non si carica?', 'de': 'Karte wird nicht angezeigt?', 'ar': 'لا تظهر الخريطة؟',
- 'zh': '地图无法显示？', 'ko': '지도가 표시되지 않나요?', 'ru': 'Карта не отображается?',
-}
-
-# v8 §9.4 : mention de protection des données + lien vers la politique de confidentialité,
-# directement sous le formulaire de contact (en plus du lien déjà présent dans le footer).
-CONTACT_PRIVACY_NOTE = {
-    'fr': 'Vos données sont traitées conformément à notre',
-    'en': 'Your data is processed in accordance with our',
-    'es': 'Sus datos se tratan conforme a nuestra',
-    'it': 'I tuoi dati sono trattati in conformità alla nostra',
-    'de': 'Ihre Daten werden gemäß unserer',
-    'ar': 'تُعالَج بياناتكم وفقًا',
-    'zh': '您的数据将按照我们的',
-    'ko': '귀하의 데이터는 저희의',
-    'ru': 'Ваши данные обрабатываются в соответствии с нашей',
-}
-CONTACT_PRIVACY_LINK_LABEL = {
-    'fr': 'politique de confidentialité', 'en': 'privacy policy', 'es': 'política de confidencialidad',
-    'it': 'politica sulla privacy', 'de': 'Datenschutzrichtlinie', 'ar': 'سياسة الخصوصية',
-    'zh': '隐私政策', 'ko': '개인정보 보호정책', 'ru': 'политикой конфиденциальности',
-}
-
-def _add_contact_extras(l, main):
-    # Ancre pour les CTA de préremplissage externes (Restaurant §2, Transferts §6, devis
-    # Offres & Séjours §7) qui pointent vers /contact?...#contact-form.
-    main = main.replace('<form class="cform"', '<form class="cform" id="contact-form"', 1)
-    opts = list(CONTACT_CATEGORY.get(l, CONTACT_CATEGORY['fr']))
-    # Privilèges Alcazar §7 : catégorie dédiée à la demande d'alignement tarifaire, ajoutée
-    # au système de catégories existant (aucune refonte du formulaire).
-    opts.append(PV.PRICE_MATCH_CATEGORY.get(l, PV.PRICE_MATCH_CATEGORY['fr']))
-    select_html = (f'<select name="categorie"><option value="" selected disabled>{H.escape(opts[0])}</option>'
-                   + ''.join(f'<option value="{H.escape(o)}">{H.escape(o)}</option>' for o in opts[1:]) + '</select>')
-    main = main.replace('<textarea name="message"', select_html + '<textarea name="message"', 1)
-    priv_note = (f'<p class="cform-priv">{H.escape(CONTACT_PRIVACY_NOTE.get(l, CONTACT_PRIVACY_NOTE["fr"]))} '
-                 f'<a href="{_legal_url(l, "politique-de-confidentialite")}">'
-                 f'{H.escape(CONTACT_PRIVACY_LINK_LABEL.get(l, CONTACT_PRIVACY_LINK_LABEL["fr"]))}</a>.</p>')
-    main = re.sub(r'(<button type="submit" class="btn">[^<]*</button>)', r'\1' + priv_note, main, count=1)
-    fb_txt = MAP_FALLBACK.get(l, MAP_FALLBACK['fr'])
-    main = re.sub(r'(<div class="map">.*?</iframe>)', r'\1<p class="map-fallback">' + H.escape(fb_txt) + '</p>', main, count=1, flags=re.S)
-    return main
 SIG_GALERIE = {'fr': "Instants d'Alcazar", 'en': 'Moments of Alcazar', 'es': 'Instantes de Alcazar', 'it': 'Istanti di Alcazar',
                'de': 'Alcazar-Momente', 'ar': 'لحظات من الألكازار', 'zh': 'Alcazar 的瞬间', 'ko': 'Alcazar의 순간들', 'ru': 'Мгновения Alcazar'}
 # v8 §6 (audit externe) : lien "voir la galerie complète" ajouté en bas de la galerie réduite
@@ -740,38 +646,21 @@ def soup(l, slug=None):
 def inner(el): return ''.join(str(c) for c in el.contents) if el else ''
 def text(el): return el.get_text(' ', strip=True) if el else ''
 
-def split_page(h):
-    """Découpe une page source en morceaux réutilisables."""
-    d = {}
-    m = re.search(r'<html lang="([^"]+)" dir="([^"]+)">', h); d['lang'], d['dir'] = m.group(1), m.group(2)
-    m = re.search(r'<head>(.*?)</head>', h, re.S); head = m.group(1)
-    d['title'] = re.search(r'<title>.*?</title>', head).group(0)
-    d['desc'] = (re.search(r'<meta name="description"[^>]*>', head) or [''])[0] if re.search(r'<meta name="description"[^>]*>', head) else ''
-    d['links'] = ''.join(re.findall(r'<link rel="(?:canonical|alternate)"[^>]*>', head))
-    d['body'] = re.search(r'<body class="([^"]*)"', h).group(1)
-    d['logo'] = re.search(r'<a class="logo" href="([^"]*)">', h).group(1)
-    nav = re.search(r'<nav class="nav">(.*?)</nav>', h, re.S).group(1)
-    d['nav'] = [(m[0], H.unescape(m[2])) for m in re.findall(r'<a href="([^"]*)"( class="active" aria-current="page")?>(.*?)</a>', nav)]
-    def _slug(h):
-        x = h.rstrip('/').split('/')[-1]
-        return 'home' if x in ('', d['lang']) else x
-    d['nav'] = [(h, NAV[d['lang']].get(_slug(h), t)) for h, t in d['nav']]
-    d['flags'] = re.findall(r'<a href="([^"]*)" class="flag( on)?" title="[^"]*" hreflang="([^"]*)"', h)
-    m = re.search(r'<a class="book" href="[^"]*"[^>]*>(.*?)</a>', h, re.S); d['book'] = m.group(1)
-    d['main'] = re.search(r'<main>(.*?)</main>', h, re.S).group(1)
-    f = re.search(r'<footer class="ftr">(.*?)</footer>', h, re.S).group(1)
-    d['f_addr'] = re.search(r'<div class="ftr-col addr">(.*?)</div>', f, re.S).group(1)
-    news = re.search(r'<div class="ftr-col news">(.*?)</div>', f, re.S).group(1)
-    d['f_news_t'] = re.search(r'<p>(.*?)</p>', news).group(1)
-    d['f_ph'] = FTR_NEWS_PLACEHOLDER.get(d['lang'], re.search(r'placeholder="([^"]*)"', news).group(1))
-    d['f_btn'] = re.search(r'<button type="submit">(.*?)</button>', news).group(1)
-    d['f_ok'] = re.search(r'<p class="ok" hidden>(.*?)</p>', news).group(1)
-    d['f_ctc'] = re.search(r'<a class="ctc" href="([^"]*)">(.*?)</a>', f)
-    d['f_ctc'] = (d['f_ctc'].group(1), d['f_ctc'].group(2))
-    d['f_copy'] = re.search(r'<p class="copy">(.*?)</p>', f).group(1).replace('2020', '2026')
-    d['f_social'] = re.findall(r'<a href="(https://(?:www\.tripadvisor|www\.facebook|www\.instagram)[^"]*)"[^>]*><img src="([^"]*)" alt="([^"]*)"', f)
-    d['tail'] = h.split('</footer>')[1]
+def chrome(l, slug, key, title=None, desc=None, booking=False, noindex=False):
+    """Enveloppe native d'une page (titre, métadonnées, navigation, scripts) — cf. native.base_page()."""
+    d = N.base_page(l, slug, f'p-{key}', NAV, VER, title=title, desc=desc, booking=booking, noindex=noindex)
+    d['url'] = N.path(l, slug)
     return d
+
+def emit(d, key, main, parts, solid=False, page_image=None, active=None, filename='index.html'):
+    """Assemble et écrit une page ; parts = segments du chemin sous la racine de la langue."""
+    active = active or d['url']
+    out = (head(d, key, active, page_image=page_image) + header(d, solid=solid, active_href=active) + '\n' + main + '\n'
+           + footer(d) + d['tail'])
+    dest = os.path.join(OUT, '' if d['lang'] == 'fr' else d['lang'], *[p for p in parts if p], filename)
+    os.makedirs(os.path.dirname(dest), exist_ok=True)
+    open(dest, 'w', encoding='utf8').write(out)
+    return dest
 
 # ---------------------------------------------------------------- composants
 def flag_url(l): return f'/assets/flags/{FLAG[l]}.png'
@@ -780,10 +669,8 @@ def header(d, solid, active_href):
     cur = d['lang']
     # v6 : « Nos Services » sort du menu principal, remplacé par Bien-être / Expériences,
     # qui pointent vers leurs pages dédiées (plus des ancres d'accueil).
-    core = [(h, t) for h, t in d['nav'] if not re.search(r'/(covid-19|f.s-gourmet|services)$', h)]
-    pre = '' if cur == 'fr' else f'/{cur}'
-    home_href = pre if pre else '/'
-    extra = [(pre + '/bien-etre', WELLBEING[cur][0]), (pre + '/experiences', EXPERIENCES[cur][0])]
+    core = list(d['nav'])
+    extra = [(N.path(cur, 'bien-etre'), WELLBEING[cur][0]), (N.path(cur, 'experiences'), EXPERIENCES[cur][0])]
     i = next((n for n, (h, t) in enumerate(core) if h.rstrip('/').endswith('suites-chambres-1')), len(core) - 1) + 1
     core = core[:i] + extra + core[i:]
     nav = ''.join(f'<a href="{h}"{" class=active aria-current=page" if h == active_href else ""}>{H.escape(t)}</a>'.replace('class=active aria-current=page', 'class="active" aria-current="page"') for h, t in core)
@@ -794,10 +681,10 @@ def header(d, solid, active_href):
         cls = ' class="on"' if on else ''
         items += f'<a href="{href}" hreflang="{l}" lang="{l}"{cls}><img src="{flag_url(l)}" alt="" width="24" height="24"><span>{NATIVE[l]}</span></a>'
         chips += f'<a href="{href}" hreflang="{l}" lang="{l}"{cls}><img src="{flag_url(l)}" alt="" width="20" height="20">{NATIVE[l]}</a>'
-    langbtn = f'<button class="lang-b" type="button" aria-haspopup="true" aria-expanded="false" aria-label="{NATIVE[cur]}"><img src="{flag_url(cur)}" alt="" width="20" height="20"><span>{cur.upper()}</span>{ICON_SVG["chev"]}</button>'
-    return f'''<a class="skip" href="#main">⇩</a>
+    langbtn = f'<button class="lang-b" type="button" aria-haspopup="true" aria-expanded="false" aria-label="{H.escape(UI.LANGUAGE[cur].replace('{n}', NATIVE[cur]))}"><img src="{flag_url(cur)}" alt="" width="20" height="20"><span>{cur.upper()}</span>{ICON_SVG["chev"]}</button>'
+    return f'''<a class="skip" href="#main">{H.escape(UI.SKIP[cur])}</a>
 <header class="hdr{" solid" if solid else ""}"><div class="hdr-in">
-<a class="logo" href="{d['logo']}" aria-label="Le Grand Alcazar"><img src="/assets/media/a0420c_011a87d4883b44b4bb8ab301d964b423_mv2.png" alt="Logo Le Grand Alcazar" width="1600" height="1302"></a>
+<a class="logo" href="{d['logo']}" aria-label="Le Grand Alcazar"><img src="/assets/media/a0420c_011a87d4883b44b4bb8ab301d964b423_mv2.png" alt="Le Grand Alcazar" width="1600" height="1302"></a>
 <nav class="nav" aria-label="Menu">{nav}</nav>
 <div class="tools">
 <div class="lang">{langbtn}<div class="lang-m" role="menu">{items}</div></div>
@@ -854,28 +741,13 @@ FTR_NEWS_PLACEHOLDER = {
 
 def footer(d):
     l = d['lang']
-    sub = ''
-    soc = ''.join(f'<a class="s" href="{u}" target="_blank" rel="noopener" aria-label="{a}"><img src="{i}" alt="" width="22" height="22"></a>' for u, i, a in d['f_social'])
-    ps = re.findall(r'<p>(.*?)</p>', d['f_addr'], re.S)
-    addr = re.sub(r'^.*?<br\s*/?>', '', ps[0], flags=re.S).strip()
-    tel = re.search(r'<a [^>]*>.*?</a>', ps[1], re.S).group(0)
-    mail = re.search(r'<a [^>]*>.*?</a>', ps[2], re.S).group(0)
     ic = lambda p: f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{p}</svg>'
     I_PIN = ic('<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>')
     I_TEL = ic('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/>')
     I_MAIL = ic('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/>')
-    pre = '' if l == 'fr' else f'/{l}'
-    U = lambda slug: (pre if pre else '/') if slug == 'home' else f'{pre}/{slug}'
-    nav_by_slug = {}
-    for h, t in d['nav']:
-        x = h.rstrip('/').split('/')[-1]
-        sl = 'home' if x in ('', l) else x
-        nav_by_slug[sl] = (h, t)
+    U = lambda slug: N.path(l, slug)
     def flink(slug, label=None, href=None):
-        hh, tt = nav_by_slug.get(slug, (None, None))
-        hh = href or hh or U(slug)
-        tt = label or tt or slug
-        return f'<a href="{hh}">{H.escape(tt)}</a>'
+        return f'<a href="{href or U(slug)}">{H.escape(label or NAV[l].get(slug, slug))}</a>'
     col1_h, col2_h = FTR_NAV_H.get(l, FTR_NAV_H['fr'])
     nav1 = ''.join([
         flink('notre-histoire'),
@@ -908,17 +780,27 @@ def footer(d):
     return f'''<footer class="ftr"><div class="ftr-in">
 <div class="ftr-col"><a class="flogo" href="{d['logo']}" aria-label="Le Grand Alcazar"><img src="/assets/media/a0420c_011a87d4883b44b4bb8ab301d964b423_mv2.png" alt="" width="1600" height="1302" loading="lazy"></a></div>
 {ftr_nav}
-<div class="ftr-col news"><p>{d['f_news_t']}</p><p class="ftr-news-tag">{H.escape(FTR_NEWS_TAGLINE.get(l, FTR_NEWS_TAGLINE["fr"]))}</p>
-<form class="newsletter" action="/api/subscribe.php" method="post"><input type="email" name="email" placeholder="{d['f_ph']}" required aria-label="{d['f_ph']}"><button type="submit">{d['f_btn']}</button><input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"></form>
-<p class="ok" hidden>{d['f_ok']}</p></div>
-<div class="ftr-col"><div class="soc">{soc}</div></div>
-<div class="ftr-info"><address><span class="it">{I_PIN}<span>{addr}</span></span><span class="it">{I_TEL}{tel}</span><span class="it">{I_MAIL}{mail}</span></address><a class="ctc" href="{d['f_ctc'][0]}">{d['f_ctc'][1]}</a></div>
+<div class="ftr-col news"><p>{H.escape(UI.NEWS_TITLE[l])}</p><p class="ftr-news-tag">{H.escape(FTR_NEWS_TAGLINE.get(l, FTR_NEWS_TAGLINE["fr"]))}</p>
+{N.newsletter_form(l, FTR_NEWS_PLACEHOLDER[l])}</div>
+<div class="ftr-col"><div class="soc">{N.social_links()}</div></div>
+<div class="ftr-info"><address><span class="it">{I_PIN}<span>{H.escape(UI.ADDRESS[l])}</span></span><span class="it">{I_TEL}<a href="tel:{C.PHONE_E164}"><bdi dir="ltr">{C.PHONE_DISPLAY}</bdi></a></span><span class="it">{I_MAIL}<a href="mailto:{C.EMAIL}"><bdi dir="ltr">{C.EMAIL}</bdi></a></span></address><a class="ctc" href="{U('contact')}">{H.escape(UI.CONTACT_US[l])}</a></div>
 {priv_mention}
 {ftr_legal}
-<div class="ftr-sub"><p class="copy">{d['f_copy']}</p></div>
+<div class="ftr-sub"><p class="copy">{H.escape(UI.COPYRIGHT[l])}</p></div>
 </div></footer>
 <a class="wa" href="{WA}" target="_blank" rel="noopener" aria-label="WhatsApp">{ICON_SVG['wa']}</a>
 <div class="stick"><a class="btn hot" href="{HOT}" target="_blank" rel="noopener">{d['book']}</a><a class="w" href="{WA}" target="_blank" rel="noopener" aria-label="WhatsApp">{ICON_SVG['wa']}</a></div>'''
+
+def font_preloads(l):
+    """Préchargement des seules polices nécessaires au premier affichage (par écriture)."""
+    files = ['dm-sans-latin-wght-normal', 'cormorant-garamond-latin-500-normal', 'cormorant-garamond-latin-500-italic']
+    if l == 'ru':
+        files = ['cormorant-garamond-cyrillic-500-normal', 'cormorant-garamond-cyrillic-500-italic', 'dm-sans-latin-wght-normal']
+    elif l == 'ar':
+        files = ['noto-sans-arabic-arabic-wght-normal']
+    elif l in ('zh', 'ko'):
+        files = ['dm-sans-latin-wght-normal']
+    return ''.join(f'<link rel="preload" as="font" type="font/woff2" href="/fonts/{f}.woff2" crossorigin>' for f in files)
 
 def head(d, page_key, active_url, page_image=None):
     desc = d['desc']
@@ -969,9 +851,7 @@ def head(d, page_key, active_url, page_image=None):
 {d['links']}
 {og}
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48.png"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap"></noscript>
+{font_preloads(d['lang'])}
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="/css/style.css?v={VER}">{ld}</head>
 <body class="{d['body']}{' preview' if PREVIEW else ''}">
@@ -997,8 +877,7 @@ def breadcrumb_ld(l, label, url):
     """SEO v7 §20 : BreadcrumbList pour les pages construites par leurs fonctions dédiées
     (Bien-être, Expériences, Galerie, Offres & Séjours, Carnet de Fès), qui ne passent pas
     par build_page(). Mêmes règles que pour les autres pages : aucune URL/texte inventé."""
-    pre = '' if l == 'fr' else f'/{l}'
-    home_item = f'https://www.legrandalcazar.com{pre}/'
+    home_item = C.SITE + N.path(l)
     crumb_ld = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': NAV[l].get('home', 'Accueil'), 'item': home_item},
         {'@type': 'ListItem', 'position': 2, 'name': label, 'item': url},
@@ -1249,7 +1128,7 @@ def reviews_full_html(l):
     links = (f'<div class="avis-fallback-lnk"><a class="btn" href="{AVIS_TA_URL}" target="_blank" rel="noopener">{H.escape(RV.SEE_ON_TA[l])}</a>'
              f'<a class="btn" href="{AVIS_BK_URL}" target="_blank" rel="noopener">{H.escape(RV.SEE_ON_BK[l])}</a></div>')
     return f'''<section class="page resto avis-page">
-<div class="txt rv"><i class="orn"></i><p class="eyebrow">{H.escape(RV.SURTITLE[l])}</p><h1>{H.escape(RV.PAGE_TITLE[l])}</h1>
+<div class="txt rv"><i class="orn"></i><p class="eyebrow">{H.escape(RV.SURTITLE[l])}</p><h2 class="txt-title">{H.escape(RV.PAGE_TITLE[l])}</h2>
 <p class="sig">{H.escape(RV.SIGNATURE[l])}</p>{intro_html}</div>
 <div class="resto-section rv"><h2 class="sr-only">{H.escape(RV.SECTION_RECOGNISED_H[l])}</h2>{ratings}{rated_meta}<p class="rt-claim">{H.escape(RV.MARKETING_CLAIM[l])}</p></div>
 <div class="resto-section rv"><h2>{H.escape(RV.SECTION_RECOGNISED_H[l])}</h2><p>{H.escape(RV.SECTION_RECOGNISED_P[l])}</p>{awards}</div>
@@ -1268,13 +1147,13 @@ def restaurant_full_html(l):
     intro_html = ''.join(f'<p>{H.escape(p)}</p>' for p in RD.INTRO[l].split('\n\n'))
     hours_html = '<ul class="resto-hours">' + ''.join(f'<li>{H.escape(b[l])}</li>' for b in RD.HOURS_BULLETS) + '</ul>'
 
-    decouverte = _resto_menu_card_html(l, RD.MENU_DECOUVERTE_NAME[l], '325 MAD', [
+    decouverte = _resto_menu_card_html(l, RD.MENU_DECOUVERTE_NAME[l], C.money(l, 'resto.discovery'), [
         (RD.LABEL_STARTER[l], f'<p>{H.escape(RD.STARTER_DECOUVERTE[l])}</p>'),
         (RD.LABEL_MAIN[l], _resto_dish_list_html(RD.MAINS_DECOUVERTE, l)),
         (RD.LABEL_DESSERT[l], _resto_dish_list_html(RD.DESSERTS, l)),
         (RD.LABEL_DRINKS[l], _resto_dish_list_html(RD.DRINKS_DECOUVERTE, l)),
     ], extra_html=f'<p class="menu-note">{H.escape(RD.NOTE_NO_SODA_COFFEE[l])}</p>')
-    tablehotes = _resto_menu_card_html(l, RD.MENU_TABLEHOTES_NAME[l], '495 MAD', [
+    tablehotes = _resto_menu_card_html(l, RD.MENU_TABLEHOTES_NAME[l], C.money(l, 'resto.table'), [
         (RD.LABEL_STARTERS[l], f'<p>{H.escape(RD.STARTERS_TABLEHOTES[l])}</p>'),
         (RD.LABEL_MAIN[l], _resto_dish_list_html(RD.MAINS_TABLEHOTES, l)),
         (RD.LABEL_DESSERT[l], _resto_dish_list_html(RD.DESSERTS, l)),
@@ -1288,15 +1167,13 @@ def restaurant_full_html(l):
 
     import urllib.parse
     wa_href = f'{WA}?text={urllib.parse.quote(RD.WA_MESSAGE.get(l, RD.WA_MESSAGE["fr"]))}'
-    cat = RD.CONTACT_CATEGORY_LABEL.get(l, RD.CONTACT_CATEGORY_LABEL['fr'])
     msg = RD.CONTACT_PREFILL_MSG.get(l, RD.CONTACT_PREFILL_MSG['fr'])
-    pre = '' if l == 'fr' else f'/{l}'
-    contact_href = f'{pre}/contact?cat={urllib.parse.quote(cat)}&msg={urllib.parse.quote(msg)}#contact-form'
+    contact_href = f'{N.path(l, "contact")}?cat=restaurant&msg={urllib.parse.quote(msg)}#contact-form'
     cta = (f'<div class="resto-cta"><a class="btn hot" href="{wa_href}" target="_blank" rel="noopener">{H.escape(RD.CTA_RESERVE[l])} (WhatsApp)</a>'
            f'<a class="btn ghost" href="{contact_href}">{H.escape(RD.CTA_RESERVE[l])}</a></div>')
 
     return f'''<section class="page resto">
-<div class="txt rv"><i class="orn"></i><p class="eyebrow">{H.escape(RD.SURTITLE[l])}</p><h1>{H.escape(RD.TITLE[l])}</h1>
+<div class="txt rv"><i class="orn"></i><p class="eyebrow">{H.escape(RD.SURTITLE[l])}</p><h2 class="txt-title">{H.escape(RD.TITLE[l])}</h2>
 <p class="sig">{H.escape(RD.SIGNATURE[l])}</p>
 <h2 class="sr-only">{H.escape(h[0][l])}</h2>{intro_html}</div>
 <div class="pics"><img src="/assets/media/a0420c_55d6faadf1344b8eb89c8d731c32ea56_mv2.jpg" alt="{H.escape(RD.TITLE[l])}" loading="lazy"></div>
@@ -1310,25 +1187,6 @@ def restaurant_full_html(l):
 <div class="resto-section rv"><h2>{H.escape(h[5][l])}</h2>{cta}</div>
 </section>'''
 
-_WIX_DESC = 'first category luxury Riad'
-def auto_desc(main_html):
-    """Audit SEO (phase 11/N) : plusieurs pages (La Maison, Suites & Chambres, La Table,
-    Avis, Contact, Services) n'avaient qu'une méta-description Wix générique en anglais,
-    identique sur les 9 langues. On en extrait une vraie à partir du premier paragraphe
-    de contenu réel déjà présent sur la page (aucun texte inventé), tronqué proprement."""
-    try:
-        s = BeautifulSoup(main_html, 'html.parser')
-    except Exception:
-        return ''
-    for p in s.find_all('p'):
-        t = re.sub(r'\s+', ' ', p.get_text(' ', strip=True)).strip()
-        if len(t) >= 50:
-            if len(t) > 155:
-                cut = t[:155].rsplit(' ', 1)[0]
-                t = cut + '…'
-            return t
-    return ''
-
 def tune_main(main):
     main = main.replace('<a class="btn" href="https://le-grand-alcazar-riad.hotelrunner', '<a class="btn hot" href="https://le-grand-alcazar-riad.hotelrunner')
     main = main.replace('<button class="btn bk"', '<button class="btn hot bk"')
@@ -1341,15 +1199,30 @@ def tune_main(main):
     return main
 
 # ---------------------------------------------------------------- accueil (composé à partir des pages existantes)
+def home_room_card(l, slug):
+    """Carte du carrousel de l'accueil : vraie chambre, couverture validée, capacité et superficie, lien vers la fiche."""
+    r = R.ROOMS[slug]
+    name = N.room_name(l, slug)
+    src, w, h = room_card_photo(slug)
+    resp = room_card_responsive(slug)
+    meta = room_meta(l, r)
+    focal = ROOM_COVER_FOCAL.get(slug)
+    style = f' style="object-position:{focal}"' if focal else ''
+    sizes = '(max-width:700px) 78vw, 340px'
+    img = f'<img src="{src}" alt="{H.escape(name)}" loading="lazy" width="{w}" height="{h}"{style}>'
+    if resp:
+        webp = ', '.join(f"{v['webp']} {k}w" for k, v in resp.items())
+        jpg = ', '.join(f"{v['jpg']} {k}w" for k, v in resp.items())
+        img = (f'<picture><source type="image/webp" srcset="{webp}" sizes="{sizes}">'
+               f'<img src="{src}" srcset="{jpg}" sizes="{sizes}" alt="{H.escape(name)}" loading="lazy" width="{w}" height="{h}"{style}></picture>')
+    return f'<a class="card" href="{room_url(l, slug)}"><div class="ph">{img}</div><h3>{H.escape(name)}</h3><p>{H.escape(meta)}</p></a>'
+
 def home_main(l, d):
-    fr_nav = {u.split('/')[-1]: t for u, t in d['nav']}
-    label = lambda slug: fr_nav.get(slug, '')
+    label = lambda slug: NAV[l].get(slug, '')
     S = lambda slug: soup(l, slug) or soup('fr', slug)
-    hist, suites, resto, serv, boo = S('notre-histoire'), S('suites-chambres-1'), S('restaurant'), S('services'), S('book-online')
-    avis = S('commentaires-et-distinctions')
+    hist, resto = S('notre-histoire'), S('restaurant')
     home = soup(l)
-    pre = '' if l == 'fr' else f'/{l}'
-    U = lambda slug: f'{pre}/{slug}'
+    U = lambda slug: N.path(l, slug)
     tour_h2 = text(home.select_one('.tour h2'))
     _, h_video, h_close = TXT[l]
     kick, h_hero, h_desc, btn_discover, btn_book = HERO[l]
@@ -1372,76 +1245,26 @@ def home_main(l, d):
     vid = f'''<section class="sec sand tour" id="visite"><div class="in"><h2 class="rv">{H.escape(h_video)}</h2>
 <div class="vid rv"><video src="/assets/video/tour.mp4" poster="/assets/img/tour-poster.jpg" controls muted playsinline preload="metadata"></video><span class="play-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div>
 <a class="btn" href="{U('suites-chambres-1')}">{inner(tour_btn)}</a></div></section>'''
-    # 4. Nos Suites & Chambres
-    sp = suites.select('.suites > p')
-    cards = ''
-    # v8 §6 : la galerie de La Maison (hist, .gal-sec) a été resserrée aux seules photos
-    # histoire/architecture/artisanat — les sélections ci-dessous (rail Suites, photos
-    # Terrasse) ne doivent plus en dépendre. On reconstitue l'ensemble complet d'origine
-    # (23 photos) en fusionnant ce qui reste dans .gal-sec avec les photos retirées,
-    # conservées telles quelles dans LEGACY_HISTOIRE_ROOM_PICS — rendu de l'accueil inchangé.
-    _legacy_html = LEGACY_HISTOIRE_ROOM_PICS.get(l) or LEGACY_HISTOIRE_ROOM_PICS.get('fr', '')
-    _legacy_soup = BeautifulSoup(_legacy_html, 'html.parser')
-    for a in _legacy_soup.select('a.gi[data-g="h1"]')[:6]:
-        cards += f'<a class="card" href="{U("suites-chambres-1")}"><div class="ph"><img src="{a["href"]}" alt="{H.escape(a.get("data-t",""))}" loading="lazy" width="900" height="1200"></div><h3>{H.escape(a.get("data-t",""))}</h3><p>{H.escape(a.get("data-d",""))}</p></a>'
-    su_btn = suites.select_one('a.btn')
-    st = f'''<section class="sec dark" id="suites"><div class="in"><div class="sec-top"><div class="sec-head rv"><i class="orn"></i><h2>{H.escape(label('suites-chambres-1'))}</h2><div class="eyebrow">{H.escape(SIG_SUITES[l])}</div><p>{inner(sp[0])}</p></div></div>
-<div class="rail-wrap rv"><div class="rail" tabindex="0">{cards}</div><div class="rail-nav"><button class="rp" type="button" aria-label="‹">‹</button><button class="rn" type="button" aria-label="›">›</button></div></div>
-<div class="rv" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:24px"><a class="btn hot" style="margin-top:0" href="{HOT}" target="_blank" rel="noopener">{inner(su_btn)}</a><a class="btn light" style="margin-top:0" href="{U('suites-chambres-1')}">{H.escape(label('suites-chambres-1'))}</a><a class="link arrow" style="margin-top:14px" href="{U('offres-et-sejours')}">{H.escape(OFFERS_NAV[l])}</a></div></div></section>'''
+    # 4. Nos Suites & Chambres — carrousel construit à partir des 14 chambres (P1-02)
+    cards = ''.join(home_room_card(l, slug) for slug in R.ORDER)
+    st = f'''<section class="sec dark" id="suites"><div class="in"><div class="sec-top"><div class="sec-head rv"><i class="orn"></i><h2>{H.escape(label('suites-chambres-1'))}</h2><div class="eyebrow">{H.escape(SIG_SUITES[l])}</div>{N.suites_intro(l)}</div></div>
+<div class="rail-wrap rv"><div class="rail" tabindex="0">{cards}</div><div class="rail-nav"><button class="rp" type="button" aria-label="{H.escape(UI.PREV[l])}">‹</button><button class="rn" type="button" aria-label="{H.escape(UI.NEXT[l])}">›</button></div></div>
+<div class="rv" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:24px"><a class="btn hot" style="margin-top:0" href="{HOT}" target="_blank" rel="noopener">{H.escape(UI.SUITES_BUTTON[l])}</a><a class="btn light" style="margin-top:0" href="{U('suites-chambres-1')}">{H.escape(UI.ALL_ROOMS[l])}</a><a class="link arrow" style="margin-top:14px" href="{U('offres-et-sejours')}">{H.escape(OFFERS_NAV[l])}</a></div></div></section>'''
     # 5. Notre Restaurant
     rp = resto.select('.txt p'); rbtn = resto.select_one('.txt a.btn')
     rmain = resto.select_one('.pics img')['src']
     rg = [a['href'] for a in resto.select('.resgal a.gi')][:3]
     rs = f'''<section class="sec" id="restaurant"><div class="in resto-h">
 <div class="photos rv"><img src="{rmain}" alt="" loading="lazy" width="1200" height="750"><img src="{rg[0]}" alt="" loading="lazy" width="600" height="600"><img src="{rg[2]}" alt="" loading="lazy" width="600" height="600"></div>
-<div class="rv"><i class="orn"></i><div class="eyebrow">{H.escape(KICKER_RESTO[l])}</div><h2>{H.escape(label('restaurant'))}</h2>{rp[0]}{rp[1]}<a class="btn" href="{rbtn['href']}">{inner(rbtn)}</a></div></div></section>'''
-    # 6. Nos Services = les prestations réservables (page book-online)
-    FROM = {'fr': 'À partir de {p} MAD', 'en': 'From {p} MAD', 'es': 'Desde {p} MAD', 'it': 'Da {p} MAD', 'de': 'Ab {p} MAD',
-            'ar': 'ابتداءً من {p} MAD', 'zh': '{p} MAD 起', 'ko': '{p} MAD부터', 'ru': 'от {p} MAD'}
-    def base(t):
-        if ' - ' in t: return t.split(' - ')[0].strip()
-        return re.sub(r'\s+(30 min|1 h)$', '', t).strip()
-    items = []
-    for art in boo.select('article.bo'):
-        btn = art.select_one('button.bk')
-        meta = text(art.select_one('.meta'))
-        parts = [x.strip() for x in meta.split('·')]
-        t = text(art.select_one('h2'))
-        items.append(dict(img=art.select_one('img')['src'], t=t, base=base(t), price=int(btn['data-p']), dur=btn['data-d'],
-                          where=' · '.join(parts[2:]) if len(parts) > 2 else '', btn=btn, pr=text(art.select_one('.meta b'))))
-    groups = []
-    for it in items:
-        if groups and groups[-1][0]['base'] == it['base']: groups[-1].append(it)
-        else: groups.append([it])
-    # classement structurel (confirmé sur la source FR) : le dernier groupe = les 2 formules de
-    # massage → section Bien-être ; tous les groupes précédents (visites, cours de cuisine,
-    # table d'hôtes) → section Expériences. L'ordre des prestations est identique dans les 9 langues.
-    wellbeing_groups = groups[-1:] if groups else []
-    experience_groups = groups[:-1]
-    def render_cards(gs):
-        xs = ''
-        for g in gs:
-            f = g[0]
-            if len(g) == 1:
-                btn = f['btn']; btn['class'] = ['btn', 'hot', 'bk']
-                pr, title, meta = f['pr'], f['t'], ' · '.join(x for x in [f['dur'], f['where']] if x)
-                action = str(btn)
-            else:  # plusieurs formules : un seul encart, le choix se fait sur la page /book-online
-                pr = FROM[l].format(p=min(x['price'] for x in g)); title = f['base']
-                meta = ' · '.join(x for x in [' / '.join(x['dur'] for x in g), f['where']] if x)
-                blabel = inner(f['btn'])
-                action = f'<a class="btn hot" href="{U("book-online")}">{blabel}</a>'
-            xs += f'<article class="pcard rv"><div class="pimg"><img src="{f["img"]}" alt="" loading="lazy" width="800" height="600"><span class="pr">{H.escape(pr)}</span></div><div class="pb"><h3>{H.escape(title)}</h3><p class="pm">{H.escape(meta)}</p>{action}</div></article>'
-        return xs
-    serv_btn = serv.select_one('a.btn')
-    # 6. Bien-être (hammam individuel + massages — équipements confirmés sur la page Services)
+<div class="rv"><i class="orn"></i><div class="eyebrow">{H.escape(KICKER_RESTO[l])}</div><h2>{H.escape(label('restaurant'))}</h2>{rp[0]}{rp[1]}<a class="btn" href="{U('restaurant')}">{inner(rbtn)}</a></div></div></section>'''
+    # 6/7. Bien-être et Expériences : cartes natives alimentées par les données commerciales (P1-01)
+    wb_items, xp_items = N.services(l)
     wb_title, wb_tag, wb_desc = WELLBEING[l]
-    wb = f'''<section class="sec sand" id="bien-etre"><div class="in"><div class="sec-head c rv"><i class="orn c"></i><h2><a href="{U('bien-etre')}">{H.escape(wb_title)}</a></h2><p class="eyebrow">{H.escape(wb_tag)}</p><p>{H.escape(wb_desc)}</p></div><div class="pgrid">{render_cards(wellbeing_groups)}</div>
-<div style="text-align:center" class="rv"><a class="btn ghost" href="{U('book-online')}">{inner(serv_btn)}</a></div></div></section>'''
-    # 7. Expériences (visites guidées, cours de cuisine, table d'hôtes)
+    wb = f'''<section class="sec sand" id="bien-etre"><div class="in"><div class="sec-head c rv"><i class="orn c"></i><h2><a href="{U('bien-etre')}">{H.escape(wb_title)}</a></h2><p class="eyebrow">{H.escape(wb_tag)}</p><p>{H.escape(wb_desc)}</p></div><div class="pgrid">{N.service_cards(l, wb_items)}</div>
+<div style="text-align:center" class="rv"><a class="btn ghost" href="{U('bien-etre')}">{H.escape(UI.DISCOVER_WELLNESS[l])}</a></div></div></section>'''
     xp_title, xp_tag, xp_desc = EXPERIENCES[l]
-    xp = f'''<section class="sec" id="experiences"><div class="in"><div class="sec-head c rv"><i class="orn c"></i><h2><a href="{U('experiences')}">{H.escape(xp_title)}</a></h2><p class="eyebrow">{H.escape(xp_tag)}</p><p>{H.escape(xp_desc)}</p></div><div class="pgrid">{render_cards(experience_groups)}</div>
-<div style="text-align:center" class="rv"><a class="btn ghost" href="{U('book-online')}">{inner(serv_btn)}</a></div></div></section>'''
+    xp = f'''<section class="sec" id="experiences"><div class="in"><div class="sec-head c rv"><i class="orn c"></i><h2><a href="{U('experiences')}">{H.escape(xp_title)}</a></h2><p class="eyebrow">{H.escape(xp_tag)}</p><p>{H.escape(xp_desc)}</p></div><div class="pgrid">{N.service_cards(l, xp_items)}</div>
+<div style="text-align:center" class="rv"><a class="btn ghost" href="{U('experiences')}">{H.escape(UI.DISCOVER_EXPERIENCES[l])}</a></div></div></section>'''
     # 8. Terrasse panoramique (photos réelles de la page Notre Histoire)
     terr_title, terr_desc = TERRASSE[l]
     # v8 §6 : une des 2 photos ("La terrasse") a été retirée de .gal-sec (hors-sujet
@@ -1462,107 +1285,36 @@ def home_main(l, d):
     av = f'<section class="sec sand" id="avis"><div class="in">{reviews_home_snippet_html(l, U)}</div></section>'
     # clôture
     closing = f'''<section class="closing"><img class="bg" src="{slides[3]}" alt="" loading="lazy"><h2 class="rv">{H.escape(h_close)}</h2>
-<a class="btn hot rv" href="{HOT}" target="_blank" rel="noopener">{d['book']}</a><a class="tel rv" href="tel:+212662460760">+212 (0) 6 62 460 760</a></section>'''
-    pre = '' if l == 'fr' else f'/{l}'
-    home_U = lambda slug: (pre if pre else '/') if slug == 'home' else f'{pre}/{slug}'
+<a class="btn hot rv" href="{HOT}" target="_blank" rel="noopener">{d['book']}</a><a class="tel rv" href="tel:{C.PHONE_E164}"><bdi dir="ltr">{C.PHONE_DISPLAY}</bdi></a></section>'''
+    home_U = lambda slug: N.path(l, slug)
     priv_banner = priv_banner_html(l, home_U)
     priv_full = priv_full_section_html(l, home_U)
     return hero + priv_banner + intro + vid + st + priv_full + rs + wb + xp + terr + av + closing
 
 # ------------------------------------------------- pages dédiées Bien-être / Expériences
-# Réutilisent les prestations réelles de /book-online (mêmes données que les sections
-# homepage WELLBEING/EXPERIENCES) — aucun contenu inventé.
-FROM_PRICE = {'fr': 'À partir de {p} MAD', 'en': 'From {p} MAD', 'es': 'Desde {p} MAD', 'it': 'Da {p} MAD', 'de': 'Ab {p} MAD',
-              'ar': 'ابتداءً من {p} MAD', 'zh': '{p} MAD 起', 'ko': '{p} MAD부터', 'ru': 'от {p} MAD'}
-
-def prestation_groups(l):
-    boo = soup(l, 'book-online') or soup('fr', 'book-online')
-    def base(t):
-        if ' - ' in t: return t.split(' - ')[0].strip()
-        return re.sub(r'\s+(30 min|1 h)$', '', t).strip()
-    items = []
-    for art in boo.select('article.bo'):
-        btn = art.select_one('button.bk')
-        meta = text(art.select_one('.meta'))
-        parts = [x.strip() for x in meta.split('·')]
-        t = text(art.select_one('h2'))
-        items.append(dict(img=art.select_one('img')['src'], t=t, base=base(t), price=int(btn['data-p']), dur=btn['data-d'],
-                          where=' · '.join(parts[2:]) if len(parts) > 2 else '', btn=btn, pr=text(art.select_one('.meta b'))))
-    groups = []
-    for it in items:
-        if groups and groups[-1][0]['base'] == it['base']: groups[-1].append(it)
-        else: groups.append([it])
-    return groups[-1:], groups[:-1]  # wellbeing_groups, experience_groups
-
-def render_prestation_cards(l, gs, U):
-    xs = ''
-    for g in gs:
-        f = g[0]
-        if len(g) == 1:
-            btn = f['btn']; btn['class'] = ['btn', 'hot', 'bk']
-            pr, title, meta = f['pr'], f['t'], ' · '.join(x for x in [f['dur'], f['where']] if x)
-            action = str(btn)
-        else:
-            pr = FROM_PRICE[l].format(p=min(x['price'] for x in g)); title = f['base']
-            meta = ' · '.join(x for x in [' / '.join(x['dur'] for x in g), f['where']] if x)
-            blabel = inner(f['btn'])
-            action = f'<a class="btn hot" href="{U("book-online")}">{blabel}</a>'
-        xs += f'<article class="pcard rv"><div class="pimg"><img src="{f["img"]}" alt="" loading="lazy" width="800" height="600"><span class="pr">{H.escape(pr)}</span></div><div class="pb"><h3>{H.escape(title)}</h3><p class="pm">{H.escape(meta)}</p>{action}</div></article>'
-    return xs
-
 def build_extra_page(l, kind):
-    """kind : 'bien-etre' ou 'experiences'. Page dédiée construite sur le gabarit (nav/pied
-    de page) de /book-online, avec les prestations réelles regroupées en cartes."""
-    h = read(l, 'book-online') or read('fr', 'book-online')
-    d = split_page(h)
-    pre = '' if l == 'fr' else f'/{l}'
-    U = lambda slug: f'{pre}/{slug}'
-    url = f'{pre}/{kind}'
-    wellbeing_groups, experience_groups = prestation_groups(l)
+    """kind : 'bien-etre' ou 'experiences'."""
+    U = lambda slug: N.path(l, slug)
     if kind == 'bien-etre':
-        title, tag, desc = WELLBEING[l]
-        # Lot consolidé §3 : identité éditoriale de la page dédiée remplacée par le cahier
-        # (surtitre/titre/signature propres), le court libellé WELLBEING[l][0] restant utilisé
-        # tel quel pour le footer/l'accueil (cf. commentaires plus bas sur ces usages).
+        # surtitre et grand titre propres à la page ; photo de terrasse en bandeau.
         title, tag = WB.PAGE_SURTITLE[l], WB.PAGE_TITLE[l]
-        # v8 §10 (audit externe) : le bandeau reprenait la même photo que la carte « Massage »
-        # juste en dessous (répétition visible au premier scroll). On y met plutôt une vraie
-        # photo de la terrasse (déjà confirmée et utilisée pour la section Terrasse de l'accueil),
-        # pour représenter aussi le hammam/bassin évoqués dans le texte, sans en inventer de photo.
-        groups, bg_img = wellbeing_groups, '/assets/media/a0420c_cac7a68441a54dfc9f9255a7eb2a7677_mv2.jpg'
+        bg_img = '/assets/media/a0420c_cac7a68441a54dfc9f9255a7eb2a7677_mv2.jpg'
     else:
-        title, tag, desc = EXPERIENCES[l]
-        groups = experience_groups
-        bg_img = experience_groups[0][0]['img'] if experience_groups and experience_groups[0] else '/assets/media/bo-tour.jpg'
-        if kind == 'experiences':
-            # Lot consolidé §4 : identité éditoriale remplacée par le cahier (surtitre/titre/
-            # signature propres), même convention que Bien-être (WB) ci-dessus ; EXPERIENCES[l]
-            # reste utilisé tel quel pour le libellé court nav/footer/meta-description (desc).
-            title, tag = ED.PAGE_SURTITLE[l], ED.PAGE_TITLE[l]
-            bg_img = '/assets/media/bo-tour.jpg'
-    d['title'] = f'<title>{H.escape(title)} | Le Grand Alcazar</title>'
-    d['desc'] = f'<meta name="description" content="{H.escape(desc)}">'
-    can = f'https://www.legrandalcazar.com{url}'
-    alts = ''
-    for x in LANGS:
-        xpre = '' if x == 'fr' else f'/{x}'
-        alts += f'<link rel="alternate" hreflang="{x}" href="https://www.legrandalcazar.com{xpre}/{kind}">'
-    alts += f'<link rel="alternate" hreflang="x-default" href="https://www.legrandalcazar.com/{kind}">'
-    d['links'] = f'<link rel="canonical" href="{can}">' + alts + breadcrumb_ld(l, title, can)
-    d['body'] = f'p-{kind.replace("-", "")} l-{l}'
-    d['flags'] = [((('' if x == 'fr' else f'/{x}') + f'/{kind}'), ' on' if x == l else '', x) for x in LANGS]
+        title, tag = ED.PAGE_SURTITLE[l], ED.PAGE_TITLE[l]
+        bg_img = '/assets/media/bo-tour.jpg'
+    d = chrome(l, kind, kind.replace('-', ''), booking=kind == 'bien-etre')
+    d['links'] += breadcrumb_ld(l, title, C.SITE + d['url'])
     photo_html, _band_pre = _band_photo_html(bg_img, title)
     d['links'] += _band_pre
-    # Type B (Éditorial, v7 §5) : photo à droite pour Bien-être, à gauche pour Expériences —
-    # alternance volontaire pour ne pas répéter la même composition d'une page à l'autre.
+    # Type B (Éditorial) : photo à droite pour Bien-être, à gauche pour Expériences.
     rcls = ' ph-b-r' if kind == 'bien-etre' else ''
     # v8 §4 : surtitre (ex-titre, "Bien-être"/"Expériences") + grand titre (ex-tag, la
     # signature éditoriale) — mêmes libellés déjà traduits dans WELLBEING/EXPERIENCES,
     # seuls les rôles visuels sont inversés (surtitre petit au-dessus, grand titre en h1).
     band = (f'<header class="pagehead ph-b{rcls}"><div class="ph-grid">'
             f'<div class="ph-txt"><i class="orn c"></i><p class="kicker">{H.escape(title)}</p><h1>{H.escape(tag)}</h1></div>{photo_html}</div></header>')
-    cards = render_prestation_cards(l, groups, U)
     if kind == 'bien-etre':
+        cards = N.service_cards(l, N.services(l)[0][1:])  # les deux massages
         # v8 §10 : 3 sections éditoriales réelles (hammam / massage / terrasse-bassin) —
         # aucune photo ni texte inventés. Le bassin dispose d'une photo professionnelle dédiée
         # (lot final, sans réserve de confirmation dans le manifeste), qui remplace l'ancienne
@@ -1596,36 +1348,16 @@ def build_extra_page(l, kind):
 <div class="wb-sec wb-terrasse rv"><div class="wb-terrasse-grid"><div class="wb-terrasse-txt"><p class="eyebrow">{H.escape(WB.BASSIN_SURTITLE[l])}</p><h2>{H.escape(WB.BASSIN_NAME.get(l, WB.BASSIN_NAME['fr']))}</h2><p class="sig">{H.escape(WB.BASSIN_SIGNATURE[l])}</p>{''.join(f'<p class="pm">{H.escape(p)}</p>' for p in WB.BASSIN_TEXT[l].split(chr(10)+chr(10)))}</div><div class="wb-terrasse-img">{bassin_photo}</div></div></div>
 <div class="wb-sec wb-beauty">{brushing_card}</div>
 </div></section></main>'''
-    elif kind == 'experiences':
-        # Lot consolidé §4 : réécriture complète — cinq univers dans l'ordre impératif du
-        # cahier, contenu/tarifs/étapes exacts (aucune donnée héritée de l'ancien système
-        # générique de prestations book-online, incompatible avec les tarifs par groupe/
-        # véhicule et les étapes imposées).
+    else:
         main = f'''<main id="main">{band}<section class="page suites wb-page"><div class="in" style="max-width:1120px;margin:0 auto">
 {experiences_full_html(l, U)}
 </div></section></main>'''
-    else:
-        main = f'''<main id="main">{band}<section class="page suites"><div class="in" style="max-width:1120px;margin:0 auto">
-<p>{H.escape(desc)}</p>
-<div class="pgrid" style="margin-top:32px">{cards}</div>
-</div></section></main>'''
-    out = head(d, kind, url, page_image=bg_img) + header(d, solid=False, active_href=url) + '\n' + main + '\n' + footer(d)
-    out += d['tail'].replace('?v=451', f'?v={VER}').replace('<script src="/js/account.js"></script>', '') + '<script defer src="/js/cookie-consent.js"></script>'
-    bk = re.search(r'<script>window\.__bkL=.*?</script>', h, re.S).group(0)
-    out = out.replace('<script src="/js/gallery.js', bk + f'<script src="/js/booking.js?v={VER}"></script><script src="/js/gallery.js', 1)
-    dest = os.path.join(OUT, '' if l == 'fr' else l, kind, 'index.html')
-    os.makedirs(os.path.dirname(dest), exist_ok=True)
-    open(dest, 'w', encoding='utf8').write(out)
-    return dest
+    return emit(d, kind, main, [kind], page_image=bg_img)
 
 def build_gallery_page(l):
     """Page dédiée Galerie : réutilise telles quelles les photos (et légendes) déjà présentes
     sur La Maison (3 collages) et La Table (6 photos du restaurant) — aucune image ni légende
     nouvelle, juste une vue d'ensemble en un seul endroit."""
-    h = read(l, 'book-online') or read('fr', 'book-online')
-    d = split_page(h)
-    pre = '' if l == 'fr' else f'/{l}'
-    url = f'{pre}/galerie'
     title, tag = GALLERY[l]
     hist = soup(l, 'notre-histoire') or soup('fr', 'notre-histoire')
     resto = soup(l, 'restaurant') or soup('fr', 'restaurant')
@@ -1639,17 +1371,8 @@ def build_gallery_page(l):
     _legacy_soup = BeautifulSoup(legacy_room_pics, 'html.parser')
     for a in _legacy_soup.select('a.gi'): a['data-cat'] = 'suites'
     legacy_room_pics = str(_legacy_soup)
-    d['title'] = f'<title>{H.escape(title)} | Le Grand Alcazar</title>'
-    d['desc'] = f'<meta name="description" content="{H.escape(tag)}">'
-    can = f'https://www.legrandalcazar.com{url}'
-    alts = ''
-    for x in LANGS:
-        xpre = '' if x == 'fr' else f'/{x}'
-        alts += f'<link rel="alternate" hreflang="{x}" href="https://www.legrandalcazar.com{xpre}/galerie">'
-    alts += f'<link rel="alternate" hreflang="x-default" href="https://www.legrandalcazar.com/galerie">'
-    d['links'] = f'<link rel="canonical" href="{can}">' + alts + breadcrumb_ld(l, title, can)
-    d['body'] = f'p-galerie l-{l}'
-    d['flags'] = [((('' if x == 'fr' else f'/{x}') + '/galerie'), ' on' if x == l else '', x) for x in LANGS]
+    d = chrome(l, 'galerie', 'galerie')
+    d['links'] += breadcrumb_ld(l, title, C.SITE + d['url'])
     photo_html, _band_pre = _band_photo_html(bg_img, title)
     d['links'] += _band_pre
     # Type C (Photographique, v7 §5/§13) : fond clair, pas de filtre bleu — la galerie
@@ -1669,20 +1392,14 @@ def build_gallery_page(l):
         f'<button type="button" class="{"on" if c == "" else ""}" data-cat="{c}">{H.escape(lbl)}</button>'
         for c, lbl in cats) + '</div>'
     main = f'<main id="main">{band}<section class="page">{filter_html}<div class="gal-sec" style="margin-top:0">{gal_inner}<div class="collage">{legacy_room_pics}{resto_collage}</div></div></section></main>'
-    out = head(d, 'galerie', url, page_image=bg_img) + header(d, solid=False, active_href=url) + '\n' + main + '\n' + footer(d)
-    out += d['tail'].replace('?v=451', f'?v={VER}').replace('<script src="/js/account.js"></script>', '') + '<script defer src="/js/cookie-consent.js"></script>'
-    dest = os.path.join(OUT, '' if l == 'fr' else l, 'galerie', 'index.html')
-    os.makedirs(os.path.dirname(dest), exist_ok=True)
-    open(dest, 'w', encoding='utf8').write(out)
-    return dest
+    return emit(d, 'galerie', main, ['galerie'], page_image=bg_img)
 
 def _offer_card_html(l, pre, photo, surt, title, sig, duration, desc, inclus, cta_label, extra_note=''):
     import urllib.parse
     wa_msg = OD.WA_MESSAGE.get(l, OD.WA_MESSAGE['fr']).format(offer=title)
     wa_href = f'{WA}?text={urllib.parse.quote(wa_msg)}'
-    cat = OD.CONTACT_CATEGORY_LABEL.get(l, OD.CONTACT_CATEGORY_LABEL['fr'])
     msg = OD.CONTACT_PREFILL_MSG.get(l, OD.CONTACT_PREFILL_MSG['fr']).format(offer=title)
-    contact_href = f'{pre}/contact?cat={urllib.parse.quote(cat)}&msg={urllib.parse.quote(msg)}#contact-form'
+    contact_href = f'{N.path(l, "contact")}?cat=offre&msg={urllib.parse.quote(msg)}#contact-form'
     inclus_html = ''.join(f'<li>{H.escape(x)}</li>' for x in inclus)
     note_html = f'<p class="offer-note">{H.escape(extra_note)}</p>' if extra_note else ''
     return (f'<div class="offer-card rv"><div class="offer-img"><img src="{photo}" alt="" loading="lazy" width="800" height="600"></div>'
@@ -1697,29 +1414,12 @@ def build_offers_page(l):
     forfait « Parenthèse de Sérénité » (les prestations bien-être restent sur leur page dédiée).
     4 offres fixes dans l'ordre impératif du cahier, grille 2×2, exclusivement sur devis — aucun
     prix fixe, « à partir de » ou tarif enfant inventé. Source exclusive : offers_data.py (OD)."""
-    h = read(l, 'book-online') or read('fr', 'book-online')
-    d = split_page(h)
-    nav_map = {u.split('/')[-1]: t for u, t in d['nav']}
     pre = '' if l == 'fr' else f'/{l}'
-    # fix (pré-existant, repéré lors de la vérification finale §10) : priv_offers_block_html()
-    # appelle U("home") pour renvoyer vers le bloc Privilèges Alcazar de l'accueil — l'accueil
-    # est servi à la racine (pre + '/'), jamais à pre + '/home' (même convention que U ailleurs
-    # dans ce fichier, ex. build_page/build_room_page).
-    U = lambda slug: (pre if pre else '/') if slug == 'home' else f'{pre}/{slug}'
-    url = f'{pre}/offres-et-sejours'
-    title, tag, desc = OD.NAV_LABEL[l], OD.PAGE_TITLE[l], OD.PAGE_SEO_DESC[l]
+    U = lambda slug: N.path(l, slug)
+    title, tag = OD.NAV_LABEL[l], OD.PAGE_TITLE[l]
     surt_page, sig_page = OD.PAGE_SURTITLE[l], OD.PAGE_SIGNATURE[l]
-    d['title'] = f'<title>{H.escape(title)} | Le Grand Alcazar</title>'
-    d['desc'] = f'<meta name="description" content="{H.escape(desc)}">'
-    can = f'https://www.legrandalcazar.com{url}'
-    alts = ''
-    for x in LANGS:
-        xpre = '' if x == 'fr' else f'/{x}'
-        alts += f'<link rel="alternate" hreflang="{x}" href="https://www.legrandalcazar.com{xpre}/offres-et-sejours">'
-    alts += '<link rel="alternate" hreflang="x-default" href="https://www.legrandalcazar.com/offres-et-sejours">'
-    d['links'] = f'<link rel="canonical" href="{can}">' + alts + breadcrumb_ld(l, title, can)
-    d['body'] = f'p-offres l-{l}'
-    d['flags'] = [((('' if x == 'fr' else f'/{x}') + '/offres-et-sejours'), ' on' if x == l else '', x) for x in LANGS]
+    d = chrome(l, 'offres-et-sejours', 'offres')
+    d['links'] += breadcrumb_ld(l, title, C.SITE + d['url'])
     photo_html, _band_pre = _band_photo_html('/assets/media/bo-tour.jpg', surt_page)
     d['links'] += _band_pre
     band = (f'<header class="pagehead ph-b ph-b-r"><div class="ph-grid">'
@@ -1749,12 +1449,7 @@ def build_offers_page(l):
 <div class="offer-grid">{cards_html}</div>
 {tariff}
 </div></section>{priv_offers}</main>'''
-    out = head(d, 'offres-et-sejours', url, page_image='/assets/media/bo-tour.jpg') + header(d, solid=False, active_href=url) + '\n' + main + '\n' + footer(d)
-    out += d['tail'].replace('?v=451', f'?v={VER}').replace('<script src="/js/account.js"></script>', '') + '<script defer src="/js/cookie-consent.js"></script>'
-    dest = os.path.join(OUT, '' if l == 'fr' else l, 'offres-et-sejours', 'index.html')
-    os.makedirs(os.path.dirname(dest), exist_ok=True)
-    open(dest, 'w', encoding='utf8').write(out)
-    return dest
+    return emit(d, 'offres-et-sejours', main, ['offres-et-sejours'], page_image='/assets/media/bo-tour.jpg')
 
 def _desert_itin_html(l, itin, cls):
     days = ''
@@ -1772,24 +1467,10 @@ def build_desert_page(l):
     (lui-même fidèle à COMMERCIAL_SPECIFICATIONS.md §5). Build en LGA_PREVIEW=1 → noindex
     global (cf. head()) : page en prévisualisation, sans mise en vente publique, conformément
     au cahier. Aucun agrément/garantie juridique non confirmé affirmé sur cette page."""
-    h = read(l, 'book-online') or read('fr', 'book-online')
-    d = split_page(h)
-    pre = '' if l == 'fr' else f'/{l}'
-    U = lambda slug: f'{pre}/{slug}'
-    url = f'{pre}/circuit-desert'
+    U = lambda slug: N.path(l, slug)
     title, tag = DS.SURTITLE[l], DS.TITLE[l]
-    desc = DS.SEO_LABEL[l]
-    d['title'] = f'<title>{H.escape(title)} — {H.escape(DS.TITLE[l])} | Le Grand Alcazar</title>'
-    d['desc'] = f'<meta name="description" content="{H.escape(desc)}">'
-    can = f'https://www.legrandalcazar.com{url}'
-    alts = ''
-    for x in LANGS:
-        xpre = '' if x == 'fr' else f'/{x}'
-        alts += f'<link rel="alternate" hreflang="{x}" href="https://www.legrandalcazar.com{xpre}/circuit-desert">'
-    alts += '<link rel="alternate" hreflang="x-default" href="https://www.legrandalcazar.com/circuit-desert">'
-    d['links'] = f'<link rel="canonical" href="{can}">' + alts + breadcrumb_ld(l, title, can)
-    d['body'] = f'p-circuitdesert l-{l}'
-    d['flags'] = [((('' if x == 'fr' else f'/{x}') + '/circuit-desert'), ' on' if x == l else '', x) for x in LANGS]
+    d = chrome(l, 'circuit-desert', 'circuitdesert', title=f'{title} — {tag}', desc=DS.SEO_LABEL[l])
+    d['links'] += breadcrumb_ld(l, title, C.SITE + d['url'])
     bg_img = '/assets/media/bo-tour.jpg'
     photo_html, _band_pre = _band_photo_html(bg_img, title)
     d['links'] += _band_pre
@@ -1839,7 +1520,7 @@ def build_desert_page(l):
 <p>{H.escape(DS.CALC_TOTAL_LABEL[l])} : <span class="desert-total" id="desert-total-{l}"></span></p>
 </div></div>
 <script>(function(){{
-var rates={{2:5990,3:4990,4:4490,5:4490,6:4490}};
+var rates={{2:{C.VALUES['desert.pax2']},3:{C.VALUES['desert.pax3']},4:{C.VALUES['desert.pax4']},5:{C.VALUES['desert.pax4']},6:{C.VALUES['desert.pax4']}}};
 var sel=document.getElementById('desert-travelers-{l}'),pp=document.getElementById('desert-pp-{l}'),tot=document.getElementById('desert-total-{l}');
 function upd(){{var n=parseInt(sel.value,10),r=rates[n];if(!r){{pp.textContent='—';tot.textContent='—';return}}
 pp.textContent=r.toLocaleString('fr-FR')+' {_desert_cur}';tot.textContent=(r*n).toLocaleString('fr-FR')+' {_desert_cur}'}}
@@ -1869,58 +1550,29 @@ sel.addEventListener('change',upd);upd();}})();</script>'''
 <div class="desert-cta-wrap rv">{cta}</div>
 {legal}
 </div></section></main>'''
-    out = head(d, 'circuit-desert', url, page_image=bg_img) + header(d, solid=False, active_href=url) + '\n' + main + '\n' + footer(d)
-    out += d['tail'].replace('?v=451', f'?v={VER}').replace('<script src="/js/account.js"></script>', '') + '<script defer src="/js/cookie-consent.js"></script>'
-    dest = os.path.join(OUT, '' if l == 'fr' else l, 'circuit-desert', 'index.html')
-    os.makedirs(os.path.dirname(dest), exist_ok=True)
-    open(dest, 'w', encoding='utf8').write(out)
-    return dest
+    return emit(d, 'circuit-desert', main, ['circuit-desert'], page_image=bg_img)
 
 def build_carnet_page(l):
-    """Page dédiée Carnet de Fès : reprend telles quelles les excursions réelles déjà décrites
-    sur l'ancienne page /services (titres + descriptions + photos originales, data-t/data-d),
-    à l'exclusion du Restaurant et des Cours de cuisine déjà mis en avant ailleurs — aucun
-    contenu nouveau, simple mise en avant éditoriale de l'existant. v8 §14 : distingue
-    désormais ces excursions réservables d'un premier article éditorial complet (sur un sujet
-    déjà présent sur le site, cf. CARNET_ARTICLE)."""
-    h = read(l, 'book-online') or read('fr', 'book-online')
-    d = split_page(h)
-    pre = '' if l == 'fr' else f'/{l}'
-    url = f'{pre}/carnet-de-fes'
+    """Carnet de Fès : lieux à découvrir (contenu éditorial, carnet_data.py) et article."""
     title, tag = CARNET[l]
-    serv = soup(l, 'services') or soup('fr', 'services')
-    items = serv.select('.grid3 a.gi')[2:]  # on laisse de côté Restaurant / Cours de cuisine
-    bg_img = items[0]['href'] if items else '/assets/media/bo-tour.jpg'
     cards = ''
-    for a in items:
-        img, t, desc = a.select_one('img')['src'], a.get('data-t', ''), a.get('data-d', '').split('\n')[0]
-        cards += f'<article class="pcard rv"><div class="pimg"><img src="{img}" alt="{H.escape(t)}" loading="lazy" width="800" height="600"></div><div class="pb"><h3>{H.escape(t)}</h3><p class="pm">{H.escape(desc)}</p></div></article>'
-    # v8 §14 : le premier article s'appuie sur la photo réelle "Tanneries Chouara" déjà
-    # présente sur /services (aucune nouvelle photo).
-    tannerie_a = next((a for a in items if a.get('data-t', '') == 'Tanneries Chouara'), None)
-    art_img = tannerie_a.select_one('img')['src'] if tannerie_a else bg_img
+    images = {}
+    for key, name, desc in CN.PLACES:
+        img = '/assets/media/' + os.path.basename(glob.glob(os.path.join(SRC, 'assets/media', key + '*'))[0])
+        images[key] = img
+        cards += (f'<article class="pcard rv"><div class="pimg"><img src="{img}" alt="{H.escape(name[l])}" loading="lazy" width="800" height="600"></div>'
+                  f'<div class="pb"><h3>{H.escape(name[l])}</h3><p class="pm">{H.escape(desc[l])}</p></div></article>')
+    bg_img = art_img = images['a0420c_fb78781']
     art_title, art_chapo, art_paras = CARNET_ARTICLE.get(l, CARNET_ARTICLE['fr'])
     article_html = (f'<article class="carnet-art"><div class="pimg"><img src="{art_img}" alt="{H.escape(art_title)}" loading="lazy" width="1000" height="750"></div>'
                      f'<div class="carnet-art-txt"><h3>{H.escape(art_title)}</h3><p class="chapo">{H.escape(art_chapo)}</p>'
                      + ''.join(f'<p>{H.escape(p)}</p>' for p in art_paras) + '</div></article>')
-    d['title'] = f'<title>{H.escape(title)} | Le Grand Alcazar</title>'
-    d['desc'] = f'<meta name="description" content="{H.escape(tag)}">'
-    can = f'https://www.legrandalcazar.com{url}'
-    alts = ''
-    for x in LANGS:
-        xpre = '' if x == 'fr' else f'/{x}'
-        alts += f'<link rel="alternate" hreflang="{x}" href="https://www.legrandalcazar.com{xpre}/carnet-de-fes">'
-    alts += '<link rel="alternate" hreflang="x-default" href="https://www.legrandalcazar.com/carnet-de-fes">'
-    # SEO v7 §20 : schéma Article (mise en avant éditoriale des excursions réelles du riad) —
-    # pas de date de publication : aucune date réelle n'étant disponible, on n'en invente pas.
+    d = chrome(l, 'carnet-de-fes', 'carnet')
+    # schéma Article : aucune date de publication disponible, on n'en invente pas.
     article_ld = {'@context': 'https://schema.org', '@type': 'Article', 'headline': title, 'description': tag,
-                  'publisher': {'@type': 'Organization', 'name': 'Le Grand Alcazar - Riad'}}
-    if items:
-        article_ld['image'] = f"https://www.legrandalcazar.com{items[0]['href']}"
-    d['links'] = (f'<link rel="canonical" href="{can}">' + alts + breadcrumb_ld(l, title, can)
-                  + f'<script type="application/ld+json">{json.dumps(article_ld, ensure_ascii=False)}</script>')
-    d['body'] = f'p-carnet l-{l}'
-    d['flags'] = [((('' if x == 'fr' else f'/{x}') + '/carnet-de-fes'), ' on' if x == l else '', x) for x in LANGS]
+                  'image': C.SITE + bg_img, 'publisher': {'@type': 'Organization', 'name': C.LEGAL_NAME}}
+    d['links'] += (breadcrumb_ld(l, title, C.SITE + d['url'])
+                   + f'<script type="application/ld+json">{json.dumps(article_ld, ensure_ascii=False)}</script>')
     photo_html, _band_pre = _band_photo_html(bg_img, title)
     d['links'] += _band_pre
     # Type B (Éditorial, v7 §5/§15), photo à gauche — alterne avec Offres & Séjours (à droite).
@@ -1928,15 +1580,10 @@ def build_carnet_page(l):
     band = (f'<header class="pagehead ph-b"><div class="ph-grid">'
             f'<div class="ph-txt"><i class="orn c"></i><p class="kicker">{H.escape(title)}</p><h1>{H.escape(tag)}</h1></div>{photo_html}</div></header>')
     main = f'''<main id="main">{band}<section class="page suites"><div class="in" style="max-width:1120px;margin:0 auto">
-<div class="wb-sec wb-massage"><h2>{H.escape(CARNET_EXCURSIONS_H[l])}</h2><div class="pgrid" style="margin-top:0">{cards}</div></div>
+<div class="wb-sec wb-massage"><h2>{H.escape(CN.HEADING[l])}</h2><div class="pgrid" style="margin-top:0">{cards}</div><p class="carnet-xp"><a class="link arrow" href="{N.path(l, 'experiences')}">{H.escape(CN.EXPERIENCES_LINK[l])}</a></p></div>
 <div class="wb-sec carnet-articles"><h2>{H.escape(CARNET_ARTICLES_H[l])}</h2>{article_html}</div>
 </div></section></main>'''
-    out = head(d, 'carnet-de-fes', url, page_image=bg_img) + header(d, solid=False, active_href=url) + '\n' + main + '\n' + footer(d)
-    out += d['tail'].replace('?v=451', f'?v={VER}').replace('<script src="/js/account.js"></script>', '') + '<script defer src="/js/cookie-consent.js"></script>'
-    dest = os.path.join(OUT, '' if l == 'fr' else l, 'carnet-de-fes', 'index.html')
-    os.makedirs(os.path.dirname(dest), exist_ok=True)
-    open(dest, 'w', encoding='utf8').write(out)
-    return dest
+    return emit(d, 'carnet-de-fes', main, ['carnet-de-fes'], page_image=bg_img)
 
 # ------------------------------------------------------------- pages légales (cahier v8 §4/§5/§7/§8)
 # Scaffold générique partagé par toutes les pages légales (mentions légales, CGV, confidentialité,
@@ -1955,23 +1602,10 @@ def build_legal_page(l, slug, surtitre, title_d, tag_d, body_html, bg_img='/asse
     """Construit une page légale générique (même échafaudage que build_carnet_page) : bandeau
     éditorial Type B, corps fourni par l'appelant (déjà en HTML, texte déjà échappé), footer/header
     inchangés. Pas de contenu nouveau au-delà de celui préparé par l'appelant depuis le cahier."""
-    h = read(l, 'book-online') or read('fr', 'book-online')
-    d = split_page(h)
-    pre = '' if l == 'fr' else f'/{l}'
-    url = f'{pre}/{slug}'
     title, tag = title_d[l], tag_d[l]
-    d['title'] = f'<title>{H.escape(title)} | Le Grand Alcazar</title>'
-    d['desc'] = f'<meta name="description" content="{H.escape(tag)}">'
-    can = f'https://www.legrandalcazar.com{url}'
-    alts = ''
-    for x in LANGS:
-        xpre = '' if x == 'fr' else f'/{x}'
-        alts += f'<link rel="alternate" hreflang="{x}" href="https://www.legrandalcazar.com{xpre}/{slug}">'
-    alts += f'<link rel="alternate" hreflang="x-default" href="https://www.legrandalcazar.com/{slug}">'
-    d['links'] = (f'<link rel="canonical" href="{can}">' + alts + breadcrumb_ld(l, title, can)
-                  + '<meta name="robots" content="noindex, follow">')
-    d['body'] = f'p-legal l-{l}'
-    d['flags'] = [((('' if x == 'fr' else f'/{x}') + f'/{slug}'), ' on' if x == l else '', x) for x in LANGS]
+    d = chrome(l, slug, 'legal', title=title, desc=None if slug in SEO.LEGAL_DESC else tag)
+    # pages légales non indexées : canonical et alternates conservés pour la cohérence des langues.
+    d['links'] += breadcrumb_ld(l, title, C.SITE + d['url']) + '<meta name="robots" content="noindex, follow">'
     photo_html, _band_pre = _band_photo_html(bg_img, title)
     d['links'] += _band_pre
     band = (f'<header class="pagehead ph-b"><div class="ph-grid">'
@@ -1980,12 +1614,7 @@ def build_legal_page(l, slug, surtitre, title_d, tag_d, body_html, bg_img='/asse
     main = f'''<main id="main">{band}<section class="page suites legal-page"><div class="in" style="max-width:860px;margin:0 auto">
 {body_html}
 </div></section></main>'''
-    out = head(d, slug, url, page_image=None) + header(d, solid=False, active_href=url) + '\n' + main + '\n' + footer(d)
-    out += d['tail'].replace('?v=451', f'?v={VER}').replace('<script src="/js/account.js"></script>', '') + '<script defer src="/js/cookie-consent.js"></script>'
-    dest = os.path.join(OUT, '' if l == 'fr' else l, slug, 'index.html')
-    os.makedirs(os.path.dirname(dest), exist_ok=True)
-    open(dest, 'w', encoding='utf8').write(out)
-    return dest
+    return emit(d, slug, main, [slug])
 
 def mentions_legales_body_html(l):
     """Cahier §4 — Mentions légales : identité de l'éditeur, classement, autorisation,
@@ -2032,8 +1661,7 @@ def mentions_legales_body_html(l):
     return s41 + s42 + s43 + s44 + s45 + s46
 
 def _legal_url(l, slug):
-    pre = '' if l == 'fr' else f'/{l}'
-    return f'{pre}/{slug}'
+    return N.path(l, slug)
 
 def build_mentions_legales(l):
     return build_legal_page(l, 'mentions-legales', LD.LEGAL_SURTITRE, LD.LEGAL_TITLE, LD.LEGAL_TAG,
@@ -2063,9 +1691,12 @@ def cgv_body_html(l):
     """Cahier v8 §5 — CGV hébergement (1-25) + prestations complémentaires (26-44) + synthèse
     tarifaire (§5.3). L'article 37 (circuit désert) respecte le garde-fou DESERT_CIRCUIT_PUBLISHED :
     visible uniquement en prévisualisation ou une fois le circuit activé en production (cf. §6.5)."""
-    prest = list(CD.ARTICLES_PRESTATIONS)
     if PREVIEW or DESERT_CIRCUIT_PUBLISHED:
-        prest = sorted(prest + [CD.ARTICLE_37], key=lambda a: a[0])
+        prest = sorted(list(CD.ARTICLES_PRESTATIONS) + [CD.ARTICLE_37], key=lambda a: a[0])
+        part2 = CD.CGV_PART2_H[l]
+    else:
+        prest = CD.production_edition()  # sans le circuit désert, numérotation continue (P1-08)
+        part2 = CD.PART2_H_PROD[l]
     sommaire1 = _cgv_sommaire_html([(n, t) for n, t, _ in CD.ARTICLES_HEBERGEMENT], l)
     sommaire2 = _cgv_sommaire_html([(n, t) for n, t, _ in prest], l)
     arts1 = ''.join(_cgv_article_html(n, t, b, l) for n, t, b in CD.ARTICLES_HEBERGEMENT)
@@ -2078,9 +1709,9 @@ def cgv_body_html(l):
     return (f'<div class="legal-sec"><p>{H.escape(CD.CGV_INTRO[l])}</p>{version}'
             f'<h2 class="legal-sommaire-h">{H.escape(CD.CGV_SOMMAIRE_H[l])}</h2>'
             f'<h3>{H.escape(CD.CGV_PART1_H[l])}</h3>{sommaire1}'
-            f'<h3>{H.escape(CD.CGV_PART2_H[l])}</h3>{sommaire2}</div>'
+            f'<h3>{H.escape(part2)}</h3>{sommaire2}</div>'
             f'<div class="legal-sec"><h2>{H.escape(CD.CGV_PART1_H[l])}</h2>{arts1}</div>'
-            f'<div class="legal-sec"><h2>{H.escape(CD.CGV_PART2_H[l])}</h2>{arts2}</div>'
+            f'<div class="legal-sec"><h2>{H.escape(part2)}</h2>{arts2}</div>'
             + synth)
 
 def build_cgv(l):
@@ -2248,23 +1879,43 @@ def patios_terrasses_section_html(l):
             f'<p class="pt-intro">{H.escape(_PT_INTRO[l])}</p>'
             f'<div class="collage pt-collage">{cards}</div></div>')
 
+PAGE_KEYS = {'': 'home', 'notre-histoire': 'histoire', 'suites-chambres-1': 'suites', 'restaurant': 'restaurant',
+             'commentaires-et-distinctions': 'avis', 'contact': 'contact'}
+
+def build_404(l):
+    """Page introuvable (statut 404 envoyé par Apache, cf. .htaccess) : /404.html et /<langue>/404.html."""
+    d = chrome(l, '404', 'e404', title=UI.E404_TITLE[l], desc=UI.E404_TEXT[l], noindex=True)
+    d['url'] = N.path(l)
+    d['flags'] = [(N.path(x), on, x) for _h, on, x in d['flags']]
+    main = N.not_found_main(l, NAV, WELLBEING[l][0], EXPERIENCES[l][0])
+    emit(d, 'e404', main, [], solid=False, active='', filename='404.html')
+
+def source_main(l, slug):
+    h = read(l, slug) or read('fr', slug)
+    return re.search(r'<main>(.*?)</main>', h, re.S).group(1)
+
 def build_page(l, slug):
-    h = read(l, slug)
-    if h is None: return
-    d = split_page(h)
-    key = (d['body'].split()[0].replace('p-', ''))
+    slug = slug or ''
+    key = PAGE_KEYS[slug]
     is_home = key == 'home'
-    active = None
-    for hr, t in d['nav']:
-        pass
-    m = re.search(r'<a href="([^"]*)" class="active" aria-current="page">', re.search(r'<nav class="nav">(.*?)</nav>', h, re.S).group(1))
-    active = m.group(1) if m else None
+    d = chrome(l, slug, key, booking=is_home)
+    active = d['url']
     if is_home:
         main = home_main(l, d)
         band = ''
         band_img = None
     else:
-        main = tune_main(d['main'])
+        if key == 'histoire':
+            main = tune_main(source_main(l, slug))
+        elif key == 'suites':
+            main = (f'<section class="page suites"><h1>{H.escape(NAV[l][slug])}</h1>{N.suites_intro(l)}'
+                    f'<h2 class="sr-only">{H.escape(R.UI["rooms_heading"][l])}</h2>{rooms_grid(l)}'
+                    f'{priv_catalog_banner_html(l, lambda s2: N.path(l, s2))}'
+                    f'<a class="btn hot" href="{HOT}" target="_blank" rel="noopener">{H.escape(UI.SUITES_BUTTON[l])}</a></section>')
+        elif key == 'contact':
+            main = f'<section class="page contact"><h1>{H.escape(NAV[l][slug])}</h1></section>'
+        else:
+            main = f'<section class="page"><h1>{H.escape(NAV[l][slug])}</h1></section>'
         if key in H1KEY:
             if key in BAND_SIG:
                 # v8 §4 : surtitre + grand titre — le grand titre devient le <h1> du bandeau,
@@ -2285,17 +1936,7 @@ def build_page(l, slug):
         # 25/11/2026, une variante mobile nettement plus légère (cf. responsive_band()) pour
         # résoudre réellement le LCP (et non plus seulement le découvrir plus tôt).
         d['links'] += band_preload
-        if key == 'suites':
-            # a11y : un <h2> (masqué visuellement) précède la grille, pour ne pas sauter
-            # de h1 à h3 (noms de chambres) — cf. priorité accessibilité de l'état des lieux.
-            heading = f'<h2 class="sr-only">{H.escape(R.UI["rooms_heading"][l])}</h2>'
-            suites_pre = '' if l == 'fr' else f'/{l}'
-            suites_U = lambda slug2: (suites_pre if suites_pre else '/') if slug2 == 'home' else f'{suites_pre}/{slug2}'
-            priv_strip = priv_catalog_banner_html(l, suites_U)  # cahier §11 — aucune modif. de la grille/filtres
-            main = re.sub(r'<div class="car">.*?</div></div>(?=\s*<a class="btn)', lambda m: heading + rooms_grid(l) + priv_strip, main, count=1, flags=re.S)
-        if key == 'contact':
-            main = re.sub(r'(<section class="page contact">)\s*<h2>.*?</h2>', r'\1', main, count=1, flags=re.S)
-            main = _add_contact_extras(l, main)
+        if key == 'contact': main = N.contact_main(l)
         if key == 'restaurant': main = restaurant_full_html(l)  # refonte complète, cahier « LOT CONSOLIDÉ » §2
         if key == 'avis': main = reviews_full_html(l)  # cahier §3 — refonte complète
         if key == 'histoire':
@@ -2304,8 +1945,7 @@ def build_page(l, slug):
             # lien vers la page Galerie complète, comme demandé. Le lien est placé APRÈS la
             # fermeture de .gal-sec (et non dedans) pour ne pas être repris par
             # build_gallery_page(), qui réutilise .gal-sec tel quel.
-            gal_pre = '' if l == 'fr' else f'/{l}'
-            gal_link = f'<a class="btn" href="{gal_pre}/galerie" style="margin-top:20px">{H.escape(GAL_LINK[l])}</a>'
+            gal_link = f'<a class="btn" href="{N.path(l, "galerie")}" style="margin-top:20px">{H.escape(GAL_LINK[l])}</a>'
             # v8 addendum §1 (01/12/2026) : section "Patios, galeries & terrasses" ajoutée ici,
             # APRÈS gal_link — purement additive, aucune lecture/modification de .gal-sec existant.
             pt_section = patios_terrasses_section_html(l)
@@ -2324,34 +1964,15 @@ def build_page(l, slug):
             fd_section = founders_press_html(l)
             main = re.sub(r'(<div class="gal-sec"><div class="collage">.*?</div></div>)',
                            lambda m: m.group(1) + gal_link + pt_section + fd_section, main, count=1, flags=re.S)
-    if _WIX_DESC in d['desc'] or not d['desc']:
-        real_desc = HERO[l][2] if is_home else (auto_desc(band + main) or EXTRA_DESC.get(key, {}).get(l))
-        if real_desc:
-            d['desc'] = f'<meta name="description" content="{H.escape(real_desc)}">'
-    # SEO v7 §20 : BreadcrumbList sur toutes les pages intérieures (2 niveaux : Accueil > page),
-    # à partir de l'URL canonique déjà présente (aucune URL inventée) et du libellé de nav réel.
     if not is_home:
-        pre = '' if l == 'fr' else f'/{l}'
-        home_item = f'https://www.legrandalcazar.com{pre}/'
-        can_m = re.search(r'<link rel="canonical" href="([^"]*)">', d['links'])
-        page_item = can_m.group(1) if can_m else f'{home_item}{slug}'
-        crumb_label = next((t for hr, t in d['nav'] if hr == active), NAV[l].get(key, d.get('title', '')))
-        home_label = NAV[l].get('home', 'Accueil')
-        crumb_ld = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
-            {'@type': 'ListItem', 'position': 1, 'name': home_label, 'item': home_item},
-            {'@type': 'ListItem', 'position': 2, 'name': crumb_label, 'item': page_item},
-        ]}
-        d['links'] += f'<script type="application/ld+json">{json.dumps(crumb_ld, ensure_ascii=False)}</script>'
-    # SEO v7 §20 : schéma Restaurant sur la page La Table — faits déjà publiés uniquement
-    # (nom, type de cuisine, adresse de l'établissement) ; pas d'horaires ni de gamme de prix
-    # inventés, aucune donnée de ce type n'existant ailleurs sur le site.
+        d['links'] += breadcrumb_ld(l, NAV[l].get(slug, key), C.SITE + d['url'])
+    # schéma Restaurant sur la page La Table (faits publiés uniquement).
     if key == 'restaurant':
-        resto_img_m = re.search(r'<div class="pics"><img src="([^"]*)"', main)
         resto_ld = {'@context': 'https://schema.org', '@type': 'Restaurant', 'name': 'Le Grand Alcazar - Riad',
-                    'servesCuisine': 'Moroccan', 'priceRange': '325-495 MAD',
+                    'servesCuisine': 'Moroccan', 'priceRange': f"{C.VALUES['resto.discovery']}-{C.VALUES['resto.table']} MAD",
                     'address': {'@type': 'PostalAddress', 'streetAddress': '15, Derb El Guebbas, Batha',
                                 'addressLocality': 'Fès', 'postalCode': '30110', 'addressCountry': 'MA'},
-                    'telephone': '+212662460760', 'url': (can_m.group(1) if can_m else ''),
+                    'telephone': C.PHONE_E164, 'url': C.SITE + d['url'],
                     # Horaires réels confirmés (cahier « LOT CONSOLIDÉ » §2) : petit-déjeuner 7h-12h,
                     # déjeuner/dîner en service continu 12h-minuit, 7j/7.
                     'openingHoursSpecification': [
@@ -2360,31 +1981,14 @@ def build_page(l, slug):
                     'hasMenu': {'@type': 'Menu', 'hasMenuSection': [
                         {'@type': 'MenuSection', 'name': 'Menu Découverte',
                          'hasMenuItem': [{'@type': 'MenuItem', 'name': n['fr']} for n in RD.MAINS_DECOUVERTE],
-                         'offers': {'@type': 'Offer', 'price': '325', 'priceCurrency': 'MAD'}},
+                         'offers': {'@type': 'Offer', 'price': str(C.VALUES['resto.discovery']), 'priceCurrency': 'MAD'}},
                         {'@type': 'MenuSection', 'name': "Menu Table d'Hôtes",
                          'hasMenuItem': [{'@type': 'MenuItem', 'name': n['fr']} for n in RD.MAINS_TABLEHOTES],
-                         'offers': {'@type': 'Offer', 'price': '495', 'priceCurrency': 'MAD'}},
+                         'offers': {'@type': 'Offer', 'price': str(C.VALUES['resto.table']), 'priceCurrency': 'MAD'}},
                     ]}}
-        if resto_img_m: resto_ld['image'] = f'https://www.legrandalcazar.com{resto_img_m.group(1)}'
+        if band_img: resto_ld['image'] = C.SITE + band_img
         d['links'] += f'<script type="application/ld+json">{json.dumps(resto_ld, ensure_ascii=False)}</script>'
-    out = head(d, 'home' if is_home else key, active, page_image=band_img) + header(d, solid=not (is_home or band), active_href=active)
-    out += f'\n<main id="main">{band}{main}</main>\n' + footer(d)
-    tail = d['tail'].replace('?v=451', f'?v={VER}').replace('<script src="/js/account.js"></script>', '') + '<script defer src="/js/cookie-consent.js"></script>'
-    if is_home:
-        bo = read(l, 'book-online') or read('fr', 'book-online')
-        bk = re.search(r'<script>window\.__bkL=.*?</script>', bo, re.S).group(0)
-        tail = tail.replace('<script src="/js/gallery.js', bk + f'<script src="/js/booking.js?v={VER}"></script><script src="/js/gallery.js', 1)
-    out += tail
-    out = out.replace(' | <a href="mailto:', ' <span class="sep">|</span> <a href="mailto:')
-    out = out.replace('+212 (0) 662 460 760', '<bdi dir="ltr">+212 (0) 662 460 760</bdi>')
-    out = out.replace('output=embed" loading="lazy"', 'output=embed" loading="eager"')
-    out = out.replace('<div class="map"><iframe src="https://maps.google.com/maps?q=34.059989,-4.9799971&amp;', '<div class="map"><div class="mapf"><iframe src="https://maps.google.com/maps?q=34.059989,-4.9799971&amp;ll=34.059989,-4.9799971&amp;')
-    out = out.replace('</iframe><a class="btn" href="https://www.google.com/maps/place', '</iframe><i class="mpin" aria-hidden="true"></i></div><a class="btn" href="https://www.google.com/maps/place')
-    out = out.replace('Réserver votre table', 'Réservez votre table').replace('Réserver nos prestations', 'Réservez nos prestations').replace('Découvrir nos suites', 'Découvrez nos suites')
-    dest = os.path.join(OUT, '' if l == 'fr' else l, slug or '', 'index.html')
-    os.makedirs(os.path.dirname(dest), exist_ok=True)
-    open(dest, 'w', encoding='utf8').write(out)
-    return dest
+    return emit(d, key, f'<main id="main">{band}{main}</main>', [slug], solid=not (is_home or band), page_image=band_img)
 
 
 # ---------------------------------------------------------------- suites & chambres (pages détail + grille)
@@ -2440,7 +2044,14 @@ def room_card_responsive(slug):
     }
 
 def room_ready(slug): return bool(room_photos(slug)) and bool(R.ROOMS[slug].get('desc'))
-def room_url(l, slug): return ('' if l == 'fr' else f'/{l}') + '/suites-chambres-1/' + R.ROOMS[slug]['path']
+def room_url(l, slug): return ('' if l == 'fr' else f'/{l}') + '/suites-chambres-1/' + R.ROOMS[slug]['path'] + '/'
+
+def room_meta(l, r):
+    T = lambda k: R.UI[k][l]
+    meta = ''
+    if r.get('people'): meta = T('p1') if r['people'] == 1 else T('pN').format(n=r['people'])
+    if r.get('size'): meta += (' · ' if meta else '') + f"\u2066{r['size']} m²\u2069"
+    return meta
 
 def room_facts(l, r):
     T = lambda k: R.UI[k][l]
@@ -2484,10 +2095,9 @@ def room_card(l, slug, eager=False):
     r = R.ROOMS[slug]; ph = room_photos(slug); T = lambda k: R.UI[k][l]
     ready = room_ready(slug)
     tag = R.TAG[r['tag']][l] if r.get('tag') else ''
-    meta = ''
-    if r.get('people'): meta = T('p1') if r['people'] == 1 else T('pN').format(n=r['people'])
-    if r.get('size'): meta += (' · ' if meta else '') + f"\u2066{r['size']} m²\u2069"
-    href = room_url(l, slug) + '/'
+    meta = room_meta(l, r)
+    name = N.room_name(l, slug)
+    href = room_url(l, slug)
     if ph:
         src, w, h = room_card_photo(slug)
         # perf (LCP mobile, 25/11/2026) : les premières cartes visibles restent en chargement
@@ -2502,7 +2112,7 @@ def room_card(l, slug, eager=False):
         focal = ROOM_COVER_FOCAL.get(slug)
         style_attr = f' style="object-position:{focal}"' if focal else ''
         resp = room_card_responsive(slug)
-        img_tag = f'<img src="{src}" alt="{H.escape(r["name"])}"{ld}{fp}{style_attr} width="{w}" height="{h}">'
+        img_tag = f'<img src="{src}" alt="{H.escape(name)}"{ld}{fp}{style_attr} width="{w}" height="{h}">'
         if resp:
             # 2 colonnes (mobile/tablette, <=980px) : cartes ~45vw ; 3 colonnes (desktop) : ~33vw
             # plafonnées à la largeur réelle de la grille (conteneur max 1120px, 3 colonnes).
@@ -2512,7 +2122,7 @@ def room_card(l, slug, eager=False):
             img_tag = (f'<picture>'
                        f'<source type="image/webp" srcset="{webp_srcset}" sizes="{sizes}">'
                        f'<img src="{src}" srcset="{jpg_srcset}" sizes="{sizes}" '
-                       f'alt="{H.escape(r["name"])}"{ld}{fp}{style_attr} width="{w}" height="{h}">'
+                       f'alt="{H.escape(name)}"{ld}{fp}{style_attr} width="{w}" height="{h}">'
                        f'</picture>')
         img = f'<div class="rph">{img_tag}</div>'
     else:
@@ -2522,34 +2132,24 @@ def room_card(l, slug, eager=False):
         sub = (f'<p class="rt">{H.escape(tag)}</p>' if tag else '') + (f'<p class="rm">{H.escape(meta)}</p>' if meta else '')
     else:
         cls, sub = 'rcard is-soon', f'<p class="rt">{H.escape(T("soon"))}</p>'
-    return f'<a class="{cls} rv" href="{href}">{img}<div class="rb"><h3>{H.escape(r["name"])}</h3>{sub}<span class="go">{H.escape(T("view"))}</span></div></a>'
+    return f'<a class="{cls} rv" href="{href}">{img}<div class="rb"><h3>{H.escape(name)}</h3>{sub}<span class="go">{H.escape(T("view"))}</span></div></a>'
 
 def rooms_grid(l):
     return '<div class="rgrid">' + ''.join(room_card(l, s, eager=(i < 3)) for i, s in enumerate(R.ORDER)) + '</div>'
 
-def build_room_page(l, slug, base):
-    """base = split_page de la page 'suites-chambres-1' de la langue l."""
+def build_room_page(l, slug):
     r = R.ROOMS[slug]; T = lambda k: R.UI[k][l]
     ph = room_photos(slug); ready = room_ready(slug)
-    d = dict(base)
-    pre = '' if l == 'fr' else f'/{l}'
-    list_url = f'{pre}/suites-chambres-1'
+    name = N.room_name(l, slug)
+    list_url = N.path(l, 'suites-chambres-1')
     kind = T('kind_' + r['kind'])
     tag = R.TAG[r['tag']][l] if r.get('tag') else ''
     facts = room_facts(l, r)
-    title = f'{r["name"]} | Le Grand Alcazar'
-    d['title'] = f'<title>{H.escape(title)}</title>'
-    dsc = f'{r["name"]}' + (f' – {tag}' if tag else '') + ('. ' + ' · '.join(v for k, v in facts[:2]) if facts else '') + '. Le Grand Alcazar, Riad, Fès.'
-    d['desc'] = f'<meta name="description" content="{H.escape(dsc)}">'
-    can = 'https://www.legrandalcazar.com' + room_url(l, slug)
-    alts = ''.join(f'<link rel="alternate" hreflang="{x}" href="https://www.legrandalcazar.com{room_url(x, slug)}">' for x in LANGS)
-    alts += f'<link rel="alternate" hreflang="x-default" href="https://www.legrandalcazar.com{room_url("fr", slug)}">'
-    d['links'] = f'<link rel="canonical" href="{can}">' + alts + ('' if ready else '<meta name="robots" content="noindex,follow">')
+    d = chrome(l, f"suites-chambres-1/{r['path']}", 'room', title=SEO.ROOM_TITLE[l].format(name=name),
+               desc=SEO.ROOM_DESC[l].format(name=name, facts=' · '.join(v for k, v in facts[:2])), noindex=not ready)
     if ready:
-        d['links'] += breadcrumb_ld(l, r['name'], can)
-    d['body'] = f'p-room l-{l}'
-    d['flags'] = [(room_url(x, slug) + '/', ' on' if x == l else '', x) for x in LANGS]
-    active = next((h for h, t in d['nav'] if h.rstrip('/').split('/')[-1] == 'suites-chambres-1'), list_url)
+        d['links'] += breadcrumb_ld(l, name, C.SITE + d['url'])
+    active = list_url
     # --- bandeau (v8 §8, audit externe) : famille C (Photographique), comme le catalogue
     # Suites & Chambres et la Galerie — remplace l'ancien bandeau photo plein format + filtre
     # bleu (ph-img), repris telle quelle sur les 14 fiches (y compris Émeraude et Diamant,
@@ -2557,13 +2157,13 @@ def build_room_page(l, slug, base):
     # page_head_band pour les autres pages de famille C.
     sub = tag or kind
     if ph:
-        photo_html, _band_pre = _band_photo_html(ph[0], r['name'])
+        photo_html, _band_pre = _band_photo_html(ph[0], name)
         d['links'] += _band_pre
     else:
         photo_html = ''
-    band = (f'<header class="pagehead ph-c"><i class="orn c"></i><h1>{H.escape(r["name"])}</h1>'
+    band = (f'<header class="pagehead ph-c"><i class="orn c"></i><h1>{H.escape(name)}</h1>'
             + (f'<h2>{H.escape(sub)}</h2>' if sub else '') + photo_html + '</header>')
-    crumb = f'<a class="back" href="{list_url}/">{H.escape(T("back"))}</a>'
+    crumb = f'<a class="back" href="{list_url}">{H.escape(T("back"))}</a>'
     if ph:
         # v8 (dernières corrections) : la 1re photo sert déjà de bandeau plein format
         # au-dessus (ph[0], cf. photo_html) — on évite de la répéter comme vignette
@@ -2572,11 +2172,11 @@ def build_room_page(l, slug, base):
         num_offset = 2 if len(ph) > 1 else 1
         thumbs = ''
         for i, p in enumerate(gal_photos):
-            thumbs += f'<a class="gi rgal-{"m" if i == 0 else "s"}" href="{p}" data-g="room" data-t="{H.escape(r["name"])}"><img src="{p}" alt="{H.escape(r["name"])} – {i+num_offset}" loading="{"eager" if i == 0 else "lazy"}" width="1200" height="900"></a>'
+            thumbs += f'<a class="gi rgal-{"m" if i == 0 else "s"}" href="{p}" data-g="room" data-t="{H.escape(name)}"><img src="{p}" alt="{H.escape(name)} – {i+num_offset}" loading="{"eager" if i == 0 else "lazy"}" width="1200" height="900"></a>'
         gal = f'<div class="rgal">{thumbs}</div>'
         fl = ''.join(f'<div><dt>{H.escape(k)}</dt><dd>{H.escape(v)}</dd></div>' for k, v in facts)
         am = ''.join(f'<li>{H.escape(R.AMEN[a][l])}</li>' for a in r.get('amen', []))
-        room_U = lambda slug2: (pre if pre else '/') if slug2 == 'home' else f'{pre}/{slug2}'
+        room_U = lambda slug2: N.path(l, slug2)
         card = (f'<aside class="rside"><dl class="rfacts">{fl}</dl><p class="rincl">{H.escape(T("incl"))}</p>'
                 f'<a class="btn hot" href="{HOT}" target="_blank" rel="noopener">{d["book"]}</a>'
                 f'<a class="rwa" href="{WA}" target="_blank" rel="noopener">{ICON_SVG["wa"]}<span>{H.escape(T("wa"))}</span></a>'
@@ -2589,7 +2189,8 @@ def build_room_page(l, slug, base):
             combo_html = ''
             if r.get('link_room'):
                 other = R.ROOMS[r['link_room']]
-                link_txt = T('communicating').format(n=other['name'])
+                other_name = N.room_name(l, r['link_room'])
+                link_txt = T('communicating').format(n=other['name'].split(' ', 1)[1])
                 # v8 (dernières corrections) : encart éditorial distinct (fond teinté, filet or),
                 # au lieu d'un simple paragraphe enchaîné dans le flux du texte — même contenu
                 # (47 m², 6 personnes, 2 salles de bain, balcon, literie modulable), lien
@@ -2598,7 +2199,7 @@ def build_room_page(l, slug, base):
                 # — réservée à cette combinaison (jamais aux galeries individuelles des deux
                 # chambres), cf. manifeste photographique fourni par Othmane.
                 combo_img = ('<img class="rcombo-img" src="/assets/media/rooms/_shared/grenat-grenadine-communicantes.jpg" '
-                              f'alt="{H.escape(r["name"] + chr(32) + "/" + chr(32) + other["name"])}" '
+                              f'alt="{H.escape(name + " / " + other_name)}" '
                               'loading="lazy" width="1350" height="1800">')
                 combo_html = (f'<aside class="rcombo-box"><i class="orn"></i>{combo_img}'
                                f'<p class="rlink"><a href="{room_url(l, r["link_room"])}">{H.escape(link_txt)} →</a></p>'
@@ -2610,10 +2211,10 @@ def build_room_page(l, slug, base):
             # variables, vivent uniquement sur le moteur de réservation). description dans la
             # langue de la page depuis la traduction complète des 14 fiches (v8 finalisation).
             room_ld = {
-                '@context': 'https://schema.org', '@type': 'HotelRoom', 'name': r['name'],
+                '@context': 'https://schema.org', '@type': 'HotelRoom', 'name': name,
                 'description': re.sub(r'\s+', ' ', r['desc'][l]).strip(),
             }
-            if ph: room_ld['image'] = f'https://www.legrandalcazar.com{ph[0]}'
+            if ph: room_ld['image'] = C.SITE + ph[0]
             if r.get('people'): room_ld['occupancy'] = {'@type': 'QuantitativeValue', 'maxValue': r['people']}
             if r.get('size'): room_ld['floorSize'] = {'@type': 'QuantitativeValue', 'value': r['size'], 'unitCode': 'MTK'}
             if r.get('amen'):
@@ -2635,15 +2236,12 @@ def build_room_page(l, slug, base):
     # donc le header transparent/blanc (conçu pour un hero sombre) n'était pas lisible sur
     # fond ivoire ; header(solid=True) applique la variante lisible déjà utilisée sur les
     # autres pages sans hero plein format (cf. build_page, l. ~1358).
-    out = head(d, 'room', active, page_image=(ph[0] if ph else None)) + header(d, solid=True, active_href=active) + '\n' + main + '\n' + footer(d)
-    out += d['tail'].replace('?v=451', f'?v={VER}').replace('<script src="/js/account.js"></script>', '') + '<script defer src="/js/cookie-consent.js"></script>'
-    dest = os.path.join(OUT, '' if l == 'fr' else l, 'suites-chambres-1', *r['path'].split('/'), 'index.html')
-    os.makedirs(os.path.dirname(dest), exist_ok=True)
-    open(dest, 'w', encoding='utf8').write(out)
+    dest = emit(d, 'room', main, ['suites-chambres-1', *r['path'].split('/')], solid=True,
+                page_image=(ph[0] if ph else None), active=active)
     if '/' in r['path']:  # dossier intermédiaire /chambre/ : renvoie vers la liste
         mid = os.path.join(os.path.dirname(os.path.dirname(dest)), 'index.html')
         if not os.path.exists(mid):
-            open(mid, 'w', encoding='utf8').write(f'<!DOCTYPE html><html lang="{l}"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url={list_url}/"><link rel="canonical" href="https://www.legrandalcazar.com{list_url}"></head><body><a href="{list_url}/">{list_url}/</a></body></html>')
+            open(mid, 'w', encoding='utf8').write(f'<!DOCTYPE html><html lang="{l}"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url={list_url}"><link rel="canonical" href="{C.SITE}{list_url}"></head><body><a href="{list_url}">{list_url}</a></body></html>')
     return dest, ready
 
 def build_rooms():
@@ -2661,23 +2259,48 @@ def build_rooms():
             shutil.copy2(p, t)
     n, urls = 0, []
     for l in LANGS:
-        base = split_page(read(l, 'suites-chambres-1'))
         for slug in R.ORDER:
-            dest, ready = build_room_page(l, slug, base); n += 1
-            if ready: urls.append('https://www.legrandalcazar.com' + room_url(l, slug))
-    sm = os.path.join(OUT, 'sitemap.xml')
-    if os.path.exists(sm) and urls:
-        x = open(sm, encoding='utf-8').read()
-        x = x.replace('</urlset>', ''.join(f'<url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>')
-        open(sm, 'w', encoding='utf-8').write(x)
+            dest, ready = build_room_page(l, slug); n += 1
+            if ready: urls.append(C.SITE + room_url(l, slug))
     print('pages suites/chambres :', n, '- publiées :', len(urls), 'URL')
 
+
+def finalize():
+    """Passe finale sur toutes les pages construites :
+    - adresses internes avec barre oblique finale (liens, canonical, hreflang, Open Graph, données structurées) ;
+    - classe « onlight » sur l'en-tête transparent des pages à bandeau clair (texte foncé tant que l'en-tête n'est pas plein)."""
+    href = re.compile(r'((?:href|content)="|"(?:item|url)": ?")((?:https://www\.legrandalcazar\.com)?/(?!/)[^"?#]*)([?#][^"]*)?(?=")')
+    def slash(m):
+        pre, p, tail = m.group(1), m.group(2), m.group(3) or ''
+        last = p.rsplit('/', 1)[-1]
+        if p.endswith('/') or '.' in last or p.startswith('/api/'):
+            return m.group(0)
+        fixed[p] = fixed.get(p, 0) + 1
+        return pre + p + '/' + tail
+    fixed = {}
+    for f in glob.glob(os.path.join(OUT, '**', '*.html'), recursive=True):
+        x = open(f, encoding='utf-8').read()
+        y = href.sub(slash, x)
+        if re.search(r'<header class="pagehead ph-[bc]', y):
+            y = y.replace('<header class="hdr"><div class="hdr-in">', '<header class="hdr onlight"><div class="hdr-in">', 1)
+        if y != x:
+            open(f, 'w', encoding='utf-8').write(y)
+    if fixed:
+        print('adresses complétées par une barre finale :', sum(fixed.values()), '-', ', '.join(sorted(fixed)[:12]))
+
+def write_htaccess():
+    """Insère dans .htaccess les règles générées depuis redirects.py (anciennes adresses et pages d'erreur)."""
+    ht = os.path.join(OUT, '.htaccess')
+    c = open(ht, encoding='utf-8').read()
+    assert '# @@LEGACY@@' in c and '# @@ERRORS@@' in c
+    c = c.replace('# @@LEGACY@@', RDR.apache_rules()).replace('# @@ERRORS@@', RDR.error_documents())
+    open(ht, 'w', encoding='utf-8').write(c)
 
 def harden_csp():
     """Remplace 'unsafe-inline' par les empreintes sha256 des scripts intégrés (CSP, défense en profondeur)."""
     import hashlib, base64
     hashes = set()
-    for f in glob.glob(os.path.join(OUT, '**', 'index.html'), recursive=True):
+    for f in glob.glob(os.path.join(OUT, '**', '*.html'), recursive=True):
         html = open(f, encoding='utf-8').read()
         for m in re.finditer(r'<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>', html, re.S):
             code = m.group(1)
@@ -2688,7 +2311,7 @@ def harden_csp():
             # n'a donc pas besoin d'empreinte CSP script-src, et chacun étant unique par page/langue
             # (URL, libellés), les compter ferait gonfler .htaccess sans aucun bénéfice de sécurité.
             tag_open = html[m.start():m.start() + html[m.start():].index('>') + 1]
-            if 'application/ld+json' in tag_open:
+            if 'application/ld+json' in tag_open or 'type="application/json"' in tag_open:
                 continue
             h = base64.b64encode(hashlib.sha256(code.encode('utf-8')).digest()).decode('ascii')
             hashes.add("'sha256-%s'" % h)
@@ -2709,9 +2332,9 @@ def generate_sitemap():
     les pages marquées noindex (chambres sans descriptif validé) et book-online (page
     transactionnelle, déjà exclue du sitemap sur l'ancien site). Un seul <url> par version
     linguistique, avec les alternates hreflang complets (dont x-default) sur chacune."""
-    base = 'https://www.legrandalcazar.com'
-    exclude = {'book-online'}
-    skip_dirs = {'assets', 'api', 'private', 'js', 'css', 'embeds', 'tools'}
+    base = C.SITE
+    exclude = set()
+    skip_dirs = {'assets', 'api', 'js', 'css', 'embeds', 'fonts'}
     clusters = {}
     for root, dirs, files in os.walk(OUT):
         if 'index.html' not in files:
@@ -2730,7 +2353,7 @@ def generate_sitemap():
         if 'noindex' in html:
             continue
         pre = '' if lang == 'fr' else f'/{lang}'
-        url = base + (('/' if lang == 'fr' else pre) if not rest else pre + '/' + '/'.join(rest))
+        url = base + pre + '/' + (''.join(p + '/' for p in rest))
         cluster = '/'.join(rest) or 'home'
         clusters.setdefault(cluster, {})[lang] = url
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
@@ -2753,7 +2376,7 @@ def main():
     if os.path.exists(OUT): shutil.rmtree(OUT)
     os.makedirs(OUT)
     # fichiers repris tels quels
-    for item in ['assets', 'api', 'embeds', 'tools', 'private', 'js', 'robots.txt', 'sitemap.xml', '.htaccess']:
+    for item in ['assets', 'api', 'js', 'robots.txt', '.htaccess']:
         s = os.path.join(SRC, item); t = os.path.join(OUT, item)
         if os.path.isdir(s): shutil.copytree(s, t)
         elif os.path.exists(s): shutil.copy2(s, t)
@@ -2761,19 +2384,9 @@ def main():
         # recette v6 : interdiction d'indexation totale (en plus du noindex par page) + pas de
         # sitemap pour une version qui ne doit jamais apparaître dans un moteur de recherche.
         open(os.path.join(OUT, 'robots.txt'), 'w', encoding='utf-8').write('User-agent: *\nDisallow: /\n')
-        sm_path = os.path.join(OUT, 'sitemap.xml')
-        if os.path.exists(sm_path): os.remove(sm_path)
-    sm = os.path.join(OUT, 'sitemap.xml')
-    if os.path.exists(sm):
-        x = open(sm, encoding='utf-8').read()
-        x = re.sub(r'\s*<url>(?:(?!</url>).)*?(?:covid|g(?:ou|%C3%B3|o)urmet|f(?:%C3%A8|è|e)s-gourmet|compte)(?:(?!</url>).)*?</url>', '', x, flags=re.S | re.I)
-        open(sm, 'w', encoding='utf-8').write(x)
-    bk = os.path.join(OUT, 'js', 'booking.js')
-    if os.path.exists(bk):
-        j = open(bk, encoding='utf-8').read()
-        old = "m.querySelector('.bks').textContent=svc.p+' MAD · '+svc.d+' — '+L.note;"
-        new = "var bs=m.querySelector('.bks');bs.textContent='';var bi=document.createElement('bdi');bi.dir='ltr';bi.textContent=svc.p+' MAD · '+svc.d;bs.appendChild(bi);bs.appendChild(document.createTextNode(' — '+L.note));"
-        if old in j: open(bk, 'w', encoding='utf-8').write(j.replace(old, new))
+    for f in ('account.js', 'main.js'):
+        p = os.path.join(OUT, 'js', f)
+        if os.path.exists(p): os.remove(p)
     for f in ('auth.php','oauth.php'):
         p=os.path.join(OUT,'api',f)
         if os.path.exists(p): os.remove(p)
@@ -2782,7 +2395,10 @@ def main():
     for f in glob.glob(os.path.join(BUILD, 'img/*')): shutil.copy2(f, os.path.join(OUT, 'assets/img'))
     shutil.copy2(os.path.join(BUILD, 'poster.jpg'), os.path.join(OUT, 'assets/img/tour-poster.jpg'))
     os.makedirs(os.path.join(OUT, 'css'), exist_ok=True)
-    shutil.copy2(os.path.join(BUILD, 'style.css'), os.path.join(OUT, 'css/style.css'))
+    with open(os.path.join(OUT, 'css/style.css'), 'w', encoding='utf-8') as fh:
+        fh.write(open(os.path.join(BUILD, 'fonts/fonts.css'), encoding='utf-8').read())
+        fh.write(open(os.path.join(BUILD, 'style.css'), encoding='utf-8').read())
+    shutil.copytree(os.path.join(BUILD, 'fonts'), os.path.join(OUT, 'fonts'), ignore=shutil.ignore_patterns('fonts.css'))
     shutil.copy2(os.path.join(BUILD, 'main.js'), os.path.join(OUT, 'js/main.js'))
     build_cookie_consent_js()
     n = 0
@@ -2798,6 +2414,7 @@ def main():
         build_cgv(l); n += 1
         build_confidentialite(l); n += 1
         build_cookies(l); n += 1
+        build_404(l)
         if PREVIEW or DESERT_CIRCUIT_PUBLISHED:
             build_desert_page(l); n += 1
     build_rooms()
@@ -2809,6 +2426,8 @@ def main():
         os.makedirs(resp_out, exist_ok=True)
         for f in glob.glob(os.path.join(respimg.BAND_CACHE_DIR, '*')):
             shutil.copy2(f, resp_out)
+    write_htaccess()
+    finalize()
     harden_csp()
     if not PREVIEW:
         generate_sitemap()

@@ -1,34 +1,72 @@
+# Le Grand Alcazar — configuration Apache (hébergement mutualisé OVHcloud ou équivalent).
+# Même fichier pour tous les environnements : les redirections vers https://www. ne s'appliquent
+# qu'au domaine officiel ; une adresse temporaire ou locale reste utilisable telle quelle.
 DirectoryIndex index.html
 Options -Indexes -MultiViews
 ServerSignature Off
+AddDefaultCharset utf-8
 
-# --- HTTPS obligatoire (à activer une fois le certificat SSL actif sur OVH) ---
 RewriteEngine On
+
+# --- Domaine officiel : base des redirections ---
+RewriteCond %{HTTP_HOST} ^(www\.)?legrandalcazar\.com\.?(:\d+)?$ [NC]
+RewriteRule ^ - [E=LGA_BASE:https://www.legrandalcazar.com]
+
+# @@LEGACY@@
+
+# Les adresses sans barre finale restent valides (un seul saut)
+RewriteCond %{REQUEST_FILENAME}/index.html -f
+RewriteRule ^(.+[^/])$ %{ENV:LGA_BASE}/$1/ [R=301,L]
+
+# --- Domaine officiel : https://www.legrandalcazar.com uniquement ---
+RewriteCond %{HTTP_HOST} ^legrandalcazar\.com\.?(:\d+)?$ [NC]
+RewriteRule ^ https://www.legrandalcazar.com%{REQUEST_URI} [R=301,L]
+RewriteCond %{HTTP_HOST} ^www\.legrandalcazar\.com\.?(:\d+)?$ [NC]
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !=https
-RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1|192\.168\.|10\.)
-RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+RewriteRule ^ https://www.legrandalcazar.com%{REQUEST_URI} [R=301,L]
 
-# Les adresses d'origine sans slash final restent valides
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME}/index.html -f
-RewriteRule ^(.+[^/])$ /$1/ [R=301,L]
+# @@ERRORS@@
 
-# Fichiers cachés et sauvegardes inaccessibles
-<FilesMatch "(^\.|\.(bak|sql|sqlite|csv|log|sh|md|ini|env|sample\.php)$|~$)">
+# --- Fichiers jamais servis ---
+<FilesMatch "(^\.|\.(bak|old|sql|sqlite|csv|log|sh|py|md|ini|env|dist|sample\.php)$|~$)">
   Require all denied
 </FilesMatch>
-<FilesMatch "^\.htaccess$">
+<FilesMatch "^(config|guard|lga-config)\.php$">
   Require all denied
 </FilesMatch>
 
 AddType video/mp4 .mp4
+AddType font/woff2 .woff2
+AddType image/webp .webp
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml application/javascript text/javascript application/json image/svg+xml
+</IfModule>
 
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
-  Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.jscache.com https://*.tacdn.com https://www.tripadvisor.com https://www.tripadvisor.fr https://www.tripadvisor.co.uk; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://awards.infcdn.net https://*.tacdn.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; media-src 'self'; frame-src 'self' https://maps.google.com https://www.google.com; connect-src 'self' https://www.jscache.com https://*.tripadvisor.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'"
+  # HSTS uniquement en HTTPS
+  Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on' || req('X-Forwarded-Proto') == 'https'"
+  # CSP : tout est servi par le site. Seule la carte (chargée après un clic) vient de Google Maps.
+  # Ajouts futurs documentés dans tools/CSP.md — n'ouvrir un domaine que lorsque l'outil est activé.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; frame-src https://maps.google.com https://www.google.com; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'"
+
+  # Cache : pages toujours revalidées ; fichiers versionnés (?v=) et polices conservés longtemps
+  <FilesMatch "\.(html|xml|txt)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=31536000" "expr=%{QUERY_STRING} =~ /(^|&)v=/"
+    Header set Cache-Control "no-cache" "expr=!(%{QUERY_STRING} =~ /(^|&)v=/)"
+  </FilesMatch>
+  <FilesMatch "\.woff2$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(jpe?g|png|webp|avif|gif|svg|ico|mp4)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
 </IfModule>

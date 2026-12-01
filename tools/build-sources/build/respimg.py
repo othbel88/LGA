@@ -20,9 +20,11 @@ BAND_CACHE_DIR = os.path.join(HERE, '_bandcache')
 os.makedirs(BAND_CACHE_DIR, exist_ok=True)
 
 
-def _mtime_tag(disk_path):
+def _content_tag(disk_path):
+    """Empreinte du contenu : noms de fichiers identiques d'une reconstruction à l'autre."""
     try:
-        return str(int(os.path.getmtime(disk_path)))
+        with open(disk_path, 'rb') as fh:
+            return hashlib.md5(fh.read()).hexdigest()[:10]
     except OSError:
         return '0'
 
@@ -53,7 +55,7 @@ def band_variants(disk_path):
     et variante desktop (≤1920px, q74), mises en cache sous build/_bandcache/ (persistant
     entre builds, régénéré seulement si la source a changé). Retourne un dict de chemins."""
     base = os.path.splitext(os.path.basename(disk_path))[0]
-    tag = _mtime_tag(disk_path)
+    tag = _content_tag(disk_path)
     mobile_out = os.path.join(BAND_CACHE_DIR, f'{base}-{tag}-mobile.jpg')
     desktop_out = os.path.join(BAND_CACHE_DIR, f'{base}-{tag}-desktop.jpg')
     mobile, mw, mh = make_variant(disk_path, 960, 68, mobile_out, 'jpeg')

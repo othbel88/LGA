@@ -11,6 +11,7 @@ Booking.com (déjà utilisés par le mécanisme de repli existant) sont affiché
 reste du développement, comme demandé.
 """
 
+import commercial as C
 from rooms_data import LANGS, _t
 
 RATED_DATE_ISO = '2026-12-01'
@@ -19,7 +20,7 @@ RATED_DATE_DISPLAY = _t('1er décembre 2026', '1 December 2026', '1 de diciembre
 
 # (plateforme, note affichée, nombre d'avis, lien ou None si non validé/communiqué)
 OFFICIAL_RATINGS = [
-    ('Booking.com', '9,1/10', 254, 'https://www.booking.com/reviews/ma/hotel/le-grand-alcazar.html?aid=356980&lang=en-us&order=featuredreviews&page=1&r_lang=fr&rows=75'),
+    ('Booking.com', '9,1/10', 254, C.BOOKING_COM),
     ('Tripadvisor', '4,9/5', 260, 'https://www.tripadvisor.fr/Hotel_Review-g293733-d16805556-Reviews-Le_Grand_Alcazar-Fes_Fes_Boulemane_Region.html'),
     ('Google', '4,8/5', 229, None),
     ('Expedia', '9,4/10', 96, None),

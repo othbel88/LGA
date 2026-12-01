@@ -6,7 +6,7 @@ uniquement (noindex global du build LGA_PREVIEW=1, cf. build.py) — aucune mise
 publique, aucune déclaration d'agrément/garantie juridique non confirmée."""
 
 LANGS = ['fr', 'en', 'es', 'it', 'de', 'ar', 'zh', 'ko', 'ru']
-def _t(*v): return dict(zip(LANGS, v))
+from commercial import t as _t
 
 # ---------------------------------------------------------------------------
 # Identité
@@ -298,15 +298,15 @@ TARIFS_ROWS = [  # (nb voyageurs, prix/pers MAD)
 ]
 TARIFS_UNIT = _t('MAD/personne', 'MAD/person', 'MAD/persona', 'MAD/persona', 'MAD/Person',
                   'درهم/شخص', '迪拉姆/人', 'MAD/1인', 'MAD/человек')
-DISPLAY_FROM_PRICE = _t('À partir de 4 490 MAD par personne, pour 4 à 6 voyageurs',
-                         'From 4,490 MAD per person, for 4 to 6 travellers',
-                         'Desde 4 490 MAD por persona, para 4 a 6 viajeros',
-                         'A partire da 4 490 MAD a persona, per 4-6 viaggiatori',
-                         'Ab 4 490 MAD pro Person, für 4 bis 6 Reisende',
-                         'ابتداءً من 4 490 درهم للشخص الواحد، لمجموعة من 4 إلى 6 مسافرين',
-                         '每人起价4,490迪拉姆，适用于4至6人出行',
-                         '1인 4,490 MAD부터 (4~6인 기준)',
-                         'От 4 490 MAD на человека, для группы от 4 до 6 путешественников')
+DISPLAY_FROM_PRICE = _t('À partir de ⟦desert.pax4⟧ MAD par personne, pour 4 à 6 voyageurs',
+                         'From ⟦desert.pax4⟧ MAD per person, for 4 to 6 travellers',
+                         'Desde ⟦desert.pax4⟧ MAD por persona, para 4 a 6 viajeros',
+                         'A partire da ⟦desert.pax4⟧ MAD a persona, per 4-6 viaggiatori',
+                         'Ab ⟦desert.pax4⟧ MAD pro Person, für 4 bis 6 Reisende',
+                         'ابتداءً من ⟦desert.pax4⟧ درهم للشخص الواحد، لمجموعة من 4 إلى 6 مسافرين',
+                         '每人起价⟦desert.pax4⟧迪拉姆，适用于4至6人出行',
+                         '1인 ⟦desert.pax4⟧ MAD부터 (4~6인 기준)',
+                         'От ⟦desert.pax4⟧ MAD на человека, для группы от 4 до 6 путешественников')
 
 INCLUS_TITLE = _t('Inclus', 'Included', 'Incluido', 'Incluso', 'Inbegriffen', 'يشمل', '包含项目', '포함 사항', 'Включено')
 INCLUS_ITEMS = _t(

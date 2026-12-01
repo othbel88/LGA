@@ -1,13 +1,60 @@
 <?php
-// Envoie le message du formulaire de contact à l'adresse du Riad.
+// Demandes envoyées par le formulaire de contact et la fenêtre de demande de prestation.
 require __DIR__ . '/guard.php';
+require __DIR__ . '/config.php';
+header('Content-Type: application/json; charset=UTF-8');
 guard('contact', 5, 3600);
-$to='legrandalcazar@gmail.com';
-$n=mb_substr(trim(preg_replace('/[\r\n]+/',' ',strip_tags($_POST['prenom']??''))),0,80);
-$e=filter_var($_POST['email']??'',FILTER_VALIDATE_EMAIL);
-$t=mb_substr(trim(preg_replace('/[\r\n]+/',' ',strip_tags($_POST['phone']??''))),0,40);
-$m=mb_substr(trim(strip_tags($_POST['message']??'')),0,5000);
-if(!$e||strlen($e)>254||$m===''){http_response_code(422);exit;}
-$h="From: Site Le Grand Alcazar <no-reply@legrandalcazar.com>\r\nReply-To: $e\r\nContent-Type: text/plain; charset=UTF-8";
-$ok=mail($to,'=?UTF-8?B?'.base64_encode('Nouveau message du site - '.$n).'?=',"Nom: $n\nE-mail: $e\nTéléphone: $t\n\n$m",$h);
-http_response_code($ok?200:500);
+
+// Identifiants stables (identiques dans les neuf langues) => libellé dans le message reçu par l'équipe.
+$categories = [
+  'general' => 'Contact général', 'reservation' => 'Réservation', 'restaurant' => 'Restaurant', 'bien-etre' => 'Bien-être',
+  'experiences' => 'Expériences', 'transfert' => 'Transfert', 'offre' => 'Offre de séjour',
+  'tarif' => 'Garantie d’alignement tarifaire', 'partenariat' => 'Partenariat', 'autre' => 'Autre demande',
+];
+// Routage : tout arrive à l'adresse actuelle. Les adresses professionnelles prévues (reservations@, restaurant@,
+// conciergerie@, direction@, privacy@legrandalcazar.com) ne seront renseignées dans lga-config.php, clé « routing »,
+// qu'après leur création et leur vérification.
+$default = 'legrandalcazar@gmail.com';
+
+function field($name, $max) {
+  $v = $_POST[$name] ?? '';
+  if (!is_string($v)) return '';
+  return mb_substr(trim(preg_replace('/[\r\n\t]+/', ' ', strip_tags($v))), 0, $max);
+}
+$cat = field('categorie', 40); if (!isset($categories[$cat])) $cat = 'autre';
+$name = field('prenom', 120);
+$email = filter_var($_POST['email'] ?? '', FILTER_VALIDATE_EMAIL);
+$phone = field('phone', 40);
+$message = isset($_POST['message']) && is_string($_POST['message']) ? mb_substr(trim(strip_tags($_POST['message'])), 0, 5000) : '';
+$item = preg_replace('/[^a-z0-9-]/', '', field('prestation', 60));
+$date = field('date', 10); if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) $date = '';
+$time = field('heure', 5); if (!preg_match('/^\d{2}:\d{2}$/', $time)) $time = '';
+$people = (int)field('people', 3); if ($people < 1 || $people > 30) $people = 0;
+$lang = field('lang', 2); if (!in_array($lang, ['fr','en','es','it','de','ar','zh','ko','ru'], true)) $lang = '';
+
+$errors = [];
+if ($name === '') $errors[] = 'prenom';
+if (!$email || strlen($email) > 254) $errors[] = 'email';
+if ($message === '') $errors[] = 'message';
+if ($errors) { http_response_code(422); echo json_encode(['ok' => false, 'fields' => $errors]); exit; }
+
+$config = lga_config();
+$to = $config['routing'][$cat] ?? $default;
+if (!filter_var($to, FILTER_VALIDATE_EMAIL)) $to = $default;
+$label = $categories[$cat];
+$subject = '[' . $label . '] Demande du site — ' . $name;
+$lines = ['Catégorie : ' . $label . ' (' . $cat . ')'];
+if ($item !== '') $lines[] = 'Prestation : ' . $item;
+$lines[] = 'Nom : ' . $name;
+$lines[] = 'E-mail : ' . $email;
+if ($phone !== '') $lines[] = 'Téléphone : ' . $phone;
+if ($date !== '') $lines[] = 'Date souhaitée : ' . $date . ($time !== '' ? ' à ' . $time : '');
+if ($people) $lines[] = 'Nombre de personnes : ' . $people;
+if ($lang !== '') $lines[] = 'Langue du site : ' . $lang;
+$lines[] = '';
+$lines[] = $message;
+$headers = "From: Site Le Grand Alcazar <no-reply@legrandalcazar.com>\r\nReply-To: $email\r\nMIME-Version: 1.0\r\n"
+         . "Content-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit\r\nX-LGA-Category: $cat";
+$ok = mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', implode("\n", $lines), $headers);
+http_response_code($ok ? 200 : 500);
+echo json_encode(['ok' => (bool)$ok]);

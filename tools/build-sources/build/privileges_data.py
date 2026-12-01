@@ -9,6 +9,7 @@ Les tarifs de massage standard (350 MAD / 30 min, 500 MAD / 1 h) sont repris tel
 identique au cahier des charges §14) — tarifs privilège = -10 %, calculés ici une seule fois.
 """
 
+import commercial as C
 from rooms_data import LANGS, _t
 
 # ---------------------------------------------------------------------------
@@ -560,9 +561,9 @@ RATE_PRIVILEGE_LABEL = _t('Tarif privilège', 'Privilege rate', 'Tarifa privileg
 DUR_30 = _t('30 minutes', '30 minutes', '30 minutos', '30 minuti', '30 Minuten', '30 دقيقة', '30分钟', '30분', '30 минут')
 DUR_60 = _t('1 heure', '1 hour', '1 hora', '1 ora', '1 Stunde', 'ساعة واحدة', '1小时', '1시간', '1 час')
 
-# Tarifs confirmés dans /home/claude/src/book-online/index.html (source réelle, cf. module docstring).
-MASSAGE_30_STD, MASSAGE_30_PRIV = 350, 315
-MASSAGE_60_STD, MASSAGE_60_PRIV = 500, 450
+# Tarifs : source unique commercial.py
+MASSAGE_30_STD, MASSAGE_30_PRIV = C.VALUES['well.m30'], C.VALUES['well.m30_direct']
+MASSAGE_60_STD, MASSAGE_60_PRIV = C.VALUES['well.m60'], C.VALUES['well.m60_direct']
 
 WELLNESS_MENTION = _t(
  "Avantage réservé aux clients ayant réservé leur hébergement directement auprès du Grand Alcazar.",

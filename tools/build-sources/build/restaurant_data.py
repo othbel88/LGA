@@ -227,7 +227,6 @@ NOTE_NO_SODA_COFFEE = _t('Le café et les sodas ne sont pas inclus dans ce menu.
  '커피와 탄산음료는 본 메뉴에 포함되지 않습니다.',
  'Кофе и газированные напитки не включены в это меню.')
 
-NOTE_OLD_PRICE_REMOVED = "480 MAD"  # ancien tarif Table d'hôtes — supprimé partout, conservé ici en commentaire seul
 
 # ---------------------------------------------------------------------------
 # CTA et parcours de réservation (cahier §2 — WhatsApp + formulaire de contact, jamais HotelRunner)

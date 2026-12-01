@@ -88,7 +88,9 @@
   lb.addEventListener('click',function(e){e.stopPropagation();var o=lg.classList.toggle('open');lb.setAttribute('aria-expanded',o)});
   D.addEventListener('click',function(e){if(!lg.contains(e.target)){lg.classList.remove('open');lb.setAttribute('aria-expanded','false')}});
  }
- D.addEventListener('keydown',function(e){if(e.key==='Escape'){menu(false);if(lg){lg.classList.remove('open')}}});
+ D.addEventListener('keydown',function(e){if(e.key!=='Escape')return;
+  if(H.classList.contains('menu-open')){menu(false);if(b)b.focus()}
+  if(lg&&lg.classList.contains('open')){lg.classList.remove('open');var t=q('.lang-b',lg);t.setAttribute('aria-expanded','false');t.focus()}});
 
  /* --- bandeau d'accueil : diaporama (la 1re image est déjà dans la page) ---
     chargement réellement paresseux : une seule image supplémentaire est
@@ -96,13 +98,21 @@
     d'un coup), et l'image précédente est retirée du DOM une fois le fondu
     terminé — pour ne pas alourdir le chargement initial de l'accueil. */
  var s=q('.hero-slides');
+ var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var lbD=D.getElementById('lb-data'),LB=lbD?JSON.parse(lbD.textContent):{pause:'Pause',play:'Play'};
  if(s){
+  var stopped=calm,pb=D.createElement('button'),meta=q('.hero-meta');
+  pb.type='button';pb.className='hero-pause';
+  function paint(){pb.setAttribute('aria-label',stopped?LB.play:LB.pause);pb.textContent=stopped?'▶':'❚❚'}
+  function run(){clearInterval(timer);if(!stopped&&urls.length>1)timer=setInterval(function(){go(k+1)},5500)}
+  pb.onclick=function(){stopped=!stopped;paint();run()};paint();
   var dots=q('.hero-dots'),cur=qa('img',s)[0],urls=[],k=0,timer;
   fetch(s.dataset.slides).then(function(r){return r.json()}).then(function(l){
    if(!l||!l.length)return;
    urls=l;
    if(dots){dots.innerHTML='';urls.forEach(function(){dots.appendChild(D.createElement('i'))});var d=qa('i',dots);if(d[0])d[0].classList.add('on')}
-   if(urls.length>1)timer=setInterval(function(){go(k+1)},5500);
+   if(urls.length>1&&meta)meta.appendChild(pb);
+   run();
   }).catch(function(){});
   function go(n){
    if(!urls.length||!cur)return;
@@ -121,7 +131,7 @@
    };
    im.src=urls[next]; // onerror ignoré : le tour suivant retentera simplement
   }
-  D.addEventListener('visibilitychange',function(){if(D.hidden){clearInterval(timer)}else if(urls.length>1){clearInterval(timer);timer=setInterval(function(){go(k+1)},5500)}});
+  D.addEventListener('visibilitychange',function(){if(D.hidden){clearInterval(timer)}else run()});
  }
 
  /* --- vidéo de visite : le badge "lecture" couvre toute la zone, et
@@ -138,8 +148,8 @@
   var r=q('.rail',w),p=q('.rp',w),n=q('.rn',w);if(!r)return;
   var step=function(){var c=q('.card',r);return c?c.getBoundingClientRect().width+22:300};
   var rtl=getComputedStyle(r).direction==='rtl';
-  if(p)p.addEventListener('click',function(){r.scrollBy({left:(rtl?1:-1)*step(),behavior:'smooth'})});
-  if(n)n.addEventListener('click',function(){r.scrollBy({left:(rtl?-1:1)*step(),behavior:'smooth'})});
+  if(p)p.addEventListener('click',function(){r.scrollBy({left:(rtl?1:-1)*step(),behavior:calm?'auto':'smooth'})});
+  if(n)n.addEventListener('click',function(){r.scrollBy({left:(rtl?-1:1)*step(),behavior:calm?'auto':'smooth'})});
  });
 
  /* --- apparition douce au scroll --- */
@@ -150,41 +160,89 @@
   targets.forEach(function(e){io.observe(e)});
  }else targets.forEach(function(e){e.classList.add('in')});
 
- /* --- v8 §10.2 : préparation des événements marketing (dataLayer), sans outil réel actif ---
-    dataLayer existe déjà (initialisé par cookie-consent.js, mode Basic de Google Consent
-    Mode v2) : pousser des événements ici ne transmet rien tant qu'aucune balise GA4/Ads/
-    Meta Pixel réelle n'est chargée — ce sont ces futures balises qui liraient le dataLayer,
-    chacune respectant alors le consentement via Consent Mode. Aucun identifiant, aucune
-    clé, aucune donnée personnelle (nom, e-mail, téléphone, contenu de message) n'est
-    poussée ici — uniquement des noms d'événement et des paramètres non personnels. Un clic
-    n'est jamais confondu avec une confirmation réelle (ex. réservation) : seuls les
-    événements suffixés _click correspondent à un clic, les autres à une réussite serveur
-    effective. */
+ /* --- événements marketing préparés (dataLayer), sans outil actif ---
+    Identification par destination du lien ou identifiant stable, jamais par le texte traduit.
+    Aucune donnée personnelle. Un clic vers le moteur de réservation n'est pas une réservation ;
+    les événements *_request ne sont émis qu'après une réponse réussie du serveur. */
  function track(name,params){window.dataLayer=window.dataLayer||[];window.dataLayer.push(Object.assign({event:name},params||{}))}
- if(room){var rt=q('h1');track('room_view',{room_title:rt?rt.textContent.trim():null})}
- qa('a.book,a.btn.hot').forEach(function(a){a.addEventListener('click',function(){track('cta_reserve_click',{href:a.getAttribute('href')})})});
- qa('a.wa,a.w').forEach(function(a){a.addEventListener('click',function(){track('whatsapp_click')})});
+ if(room){var rm=location.pathname.match(/suites-chambres-1\/(.+?)\/?$/);track('room_view',{room_id:rm?rm[1].replace(/\//g,'-'):null})}
+ D.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');
+  if(/hotelrunner\.com/.test(h))track('hotelrunner_click');
+  else if(/^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(h))track('whatsapp_click');
+  else if(/^tel:/.test(h))track('phone_click');
+  else if(/^mailto:/.test(h))track('email_click');
+ },true);
+ var EV={reservation:'booking_request',restaurant:'restaurant_request','bien-etre':'wellbeing_request',experiences:'experience_request',transfert:'transfer_request',offre:'quote_request'};
+ function sent(cat,item){track(EV[cat]||'contact_request',{category:cat,item:item||null})}
+ D.addEventListener('lga:request-sent',function(e){sent(e.detail.category,e.detail.item)});
 
- /* --- formulaires (contact + newsletter) -> endpoints PHP --- */
- function ajax(f){var isNews=f.classList.contains('newsletter');f.addEventListener('submit',function(e){e.preventDefault();var ok=f.querySelector('.ok')||f.parentNode.querySelector('.ok');
-  fetch(f.action,{method:'POST',body:new FormData(f)}).then(function(r){if(!r.ok)throw 0;f.reset();if(ok)ok.hidden=false;
-   /* v8 §10.2 : un événement n'est poussé qu'après une réponse HTTP 200 réelle du serveur —
-      jamais au moment du clic sur "Envoyer"/"S'inscrire". La catégorie (si présente) est
-      transmise en paramètre plutôt que multipliée en noms d'événements par langue. */
-   if(isNews){track('newsletter_signup_confirmed')}else{var c=f.querySelector('[name=categorie]');track('contact_form_submitted',{category:c?c.value:null})}
-  }).catch(function(){
-   var m=f.querySelector('[name=message]');var c=f.querySelector('[name=categorie]');var sub=(c&&c.value)?c.value:'Le Grand Alcazar';location.href='mailto:'+'legrandalcazar@gmail.com'+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(m?m.value:'')})})}
- qa('.cform,.newsletter').forEach(ajax);
+ /* --- formulaire de contact --- */
+ var EMAIL='legrandalcazar@gmail.com',MAILRE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+ var cf=q('form.cform');
+ if(cf){
+  var busy=false,cat=cf.elements.categorie,st=q('.form-status',cf),btn=q('button[type=submit]',cf),fb=q('.mailto-fb',cf),label=btn.textContent;
+  var DATED=['reservation','restaurant','bien-etre','experiences','transfert','offre','tarif'];
+  var extra=['date','people'].map(function(n){return cf.elements[n].closest('.fld')});
+  function toggle(){var on=DATED.indexOf(cat.value)>-1;extra.forEach(function(x){x.hidden=!on})}
+  cat.addEventListener('change',toggle);
+  try{var qs=new URLSearchParams(location.search),c=qs.get('cat'),msg=qs.get('msg')||qs.get('service');
+   if(c&&[].some.call(cat.options,function(o){return o.value===c}))cat.value=c;
+   if(msg&&!cf.elements.message.value)cf.elements.message.value=msg}catch(e){}
+  toggle();
+  function check(f){
+   var v=f.value.trim(),msg='';
+   if(f.required&&!v)msg=cf.dataset.required;else if(f.type==='email'&&v&&!MAILRE.test(v))msg=cf.dataset.invalid;
+   var p=q('#e-'+f.name,cf);if(p){p.textContent=msg;p.hidden=!msg}
+   if(msg)f.setAttribute('aria-invalid','true');else f.removeAttribute('aria-invalid');
+   return !msg;
+  }
+  var checked=['categorie','prenom','email','message'];
+  checked.forEach(function(n){var f=cf.elements[n];f.addEventListener('input',function(){if(f.hasAttribute('aria-invalid'))check(f)});f.addEventListener('change',function(){if(f.hasAttribute('aria-invalid'))check(f)})});
+  cf.addEventListener('submit',function(e){
+   e.preventDefault();if(busy)return;
+   var bad=checked.map(function(n){return cf.elements[n]}).filter(function(f){return !check(f)});
+   fb.hidden=true;
+   if(bad.length){st.textContent=cf.dataset.summary;st.className='form-status full err';bad[0].focus();return}
+   var data=new FormData(cf);
+   if(extra[0].hidden){data.delete('date');data.delete('people')}
+   busy=true;btn.disabled=true;btn.textContent=cf.dataset.sending;st.textContent='';st.className='form-status full';
+   fetch(cf.action,{method:'POST',body:data}).then(function(r){
+    if(!r.ok)throw 0;var c=cat.value;cf.reset();toggle();st.textContent=cf.dataset.ok;st.className='form-status full ok';sent(c);
+   }).catch(function(){
+    st.textContent=cf.dataset.err;st.className='form-status full err';
+    var lines=[];data.forEach(function(v,k){if(v&&k!=='website'&&k!=='lang')lines.push((q('label[for="f-'+k+'"]',cf)||{textContent:k}).textContent.replace('*','').trim()+' : '+(k==='categorie'?cat.options[cat.selectedIndex].text:v))});
+    fb.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('['+cat.value+'] Le Grand Alcazar')+'&body='+encodeURIComponent(lines.join('\n'));fb.hidden=false;
+   }).then(function(){busy=false;btn.disabled=false;btn.textContent=label});
+  });
+ }
 
- /* --- Lot commercial §2/§6/§7 : préremplissage du formulaire de contact depuis un lien
-    (Restaurant, Transferts, demandes de devis Offres & Séjours) via ?cat=...&msg=... --- */
- (function(){
-  var cf=q('.cform');if(!cf)return;
-  var p;try{p=new URLSearchParams(location.search)}catch(e){return}
-  var cat=p.get('cat'),msg=p.get('msg');
-  if(cat){var sel=cf.querySelector('[name=categorie]');if(sel){var ok=false;qa('option',sel).forEach(function(o){if(o.value===cat)ok=true});if(ok)sel.value=cat}}
-  if(msg){var ta=cf.querySelector('[name=message]');if(ta&&!ta.value)ta.value=msg}
- })();
+ /* --- newsletter : un message de succès n'apparaît que si le serveur confirme réellement --- */
+ qa('form.newsletter').forEach(function(f){
+  var busy=false,input=f.elements.email,out=q('.news-msg',f),btn=q('button',f);
+  function say(t,ok){out.textContent=t;out.className='news-msg'+(ok?' ok':'')}
+  f.addEventListener('submit',function(e){
+   e.preventDefault();if(busy)return;
+   if(!MAILRE.test(input.value.trim())){input.setAttribute('aria-invalid','true');say(f.dataset.invalid);input.focus();return}
+   input.removeAttribute('aria-invalid');busy=true;btn.disabled=true;say('');
+   fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}}).then(function(r){
+    return r.json().then(function(j){
+     if(r.ok&&j.status==='pending_confirmation'){say(f.dataset.ok,true);f.elements.email.value=''}
+     else if(j.status==='not_configured')say(f.dataset.soon);
+     else throw 0;
+    });
+   }).catch(function(){say(f.dataset.err)}).then(function(){busy=false;btn.disabled=false});
+  });
+ });
+
+ /* --- carte : chargée uniquement à la demande du visiteur --- */
+ qa('.mapf-off').forEach(function(box){
+  var b=q('.map-load',box);if(!b)return;
+  b.addEventListener('click',function(){
+   var i=D.createElement('iframe');i.src=box.getAttribute('data-src');i.title='Google Maps — Le Grand Alcazar';i.loading='eager';i.setAttribute('referrerpolicy','no-referrer-when-downgrade');
+   box.textContent='';box.classList.remove('mapf-off');box.appendChild(i);var pin=D.createElement('i');pin.className='mpin';pin.setAttribute('aria-hidden','true');box.appendChild(pin);i.focus();
+  });
+ });
 
  /* --- v8 §12 : filtre de la Galerie (Tout / La Maison / Suites & Chambres / La Table) --- */
  var galF=q('.gal-filter');
@@ -192,9 +250,10 @@
   var items=qa('.collage a.gi',q('.gal-sec'));
   var btns=qa('button',galF);
   btns.forEach(function(b){
+   b.setAttribute('aria-pressed',b.classList.contains('on'));
    b.addEventListener('click',function(){
-    btns.forEach(function(x){x.classList.remove('on')});
-    b.classList.add('on');
+    btns.forEach(function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false')});
+    b.classList.add('on');b.setAttribute('aria-pressed','true');
     var cat=b.getAttribute('data-cat');
     items.forEach(function(a){
      var show=!cat||a.getAttribute('data-cat')===cat;

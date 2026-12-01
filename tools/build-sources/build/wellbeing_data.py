@@ -7,7 +7,7 @@ Nouveaux services : Hammam (300 MAD/45 min) et Brushing (150 MAD). Renomme « pi
 natation). Résidents uniquement pour tout ce module (hammam, massage, bassin, brushing).
 """
 
-from rooms_data import LANGS, _t
+from commercial import LANGS, t as _t
 
 # ---------------------------------------------------------------------------
 # Identité de page (remplace WELLBEING/WB_SECTIONS existants dans build.py)
@@ -53,8 +53,8 @@ HAMMAM_SIGNATURE = _t('La chaleur des traditions marocaines', 'The warmth of Mor
                        '摩洛哥传统的温暖', '모로코 전통의 따스함', 'Тепло марокканских традиций')
 
 HAMMAM_BULLETS = [
- _t('300 MAD par personne.', '300 MAD per person.', '300 MAD por persona.', '300 MAD a persona.',
-    '300 MAD pro Person.', '300 درهم للشخص الواحد.', '每位300迪拉姆。', '1인당 300 MAD.', '300 MAD с человека.'),
+ _t('⟦well.hammam⟧ MAD par personne.', '⟦well.hammam⟧ MAD per person.', '⟦well.hammam⟧ MAD por persona.', '⟦well.hammam⟧ MAD a persona.',
+    '⟦well.hammam⟧ MAD pro Person.', '⟦well.hammam⟧ درهم للشخص الواحد.', '每位⟦well.hammam⟧迪拉姆。', '1인당 ⟦well.hammam⟧ MAD.', '⟦well.hammam⟧ MAD с человека.'),
  _t('45 minutes.', '45 minutes.', '45 minutos.', '45 minuti.', '45 Minuten.', '45 دقيقة.', '45分钟。',
     '45분.', '45 минут.'),
  _t('Savon noir, gommage traditionnel et ghassoul inclus.', 'Black soap, traditional scrub and ghassoul included.',
@@ -158,7 +158,7 @@ BEAUTY_TEXT = _t(
  "Укладка феном прямо в вашем номере или люксе — для индивидуального момента комфорта.")
 
 BEAUTY_BULLETS = [
- _t('150 MAD.', '150 MAD.', '150 MAD.', '150 MAD.', '150 MAD.', '150 درهم.', '150迪拉姆。', '150 MAD.', '150 MAD.'),
+ _t('⟦well.brushing⟧ MAD.', '⟦well.brushing⟧ MAD.', '⟦well.brushing⟧ MAD.', '⟦well.brushing⟧ MAD.', '⟦well.brushing⟧ MAD.', '⟦well.brushing⟧ درهم.', '⟦well.brushing⟧迪拉姆。', '⟦well.brushing⟧ MAD.', '⟦well.brushing⟧ MAD.'),
  _t('Sur rendez-vous.', 'By appointment.', 'Con cita previa.', 'Su appuntamento.', 'Nach Vereinbarung.',
     'بموعد مسبق.', '需预约。', '예약제.', 'По предварительной записи.'),
  _t('Résidents uniquement.', 'Residents only.', 'Solo para huéspedes.', 'Solo per gli ospiti.',
@@ -173,26 +173,26 @@ BEAUTY_CTA = _t('Prendre rendez-vous', 'Book an Appointment', 'Pedir cita', 'Pre
 # ---------------------------------------------------------------------------
 
 WA_MESSAGE_HAMMAM = _t(
- "Bonjour, je souhaite réserver un hammam (45 minutes, 300 MAD) pendant mon séjour au Grand Alcazar. Pourriez-vous me confirmer les disponibilités ?",
- "Hello, I would like to book a hammam session (45 minutes, 300 MAD) during my stay at Le Grand Alcazar. Could you confirm availability?",
- "Hola, deseo reservar un hammam (45 minutos, 300 MAD) durante mi estancia en Le Grand Alcazar. ¿Podrían confirmarme la disponibilidad?",
- "Buongiorno, desidero prenotare un hammam (45 minuti, 300 MAD) durante il mio soggiorno al Grand Alcazar. Potreste confermarmi la disponibilità?",
- "Guten Tag, ich möchte während meines Aufenthalts im Le Grand Alcazar ein Hammam (45 Minuten, 300 MAD) buchen. Könnten Sie mir die Verfügbarkeit bestätigen?",
- "مرحبًا، أرغب في حجز جلسة حمام (45 دقيقة، 300 درهم) خلال إقامتي في Le Grand Alcazar. هل يمكنكم تأكيد التوفر؟",
- "您好，我想在入住Le Grand Alcazar期间预订一次土耳其浴（45分钟，300迪拉姆），请问能否确认空位情况？",
- "안녕하세요, Le Grand Alcazar에 머무는 동안 함맘(45분, 300 MAD)을 예약하고 싶습니다. 예약 가능 여부를 확인해 주시겠어요?",
- "Здравствуйте, я хотел(а) бы забронировать хаммам (45 минут, 300 MAD) во время моего пребывания в Le Grand Alcazar. Не могли бы вы подтвердить наличие свободного времени?")
+ "Bonjour, je souhaite réserver un hammam (45 minutes, ⟦well.hammam⟧ MAD) pendant mon séjour au Grand Alcazar. Pourriez-vous me confirmer les disponibilités ?",
+ "Hello, I would like to book a hammam session (45 minutes, ⟦well.hammam⟧ MAD) during my stay at Le Grand Alcazar. Could you confirm availability?",
+ "Hola, deseo reservar un hammam (45 minutos, ⟦well.hammam⟧ MAD) durante mi estancia en Le Grand Alcazar. ¿Podrían confirmarme la disponibilidad?",
+ "Buongiorno, desidero prenotare un hammam (45 minuti, ⟦well.hammam⟧ MAD) durante il mio soggiorno al Grand Alcazar. Potreste confermarmi la disponibilità?",
+ "Guten Tag, ich möchte während meines Aufenthalts im Le Grand Alcazar ein Hammam (45 Minuten, ⟦well.hammam⟧ MAD) buchen. Könnten Sie mir die Verfügbarkeit bestätigen?",
+ "مرحبًا، أرغب في حجز جلسة حمام (45 دقيقة، ⟦well.hammam⟧ درهم) خلال إقامتي في Le Grand Alcazar. هل يمكنكم تأكيد التوفر؟",
+ "您好，我想在入住Le Grand Alcazar期间预订一次土耳其浴（45分钟，⟦well.hammam⟧迪拉姆），请问能否确认空位情况？",
+ "안녕하세요, Le Grand Alcazar에 머무는 동안 함맘(45분, ⟦well.hammam⟧ MAD)을 예약하고 싶습니다. 예약 가능 여부를 확인해 주시겠어요?",
+ "Здравствуйте, я хотел(а) бы забронировать хаммам (45 минут, ⟦well.hammam⟧ MAD) во время моего пребывания в Le Grand Alcazar. Не могли бы вы подтвердить наличие свободного времени?")
 
 WA_MESSAGE_BRUSHING = _t(
- "Bonjour, je souhaite prendre rendez-vous pour un brushing en chambre (150 MAD) pendant mon séjour au Grand Alcazar.",
- "Hello, I would like to book an in-room blow-dry appointment (150 MAD) during my stay at Le Grand Alcazar.",
- "Hola, deseo pedir una cita para un peinado en la habitación (150 MAD) durante mi estancia en Le Grand Alcazar.",
- "Buongiorno, desidero prenotare un appuntamento per una piega in camera (150 MAD) durante il mio soggiorno al Grand Alcazar.",
- "Guten Tag, ich möchte während meines Aufenthalts im Le Grand Alcazar einen Termin für ein Föhnen im Zimmer (150 MAD) vereinbaren.",
- "مرحبًا، أرغب في حجز موعد لتصفيف الشعر في الغرفة (150 درهم) خلال إقامتي في Le Grand Alcazar.",
- "您好，我想在入住Le Grand Alcazar期间预约一次客房吹风造型服务（150迪拉姆）。",
- "안녕하세요, Le Grand Alcazar에 머무는 동안 객실 블로우드라이 예약(150 MAD)을 하고 싶습니다.",
- "Здравствуйте, я хотел(а) бы записаться на укладку феном в номере (150 MAD) во время моего пребывания в Le Grand Alcazar.")
+ "Bonjour, je souhaite prendre rendez-vous pour un brushing en chambre (⟦well.brushing⟧ MAD) pendant mon séjour au Grand Alcazar.",
+ "Hello, I would like to book an in-room blow-dry appointment (⟦well.brushing⟧ MAD) during my stay at Le Grand Alcazar.",
+ "Hola, deseo pedir una cita para un peinado en la habitación (⟦well.brushing⟧ MAD) durante mi estancia en Le Grand Alcazar.",
+ "Buongiorno, desidero prenotare un appuntamento per una piega in camera (⟦well.brushing⟧ MAD) durante il mio soggiorno al Grand Alcazar.",
+ "Guten Tag, ich möchte während meines Aufenthalts im Le Grand Alcazar einen Termin für ein Föhnen im Zimmer (⟦well.brushing⟧ MAD) vereinbaren.",
+ "مرحبًا، أرغب في حجز موعد لتصفيف الشعر في الغرفة (⟦well.brushing⟧ درهم) خلال إقامتي في Le Grand Alcazar.",
+ "您好，我想在入住Le Grand Alcazar期间预约一次客房吹风造型服务（⟦well.brushing⟧迪拉姆）。",
+ "안녕하세요, Le Grand Alcazar에 머무는 동안 객실 블로우드라이 예약(⟦well.brushing⟧ MAD)을 하고 싶습니다.",
+ "Здравствуйте, я хотел(а) бы записаться на укладку феном в номере (⟦well.brushing⟧ MAD) во время моего пребывания в Le Grand Alcazar.")
 
 CONTACT_CATEGORY_LABEL = {  # doit correspondre à l'option "Bien-être (massage)" déjà présente dans CONTACT_CATEGORY (build.py)
  'fr': 'Bien-être (massage)', 'en': 'Wellness (massage)', 'es': 'Bienestar (masaje)', 'it': 'Benessere (massaggio)',

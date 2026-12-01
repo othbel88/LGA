@@ -7,7 +7,7 @@ inventée, aucune mention de travail laissée dans le texte destiné aux voyageu
 Structure : chaque article est un tuple (numéro, titre_t, blocs) où blocs est une liste de
 ('p', texte_t) | ('ul', [texte_t, ...]) | ('table', [(col1_t, col2_t), ...]).
 """
-from rooms_data import LANGS, _t
+from commercial import LANGS, cgv_t as _t
 
 CGV_SURTITRE = _t('Conditions générales de vente', 'Terms and conditions of sale',
                    'Condiciones generales de venta', 'Condizioni generali di vendita',
@@ -273,25 +273,25 @@ _a(4, _t('Tarifs et inclusions', 'Rates and inclusions', 'Tarifas e inclusiones'
 _a(5, _t('Taxes touristiques', 'Tourist tax', 'Tasa turística', 'Tassa di soggiorno', 'Tourismusabgabe',
          'الرسم السياحي', '旅游税', '관광세', 'Туристический сбор'), [
     ('p', _t(
-        "La taxe touristique s'élève à 45 MAD par personne âgée de 12 ans ou plus et par nuitée. Les "
+        "La taxe touristique s'élève à ⟦tax.adult⟧ MAD par personne âgée de 12 ans ou plus et par nuitée. Les "
         "enfants de moins de 12 ans en sont exonérés. Les taxes applicables sont communiquées avant "
         "confirmation.",
-        "The tourist tax is 45 MAD per person aged 12 or over, per night. Children under 12 are "
+        "The tourist tax is ⟦tax.adult⟧ MAD per person aged 12 or over, per night. Children under 12 are "
         "exempt. Applicable taxes are communicated before confirmation.",
-        "La tasa turística asciende a 45 MAD por persona de 12 años o más y por noche. Los niños "
+        "La tasa turística asciende a ⟦tax.adult⟧ MAD por persona de 12 años o más y por noche. Los niños "
         "menores de 12 años están exentos. Las tasas aplicables se comunican antes de la "
         "confirmación.",
-        "La tassa di soggiorno ammonta a 45 MAD per persona di età pari o superiore a 12 anni e per "
+        "La tassa di soggiorno ammonta a ⟦tax.adult⟧ MAD per persona di età pari o superiore a 12 anni e per "
         "notte. I bambini di età inferiore a 12 anni ne sono esentati. Le tasse applicabili sono "
         "comunicate prima della conferma.",
-        "Die Tourismusabgabe beträgt 45 MAD pro Person ab 12 Jahren und pro Nacht. Kinder unter 12 "
+        "Die Tourismusabgabe beträgt ⟦tax.adult⟧ MAD pro Person ab 12 Jahren und pro Nacht. Kinder unter 12 "
         "Jahren sind davon befreit. Die geltenden Abgaben werden vor der Bestätigung mitgeteilt.",
-        "يبلغ الرسم السياحي 45 درهمًا للشخص الواحد البالغ 12 سنة فأكثر عن كل ليلة. ويُعفى الأطفال "
+        "يبلغ الرسم السياحي ⟦tax.adult⟧ درهمًا للشخص الواحد البالغ 12 سنة فأكثر عن كل ليلة. ويُعفى الأطفال "
         "دون 12 سنة من هذا الرسم. وتُبلَّغ الرسوم المعمول بها قبل التأكيد.",
-        "旅游税为每位12岁及以上旅客每晚45迪拉姆。12岁以下儿童免征。适用税费将在确认预订前告知。",
-        "관광세는 12세 이상 1인당 1박에 45디르함입니다. 12세 미만 아동은 면제됩니다. 적용 세금은 예약 "
+        "旅游税为每位12岁及以上旅客每晚⟦tax.adult⟧迪拉姆。12岁以下儿童免征。适用税费将在确认预订前告知。",
+        "관광세는 12세 이상 1인당 1박에 ⟦tax.adult⟧디르함입니다. 12세 미만 아동은 면제됩니다. 적용 세금은 예약 "
         "확정 전에 안내됩니다.",
-        "Туристический сбор составляет 45 MAD с человека от 12 лет за одну ночь. Дети младше 12 лет "
+        "Туристический сбор составляет ⟦tax.adult⟧ MAD с человека от 12 лет за одну ночь. Дети младше 12 лет "
         "освобождаются от сбора. Применимые сборы сообщаются до подтверждения бронирования.")),
 ])
 
@@ -642,62 +642,62 @@ _a(14, _t('Enfants et personnes supplémentaires', 'Children and additional gues
            "2岁以下与父母同床的儿童：免费。",
            "부모와 침대를 공유하는 만 2세 미만 아동: 무료.",
            "Ребёнок младше 2 лет, спящий в одной кровати с родителями: бесплатно."),
-        _t("Lit bébé : 150 MAD par nuitée, sur demande et selon disponibilité.",
-           "Baby cot: 150 MAD per night, on request and subject to availability.",
-           "Cuna: 150 MAD por noche, previa solicitud y según disponibilidad.",
-           "Lettino per neonati: 150 MAD a notte, su richiesta e secondo disponibilità.",
-           "Babybett: 150 MAD pro Nacht, auf Anfrage und je nach Verfügbarkeit.",
-           "سرير الرضيع: 150 درهمًا لليلة الواحدة، بناءً على الطلب وحسب التوفر.",
-           "婴儿床：每晚150迪拉姆，需提前申请并视供应情况而定。",
-           "유아용 침대: 1박당 150디르함, 요청 시 재고 상황에 따라 제공.",
-           "Детская кроватка: 150 MAD за ночь, по запросу и при наличии."),
-        _t("Enfant supplémentaire de 1 à 11 ans : 250 MAD par nuitée.",
-           "Additional child aged 1 to 11: 250 MAD per night.",
-           "Niño adicional de 1 a 11 años: 250 MAD por noche.",
-           "Bambino aggiuntivo da 1 a 11 anni: 250 MAD a notte.",
-           "Zusätzliches Kind im Alter von 1 bis 11 Jahren: 250 MAD pro Nacht.",
-           "الطفل الإضافي من سنة إلى 11 سنة: 250 درهمًا لليلة الواحدة.",
-           "1至11岁加床儿童：每晚250迪拉姆。",
-           "만 1세~11세 추가 아동: 1박당 250디르함.",
-           "Дополнительный ребёнок в возрасте от 1 до 11 лет: 250 MAD за ночь."),
-        _t("Personne supplémentaire de 12 ans ou plus : 350 MAD par nuitée.",
-           "Additional person aged 12 or over: 350 MAD per night.",
-           "Persona adicional de 12 años o más: 350 MAD por noche.",
-           "Persona aggiuntiva di 12 anni o più: 350 MAD a notte.",
-           "Zusätzliche Person ab 12 Jahren: 350 MAD pro Nacht.",
-           "الشخص الإضافي البالغ 12 سنة فأكثر: 350 درهمًا لليلة الواحدة.",
-           "12岁及以上加床人员：每晚350迪拉姆。",
-           "만 12세 이상 추가 인원: 1박당 350디르함.",
-           "Дополнительное лицо от 12 лет: 350 MAD за ночь."),
+        _t("Lit bébé : ⟦child.cot⟧ MAD par nuitée, sur demande et selon disponibilité.",
+           "Baby cot: ⟦child.cot⟧ MAD per night, on request and subject to availability.",
+           "Cuna: ⟦child.cot⟧ MAD por noche, previa solicitud y según disponibilidad.",
+           "Lettino per neonati: ⟦child.cot⟧ MAD a notte, su richiesta e secondo disponibilità.",
+           "Babybett: ⟦child.cot⟧ MAD pro Nacht, auf Anfrage und je nach Verfügbarkeit.",
+           "سرير الرضيع: ⟦child.cot⟧ درهمًا لليلة الواحدة، بناءً على الطلب وحسب التوفر.",
+           "婴儿床：每晚⟦child.cot⟧迪拉姆，需提前申请并视供应情况而定。",
+           "유아용 침대: 1박당 ⟦child.cot⟧디르함, 요청 시 재고 상황에 따라 제공.",
+           "Детская кроватка: ⟦child.cot⟧ MAD за ночь, по запросу и при наличии."),
+        _t("Enfant supplémentaire de 1 à 11 ans : ⟦child.extra_child⟧ MAD par nuitée.",
+           "Additional child aged 1 to 11: ⟦child.extra_child⟧ MAD per night.",
+           "Niño adicional de 1 a 11 años: ⟦child.extra_child⟧ MAD por noche.",
+           "Bambino aggiuntivo da 1 a 11 anni: ⟦child.extra_child⟧ MAD a notte.",
+           "Zusätzliches Kind im Alter von 1 bis 11 Jahren: ⟦child.extra_child⟧ MAD pro Nacht.",
+           "الطفل الإضافي من سنة إلى 11 سنة: ⟦child.extra_child⟧ درهمًا لليلة الواحدة.",
+           "1至11岁加床儿童：每晚⟦child.extra_child⟧迪拉姆。",
+           "만 1세~11세 추가 아동: 1박당 ⟦child.extra_child⟧디르함.",
+           "Дополнительный ребёнок в возрасте от 1 до 11 лет: ⟦child.extra_child⟧ MAD за ночь."),
+        _t("Personne supplémentaire de 12 ans ou plus : ⟦child.extra_person⟧ MAD par nuitée.",
+           "Additional person aged 12 or over: ⟦child.extra_person⟧ MAD per night.",
+           "Persona adicional de 12 años o más: ⟦child.extra_person⟧ MAD por noche.",
+           "Persona aggiuntiva di 12 anni o più: ⟦child.extra_person⟧ MAD a notte.",
+           "Zusätzliche Person ab 12 Jahren: ⟦child.extra_person⟧ MAD pro Nacht.",
+           "الشخص الإضافي البالغ 12 سنة فأكثر: ⟦child.extra_person⟧ درهمًا لليلة الواحدة.",
+           "12岁及以上加床人员：每晚⟦child.extra_person⟧迪拉姆。",
+           "만 12세 이상 추가 인원: 1박당 ⟦child.extra_person⟧디르함.",
+           "Дополнительное лицо от 12 лет: ⟦child.extra_person⟧ MAD за ночь."),
     ]),
     ('p', _t(
         "La gratuité applicable à l'enfant de moins de 2 ans partageant le lit parental prévaut sur "
-        "le supplément de 250 MAD. Les suppléments concernent uniquement les personnes qui ne sont "
+        "le supplément de ⟦child.extra_child⟧ MAD. Les suppléments concernent uniquement les personnes qui ne sont "
         "pas déjà incluses dans le tarif réservé. Les capacités maximales des chambres doivent être "
         "respectées.",
         "The free policy for a child under 2 sharing the parents' bed takes precedence over the 250 "
         "MAD supplement. Supplements apply only to persons not already included in the rate booked. "
         "Maximum room capacities must be respected.",
         "La gratuidad aplicable al niño menor de 2 años que comparte la cama de los padres prevalece "
-        "sobre el suplemento de 250 MAD. Los suplementos conciernen únicamente a las personas que no "
+        "sobre el suplemento de ⟦child.extra_child⟧ MAD. Los suplementos conciernen únicamente a las personas que no "
         "están ya incluidas en la tarifa reservada. Deben respetarse las capacidades máximas de las "
         "habitaciones.",
         "La gratuità applicabile al bambino sotto i 2 anni che condivide il letto dei genitori "
-        "prevale sul supplemento di 250 MAD. I supplementi riguardano unicamente le persone non già "
+        "prevale sul supplemento di ⟦child.extra_child⟧ MAD. I supplementi riguardano unicamente le persone non già "
         "incluse nella tariffa prenotata. Vanno rispettate le capacità massime delle camere.",
         "Die Kostenfreiheit für ein Kind unter 2 Jahren im Elternbett hat Vorrang vor dem Zuschlag "
-        "von 250 MAD. Zuschläge gelten nur für Personen, die nicht bereits im gebuchten Tarif "
+        "von ⟦child.extra_child⟧ MAD. Zuschläge gelten nur für Personen, die nicht bereits im gebuchten Tarif "
         "enthalten sind. Die maximale Belegung der Zimmer ist einzuhalten.",
         "تُغلَّب المجانية الخاصة بالطفل دون سنتين المشارك لسرير الوالدين على المبلغ الإضافي البالغ "
-        "250 درهمًا. ولا تخص المبالغ الإضافية إلا الأشخاص غير المشمولين أصلًا بالتعريفة المحجوزة. "
+        "⟦child.extra_child⟧ درهمًا. ولا تخص المبالغ الإضافية إلا الأشخاص غير المشمولين أصلًا بالتعريفة المحجوزة. "
         "ويجب احترام الطاقة الاستيعابية القصوى للغرف.",
-        "2岁以下与父母同床儿童的免费政策优先于250迪拉姆的加床费。加床费仅适用于未包含在已订价格中的人员。"
+        "2岁以下与父母同床儿童的免费政策优先于⟦child.extra_child⟧迪拉姆的加床费。加床费仅适用于未包含在已订价格中的人员。"
         "须遵守各房型的最大入住人数限制。",
-        "부모와 침대를 공유하는 만 2세 미만 아동의 무료 정책이 250디르함 추가 요금에 우선 적용됩니다. "
+        "부모와 침대를 공유하는 만 2세 미만 아동의 무료 정책이 ⟦child.extra_child⟧디르함 추가 요금에 우선 적용됩니다. "
         "추가 요금은 예약 요금에 이미 포함되지 않은 인원에게만 적용됩니다. 객실별 최대 수용 인원을 "
         "준수해야 합니다.",
         "Бесплатное размещение ребёнка младше 2 лет в кровати родителей имеет приоритет перед "
-        "доплатой в 250 MAD. Доплаты применяются только к лицам, не включённым в забронированный "
+        "доплатой в ⟦child.extra_child⟧ MAD. Доплаты применяются только к лицам, не включённым в забронированный "
         "тариф. Необходимо соблюдать максимальную вместимость номеров.")),
 ])
 
@@ -769,34 +769,34 @@ _a(17, _t('Politique non-fumeur', 'No-smoking policy', 'Política de no fumadore
         "гостям.")),
     ('p', _t(
         "En cas de non-respect, les frais réels et justifiés de nettoyage, de désodorisation et de "
-        "remise en état sont facturés, dans la limite de 2 500 MAD. Des dommages matériels distincts "
+        "remise en état sont facturés, dans la limite de ⟦stay.damage_cap⟧ MAD. Des dommages matériels distincts "
         "peuvent donner lieu à une indemnisation complémentaire justifiée, sans double facturation "
         "d'un même dommage.",
         "In the event of non-compliance, the actual, justified costs of cleaning, deodorising and "
-        "restoration are charged, up to a limit of 2,500 MAD. Separate material damage may give rise "
+        "restoration are charged, up to a limit of ⟦stay.damage_cap⟧ MAD. Separate material damage may give rise "
         "to additional, justified compensation, with no double-billing for the same damage.",
         "En caso de incumplimiento, se facturan los gastos reales y justificados de limpieza, "
-        "desodorización y reparación, con un límite de 2500 MAD. Los daños materiales distintos "
+        "desodorización y reparación, con un límite de ⟦stay.damage_cap⟧ MAD. Los daños materiales distintos "
         "pueden dar lugar a una indemnización complementaria justificada, sin doble facturación de "
         "un mismo daño.",
         "In caso di inosservanza, vengono fatturate le spese reali e giustificate di pulizia, "
-        "deodorizzazione e ripristino, nel limite di 2500 MAD. Danni materiali distinti possono dare "
+        "deodorizzazione e ripristino, nel limite di ⟦stay.damage_cap⟧ MAD. Danni materiali distinti possono dare "
         "luogo a un risarcimento complementare giustificato, senza doppia fatturazione dello stesso "
         "danno.",
         "Bei Nichteinhaltung werden die tatsächlichen, nachgewiesenen Kosten für Reinigung, "
-        "Geruchsbeseitigung und Instandsetzung bis zu einer Obergrenze von 2500 MAD berechnet. "
+        "Geruchsbeseitigung und Instandsetzung bis zu einer Obergrenze von ⟦stay.damage_cap⟧ MAD berechnet. "
         "Gesonderte Sachschäden können zu einer zusätzlichen, nachgewiesenen Entschädigung führen, "
         "ohne doppelte Berechnung desselben Schadens.",
         "في حال عدم الالتزام، تُحتسب المصاريف الفعلية والمبررة للتنظيف وإزالة الروائح وإعادة "
-        "التهيئة، في حدود سقف 2500 درهم. ويمكن أن تترتب عن أضرار مادية منفصلة تعويضات إضافية مبررة، "
+        "التهيئة، في حدود سقف ⟦stay.damage_cap⟧ درهم. ويمكن أن تترتب عن أضرار مادية منفصلة تعويضات إضافية مبررة، "
         "دون أي ازدواج في احتساب نفس الضرر.",
-        "如违反规定，将收取实际且有理有据的清洁、除味及修复费用，上限为2500迪拉姆。若存在其他独立的财产"
+        "如违反规定，将收取实际且有理有据的清洁、除味及修复费用，上限为⟦stay.damage_cap⟧迪拉姆。若存在其他独立的财产"
         "损坏，可另行收取有依据的赔偿金，但不得对同一损失重复收费。",
         "이를 위반할 경우 실제 발생하고 근거가 입증된 청소, 탈취 및 복구 비용이 청구되며, 상한액은 "
-        "2,500디르함입니다. 별도의 물적 손해가 발생한 경우 추가로 입증된 배상이 청구될 수 있으나, 동일한 "
+        "⟦stay.damage_cap⟧디르함입니다. 별도의 물적 손해가 발생한 경우 추가로 입증된 배상이 청구될 수 있으나, 동일한 "
         "손해에 대해 이중으로 청구되지 않습니다.",
         "В случае несоблюдения взимаются фактические и обоснованные расходы на уборку, устранение "
-        "запаха и восстановление в пределах 2500 MAD. Отдельный материальный ущерб может повлечь "
+        "запаха и восстановление в пределах ⟦stay.damage_cap⟧ MAD. Отдельный материальный ущерб может повлечь "
         "дополнительную обоснованную компенсацию, без двойного начисления за один и тот же "
         "ущерб.")),
 ])
@@ -1400,23 +1400,23 @@ _b(31, _t('Restaurant Saveurs de Fès', 'Restaurant — Saveurs de Fès', 'Resta
         "до 12:00; обед и ужин подаются без перерыва с 12:00 до полуночи. Предварительное "
         "бронирование обязательно для обеда и ужина.")),
     ('p', _t(
-        "Menu Découverte : 325 MAD par personne. Menu Table d'hôtes : 495 MAD par personne (menus "
+        "Menu Découverte : ⟦resto.discovery⟧ MAD par personne. Menu Table d'hôtes : ⟦resto.table⟧ MAD par personne (menus "
         "détaillés disponibles). Les consommations supplémentaires sont facturées séparément.",
-        "Menu Découverte: 325 MAD per person. Menu Table d'hôtes: 495 MAD per person (detailed "
+        "Menu Découverte: ⟦resto.discovery⟧ MAD per person. Menu Table d'hôtes: ⟦resto.table⟧ MAD per person (detailed "
         "menus available). Additional items are billed separately.",
-        "Menú Découverte: 325 MAD por persona. Menú Table d'hôtes: 495 MAD por persona (menús "
+        "Menú Découverte: ⟦resto.discovery⟧ MAD por persona. Menú Table d'hôtes: ⟦resto.table⟧ MAD por persona (menús "
         "detallados disponibles). Los consumos adicionales se facturan por separado.",
-        "Menu Découverte: 325 MAD a persona. Menu Table d'hôtes: 495 MAD a persona (menu dettagliati "
+        "Menu Découverte: ⟦resto.discovery⟧ MAD a persona. Menu Table d'hôtes: ⟦resto.table⟧ MAD a persona (menu dettagliati "
         "disponibili). I consumi supplementari sono fatturati separatamente.",
-        "Menü Découverte: 325 MAD pro Person. Menü Table d'hôtes: 495 MAD pro Person (detaillierte "
+        "Menü Découverte: ⟦resto.discovery⟧ MAD pro Person. Menü Table d'hôtes: ⟦resto.table⟧ MAD pro Person (detaillierte "
         "Menüs verfügbar). Zusätzlicher Verzehr wird gesondert berechnet.",
-        "قائمة الاكتشاف: 325 درهمًا للشخص الواحد. قائمة مائدة الضيافة: 495 درهمًا للشخص الواحد "
+        "قائمة الاكتشاف: ⟦resto.discovery⟧ درهمًا للشخص الواحد. قائمة مائدة الضيافة: ⟦resto.table⟧ درهمًا للشخص الواحد "
         "(القوائم التفصيلية متوفرة). وتُحتسب المشروبات والأطباق الإضافية على حدة.",
-        "探索菜单（Menu Découverte）：每人325迪拉姆。待客菜单（Menu Table d'hôtes）：每人495迪拉姆"
+        "探索菜单（Menu Découverte）：每人⟦resto.discovery⟧迪拉姆。待客菜单（Menu Table d'hôtes）：每人⟦resto.table⟧迪拉姆"
         "（详细菜单可供查阅）。额外点单将另行收费。",
-        "Découverte 메뉴: 1인당 325디르함. Table d'hôtes 메뉴: 1인당 495디르함(상세 메뉴 확인 가능). "
+        "Découverte 메뉴: 1인당 ⟦resto.discovery⟧디르함. Table d'hôtes 메뉴: 1인당 ⟦resto.table⟧디르함(상세 메뉴 확인 가능). "
         "추가 주문 항목은 별도로 청구됩니다.",
-        "Меню Découverte: 325 MAD с человека. Меню Table d'hôtes: 495 MAD с человека (подробные "
+        "Меню Découverte: ⟦resto.discovery⟧ MAD с человека. Меню Table d'hôtes: ⟦resto.table⟧ MAD с человека (подробные "
         "меню доступны). Дополнительные заказы оплачиваются отдельно.")),
     ('p', _t(
         "Les clients sont invités à signaler leurs allergies, intolérances et restrictions "
@@ -1460,56 +1460,56 @@ _b(32, _t('Bien-être et coiffure', 'Wellness and hairstyling', 'Bienestar y pel
         "이 서비스는 투숙객 전용이며 사전 예약이 필요합니다.",
         "Эти услуги предоставляются исключительно проживающим гостям по предварительной записи.")),
     ('ul', [
-        _t("Hammam privatif : 300 MAD par personne, 45 minutes — savon noir, gommage et ghassoul.",
-           "Private hammam: 300 MAD per person, 45 minutes — black soap, scrub and ghassoul.",
-           "Hammam privado: 300 MAD por persona, 45 minutos — jabón negro, exfoliación y ghassoul.",
-           "Hammam privato: 300 MAD a persona, 45 minuti — sapone nero, scrub e ghassoul.",
-           "Privates Hammam: 300 MAD pro Person, 45 Minuten — schwarze Seife, Peeling und "
+        _t("Hammam privatif : ⟦well.hammam⟧ MAD par personne, 45 minutes — savon noir, gommage et ghassoul.",
+           "Private hammam: ⟦well.hammam⟧ MAD per person, 45 minutes — black soap, scrub and ghassoul.",
+           "Hammam privado: ⟦well.hammam⟧ MAD por persona, 45 minutos — jabón negro, exfoliación y ghassoul.",
+           "Hammam privato: ⟦well.hammam⟧ MAD a persona, 45 minuti — sapone nero, scrub e ghassoul.",
+           "Privates Hammam: ⟦well.hammam⟧ MAD pro Person, 45 Minuten — schwarze Seife, Peeling und "
            "Ghassoul-Lehm.",
-           "الحمام الخاص: 300 درهم للشخص الواحد، 45 دقيقة — الصابون البلدي والتقشير والغاسول.",
-           "私人汉马姆浴：每人300迪拉姆，时长45分钟——含黑皂、去角质及盖苏尔泥。",
-           "프라이빗 하맘: 1인당 300디르함, 45분 — 블랙 솝, 스크럽, 가수울 점토 포함.",
-           "Частный хаммам: 300 MAD с человека, 45 минут — чёрное мыло, скраб и гассуль."),
-        _t("Massage 30 minutes : 350 MAD. Massage 60 minutes : 500 MAD.",
-           "30-minute massage: 350 MAD. 60-minute massage: 500 MAD.",
-           "Masaje de 30 minutos: 350 MAD. Masaje de 60 minutos: 500 MAD.",
-           "Massaggio di 30 minuti: 350 MAD. Massaggio di 60 minuti: 500 MAD.",
-           "30-minütige Massage: 350 MAD. 60-minütige Massage: 500 MAD.",
-           "تدليك لمدة 30 دقيقة: 350 درهمًا. تدليك لمدة 60 دقيقة: 500 درهم.",
-           "30分钟按摩：350迪拉姆。60分钟按摩：500迪拉姆。",
-           "30분 마사지: 350디르함. 60분 마사지: 500디르함.",
-           "Массаж 30 минут: 350 MAD. Массаж 60 минут: 500 MAD."),
-        _t("Réservation directe : réduction de 10 % sur les massages, soit 315 MAD et 450 MAD "
+           "الحمام الخاص: ⟦well.hammam⟧ درهم للشخص الواحد، 45 دقيقة — الصابون البلدي والتقشير والغاسول.",
+           "私人汉马姆浴：每人⟦well.hammam⟧迪拉姆，时长45分钟——含黑皂、去角质及盖苏尔泥。",
+           "프라이빗 하맘: 1인당 ⟦well.hammam⟧디르함, 45분 — 블랙 솝, 스크럽, 가수울 점토 포함.",
+           "Частный хаммам: ⟦well.hammam⟧ MAD с человека, 45 минут — чёрное мыло, скраб и гассуль."),
+        _t("Massage 30 minutes : ⟦well.m30⟧ MAD. Massage 60 minutes : ⟦well.m60⟧ MAD.",
+           "30-minute massage: ⟦well.m30⟧ MAD. 60-minute massage: ⟦well.m60⟧ MAD.",
+           "Masaje de 30 minutos: ⟦well.m30⟧ MAD. Masaje de 60 minutos: ⟦well.m60⟧ MAD.",
+           "Massaggio di 30 minuti: ⟦well.m30⟧ MAD. Massaggio di 60 minuti: ⟦well.m60⟧ MAD.",
+           "30-minütige Massage: ⟦well.m30⟧ MAD. 60-minütige Massage: ⟦well.m60⟧ MAD.",
+           "تدليك لمدة 30 دقيقة: ⟦well.m30⟧ درهمًا. تدليك لمدة 60 دقيقة: ⟦well.m60⟧ درهم.",
+           "30分钟按摩：⟦well.m30⟧迪拉姆。60分钟按摩：⟦well.m60⟧迪拉姆。",
+           "30분 마사지: ⟦well.m30⟧디르함. 60분 마사지: ⟦well.m60⟧디르함.",
+           "Массаж 30 минут: ⟦well.m30⟧ MAD. Массаж 60 минут: ⟦well.m60⟧ MAD."),
+        _t("Réservation directe : réduction de 10 % sur les massages, soit ⟦well.m30_direct⟧ MAD et ⟦well.m60_direct⟧ MAD "
            "respectivement — sans réduction sur le hammam ou le brushing, et sans cumul avec une "
            "autre promotion massage.",
-           "Direct booking: 10% off massages, i.e. 315 MAD and 450 MAD respectively — no discount "
+           "Direct booking: 10% off massages, i.e. ⟦well.m30_direct⟧ MAD and ⟦well.m60_direct⟧ MAD respectively — no discount "
            "on the hammam or blow-dry, and not combinable with any other massage promotion.",
-           "Reserva directa: descuento del 10 % en los masajes, es decir, 315 MAD y 450 MAD "
+           "Reserva directa: descuento del 10 % en los masajes, es decir, ⟦well.m30_direct⟧ MAD y ⟦well.m60_direct⟧ MAD "
            "respectivamente — sin descuento en el hammam o el secado, y sin acumulación con otra "
            "promoción de masaje.",
-           "Prenotazione diretta: sconto del 10% sui massaggi, ovvero 315 MAD e 450 MAD "
+           "Prenotazione diretta: sconto del 10% sui massaggi, ovvero ⟦well.m30_direct⟧ MAD e ⟦well.m60_direct⟧ MAD "
            "rispettivamente — nessuno sconto su hammam o piega, e non cumulabile con un'altra "
            "promozione massaggio.",
-           "Direktbuchung: 10 % Rabatt auf Massagen, also 315 MAD bzw. 450 MAD — kein Rabatt auf "
+           "Direktbuchung: 10 % Rabatt auf Massagen, also ⟦well.m30_direct⟧ MAD bzw. ⟦well.m60_direct⟧ MAD — kein Rabatt auf "
            "Hammam oder Föhnen, nicht kombinierbar mit einer weiteren Massage-Aktion.",
-           "الحجز المباشر: تخفيض بنسبة 10% على التدليك، أي 315 درهمًا و450 درهمًا على التوالي — دون "
+           "الحجز المباشر: تخفيض بنسبة 10% على التدليك، أي ⟦well.m30_direct⟧ درهمًا و⟦well.m60_direct⟧ درهمًا على التوالي — دون "
            "تخفيض على الحمام أو تصفيف الشعر، ودون الجمع مع أي عرض ترويجي آخر للتدليك.",
-           "直接预订：按摩项目享9折优惠，即分别为315迪拉姆及450迪拉姆——汉马姆浴及吹风造型不享受折扣，且"
+           "直接预订：按摩项目享9折优惠，即分别为⟦well.m30_direct⟧迪拉姆及⟦well.m60_direct⟧迪拉姆——汉马姆浴及吹风造型不享受折扣，且"
            "不可与其他按摩促销活动同时使用。",
-           "직접 예약 시 마사지 10% 할인(각각 315디르함, 450디르함) — 하맘 및 드라이 스타일링은 할인 "
+           "직접 예약 시 마사지 10% 할인(각각 ⟦well.m30_direct⟧디르함, ⟦well.m60_direct⟧디르함) — 하맘 및 드라이 스타일링은 할인 "
            "대상이 아니며, 다른 마사지 프로모션과 중복 적용되지 않습니다.",
-           "Прямое бронирование: скидка 10 % на массаж, то есть 315 MAD и 450 MAD соответственно "
+           "Прямое бронирование: скидка 10 % на массаж, то есть ⟦well.m30_direct⟧ MAD и ⟦well.m60_direct⟧ MAD соответственно "
            "— без скидки на хаммам или укладку феном, и без суммирования с другими акциями на "
            "массаж."),
-        _t("Brushing en chambre ou en suite : 150 MAD.",
-           "Blow-dry in room or suite: 150 MAD.",
-           "Secado y peinado en la habitación o suite: 150 MAD.",
-           "Piega in camera o in suite: 150 MAD.",
-           "Föhnen im Zimmer oder in der Suite: 150 MAD.",
-           "تصفيف الشعر في الغرفة أو الجناح: 150 درهمًا.",
-           "客房或套房内吹风造型服务：150迪拉姆。",
-           "객실 또는 스위트룸 내 드라이 스타일링: 150디르함.",
-           "Укладка феном в номере или люксе: 150 MAD."),
+        _t("Brushing en chambre ou en suite : ⟦well.brushing⟧ MAD.",
+           "Blow-dry in room or suite: ⟦well.brushing⟧ MAD.",
+           "Secado y peinado en la habitación o suite: ⟦well.brushing⟧ MAD.",
+           "Piega in camera o in suite: ⟦well.brushing⟧ MAD.",
+           "Föhnen im Zimmer oder in der Suite: ⟦well.brushing⟧ MAD.",
+           "تصفيف الشعر في الغرفة أو الجناح: ⟦well.brushing⟧ درهمًا.",
+           "客房或套房内吹风造型服务：⟦well.brushing⟧迪拉姆。",
+           "객실 또는 스위트룸 내 드라이 스타일링: ⟦well.brushing⟧디르함.",
+           "Укладка феном в номере или люксе: ⟦well.brushing⟧ MAD."),
     ]),
     ('p', _t(
         "Les clients sont invités à signaler au professionnel les précautions nécessaires. "
@@ -1535,41 +1535,41 @@ _b(33, _t('Visites et remparts', 'Guided tours and ramparts', 'Visitas y muralla
           'Visite e mura', 'Führungen und Stadtmauer', 'الجولات والأسوار', '导览游览与城墙之旅',
           '가이드 투어 및 성벽 투어', 'Экскурсии и крепостные стены'), [
     ('ul', [
-        _t("Visite guidée de la médina à pied, demi-journée (2 à 3 heures) : 500 MAD par groupe de "
+        _t("Visite guidée de la médina à pied, demi-journée (2 à 3 heures) : ⟦exp.medina_half⟧ MAD par groupe de "
            "1 à 9 personnes.",
-           "Half-day (2 to 3 hours) walking tour of the medina: 500 MAD per group of 1 to 9 people.",
-           "Visita guiada de la medina a pie, media jornada (2 a 3 horas): 500 MAD por grupo de 1 a "
+           "Half-day (2 to 3 hours) walking tour of the medina: ⟦exp.medina_half⟧ MAD per group of 1 to 9 people.",
+           "Visita guiada de la medina a pie, media jornada (2 a 3 horas): ⟦exp.medina_half⟧ MAD por grupo de 1 a "
            "9 personas.",
-           "Visita guidata della medina a piedi, mezza giornata (2-3 ore): 500 MAD a gruppo di 1-9 "
+           "Visita guidata della medina a piedi, mezza giornata (2-3 ore): ⟦exp.medina_half⟧ MAD a gruppo di 1-9 "
            "persone.",
-           "Geführte Rundgang durch die Medina, halber Tag (2 bis 3 Stunden): 500 MAD pro Gruppe von "
+           "Geführte Rundgang durch die Medina, halber Tag (2 bis 3 Stunden): ⟦exp.medina_half⟧ MAD pro Gruppe von "
            "1 bis 9 Personen.",
            "جولة مرشدة سيرًا على الأقدام في المدينة القديمة، نصف يوم (من ساعتين إلى 3 ساعات): 500 "
            "درهم لكل مجموعة من 1 إلى 9 أشخاص.",
-           "徒步游览麦地那老城半日游（2至3小时）：每组（1至9人）500迪拉姆。",
-           "반나절(2~3시간) 메디나 도보 가이드 투어: 1~9인 그룹당 500디르함.",
-           "Пешая экскурсия по медине на полдня (2–3 часа): 500 MAD за группу от 1 до 9 человек."),
-        _t("Journée complète (4 à 6 heures) : 800 MAD par groupe de 1 à 9 personnes, déjeuner non "
+           "徒步游览麦地那老城半日游（2至3小时）：每组（1至9人）⟦exp.medina_half⟧迪拉姆。",
+           "반나절(2~3시간) 메디나 도보 가이드 투어: 1~9인 그룹당 ⟦exp.medina_half⟧디르함.",
+           "Пешая экскурсия по медине на полдня (2–3 часа): ⟦exp.medina_half⟧ MAD за группу от 1 до 9 человек."),
+        _t("Journée complète (4 à 6 heures) : ⟦exp.medina_full⟧ MAD par groupe de 1 à 9 personnes, déjeuner non "
            "inclus.",
-           "Full day (4 to 6 hours): 800 MAD per group of 1 to 9 people, lunch not included.",
-           "Jornada completa (4 a 6 horas): 800 MAD por grupo de 1 a 9 personas, almuerzo no "
+           "Full day (4 to 6 hours): ⟦exp.medina_full⟧ MAD per group of 1 to 9 people, lunch not included.",
+           "Jornada completa (4 a 6 horas): ⟦exp.medina_full⟧ MAD por grupo de 1 a 9 personas, almuerzo no "
            "incluido.",
-           "Giornata intera (4-6 ore): 800 MAD a gruppo di 1-9 persone, pranzo non incluso.",
-           "Ganztägig (4 bis 6 Stunden): 800 MAD pro Gruppe von 1 bis 9 Personen, Mittagessen nicht "
+           "Giornata intera (4-6 ore): ⟦exp.medina_full⟧ MAD a gruppo di 1-9 persone, pranzo non incluso.",
+           "Ganztägig (4 bis 6 Stunden): ⟦exp.medina_full⟧ MAD pro Gruppe von 1 bis 9 Personen, Mittagessen nicht "
            "inbegriffen.",
-           "يوم كامل (من 4 إلى 6 ساعات): 800 درهم لكل مجموعة من 1 إلى 9 أشخاص، دون شمول الغداء.",
-           "全日游（4至6小时）：每组（1至9人）800迪拉姆，不含午餐。",
-           "전일(4~6시간) 투어: 1~9인 그룹당 800디르함, 점심 식사 불포함.",
-           "Полный день (4–6 часов): 800 MAD за группу от 1 до 9 человек, обед не включён."),
-        _t("Tour des remparts : 2 à 3 heures, 400 MAD par minivan, six passagers maximum.",
-           "Ramparts tour: 2 to 3 hours, 400 MAD per minivan, maximum six passengers.",
-           "Tour de las murallas: 2 a 3 horas, 400 MAD por furgoneta, máximo seis pasajeros.",
-           "Tour delle mura: 2-3 ore, 400 MAD a minivan, massimo sei passeggeri.",
-           "Stadtmauer-Tour: 2 bis 3 Stunden, 400 MAD pro Kleinbus, maximal sechs Fahrgäste.",
-           "جولة الأسوار: من ساعتين إلى 3 ساعات، 400 درهم لكل حافلة صغيرة، بحد أقصى ستة ركاب.",
-           "城墙之旅：时长2至3小时，每辆小巴400迪拉姆，最多可载6人。",
-           "성벽 투어: 2~3시간, 미니밴당 400디르함, 최대 6인 탑승.",
-           "Тур по крепостным стенам: 2–3 часа, 400 MAD за минивэн, максимум шесть пассажиров."),
+           "يوم كامل (من 4 إلى 6 ساعات): ⟦exp.medina_full⟧ درهم لكل مجموعة من 1 إلى 9 أشخاص، دون شمول الغداء.",
+           "全日游（4至6小时）：每组（1至9人）⟦exp.medina_full⟧迪拉姆，不含午餐。",
+           "전일(4~6시간) 투어: 1~9인 그룹당 ⟦exp.medina_full⟧디르함, 점심 식사 불포함.",
+           "Полный день (4–6 часов): ⟦exp.medina_full⟧ MAD за группу от 1 до 9 человек, обед не включён."),
+        _t("Tour des remparts : 2 à 3 heures, ⟦exp.ramparts⟧ MAD par minivan, six passagers maximum.",
+           "Ramparts tour: 2 to 3 hours, ⟦exp.ramparts⟧ MAD per minivan, maximum six passengers.",
+           "Tour de las murallas: 2 a 3 horas, ⟦exp.ramparts⟧ MAD por furgoneta, máximo seis pasajeros.",
+           "Tour delle mura: 2-3 ore, ⟦exp.ramparts⟧ MAD a minivan, massimo sei passeggeri.",
+           "Stadtmauer-Tour: 2 bis 3 Stunden, ⟦exp.ramparts⟧ MAD pro Kleinbus, maximal sechs Fahrgäste.",
+           "جولة الأسوار: من ساعتين إلى 3 ساعات، ⟦exp.ramparts⟧ درهم لكل حافلة صغيرة، بحد أقصى ستة ركاب.",
+           "城墙之旅：时长2至3小时，每辆小巴⟦exp.ramparts⟧迪拉姆，最多可载6人。",
+           "성벽 투어: 2~3시간, 미니밴당 ⟦exp.ramparts⟧디르함, 최대 6인 탑승.",
+           "Тур по крепостным стенам: 2–3 часа, ⟦exp.ramparts⟧ MAD за минивэн, максимум шесть пассажиров."),
     ]),
     ('p', _t(
         "Les itinéraires peuvent faire l'objet d'une adaptation raisonnable selon les circonstances. "
@@ -1594,45 +1594,45 @@ _b(33, _t('Visites et remparts', 'Guided tours and ramparts', 'Visitas y muralla
 _b(34, _t('Ateliers', 'Workshops', 'Talleres', 'Laboratori', 'Workshops', 'الورشات', '工作坊',
           '워크숍', 'Мастер-классы'), [
     ('ul', [
-        _t("Atelier de cuisine marocaine : 3 à 4 heures, 600 MAD par personne, ingrédients inclus — "
+        _t("Atelier de cuisine marocaine : 3 à 4 heures, ⟦exp.cooking⟧ MAD par personne, ingrédients inclus — "
            "choix du plat, achat des ingrédients au souk, préparation au riad et dégustation.",
-           "Moroccan cooking workshop: 3 to 4 hours, 600 MAD per person, ingredients included — "
+           "Moroccan cooking workshop: 3 to 4 hours, ⟦exp.cooking⟧ MAD per person, ingredients included — "
            "choice of dish, buying ingredients at the souk, preparation at the riad and tasting.",
-           "Taller de cocina marroquí: 3 a 4 horas, 600 MAD por persona, ingredientes incluidos — "
+           "Taller de cocina marroquí: 3 a 4 horas, ⟦exp.cooking⟧ MAD por persona, ingredientes incluidos — "
            "elección del plato, compra de ingredientes en el zoco, preparación en el riad y "
            "degustación.",
-           "Laboratorio di cucina marocchina: 3-4 ore, 600 MAD a persona, ingredienti inclusi — "
+           "Laboratorio di cucina marocchina: 3-4 ore, ⟦exp.cooking⟧ MAD a persona, ingredienti inclusi — "
            "scelta del piatto, acquisto degli ingredienti al souk, preparazione al riad e "
            "degustazione.",
-           "Workshop für marokkanische Küche: 3 bis 4 Stunden, 600 MAD pro Person, Zutaten "
+           "Workshop für marokkanische Küche: 3 bis 4 Stunden, ⟦exp.cooking⟧ MAD pro Person, Zutaten "
            "inbegriffen — Gerichtwahl, Einkauf der Zutaten auf dem Souk, Zubereitung im Riad und "
            "Verkostung.",
-           "ورشة الطبخ المغربي: من 3 إلى 4 ساعات، 600 درهم للشخص الواحد، شاملة المكونات — اختيار "
+           "ورشة الطبخ المغربي: من 3 إلى 4 ساعات، ⟦exp.cooking⟧ درهم للشخص الواحد، شاملة المكونات — اختيار "
            "الطبق وشراء المكونات من السوق وتحضيره بالرياض وتذوقه.",
-           "摩洛哥烹饪工作坊：时长3至4小时，每人600迪拉姆，含食材——自选菜品、前往露天市场（souk）采购食材、"
+           "摩洛哥烹饪工作坊：时长3至4小时，每人⟦exp.cooking⟧迪拉姆，含食材——自选菜品、前往露天市场（souk）采购食材、"
            "于里亚德内烹制并品尝成品。",
-           "모로코 쿠킹 클래스: 3~4시간, 1인당 600디르함, 재료 포함 — 요리 선택, 수크(시장)에서 재료 "
+           "모로코 쿠킹 클래스: 3~4시간, 1인당 ⟦exp.cooking⟧디르함, 재료 포함 — 요리 선택, 수크(시장)에서 재료 "
            "구매, 리아드에서 조리 및 시식.",
-           "Мастер-класс по марокканской кухне: 3–4 часа, 600 MAD с человека, ингредиенты включены "
+           "Мастер-класс по марокканской кухне: 3–4 часа, ⟦exp.cooking⟧ MAD с человека, ингредиенты включены "
            "— выбор блюда, покупка продуктов на суке, приготовление в риаде и дегустация."),
-        _t("Atelier de zellige : 2 heures, 300 MAD par personne, chez un artisan — organisation au "
+        _t("Atelier de zellige : 2 heures, ⟦exp.zellige⟧ MAD par personne, chez un artisan — organisation au "
            "riad possible pour les groupes d'au moins dix personnes, sur confirmation.",
-           "Zellige workshop: 2 hours, 300 MAD per person, at an artisan's workshop — can be "
+           "Zellige workshop: 2 hours, ⟦exp.zellige⟧ MAD per person, at an artisan's workshop — can be "
            "organised at the riad for groups of ten or more, on confirmation.",
-           "Taller de zellige: 2 horas, 300 MAD por persona, en el taller de un artesano — "
+           "Taller de zellige: 2 horas, ⟦exp.zellige⟧ MAD por persona, en el taller de un artesano — "
            "organización en el riad posible para grupos de al menos diez personas, previa "
            "confirmación.",
-           "Laboratorio di zellige: 2 ore, 300 MAD a persona, presso un artigiano — organizzazione "
+           "Laboratorio di zellige: 2 ore, ⟦exp.zellige⟧ MAD a persona, presso un artigiano — organizzazione "
            "al riad possibile per gruppi di almeno dieci persone, su conferma.",
-           "Zellige-Workshop: 2 Stunden, 300 MAD pro Person, bei einem Kunsthandwerker — Organisation "
+           "Zellige-Workshop: 2 Stunden, ⟦exp.zellige⟧ MAD pro Person, bei einem Kunsthandwerker — Organisation "
            "im Riad für Gruppen ab zehn Personen auf Bestätigung möglich.",
-           "ورشة الزليج: ساعتان، 300 درهم للشخص الواحد، لدى حرفي — يمكن تنظيمها بالرياض بالنسبة "
+           "ورشة الزليج: ساعتان، ⟦exp.zellige⟧ درهم للشخص الواحد، لدى حرفي — يمكن تنظيمها بالرياض بالنسبة "
            "للمجموعات المكونة من عشرة أشخاص على الأقل، رهن التأكيد.",
-           "瓷砖拼花（zellige）工作坊：时长2小时，每人300迪拉姆，于工匠作坊进行——如为10人以上团体，经确认后"
+           "瓷砖拼花（zellige）工作坊：时长2小时，每人⟦exp.zellige⟧迪拉姆，于工匠作坊进行——如为10人以上团体，经确认后"
            "可安排于里亚德内举行。",
-           "젤리지 공예 워크숍: 2시간, 1인당 300디르함, 장인의 작업장에서 진행 — 10인 이상 단체의 경우 "
+           "젤리지 공예 워크숍: 2시간, 1인당 ⟦exp.zellige⟧디르함, 장인의 작업장에서 진행 — 10인 이상 단체의 경우 "
            "확정 시 리아드 내 진행도 가능합니다.",
-           "Мастер-класс по зеллиджу: 2 часа, 300 MAD с человека, в мастерской ремесленника — "
+           "Мастер-класс по зеллиджу: 2 часа, ⟦exp.zellige⟧ MAD с человека, в мастерской ремесленника — "
            "возможна организация в риаде для групп от десяти человек, по согласованию."),
     ]),
     ('p', _t(
@@ -1661,34 +1661,34 @@ _b(35, _t('Excursions à la journée', 'Day excursions', 'Excursiones de un día
         "전용 미니밴, 최대 6인 탑승.",
         "Частный минивэн, максимум шесть пассажиров.")),
     ('ul', [
-        _t("Volubilis, Meknès et Moulay Idriss Zerhoun : 1 490 MAD par véhicule.",
-           "Volubilis, Meknes and Moulay Idriss Zerhoun: 1,490 MAD per vehicle.",
-           "Volubilis, Mequínez y Mulay Idris Zerhún: 1490 MAD por vehículo.",
-           "Volubilis, Meknes e Moulay Idriss Zerhoun: 1490 MAD a veicolo.",
-           "Volubilis, Meknès und Moulay Idriss Zerhoun: 1490 MAD pro Fahrzeug.",
-           "وليلي ومكناس ومولاي إدريس زرهون: 1490 درهمًا للمركبة الواحدة.",
+        _t("Volubilis, Meknès et Moulay Idriss Zerhoun : ⟦exp.volubilis⟧ MAD par véhicule.",
+           "Volubilis, Meknes and Moulay Idriss Zerhoun: ⟦exp.atlas⟧ MAD per vehicle.",
+           "Volubilis, Mequínez y Mulay Idris Zerhún: ⟦exp.volubilis⟧ MAD por vehículo.",
+           "Volubilis, Meknes e Moulay Idriss Zerhoun: ⟦exp.atlas⟧ MAD a veicolo.",
+           "Volubilis, Meknès und Moulay Idriss Zerhoun: ⟦exp.volubilis⟧ MAD pro Fahrzeug.",
+           "وليلي ومكناس ومولاي إدريس زرهون: ⟦exp.atlas⟧ درهمًا للمركبة الواحدة.",
            "瓦卢比利斯（Volubilis）、梅克内斯（Meknès）及穆莱·伊德里斯·泽尔洪（Moulay Idriss Zerhoun）："
-           "每车1490迪拉姆。",
-           "볼루빌리스, 메크네스, 물레이 이드리스 제르훈: 차량당 1,490디르함.",
-           "Волюбилис, Мекнес и Мулай-Идрис-Зерхун: 1490 MAD за автомобиль."),
-        _t("Moyen Atlas, Ifrane et Azrou : 1 490 MAD par véhicule.",
-           "Middle Atlas, Ifrane and Azrou: 1,490 MAD per vehicle.",
-           "Atlas Medio, Ifrane y Azrou: 1490 MAD por vehículo.",
-           "Medio Atlante, Ifrane e Azrou: 1490 MAD a veicolo.",
-           "Mittlerer Atlas, Ifrane und Azrou: 1490 MAD pro Fahrzeug.",
-           "الأطلس المتوسط وإفران وآزرو: 1490 درهمًا للمركبة الواحدة.",
-           "中阿特拉斯山区、伊夫兰（Ifrane）及阿兹鲁（Azrou）：每车1490迪拉姆。",
-           "미들 아틀라스, 이프란, 아즈루: 차량당 1,490디르함.",
-           "Средний Атлас, Ифран и Азру: 1490 MAD за автомобиль."),
-        _t("Chefchaouen : 2 590 MAD par véhicule.",
-           "Chefchaouen: 2,590 MAD per vehicle.",
-           "Chefchaouen: 2590 MAD por vehículo.",
-           "Chefchaouen: 2590 MAD a veicolo.",
-           "Chefchaouen: 2590 MAD pro Fahrzeug.",
-           "شفشاون: 2590 درهمًا للمركبة الواحدة.",
-           "舍夫沙万（Chefchaouen）：每车2590迪拉姆。",
-           "셰프샤우엔: 차량당 2,590디르함.",
-           "Шефшауэн: 2590 MAD за автомобиль."),
+           "每车⟦exp.volubilis⟧迪拉姆。",
+           "볼루빌리스, 메크네스, 물레이 이드리스 제르훈: 차량당 ⟦exp.atlas⟧디르함.",
+           "Волюбилис, Мекнес и Мулай-Идрис-Зерхун: ⟦exp.volubilis⟧ MAD за автомобиль."),
+        _t("Moyen Atlas, Ifrane et Azrou : ⟦exp.atlas⟧ MAD par véhicule.",
+           "Middle Atlas, Ifrane and Azrou: ⟦exp.volubilis⟧ MAD per vehicle.",
+           "Atlas Medio, Ifrane y Azrou: ⟦exp.atlas⟧ MAD por vehículo.",
+           "Medio Atlante, Ifrane e Azrou: ⟦exp.volubilis⟧ MAD a veicolo.",
+           "Mittlerer Atlas, Ifrane und Azrou: ⟦exp.atlas⟧ MAD pro Fahrzeug.",
+           "الأطلس المتوسط وإفران وآزرو: ⟦exp.volubilis⟧ درهمًا للمركبة الواحدة.",
+           "中阿特拉斯山区、伊夫兰（Ifrane）及阿兹鲁（Azrou）：每车⟦exp.atlas⟧迪拉姆。",
+           "미들 아틀라스, 이프란, 아즈루: 차량당 ⟦exp.volubilis⟧디르함.",
+           "Средний Атлас, Ифран и Азру: ⟦exp.atlas⟧ MAD за автомобиль."),
+        _t("Chefchaouen : ⟦exp.chefchaouen⟧ MAD par véhicule.",
+           "Chefchaouen: ⟦exp.chefchaouen⟧ MAD per vehicle.",
+           "Chefchaouen: ⟦exp.chefchaouen⟧ MAD por vehículo.",
+           "Chefchaouen: ⟦exp.chefchaouen⟧ MAD a veicolo.",
+           "Chefchaouen: ⟦exp.chefchaouen⟧ MAD pro Fahrzeug.",
+           "شفشاون: ⟦exp.chefchaouen⟧ درهمًا للمركبة الواحدة.",
+           "舍夫沙万（Chefchaouen）：每车⟦exp.chefchaouen⟧迪拉姆。",
+           "셰프샤우엔: 차량당 ⟦exp.chefchaouen⟧디르함.",
+           "Шефшауэн: ⟦exp.chefchaouen⟧ MAD за автомобиль."),
     ]),
     ('p', _t(
         "Le transport aller-retour et le chauffeur sont inclus. Le déjeuner, les billets d'entrée "
@@ -1727,57 +1727,57 @@ _b(35, _t('Excursions à la journée', 'Day excursions', 'Excursiones de un día
 _b(36, _t('Transferts', 'Transfers', 'Traslados', 'Transfer', 'Transfers', 'خدمات النقل',
           '接送服务', '픽업 서비스', 'Трансферы'), [
     ('p', _t(
-        "Aéroport de Fès-Saïss : 200 MAD par trajet et véhicule. Gare de Fès : 100 MAD par trajet "
+        "Aéroport de Fès-Saïss : ⟦transfer.airport⟧ MAD par trajet et véhicule. Gare de Fès : ⟦transfer.station⟧ MAD par trajet "
         "et véhicule. Le client fournit les références et horaires de vol ou de train, le nombre de "
         "passagers et les informations nécessaires concernant les bagages.",
-        "Fès-Saïss airport: 200 MAD per journey and vehicle. Fès train station: 100 MAD per "
+        "Fès-Saïss airport: ⟦transfer.airport⟧ MAD per journey and vehicle. Fès train station: ⟦transfer.station⟧ MAD per "
         "journey and vehicle. The guest provides flight or train references and times, the number "
         "of passengers and the necessary luggage information.",
-        "Aeropuerto de Fez-Saïss: 200 MAD por trayecto y vehículo. Estación de tren de Fez: 100 "
+        "Aeropuerto de Fez-Saïss: ⟦transfer.airport⟧ MAD por trayecto y vehículo. Estación de tren de Fez: 100 "
         "MAD por trayecto y vehículo. El cliente facilita las referencias y horarios del vuelo o "
         "tren, el número de pasajeros y la información necesaria sobre el equipaje.",
-        "Aeroporto di Fes-Saïss: 200 MAD a tragitto e veicolo. Stazione ferroviaria di Fes: 100 MAD "
+        "Aeroporto di Fes-Saïss: ⟦transfer.airport⟧ MAD a tragitto e veicolo. Stazione ferroviaria di Fes: ⟦transfer.station⟧ MAD "
         "a tragitto e veicolo. Il cliente fornisce i riferimenti e gli orari del volo o del treno, "
         "il numero di passeggeri e le informazioni necessarie sui bagagli.",
-        "Flughafen Fès-Saïss: 200 MAD pro Fahrt und Fahrzeug. Bahnhof Fès: 100 MAD pro Fahrt und "
+        "Flughafen Fès-Saïss: ⟦transfer.airport⟧ MAD pro Fahrt und Fahrzeug. Bahnhof Fès: ⟦transfer.station⟧ MAD pro Fahrt und "
         "Fahrzeug. Der Gast gibt die Flug- oder Zugdaten und -zeiten, die Anzahl der Passagiere und "
         "die notwendigen Gepäckinformationen an.",
-        "مطار فاس-سايس: 200 درهم للرحلة والمركبة الواحدة. محطة قطار فاس: 100 درهم للرحلة والمركبة "
+        "مطار فاس-سايس: ⟦transfer.airport⟧ درهم للرحلة والمركبة الواحدة. محطة قطار فاس: ⟦transfer.station⟧ درهم للرحلة والمركبة "
         "الواحدة. ويقدم العميل مراجع وتوقيت الرحلة الجوية أو القطار، وعدد الركاب، والمعلومات اللازمة "
         "بخصوص الأمتعة.",
-        "非斯-赛斯机场：每程每车200迪拉姆。非斯火车站：每程每车100迪拉姆。客人须提供航班或列车编号及时间、"
+        "非斯-赛斯机场：每程每车⟦transfer.airport⟧迪拉姆。非斯火车站：每程每车⟦transfer.station⟧迪拉姆。客人须提供航班或列车编号及时间、"
         "乘客人数及必要的行李信息。",
-        "페스-사이스 공항: 편도 차량당 200디르함. 페스 기차역: 편도 차량당 100디르함. 고객은 항공편 또는 "
+        "페스-사이스 공항: 편도 차량당 ⟦transfer.airport⟧디르함. 페스 기차역: 편도 차량당 ⟦transfer.station⟧디르함. 고객은 항공편 또는 "
         "열차 정보 및 시간, 탑승 인원 수, 수하물 관련 필요 정보를 제공해야 합니다.",
-        "Аэропорт Фес-Саисс: 200 MAD за поездку и автомобиль. Вокзал Феса: 100 MAD за поездку и "
+        "Аэропорт Фес-Саисс: ⟦transfer.airport⟧ MAD за поездку и автомобиль. Вокзал Феса: ⟦transfer.station⟧ MAD за поездку и "
         "автомобиль. Клиент предоставляет данные и время рейса или поезда, количество пассажиров и "
         "необходимую информацию о багаже.")),
     ('p', _t(
         "L'annulation des transferts payants est gratuite au moins 24 heures avant, 100 % au-delà. "
         "Les conditions du transfert offert (article 21) restent applicables ; un transfert offert "
-        "annulé n'est jamais facturé automatiquement 200 MAD.",
+        "annulé n'est jamais facturé automatiquement ⟦transfer.airport⟧ MAD.",
         "Cancellation of paid transfers is free at least 24 hours before, 100% thereafter. The "
         "terms of the complimentary transfer (article 21) remain applicable; a cancelled "
-        "complimentary transfer is never automatically charged at 200 MAD.",
+        "complimentary transfer is never automatically charged at ⟦transfer.airport⟧ MAD.",
         "La cancelación de los traslados de pago es gratuita al menos 24 horas antes, 100 % "
         "después. Las condiciones del traslado ofrecido (artículo 21) siguen siendo aplicables; un "
-        "traslado ofrecido cancelado nunca se factura automáticamente a 200 MAD.",
+        "traslado ofrecido cancelado nunca se factura automáticamente a ⟦transfer.airport⟧ MAD.",
         "La cancellazione dei transfer a pagamento è gratuita almeno 24 ore prima, 100% oltre. Le "
         "condizioni del transfer offerto (articolo 21) restano applicabili; un transfer offerto "
-        "cancellato non viene mai fatturato automaticamente a 200 MAD.",
+        "cancellato non viene mai fatturato automaticamente a ⟦transfer.airport⟧ MAD.",
         "Die Stornierung kostenpflichtiger Transfers ist mindestens 24 Stunden vorher kostenlos, "
         "danach 100 %. Die Bedingungen des kostenlosen Transfers (Artikel 21) bleiben anwendbar; "
-        "ein stornierter kostenloser Transfer wird niemals automatisch mit 200 MAD berechnet.",
+        "ein stornierter kostenloser Transfer wird niemals automatisch mit ⟦transfer.airport⟧ MAD berechnet.",
         "إلغاء خدمات النقل المؤدى عنها مجاني قبل 24 ساعة على الأقل، و100% بعد ذلك. وتبقى شروط النقل "
-        "المجاني (المادة 21) سارية؛ ولا يُحتسب مبلغ 200 درهم تلقائيًا أبدًا عن نقل مجاني تم إلغاؤه.",
+        "المجاني (المادة 21) سارية؛ ولا يُحتسب مبلغ ⟦transfer.airport⟧ درهم تلقائيًا أبدًا عن نقل مجاني تم إلغاؤه.",
         "付费接送服务取消须至少提前24小时方可免费取消，逾期取消须支付全额费用。赠送接送服务的相关条件"
-        "（见第21条）仍然适用；若取消赠送的接送服务，绝不会自动收取200迪拉姆费用。",
+        "（见第21条）仍然适用；若取消赠送的接送服务，绝不会自动收取⟦transfer.airport⟧迪拉姆费用。",
         "유료 픽업 서비스의 취소는 최소 24시간 전에는 무료이며, 그 이후에는 100%가 청구됩니다. 무료 "
-        "픽업 서비스(제21조)의 조건은 계속 적용되며, 무료 픽업 서비스를 취소하더라도 200디르함이 자동으로 "
+        "픽업 서비스(제21조)의 조건은 계속 적용되며, 무료 픽업 서비스를 취소하더라도 ⟦transfer.airport⟧디르함이 자동으로 "
         "청구되지 않습니다.",
         "Отмена платных трансферов бесплатна не менее чем за 24 часа, после этого — 100 %. "
         "Условия бесплатного трансфера (статья 21) остаются в силе; за отменённый бесплатный "
-        "трансфер никогда не взимается автоматически 200 MAD.")),
+        "трансфер никогда не взимается автоматически ⟦transfer.airport⟧ MAD.")),
 ])
 
 # Article 37 — garde-fou cahier §6.5/§37 : reste disponible uniquement dans les sources et la
@@ -1800,21 +1800,21 @@ ARTICLE_37 = (37, _t('Circuit désert Fès–Marrakech', 'Desert circuit Fès–
         "Частный тур на три дня с двумя ночёвками, для двух-шести путешественников, в обоих "
         "направлениях.")),
     ('ul', [
-        _t("Deux voyageurs : 5 990 MAD par personne.", "Two travellers: 5,990 MAD per person.",
-           "Dos viajeros: 5990 MAD por persona.", "Due viaggiatori: 5990 MAD a persona.",
-           "Zwei Reisende: 5990 MAD pro Person.", "مسافران: 5990 درهمًا للشخص الواحد.",
-           "2人出行：每人5990迪拉姆。", "2인: 1인당 5,990디르함.", "Два путешественника: 5990 MAD с человека."),
-        _t("Trois voyageurs : 4 990 MAD par personne.", "Three travellers: 4,990 MAD per person.",
-           "Tres viajeros: 4990 MAD por persona.", "Tre viaggiatori: 4990 MAD a persona.",
-           "Drei Reisende: 4990 MAD pro Person.", "ثلاثة مسافرين: 4990 درهمًا للشخص الواحد.",
-           "3人出行：每人4990迪拉姆。", "3인: 1인당 4,990디르함.", "Три путешественника: 4990 MAD с человека."),
-        _t("Quatre à six voyageurs : 4 490 MAD par personne.",
-           "Four to six travellers: 4,490 MAD per person.",
-           "Cuatro a seis viajeros: 4490 MAD por persona.", "Da quattro a sei viaggiatori: 4490 MAD "
-           "a persona.", "Vier bis sechs Reisende: 4490 MAD pro Person.",
-           "من أربعة إلى ستة مسافرين: 4490 درهمًا للشخص الواحد.",
-           "4至6人出行：每人4490迪拉姆。", "4~6인: 1인당 4,490디르함.",
-           "От четырёх до шести путешественников: 4490 MAD с человека."),
+        _t("Deux voyageurs : ⟦desert.pax2⟧ MAD par personne.", "Two travellers: ⟦desert.pax2⟧ MAD per person.",
+           "Dos viajeros: ⟦desert.pax2⟧ MAD por persona.", "Due viaggiatori: ⟦desert.pax2⟧ MAD a persona.",
+           "Zwei Reisende: ⟦desert.pax2⟧ MAD pro Person.", "مسافران: ⟦desert.pax2⟧ درهمًا للشخص الواحد.",
+           "2人出行：每人⟦desert.pax2⟧迪拉姆。", "2인: 1인당 ⟦desert.pax2⟧디르함.", "Два путешественника: ⟦desert.pax2⟧ MAD с человека."),
+        _t("Trois voyageurs : ⟦desert.pax3⟧ MAD par personne.", "Three travellers: ⟦desert.pax3⟧ MAD per person.",
+           "Tres viajeros: ⟦desert.pax3⟧ MAD por persona.", "Tre viaggiatori: ⟦desert.pax3⟧ MAD a persona.",
+           "Drei Reisende: ⟦desert.pax3⟧ MAD pro Person.", "ثلاثة مسافرين: ⟦desert.pax3⟧ درهمًا للشخص الواحد.",
+           "3人出行：每人⟦desert.pax3⟧迪拉姆。", "3인: 1인당 ⟦desert.pax3⟧디르함.", "Три путешественника: ⟦desert.pax3⟧ MAD с человека."),
+        _t("Quatre à six voyageurs : ⟦desert.pax4⟧ MAD par personne.",
+           "Four to six travellers: ⟦desert.pax4⟧ MAD per person.",
+           "Cuatro a seis viajeros: ⟦desert.pax4⟧ MAD por persona.", "Da quattro a sei viaggiatori: ⟦desert.pax4⟧ MAD "
+           "a persona.", "Vier bis sechs Reisende: ⟦desert.pax4⟧ MAD pro Person.",
+           "من أربعة إلى ستة مسافرين: ⟦desert.pax4⟧ درهمًا للشخص الواحد.",
+           "4至6人出行：每人⟦desert.pax4⟧迪拉姆。", "4~6인: 1인당 ⟦desert.pax4⟧디르함.",
+           "От четырёх до шести путешественников: ⟦desert.pax4⟧ MAD с человека."),
     ]),
     ('p', _t(
         "Inclus : minivan privé avec chauffeur, carburant et transport, deux nuits, deux "
@@ -2227,3 +2227,54 @@ SYNTH_NONREF_P = _t(
     "含早餐。需立即全额付款。不可变更、不可退款。",
     "조식 포함. 즉시 전액 결제. 변경 및 환불 불가.",
     "Завтрак включён. Немедленная полная оплата. Не подлежит изменению или возврату.")
+
+
+# ================================================ Édition de production (circuit désert non publié)
+# La version complète (avec l'article du circuit) reste dans ce fichier et dans la prévisualisation. En production,
+# aucune clause ne mentionne le circuit, aucun renvoi ne vise un article absent et la numérotation reste continue.
+ART26_P1_PROD = _t(
+    "La présente partie concerne la restauration, le bien-être, la coiffure, les visites, les ateliers, les "
+    "excursions, les transferts et les offres personnalisées.",
+    "This part concerns dining, wellness, hairstyling, guided tours, workshops, excursions, transfers and "
+    "tailor-made packages.",
+    "La presente parte concierne a la restauración, el bienestar, la peluquería, las visitas, los talleres, las "
+    "excursiones, los traslados y las ofertas personalizadas.",
+    "La presente parte riguarda la ristorazione, il benessere, il parrucchiere, le visite, i laboratori, le "
+    "escursioni, i transfer e le offerte personalizzate.",
+    "Dieser Teil betrifft Gastronomie, Wellness, Haarstyling, Führungen, Workshops, Ausflüge, Transfers und "
+    "maßgeschneiderte Angebote.",
+    "يخص هذا الجزء المطعم والعناية والاسترخاء وتصفيف الشعر والجولات والورشات والرحلات وخدمات النقل والعروض المخصصة.",
+    "本部分涉及餐饮、康养、美发、游览、工作坊、短途游、接送服务及定制套餐。",
+    "본 부문은 다이닝, 웰니스, 헤어 스타일링, 가이드 투어, 워크숍, 당일 투어, 픽업 서비스 및 맞춤형 패키지에 적용됩니다.",
+    "Данная часть касается ресторана, велнес-услуг, парикмахерских услуг, экскурсий, мастер-классов, поездок, "
+    "трансферов и индивидуальных предложений.")
+ART30_PACKAGES_PROD = _t(
+    "Les offres de séjour ont leurs propres conditions, précisées à l'article 37.",
+    "Stay packages have their own terms, set out in article 37.",
+    "Las ofertas de estancia tienen sus propias condiciones, precisadas en el artículo 37.",
+    "Le offerte di soggiorno hanno condizioni proprie, precisate all'articolo 37.",
+    "Aufenthaltsangebote haben eigene Bedingungen, die in Artikel 37 festgelegt sind.",
+    "تخضع عروض الإقامة لشروط خاصة بها، مفصَّلة في المادة 37.",
+    "住宿套餐另有专门条款，详见第37条。",
+    "스테이 패키지는 제37조에 명시된 별도의 조건이 적용됩니다.",
+    "Пакетные предложения имеют собственные условия, указанные в статье 37.")
+PART2_H_PROD = _t(
+    'Partie 2 — Prestations complémentaires (articles 26 à 43)', 'Part 2 — Complementary services (articles 26 to 43)',
+    'Parte 2 — Prestaciones complementarias (artículos 26 a 43)', 'Parte 2 — Prestazioni complementari (articoli 26-43)',
+    'Teil 2 — Ergänzende Leistungen (Artikel 26 bis 43)', 'الجزء 2 — الخدمات التكميلية (المواد 26 إلى 43)',
+    '第二部分——附加服务（第26至43条）', '제2부 — 부대 서비스(제26조~제43조)', 'Часть 2 — Дополнительные услуги (статьи 26–43)')
+
+
+def production_edition():
+    """Articles de la partie 2 pour la production : (numéro affiché, titre, blocs)."""
+    out = []
+    for num, title, blocks in ARTICLES_PRESTATIONS:
+        new = []
+        for i, (kind, payload) in enumerate(blocks):
+            if num == 26 and kind == 'p' and 'circuits' in payload['fr']:
+                payload = ART26_P1_PROD
+            elif num == 30 and kind == 'p' and 'circuit désert' in payload['fr']:
+                payload = ART30_PACKAGES_PROD
+            new.append((kind, payload))
+        out.append((num - 1 if num > ARTICLE_37[0] else num, title, new))
+    return out
