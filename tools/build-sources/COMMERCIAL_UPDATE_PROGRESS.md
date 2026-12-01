@@ -51,15 +51,31 @@ un fait absent de ce fichier ou des données déjà confirmées du projet.
   exactes du cahier : 2→11 980, 3→14 970, 4→17 960, 5→22 450, 6→26 940 MAD. Sélecteur de sens A/B
   vérifié (bascule correcte des 3 jours). Build + QA Playwright faits (desktop, mobile, AR RTL),
   capture validée.
+- **§7 — Offres & Séjours** : module `offers_data.py` créé (9 langues) — ancien forfait
+  « Parenthèse de Sérénité » entièrement supprimé (ancien dict `OFFERS` de `build.py` retiré,
+  remplacé par `offers_data.OFFERS`/`NAV_LABEL`), `build_offers_page()` réécrite : 4 offres fixes
+  dans l'ordre impératif du cahier (Escapade à deux 2 nuits/2 pers., Escapade en famille 2 nuits,
+  L'Âme de Fès 3 nuits, Fès en Famille 4 nuits), grille 2×2 desktop / empilée mobile
+  (`.offer-grid`/`.offer-card`), une photo réelle déjà utilisée ailleurs sur le site par carte
+  (aucune photo inventée : suite-moulay-driss, suite-grenat, bo-tour, bo-cuisine), inclusions
+  exactes par offre, CTA double (WhatsApp message pré-rempli par offre + lien `/contact?cat=&msg=`
+  réutilisant la catégorie existante « Réservation (chambre/suite) » du formulaire — aucune
+  nouvelle catégorie créée). Politique tarifaire reprise verbatim (strictement sur devis, aucun
+  prix fixe/« à partir de »/tarif enfant inventé, éligibilité transfert aéroport selon durée et
+  saison). Chambres communicantes Grenat/Grenadine mentionnées sur les 2 offres familiales
+  (`CONNECTING_ROOMS_NOTE`, cahier §7). Bloc Privilèges Alcazar existant (`priv_offers_block_html`)
+  conservé inchangé en bas de page. Fix spécificité CSS appliqué (`.offer-card h2`/`.sig`/
+  `.offer-eyebrow`/`.offer-duration`/`.offer-desc`/`.offer-note` à 2 sélecteurs ;
+  `.wb-page .offer-intro`/`.offer-tariff` scopés ; `.offer-tariff p` élément+classe, déclaré après
+  `.page p` donc gagne par ordre). Build + QA Playwright faits (desktop grille 2×2, mobile empilé,
+  AR RTL — grille et alignement corrects), capture validée. URLs WhatsApp/contact vérifiées
+  distinctes par offre (encodage correct, apostrophes/accents ok).
 
 ## En cours / à faire (dans cet ordre)
 - [ ] **§6 — Transferts privés** : contenu déjà intégré dans l'univers 5 d'Expériences
   (aéroport 200 MAD, gare 100 MAD, rappel du privilège aller uniquement, CTA WhatsApp). Vérifier
   s'il faut aussi une page dédiée séparée ou si l'intégration dans Expériences suffit (cahier
   ambigu sur ce point — à confirmer si besoin, sinon considérer §6 comme satisfait par §4).
-- [ ] **§7 — Offres & Séjours** : suppression « Parenthèse de Sérénité », 4 nouvelles offres dans
-  l'ordre imposé, sur devis uniquement (aucun prix fixe/forfaitaire/enfant inventé), formulaire de
-  devis dédié (réutiliser le préremplissage générique `?cat=&msg=` de `main.js`).
 - [ ] **§8 — Corrections graphiques** : newsletter footer (icônes sociales sous le formulaire si
   pertinent) — à revérifier (déjà traité dans un lot antérieur « AJUSTEMENTS FINAUX », non
   re-vérifié dans ce lot) ; montant+MAD massages sur une ligne — FAIT (§3) ; contraste header

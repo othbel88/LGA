@@ -14,6 +14,7 @@ import restaurant_data as RD
 import wellbeing_data as WB
 import experiences_data as ED
 import desert_data as DS
+import offers_data as OD
 import respimg
 
 SRC, OUT = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
@@ -587,21 +588,10 @@ BAND_SIG = {
     'contact': (KICKER_CONTACT, SIG_CONTACT),
 }
 
-# page dédiée Offres & Séjours : brouillon volontairement sobre — aucune offre/tarif/forfait
-# n'existe ailleurs sur le site, donc pas d'invention de prix ou de remises : on explique
-# comment composer un séjour sur-mesure à partir des pages réelles existantes, et on renvoie
-# vers le moteur de réservation (tarifs réels en temps réel) et le contact pour le sur-mesure.
-OFFERS = {
- 'fr': ('Offres & Séjours', 'Composez votre séjour', 'Chaque séjour au Grand Alcazar se compose sur mesure : une chambre ou suite, une table, des moments de bien-être, des expériences à vivre à Fès. Les tarifs en temps réel sont disponibles sur notre moteur de réservation ; pour un séjour sur mesure ou un groupe, notre équipe se tient à votre disposition.'),
- 'en': ('Offers & Stays', 'Compose your stay', 'Every stay at Le Grand Alcazar is tailor-made: a room or suite, a table, moments of wellness, experiences to live in Fez. Real-time rates are available on our booking engine; for a tailor-made stay or a group, our team is at your disposal.'),
- 'es': ('Ofertas y Estancias', 'Componga su estancia', 'Cada estancia en Le Grand Alcazar se compone a medida: una habitación o suite, una mesa, momentos de bienestar, experiencias que vivir en Fez. Las tarifas en tiempo real están disponibles en nuestro motor de reservas; para una estancia a medida o un grupo, nuestro equipo está a su disposición.'),
- 'it': ('Offerte & Soggiorni', 'Componete il vostro soggiorno', 'Ogni soggiorno a Le Grand Alcazar si compone su misura: una camera o suite, una tavola, momenti di benessere, esperienze da vivere a Fès. Le tariffe in tempo reale sono disponibili sul nostro motore di prenotazione; per un soggiorno su misura o un gruppo, il nostro team è a vostra disposizione.'),
- 'de': ('Angebote & Aufenthalte', 'Gestalten Sie Ihren Aufenthalt', 'Jeder Aufenthalt im Le Grand Alcazar wird maßgeschneidert: ein Zimmer oder eine Suite, ein Tisch, Momente des Wohlbefindens, Erlebnisse in Fès. Die Echtzeitpreise finden Sie auf unserer Buchungsmaschine; für einen maßgeschneiderten Aufenthalt oder eine Gruppe steht Ihnen unser Team zur Verfügung.'),
- 'ar': ('العروض والإقامات', 'صمّموا إقامتكم', 'كل إقامة في Le Grand Alcazar تُصمَّم على المقاس: غرفة أو جناح، مائدة، لحظات استرخاء، وتجارب تُعاش في فاس. الأسعار الحيّة متاحة على محرك الحجز لدينا؛ وللإقامة المصمّمة خصيصًا أو للمجموعات، فريقنا رهن إشارتكم.'),
- 'zh': ('优惠与住宿方案', '定制您的行程', '每一次在 Le Grand Alcazar 的住宿都可量身定制：一间客房或套房、一席餐桌、惬意的养生时光，以及费斯当地的特色体验。实时房价请见我们的预订引擎；如需定制行程或团体预订，我们的团队随时为您服务。'),
- 'ko': ('오퍼 & 스테이', '나만의 체류를 구성하세요', 'Le Grand Alcazar에서의 모든 체류는 맞춤 구성됩니다: 객실 또는 스위트, 식사, 웰니스의 순간, 그리고 페스에서 누리는 체험까지. 실시간 요금은 예약 엔진에서 확인하실 수 있으며, 맞춤 체류나 단체 문의는 저희 팀이 기꺼이 도와드립니다.'),
- 'ru': ('Предложения и проживание', 'Составьте своё пребывание', 'Каждое пребывание в Le Grand Alcazar складывается индивидуально: номер или люкс, стол, моменты велнеса, впечатления от Феса. Актуальные тарифы в реальном времени доступны на нашей системе бронирования; для индивидуального пребывания или группы наша команда в вашем распоряжении.'),
-}
+# page dédiée Offres & Séjours — lot consolidé §7 : 4 offres fixes, exclusivement sur devis.
+# Contenu intégral dans offers_data.py (OD). OFFERS/NAV_LABEL conservés comme alias de
+# compatibilité pour le nav (OD.NAV_LABEL) utilisé plus bas dans ce fichier.
+OFFERS_NAV = OD.NAV_LABEL
 # page dédiée Carnet de Fès : reprend telles quelles les excursions réelles déjà vendues et
 # décrites sur l'ancienne page /services (titres + descriptions + photos originales), sans
 # ajouter aucun contenu nouveau — simple mise en avant éditoriale de ce qui existe déjà.
@@ -831,7 +821,7 @@ def footer(d):
         flink('experiences', EXPERIENCES[l][0], U('experiences')),
         flink('restaurant', FTR_SAVEURS.get(l, FTR_SAVEURS['fr'])),
         flink('galerie', GALLERY[l][0], U('galerie')),
-        flink('offres-et-sejours', OFFERS[l][0], U('offres-et-sejours')),
+        flink('offres-et-sejours', OFFERS_NAV[l], U('offres-et-sejours')),
     ])
     nav2 = ''.join([
         flink('commentaires-et-distinctions', FTR_AVIS.get(l, FTR_AVIS['fr'])),
@@ -1161,7 +1151,7 @@ def home_main(l, d):
     su_btn = suites.select_one('a.btn')
     st = f'''<section class="sec dark" id="suites"><div class="in"><div class="sec-top"><div class="sec-head rv"><i class="orn"></i><h2>{H.escape(label('suites-chambres-1'))}</h2><div class="eyebrow">{H.escape(SIG_SUITES[l])}</div><p>{inner(sp[0])}</p></div></div>
 <div class="rail-wrap rv"><div class="rail" tabindex="0">{cards}</div><div class="rail-nav"><button class="rp" type="button" aria-label="‹">‹</button><button class="rn" type="button" aria-label="›">›</button></div></div>
-<div class="rv" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:24px"><a class="btn hot" style="margin-top:0" href="{HOT}" target="_blank" rel="noopener">{inner(su_btn)}</a><a class="btn light" style="margin-top:0" href="{U('suites-chambres-1')}">{H.escape(label('suites-chambres-1'))}</a><a class="link arrow" style="margin-top:14px" href="{U('offres-et-sejours')}">{H.escape(OFFERS[l][0])}</a></div></div></section>'''
+<div class="rv" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:24px"><a class="btn hot" style="margin-top:0" href="{HOT}" target="_blank" rel="noopener">{inner(su_btn)}</a><a class="btn light" style="margin-top:0" href="{U('suites-chambres-1')}">{H.escape(label('suites-chambres-1'))}</a><a class="link arrow" style="margin-top:14px" href="{U('offres-et-sejours')}">{H.escape(OFFERS_NAV[l])}</a></div></div></section>'''
     # 5. Notre Restaurant
     rp = resto.select('.txt p'); rbtn = resto.select_one('.txt a.btn')
     rmain = resto.select_one('.pics img')['src']
@@ -1441,22 +1431,35 @@ def build_gallery_page(l):
     open(dest, 'w', encoding='utf8').write(out)
     return dest
 
+def _offer_card_html(l, pre, photo, surt, title, sig, duration, desc, inclus, cta_label, extra_note=''):
+    import urllib.parse
+    wa_msg = OD.WA_MESSAGE.get(l, OD.WA_MESSAGE['fr']).format(offer=title)
+    wa_href = f'{WA}?text={urllib.parse.quote(wa_msg)}'
+    cat = OD.CONTACT_CATEGORY_LABEL.get(l, OD.CONTACT_CATEGORY_LABEL['fr'])
+    msg = OD.CONTACT_PREFILL_MSG.get(l, OD.CONTACT_PREFILL_MSG['fr']).format(offer=title)
+    contact_href = f'{pre}/contact?cat={urllib.parse.quote(cat)}&msg={urllib.parse.quote(msg)}#contact-form'
+    inclus_html = ''.join(f'<li>{H.escape(x)}</li>' for x in inclus)
+    note_html = f'<p class="offer-note">{H.escape(extra_note)}</p>' if extra_note else ''
+    return (f'<div class="offer-card rv"><div class="offer-img"><img src="{photo}" alt="" loading="lazy" width="800" height="600"></div>'
+            f'<div class="offer-body"><p class="offer-eyebrow">{H.escape(surt)}</p><h2>{H.escape(title)}</h2>'
+            f'<p class="sig">{H.escape(sig)}</p><p class="offer-duration">{H.escape(duration)}</p>'
+            f'<p class="offer-desc">{H.escape(desc)}</p><ul class="offer-inclus">{inclus_html}</ul>{note_html}'
+            f'<div class="offer-cta"><a class="btn hot" href="{wa_href}" target="_blank" rel="noopener">{H.escape(cta_label)} (WhatsApp)</a>'
+            f'<a class="btn ghost" href="{contact_href}">{H.escape(cta_label)}</a></div></div></div>')
+
 def build_offers_page(l):
-    """Page dédiée Offres & Séjours (brouillon, cf. cahier des charges) : volontairement sobre —
-    aucun forfait ni tarif n'existe ailleurs sur le site, donc pas de prix inventés. On explique
-    comment composer un séjour à partir des pages réelles existantes, et on renvoie vers le
-    moteur de réservation (tarifs réels en temps réel) et le contact pour le sur-mesure."""
+    """Lot consolidé §7 — Offres & Séjours (réécriture complète). Suppression de l'ancien
+    forfait « Parenthèse de Sérénité » (les prestations bien-être restent sur leur page dédiée).
+    4 offres fixes dans l'ordre impératif du cahier, grille 2×2, exclusivement sur devis — aucun
+    prix fixe, « à partir de » ou tarif enfant inventé. Source exclusive : offers_data.py (OD)."""
     h = read(l, 'book-online') or read('fr', 'book-online')
     d = split_page(h)
     nav_map = {u.split('/')[-1]: t for u, t in d['nav']}
     pre = '' if l == 'fr' else f'/{l}'
     U = lambda slug: f'{pre}/{slug}'
     url = f'{pre}/offres-et-sejours'
-    title, tag, desc = OFFERS[l]
-    parts = [(nav_map.get('suites-chambres-1', 'Suites & Chambres'), U('suites-chambres-1')),
-             (WELLBEING[l][0], U('bien-etre')),
-             (EXPERIENCES[l][0], U('experiences')),
-             (nav_map.get('contact', 'Contact'), U('contact'))]
+    title, tag, desc = OD.NAV_LABEL[l], OD.PAGE_TITLE[l], OD.PAGE_SEO_DESC[l]
+    surt_page, sig_page = OD.PAGE_SURTITLE[l], OD.PAGE_SIGNATURE[l]
     d['title'] = f'<title>{H.escape(title)} | Le Grand Alcazar</title>'
     d['desc'] = f'<meta name="description" content="{H.escape(desc)}">'
     can = f'https://www.legrandalcazar.com{url}'
@@ -1468,39 +1471,34 @@ def build_offers_page(l):
     d['links'] = f'<link rel="canonical" href="{can}">' + alts + breadcrumb_ld(l, title, can)
     d['body'] = f'p-offres l-{l}'
     d['flags'] = [((('' if x == 'fr' else f'/{x}') + '/offres-et-sejours'), ' on' if x == l else '', x) for x in LANGS]
-    photo_html, _band_pre = _band_photo_html('/assets/media/bo-tour.jpg', title)
+    photo_html, _band_pre = _band_photo_html('/assets/media/bo-tour.jpg', surt_page)
     d['links'] += _band_pre
-    # Type B (Éditorial, v7 §5/§14), photo à droite : la page reste volontairement sobre
-    # (aucun forfait officiel) mais sort du même filtre bleu que les autres pages v6.
-    # v8 §4 : même convention surtitre/grand-titre que Bien-être/Expériences/Galerie
-    # (kicker = titre court, h1 = signature éditoriale) — jusqu'ici inversée sur cette page.
     band = (f'<header class="pagehead ph-b ph-b-r"><div class="ph-grid">'
-            f'<div class="ph-txt"><i class="orn c"></i><p class="kicker">{H.escape(title)}</p><h1>{H.escape(tag)}</h1></div>{photo_html}</div></header>')
-    # v8 §13 (audit externe) : remplace les 4 boutons texte par 4 tuiles réelles (mêmes
-    # photos et libellés déjà utilisés ailleurs sur le site — suite, table, bien-être,
-    # expériences), qui illustrent concrètement "composez votre séjour" sans aucun forfait
-    # ni prix inventés ; le lien Contact et le CTA de réservation restent en texte simple.
-    legacy0 = LEGACY_HISTOIRE_ROOM_PICS.get(l) or LEGACY_HISTOIRE_ROOM_PICS.get('fr', '')
-    _sm = re.search(r'href="([^"]+)"', legacy0)
-    suite_img = _sm.group(1) if _sm else '/assets/media/bo-tour.jpg'
-    tiles = [
-        (suite_img, nav_map.get('suites-chambres-1', 'Suites & Chambres'), U('suites-chambres-1')),
-        ('/assets/media/bo-table.jpg', nav_map.get('restaurant', 'La Table'), U('restaurant')),
-        ('/assets/media/bo-massage.jpg', WELLBEING[l][0], U('bien-etre')),
-        ('/assets/media/bo-cuisine.jpg', EXPERIENCES[l][0], U('experiences')),
-    ]
-    tiles_html = ''.join(
-        f'<a class="pcard rv" href="{href}"><div class="pimg"><img src="{img}" alt="" loading="lazy" width="800" height="600"></div>'
-        f'<div class="pb"><h3>{H.escape(lbl)}</h3></div></a>' for img, lbl, href in tiles)
-    contact_label, contact_href = parts[-1]
+            f'<div class="ph-txt"><i class="orn c"></i><p class="kicker">{H.escape(surt_page)}</p><h1>{H.escape(tag)}</h1></div>{photo_html}</div></header>')
+
+    intro_html = ''.join(f'<p>{H.escape(p)}</p>' for p in OD.PAGE_INTRO[l].split('\n\n'))
+
+    # §7 : ordre impératif — Escapade à deux, Escapade en famille, L'Âme de Fès, Fès en Famille.
+    cards_html = ''
+    for i, (surt, ttl, sig, dur, dsc, inclus, cta) in enumerate(OD.OFFERS):
+        extra = ''
+        if i == 1:  # L'Escapade en famille — chambres communicantes si pertinent (cahier §7)
+            extra = OD.CONNECTING_ROOMS_NOTE[l]
+        elif i == 3:  # Fès en Famille — rappel des 2 excursions au choix (une seule incluse)
+            extra = f"{OD.O4_EXCURSION_A[l]} — {OD.O4_EXCURSION_B[l]}. " + OD.CONNECTING_ROOMS_NOTE[l]
+        cards_html += _offer_card_html(l, pre, OD.OFFER_PHOTOS[i], surt[l], ttl[l], sig[l], dur[l],
+                                        dsc[l], inclus[l], cta[l], extra)
+
+    tariff = (f'<div class="offer-tariff rv"><h2>{H.escape(OD.TARIFF_POLICY_TITLE[l])}</h2>'
+              f'<p>{H.escape(OD.TARIFF_POLICY_TEXT[l])}</p>'
+              f'<p>{H.escape(OD.TARIFF_ELIGIBILITY_NOTE[l])}</p>'
+              f'<p>{H.escape(OD.CTA_BOOK_HINT[l])}</p></div>')
+
     priv_offers = priv_offers_block_html(l, U)  # cahier §13 — Privilèges Alcazar
-    main = f'''<main id="main">{band}<section class="page suites" id="offres"><div class="in" style="max-width:1120px;margin:0 auto;text-align:center">
-<p style="max-width:760px;margin-inline:auto">{H.escape(desc)}</p>
-<div class="pgrid" style="margin-top:32px">{tiles_html}</div>
-<div style="margin-top:36px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center">
-<a class="btn hot" href="{HOT}" target="_blank" rel="noopener">{d['book']}</a>
-<a class="btn" href="{contact_href}">{H.escape(contact_label)}</a>
-</div>
+    main = f'''<main id="main">{band}<section class="page suites wb-page" id="offres"><div class="in" style="max-width:1120px;margin:0 auto">
+<div class="wb-intro rv"><p class="sig">{H.escape(sig_page)}</p>{intro_html}</div>
+<div class="offer-grid">{cards_html}</div>
+{tariff}
 </div></section>{priv_offers}</main>'''
     out = head(d, 'offres-et-sejours', url, page_image='/assets/media/bo-tour.jpg') + header(d, solid=False, active_href=url) + '\n' + main + '\n' + footer(d)
     out += d['tail'].replace('?v=451', f'?v={VER}').replace('<script src="/js/account.js"></script>', '')

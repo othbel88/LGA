@@ -546,6 +546,30 @@ a.gi:after{content:"";position:absolute;inset:0;background:linear-gradient(180de
 .desert-cta-wrap{text-align:center;margin-bottom:28px}
 .wb-page .desert-legal{max-width:720px;margin:0 auto;text-align:center;font-size:12.5px;color:var(--muted);font-style:italic;line-height:1.5}
 @media(max-width:700px){.desert-inclus-grid{grid-template-columns:1fr}}
+
+/* Lot consolidé §7 — Offres & Séjours : grille 2×2 desktop, empilement mobile (cf. cahier). */
+.wb-page .offer-intro{max-width:760px;margin:0 auto clamp(40px,5vw,56px);text-align:center}
+.offer-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:1040px;margin:0 auto clamp(48px,6vw,72px)}
+.offer-card{background:#fff;border-radius:var(--rad);box-shadow:var(--shadow-s);overflow:hidden;text-align:start;display:flex;flex-direction:column}
+.offer-img{aspect-ratio:4/3;overflow:hidden}
+.offer-img img{width:100%;height:100%;object-fit:cover;display:block}
+.offer-body{padding:clamp(24px,3vw,32px)}
+.offer-card .offer-eyebrow{color:var(--gold-d);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;margin:0 0 6px}
+.offer-card h2{margin:0 0 4px;font-size:21px}
+.offer-card .sig{color:var(--gold-d);font-family:var(--fb);font-style:italic;margin:0 0 4px;display:block;text-align:start}
+.offer-card .offer-duration{color:var(--muted);font-size:13px;margin:0 0 14px}
+.offer-card .offer-desc{color:var(--muted);font-size:14.5px;line-height:1.55;margin:0 0 16px}
+.offer-inclus{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-direction:column;gap:7px}
+.offer-inclus li{position:relative;padding-inline-start:18px;color:var(--muted);font-size:13.5px;line-height:1.5}
+.offer-inclus li::before{content:'';position:absolute;inset-inline-start:0;top:.5em;width:6px;height:6px;border-radius:50%;background:var(--gold-d)}
+.offer-card .offer-note{color:var(--muted);font-size:12.5px;line-height:1.5;margin:0 0 16px;font-style:italic}
+.offer-cta{display:flex;flex-wrap:wrap;gap:10px}
+.offer-cta .btn{margin-top:0}
+.wb-page .offer-tariff{max-width:760px;margin:0 auto clamp(40px,5vw,56px);text-align:center;background:#fff;border-radius:var(--rad);box-shadow:var(--shadow-s);padding:clamp(28px,4vw,40px)}
+.offer-tariff h2{margin-bottom:14px}
+.wb-page .offer-tariff p{color:var(--muted);font-size:14.5px;line-height:1.6;margin:0 0 14px}
+.wb-page .offer-tariff p:last-child{margin-bottom:0;font-size:13px}
+@media(max-width:860px){.offer-grid{grid-template-columns:1fr}}
 /* v8 §12 (audit externe) : filtre réel de la Galerie, par provenance des photos
    (La Maison / Suites & Chambres / La Table) — remplace la simple juxtaposition. */
 .gal-filter{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:var(--w);margin:clamp(26px,4vw,44px) auto 0;padding:0 var(--pad)}
@@ -887,7 +911,7 @@ body.preview .mnav{inset:28px 0 0 0}
 
 /* Avantage massage -10 % — page Bien-être (cahier §14) */
 /* v8.1 (30/11/2026) : bloc massage retravaillé — centré, -10% en évidence, 2 cartes
-   tarifaires (tarifs standards non barrés), bouton vers le parcours /othbel88/LGA/preview-recette-v8/book-online existant */
+   tarifaires (tarifs standards non barrés), bouton vers le parcours /book-online existant */
 .pv-wellness{margin-top:30px;padding-top:26px;border-top:1px solid var(--line);max-width:620px;margin-inline:auto;text-align:center}
 .pv-wellness .eyebrow{color:var(--gold-d)}
 .pv-wellness h3{font-family:var(--fd);font-size:clamp(24px,3vw,30px);margin:0 0 14px}
