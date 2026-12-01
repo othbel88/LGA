@@ -21,7 +21,7 @@ PRIV_TAG = _t("Comment le Riad Le Grand Alcazar collecte et utilise vos données
               'Cómo el Riad Le Grand Alcazar recopila y utiliza sus datos personales.',
               'Come il Riad Le Grand Alcazar raccoglie e utilizza i suoi dati personali.',
               'Wie das Riad Le Grand Alcazar Ihre personenbezogenen Daten erhebt und nutzt.',
-              'كيف يجمع رياض لو غران القصر معطياتكم الشخصية ويستخدمها.',
+              'كيف يجمع رياض Le Grand Alcazar معطياتكم الشخصية ويستخدمها.',
               'Le Grand Alcazar里亚德如何收集及使用您的个人数据。',
               'Le Grand Alcazar 리아드가 귀하의 개인정보를 수집 및 활용하는 방식.',
               'Как риад Le Grand Alcazar собирает и использует ваши персональные данные.')

@@ -39,7 +39,7 @@ SEO_LABEL = _t('Circuit privé Fès–Marrakech via le désert — 3 jours et 2 
                 'Tour privato Fès–Marrakech via il deserto — 3 giorni e 2 notti',
                 'Private Rundreise Fès–Marrakesch über die Wüste — 3 Tage, 2 Nächte',
                 'جولة خاصة فاس-مراكش عبر الصحراء — 3 أيام وليلتان',
-                '私人费斯—马拉喀什沙漠之旅——3天2夜',
+                '私人非斯—马拉喀什沙漠之旅——3天2夜',
                 '페스-마라케시 사막 경유 프라이빗 투어 — 2박 3일',
                 'Частный маршрут Фес–Марракеш через пустыню — 3 дня, 2 ночи')
 
@@ -91,16 +91,16 @@ Verbringen Sie eine Nacht in einem Luxus-Biwak in Merzouga und eine Nacht in Aï
 In beide Richtungen angeboten, ist diese private Dreitagestour ideal für Paare, Familien oder Freunde.""",
 """بين فاس ومراكش، يكشف المغرب عن كامل ثراء مناظره الطبيعية وتقاليده.
 
-يدعوكم الغراند الكازار لتحويل رحلتكم بين هاتين المدينتين الإمبراطوريتين إلى رحلة اكتشاف حقيقية، عبر جبال الأطلس والوديان الخضراء والقصبات القديمة وكثبان الصحراء الشامخة.
+يدعوكم Le Grand Alcazar لتحويل رحلتكم بين هاتين المدينتين الإمبراطوريتين إلى رحلة اكتشاف حقيقية، عبر جبال الأطلس والوديان الخضراء والقصبات القديمة وكثبان الصحراء الشامخة.
 
 على متن حافلة صغيرة خاصة مع سائق، اعبروا مناظر طبيعية آسرة، واكتشفوا قرى عريقة بتاريخها، وعيشوا تجربة فريدة على إيقاع المغرب.
 
 اقضوا ليلة في مخيم فاخر في مرزوكة وليلة في آيت بن حدو أو في منطقة ورزازات.
 
 تُقترح هذه الجولة الخاصة التي تدوم ثلاثة أيام في كلا الاتجاهين، لتعيشوها كزوجين أو كعائلة أو بين أصدقاء.""",
-"""在费斯与马拉喀什之间，摩洛哥展现出其风光与传统的全部魅力。
+"""在非斯与马拉喀什之间，摩洛哥展现出其风光与传统的全部魅力。
 
-格兰德阿尔卡萨尔邀您将两座帝王之城之间的旅途化作一场真正的探索之旅，穿越阿特拉斯山脉、翠绿的山谷、古老的卡斯巴城堡，以及撒哈拉沙漠雄伟的沙丘。
+Le Grand Alcazar邀您将两座帝王之城之间的旅途化作一场真正的探索之旅，穿越阿特拉斯山脉、翠绿的山谷、古老的卡斯巴城堡，以及撒哈拉沙漠雄伟的沙丘。
 
 乘坐带司机的私人小型面包车，穿越令人着迷的风光，探访历史悠久的村庄，以摩洛哥的节奏，体验一段独特的旅程。
 
@@ -109,7 +109,7 @@ In beide Richtungen angeboten, ist diese private Dreitagestour ideal für Paare,
 该私人三日行程双向均可预订，适合情侣、家庭或好友结伴而行。""",
 """페스와 마라케시 사이, 모로코는 그 풍경과 전통의 모든 풍요로움을 펼쳐 보입니다.
 
-르 그랑 알카자르는 두 제국 도시를 잇는 여정을, 아틀라스 산맥과 푸른 계곡, 오래된 카스바 요새, 그리고 사하라의 웅장한 모래언덕을 가로지르는 진정한 발견의 여행으로 바꿔드립니다.
+Le Grand Alcazar는 두 제국 도시를 잇는 여정을, 아틀라스 산맥과 푸른 계곡, 오래된 카스바 요새, 그리고 사하라의 웅장한 모래언덕을 가로지르는 진정한 발견의 여행으로 바꿔드립니다.
 
 기사가 동행하는 전용 미니밴을 타고 매혹적인 풍경을 가로지르며, 역사 깊은 마을들을 발견하고, 모로코의 리듬에 맞춘 특별한 경험을 누려보세요.
 
@@ -138,9 +138,9 @@ CARACTERISTIQUES = _t(
  '3 дня, 2 ночи · 2-6 путешественников · частный минивэн с водителем · проживание включено · полупансион · доступно в обоих направлениях · по предварительному бронированию')
 
 DIRECTION_A = _t('Fès → Marrakech', 'Fès → Marrakech', 'Fez → Marrakech', 'Fès → Marrakech',
-                  'Fès → Marrakesch', 'فاس ← مراكش', '费斯 → 马拉喀什', '페스 → 마라케시', 'Фес → Марракеш')
+                  'Fès → Marrakesch', 'فاس ← مراكش', '非斯 → 马拉喀什', '페스 → 마라케시', 'Фес → Марракеш')
 DIRECTION_B = _t('Marrakech → Fès', 'Marrakech → Fès', 'Marrakech → Fez', 'Marrakech → Fès',
-                  'Marrakesch → Fès', 'مراكش ← فاس', '马拉喀什 → 费斯', '마라케시 → 페스', 'Марракеш → Фес')
+                  'Marrakesch → Fès', 'مراكش ← فاس', '马拉喀什 → 非斯', '마라케시 → 페스', 'Марракеш → Фес')
 
 DAY_LABEL = _t('Jour {n}', 'Day {n}', 'Día {n}', 'Giorno {n}', 'Tag {n}', 'اليوم {n}', '第{n}天', '{n}일차', 'День {n}')
 
@@ -149,7 +149,7 @@ ITIN_A = [
     _t("De Fès aux dunes de Merzouga",
        "From Fès to the Merzouga dunes", "De Fez a las dunas de Merzouga",
        "Da Fès alle dune di Merzouga", "Von Fès zu den Dünen von Merzouga",
-       "من فاس إلى كثبان مرزوكة", "从费斯到梅尔祖卡沙丘", "페스에서 메르주가 모래언덕까지",
+       "من فاس إلى كثبان مرزوكة", "从非斯到梅尔祖卡沙丘", "페스에서 메르주가 모래언덕까지",
        "От Феса до дюн Мерзуги"),
     _t("Fès → Ifrane → Azrou → Midelt → vallée du Ziz → Errachidia → Erfoud → Merzouga. Conduite indicative 7-8h (hors arrêts). Nuit bivouac de luxe à Merzouga. Dîner + petit-déjeuner inclus.",
        "Fès → Ifrane → Azrou → Midelt → Ziz valley → Errachidia → Erfoud → Merzouga. Indicative driving time 7-8h (excluding stops). Night in a luxury bivouac in Merzouga. Dinner + breakfast included.",
@@ -157,7 +157,7 @@ ITIN_A = [
        "Fès → Ifrane → Azrou → Midelt → valle dello Ziz → Errachidia → Erfoud → Merzouga. Guida indicativa 7-8h (soste escluse). Notte in bivacco di lusso a Merzouga. Cena + colazione incluse.",
        "Fès → Ifrane → Azrou → Midelt → Ziz-Tal → Errachidia → Erfoud → Merzouga. Richtwert Fahrzeit 7-8 Std. (ohne Stopps). Nacht im Luxus-Biwak in Merzouga. Abendessen + Frühstück inbegriffen.",
        "فاس ← إفران ← أزرو ← ميدلت ← وادي زيز ← الراشيدية ← أرفود ← مرزوكة. مدة القيادة التقريبية 7-8 ساعات (دون احتساب التوقفات). ليلة في مخيم فاخر بمرزوكة. العشاء والفطور مشمولان.",
-       "费斯 → 伊夫兰 → 阿兹鲁 → 米德勒特 → 齐兹河谷 → 埃拉奇迪亚 → 埃尔福德 → 梅尔祖卡。预计行车时间7-8小时（不含停留）。夜宿梅尔祖卡豪华宿营地，含晚餐和早餐。",
+       "非斯 → 伊夫兰 → 阿兹鲁 → 米德勒特 → 齐兹河谷 → 埃拉奇迪亚 → 埃尔福德 → 梅尔祖卡。预计行车时间7-8小时（不含停留）。夜宿梅尔祖卡豪华宿营地，含晚餐和早餐。",
        "페스 → 이프란 → 아즈루 → 미델트 → 지즈 계곡 → 에라시디아 → 에르푸드 → 메르주가. 예상 주행 시간 7~8시간(정차 제외). 메르주가 럭셔리 비부악에서 숙박, 석식 및 조식 포함.",
        "Фес → Ифран → Азру → Мидельт → долина Зиз → Эррашидия → Эрфуд → Мерзуга. Ориентировочное время в пути 7-8 ч (без учёта остановок). Ночь в роскошном бивуаке в Мерзуге. Ужин и завтрак включены."),
     _t("Du Sahara aux anciennes kasbahs",
@@ -223,7 +223,7 @@ ITIN_B = [
     _t("Du Sahara à la cité impériale de Fès",
        "From the Sahara to the imperial city of Fès", "Del Sáhara a la ciudad imperial de Fez",
        "Dal Sahara alla città imperiale di Fès", "Von der Sahara zur Kaiserstadt Fès",
-       "من الصحراء إلى مدينة فاس الإمبراطورية", "从撒哈拉到帝王之城费斯", "사하라에서 제국 도시 페스까지",
+       "من الصحراء إلى مدينة فاس الإمبراطورية", "从撒哈拉到帝王之城非斯", "사하라에서 제국 도시 페스까지",
        "От Сахары до имперского города Фес"),
     _t("Merzouga → Erfoud → Errachidia → vallée du Ziz → Midelt → Azrou → Ifrane → Fès. Conduite indicative 7-8h. Arrivée à Fès.",
        "Merzouga → Erfoud → Errachidia → Ziz valley → Midelt → Azrou → Ifrane → Fès. Indicative driving time 7-8h. Arrival in Fès.",
@@ -231,7 +231,7 @@ ITIN_B = [
        "Merzouga → Erfoud → Errachidia → valle dello Ziz → Midelt → Azrou → Ifrane → Fès. Guida indicativa 7-8h. Arrivo a Fès.",
        "Merzouga → Erfoud → Errachidia → Ziz-Tal → Midelt → Azrou → Ifrane → Fès. Richtwert Fahrzeit 7-8 Std. Ankunft in Fès.",
        "مرزوكة ← أرفود ← الراشيدية ← وادي زيز ← ميدلت ← أزرو ← إفران ← فاس. مدة القيادة التقريبية 7-8 ساعات. الوصول إلى فاس.",
-       "梅尔祖卡 → 埃尔福德 → 埃拉奇迪亚 → 齐兹河谷 → 米德勒特 → 阿兹鲁 → 伊夫兰 → 费斯。预计行车时间7-8小时。抵达费斯。",
+       "梅尔祖卡 → 埃尔福德 → 埃拉奇迪亚 → 齐兹河谷 → 米德勒特 → 阿兹鲁 → 伊夫兰 → 非斯。预计行车时间7-8小时。抵达非斯。",
        "메르주가 → 에르푸드 → 에라시디아 → 지즈 계곡 → 미델트 → 아즈루 → 이프란 → 페스. 예상 주행 시간 7~8시간. 페스 도착.",
        "Мерзуга → Эрфуд → Эррашидия → долина Зиз → Мидельт → Азру → Ифран → Фес. Ориентировочное время в пути 7-8 ч. Прибытие в Фес."),
 ]
@@ -386,9 +386,9 @@ WA_MESSAGE = _t(
  "Hola, deseo organizar el circuito privado Fez-Marrakech vía el desierto con Le Grand Alcazar. ¿Podrían confirmarme la disponibilidad? Sentido deseado, fecha de salida, número de viajeros e importe estimado: ",
  "Buongiorno, desidero organizzare il tour privato Fès-Marrakech via il deserto con il Grand Alcazar. Potreste confermarmi la disponibilità? Senso desiderato, data di partenza, numero di viaggiatori e importo stimato: ",
  "Guten Tag, ich möchte gerne die private Wüstentour Fès-Marrakesch mit dem Le Grand Alcazar organisieren. Könnten Sie mir die Verfügbarkeit bestätigen? Gewünschte Richtung, Abreisedatum, Anzahl der Reisenden und geschätzter Betrag: ",
- "مرحبًا، أرغب في تنظيم الجولة الخاصة فاس-مراكش عبر الصحراء مع الغراند الكازار. هل يمكنكم تأكيد التوفر؟ الاتجاه المرغوب، تاريخ المغادرة، عدد المسافرين والمبلغ التقديري: ",
- "您好，我想与格兰德阿尔卡萨尔安排费斯—马拉喀什沙漠私人之旅，请问能否确认是否有空位？请提供所需方向、出发日期、旅客人数及预估金额：",
- "안녕하세요, 르 그랑 알카자르와 함께 페스-마라케시 사막 프라이빗 투어를 예약하고 싶습니다. 예약 가능 여부를 확인해 주시겠어요? 희망 방향, 출발 날짜, 여행 인원 수, 예상 금액: ",
+ "مرحبًا، أرغب في تنظيم الجولة الخاصة فاس-مراكش عبر الصحراء مع Le Grand Alcazar. هل يمكنكم تأكيد التوفر؟ الاتجاه المرغوب، تاريخ المغادرة، عدد المسافرين والمبلغ التقديري: ",
+ "您好，我想与Le Grand Alcazar安排非斯—马拉喀什沙漠私人之旅，请问能否确认是否有空位？请提供所需方向、出发日期、旅客人数及预估金额：",
+ "안녕하세요, Le Grand Alcazar와 함께 페스-마라케시 사막 프라이빗 투어를 예약하고 싶습니다. 예약 가능 여부를 확인해 주시겠어요? 희망 방향, 출발 날짜, 여행 인원 수, 예상 금액: ",
  "Здравствуйте, я хотел(а) бы организовать частный маршрут Фес-Марракеш через пустыню с Le Grand Alcazar. Не могли бы вы подтвердить наличие? Нужное направление, дата отправления, количество путешественников и предполагаемая сумма: ")
 
 CONTACT_CATEGORY_LABEL = {  # "Visite guidée ou excursion" — même option que experiences_data.py

@@ -12,8 +12,8 @@ SURTITLE = _t('L’ART DE LA TABLE FASSIE', 'THE ART OF FASSI DINING', 'EL ARTE 
               'L’ARTE DELLA TAVOLA FASSI', 'DIE KUNST DER FASSISCHEN TAFEL', 'فن المائدة الفاسية',
               '非斯餐桌艺术', '페스 미식의 예술', 'ИСКУССТВО ФЕССКОЙ ТРАПЕЗЫ')
 
-TITLE = _t('Saveurs de Fès', 'Flavors of Fez', 'Sabores de Fez', 'Sapori di Fès', 'Aromen von Fès',
-           'نكهات فاس', '非斯风味', '페즈의 맛', 'Вкусы Феса')
+TITLE = _t('Saveurs de Fès', 'Flavours of Fez', 'Sabores de Fez', 'Sapori di Fès', 'Aromen von Fès',
+           'نكهات فاس', '非斯风味', '페스의 맛', 'Вкусы Феса')
 
 SIGNATURE = _t('Une cuisine de mémoire et de partage', 'A cuisine of memory and sharing',
                 'Una cocina de memoria y de compartir', 'Una cucina di memoria e condivisione',
@@ -22,13 +22,13 @@ SIGNATURE = _t('Une cuisine de mémoire et de partage', 'A cuisine of memory and
 
 INTRO = _t(
  "Au Grand Alcazar, la table est une invitation à découvrir l’âme de Fès à travers ses saveurs, ses traditions et son art de recevoir.\n\nNotre cuisine rend hommage au patrimoine gastronomique fassi, à la richesse de ses recettes et aux gestes transmis de génération en génération.\n\nDes premiers instants du petit-déjeuner aux plaisirs d’un dîner traditionnel, chaque repas est pensé comme un moment de découverte, de convivialité et de partage.",
- "At Le Grand Alcazar, the table is an invitation to discover the soul of Fez through its flavors, its traditions and its art of hospitality.\n\nOur cuisine pays tribute to Fassi culinary heritage, to the richness of its recipes and to gestures passed down from generation to generation.\n\nFrom the first moments of breakfast to the pleasures of a traditional dinner, every meal is designed as a moment of discovery, conviviality and sharing.",
+ "At Le Grand Alcazar, the table is an invitation to discover the soul of Fez through its flavours, its traditions and its art of hospitality.\n\nOur cuisine pays tribute to Fassi culinary heritage, to the richness of its recipes and to gestures passed down from generation to generation.\n\nFrom the first moments of breakfast to the pleasures of a traditional dinner, every meal is designed as a moment of discovery, conviviality and sharing.",
  "En Le Grand Alcazar, la mesa es una invitación a descubrir el alma de Fez a través de sus sabores, sus tradiciones y su arte de recibir.\n\nNuestra cocina rinde homenaje al patrimonio gastronómico fasí, a la riqueza de sus recetas y a los gestos transmitidos de generación en generación.\n\nDesde los primeros instantes del desayuno hasta los placeres de una cena tradicional, cada comida está pensada como un momento de descubrimiento, convivencia y encuentro.",
  "Al Grand Alcazar, la tavola è un invito a scoprire l’anima di Fès attraverso i suoi sapori, le sue tradizioni e la sua arte dell’accoglienza.\n\nLa nostra cucina rende omaggio al patrimonio gastronomico fassi, alla ricchezza delle sue ricette e ai gesti tramandati di generazione in generazione.\n\nDai primi istanti della colazione ai piaceri di una cena tradizionale, ogni pasto è pensato come un momento di scoperta, convivialità e condivisione.",
  "Im Le Grand Alcazar ist die Tafel eine Einladung, die Seele von Fès durch ihre Aromen, ihre Traditionen und ihre Gastfreundschaft zu entdecken.\n\nUnsere Küche würdigt das kulinarische Erbe von Fès, den Reichtum seiner Rezepte und die von Generation zu Generation weitergegebenen Handgriffe.\n\nVon den ersten Momenten des Frühstücks bis zu den Freuden eines traditionellen Abendessens ist jede Mahlzeit als ein Moment der Entdeckung, der Geselligkeit und des Teilens gedacht.",
  "في Le Grand Alcazar، تُعدّ المائدة دعوة لاكتشاف روح فاس من خلال نكهاتها وتقاليدها وفن الضيافة فيها.\n\nيكرّم مطبخنا التراث الغذائي الفاسي، وثراء وصفاته، والحركات المتوارثة جيلاً بعد جيل.\n\nمن أولى لحظات الفطور إلى متع عشاء تقليدي، صُمّمت كل وجبة لتكون لحظة اكتشاف وأُلفة ومشاركة.",
  "在Le Grand Alcazar，餐桌是一场邀约，带您通过风味、传统与待客之道，探索非斯的灵魂。\n\n我们的料理向非斯美食传统致敬，致敬其丰富的食谱与世代相传的烹饪技艺。\n\n从清晨的早餐时光到传统晚宴的愉悦，每一餐都被精心设计为探索、交流与分享的时刻。",
- "Le Grand Alcazar에서 식탁은 맛과 전통, 환대의 기술을 통해 페즈의 영혼을 발견하는 초대장과도 같습니다.\n\n저희 요리는 페즈의 미식 유산과 풍부한 레시피, 그리고 세대를 거쳐 전해 내려온 손길에 경의를 표합니다.\n\n아침 식사의 첫 순간부터 전통 만찬의 즐거움까지, 모든 식사는 발견과 친밀함, 나눔의 순간으로 설계됩니다.",
+ "Le Grand Alcazar에서 식탁은 맛과 전통, 환대의 기술을 통해 페스의 영혼을 발견하는 초대장과도 같습니다.\n\n저희 요리는 페스의 미식 유산과 풍부한 레시피, 그리고 세대를 거쳐 전해 내려온 손길에 경의를 표합니다.\n\n아침 식사의 첫 순간부터 전통 만찬의 즐거움까지, 모든 식사는 발견과 친밀함, 나눔의 순간으로 설계됩니다.",
  "В Le Grand Alcazar трапеза — это приглашение открыть душу Феса через его вкусы, традиции и искусство гостеприимства.\n\nНаша кухня отдает дань кулинарному наследию Феса, богатству его рецептов и приемам, передаваемым из поколения в поколение.\n\nОт первых мгновений завтрака до удовольствия традиционного ужина каждая трапеза задумана как момент открытия, душевности и единения.")
 
 # ---------------------------------------------------------------------------
@@ -65,8 +65,8 @@ HOURS_BULLETS = [
 # ---------------------------------------------------------------------------
 
 SECTION_HEADINGS = [
- _t('Saveurs de Fès', 'Flavors of Fez', 'Sabores de Fez', 'Sapori di Fès', 'Aromen von Fès',
-    'نكهات فاس', '非斯风味', '페즈의 맛', 'Вкусы Феса'),
+ _t('Saveurs de Fès', 'Flavours of Fez', 'Sabores de Fez', 'Sapori di Fès', 'Aromen von Fès',
+    'نكهات فاس', '非斯风味', '페스의 맛', 'Вкусы Феса'),
  _t('Le réveil des sens — petit-déjeuner', 'An awakening of the senses — breakfast',
     'El despertar de los sentidos — desayuno', 'Il risveglio dei sensi — colazione',
     'Das Erwachen der Sinne — Frühstück', 'استيقاظ الحواس — الفطور', '感官的苏醒——早餐',
@@ -81,7 +81,7 @@ SECTION_HEADINGS = [
     '两款菜单，同一份热忱', '두 가지 메뉴, 하나의 열정', 'Два меню, одна страсть'),
  _t('Une table ouverte à tous', 'A table open to all', 'Una mesa abierta a todos', 'Una tavola aperta a tutti',
     'Eine Tafel, die allen offensteht', 'مائدة مفتوحة للجميع', '一张向所有人敞开的餐桌', '모두에게 열린 식탁',
-    'Стол, открытый для всех'),
+    'Ресторан открыт для всех'),
  _t('Réservation', 'Reservations', 'Reservas', 'Prenotazioni', 'Reservierung', 'الحجز', '预订', '예약',
     'Бронирование'),
 ]
@@ -132,7 +132,7 @@ MENU_DECOUVERTE_NAME = _t('Menu Découverte', 'Discovery Menu', 'Menú Descubrim
                           'Entdeckungsmenü', 'قائمة الاكتشاف', '探索菜单', '디스커버리 메뉴', 'Меню «Открытие»')
 
 MENU_TABLEHOTES_NAME = _t('Menu Table d’Hôtes', 'Table d’Hôtes Menu', 'Menú Table d’Hôtes', 'Menu Table d’Hôtes',
-                           'Table d’Hôtes-Menü', 'قائمة مائدة الضيوف', 'Table d’Hôtes 菜单', '타블 도트 메뉴',
+                           'Table d’Hôtes-Menü', 'قائمة مائدة الضيوف', 'Table d’Hôtes 菜单', '가정식 정찬 메뉴',
                            'Меню «Table d’Hôtes»')
 
 PRICE_PER_PERSON = _t('par personne', 'per person', 'por persona', 'a persona', 'pro Person',
@@ -232,23 +232,23 @@ NOTE_NO_SODA_COFFEE = _t('Le café et les sodas ne sont pas inclus dans ce menu.
 # CTA et parcours de réservation (cahier §2 — WhatsApp + formulaire de contact, jamais HotelRunner)
 # ---------------------------------------------------------------------------
 
-CTA_RESERVE = _t('Réserver ma table', 'Reserve My Table', 'Reservar mi mesa', 'Prenota il mio tavolo',
+CTA_RESERVE = _t('Réserver ma table', 'Reserve My Table', 'Reservar mi mesa', 'Prenotare il mio tavolo',
                   'Meinen Tisch reservieren', 'احجزوا طاولتي', '预订我的餐桌', '테이블 예약하기', 'Забронировать столик')
 
 WA_MESSAGE = _t(
  "Bonjour, je souhaite réserver une table au restaurant du Grand Alcazar (Saveurs de Fès). Pourriez-vous me confirmer la disponibilité ? Date, heure, nombre de convives et menu souhaité : ",
- "Hello, I would like to reserve a table at Le Grand Alcazar's restaurant (Flavors of Fez). Could you confirm availability? Date, time, number of guests and menu of choice: ",
+ "Hello, I would like to reserve a table at Le Grand Alcazar's restaurant (Flavours of Fez). Could you confirm availability? Date, time, number of guests and menu of choice: ",
  "Hola, deseo reservar una mesa en el restaurante de Le Grand Alcazar (Sabores de Fez). ¿Podrían confirmarme la disponibilidad? Fecha, hora, número de comensales y menú deseado: ",
  "Buongiorno, desidero prenotare un tavolo presso il ristorante del Grand Alcazar (Sapori di Fès). Potreste confermarmi la disponibilità? Data, ora, numero di ospiti e menu desiderato: ",
  "Guten Tag, ich möchte gerne einen Tisch im Restaurant des Le Grand Alcazar (Aromen von Fès) reservieren. Könnten Sie mir die Verfügbarkeit bestätigen? Datum, Uhrzeit, Personenzahl und gewünschtes Menü: ",
  "مرحبًا، أرغب في حجز طاولة في مطعم Le Grand Alcazar (نكهات فاس). هل يمكنكم تأكيد التوفر؟ التاريخ والوقت وعدد الضيوف والقائمة المرغوبة: ",
  "您好，我想预订Le Grand Alcazar餐厅（非斯风味）的餐桌，请问能否确认是否有空位？请提供日期、时间、用餐人数及所选菜单：",
- "안녕하세요, Le Grand Alcazar 레스토랑(페즈의 맛)에 테이블을 예약하고 싶습니다. 예약 가능 여부를 확인해 주시겠어요? 날짜, 시간, 인원수, 원하시는 메뉴: ",
+ "안녕하세요, Le Grand Alcazar 레스토랑(페스의 맛)에 테이블을 예약하고 싶습니다. 예약 가능 여부를 확인해 주시겠어요? 날짜, 시간, 인원수, 원하시는 메뉴: ",
  "Здравствуйте, я хотел(а) бы забронировать столик в ресторане Le Grand Alcazar (Вкусы Феса). Не могли бы вы подтвердить наличие мест? Дата, время, количество гостей и выбранное меню: ")
 
 CONTACT_CATEGORY_LABEL = {  # doit correspondre exactement à l'option "Table / repas" déjà présente dans CONTACT_CATEGORY (build.py)
  'fr': 'Table / repas', 'en': 'Table / meal', 'es': 'Mesa / comida', 'it': 'Tavola / pasto',
- 'de': 'Tisch / Essen', 'ar': 'مائدة / وجبة', 'zh': '餐桌用餐', 'ko': '식사', 'ru': 'Стол / трапеза',
+ 'de': 'Tisch / Essen', 'ar': 'مائدة / وجبة', 'zh': '餐桌用餐', 'ko': '식사', 'ru': 'Столик / трапеза',
 }
 
 CONTACT_PREFILL_MSG = _t(

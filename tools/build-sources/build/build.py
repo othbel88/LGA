@@ -340,16 +340,16 @@ _N = {
  'it': ['Home', 'La Dimora', 'Suite e Camere', 'La Tavola', 'Recensioni', 'Contatti'],
  'de': ['Startseite', 'Das Haus', 'Suiten & Zimmer', 'Die Tafel', 'Bewertungen', 'Kontakt'],
  'ar': ['الرئيسية', 'دارنا', 'الأجنحة والغرف', 'مائدتنا', 'التقييمات', 'التواصل'],
- 'zh': ['首页', '宅邸故事', '套房和客房', '餐桌', '评价', '联系'],
+ 'zh': ['首页', '宅邸故事', '套房和客房', '美食', '评价', '联系'],
  'ko': ['홈', '저택 이야기', '스위트 & 객실', '다이닝', '후기', '문의'],
- 'ru': ['Главная', 'Наш дом', 'Люксы и номера', 'Стол', 'Отзывы', 'Контакты'],
+ 'ru': ['Главная', 'Наш дом', 'Люксы и номера', 'Кухня', 'Отзывы', 'Контакты'],
 }
 # Titres de page (H1) plus longs / signatures, distincts des libellés courts du menu ci-dessus —
 # utilisés uniquement comme <h1> de la page concernée (via H1KEY), jamais dans le menu.
 PAGEH1 = {
- 'restaurant': {'fr': 'La Table — Saveurs de Fès', 'en': 'The Table — Flavors of Fez', 'es': 'La Mesa — Sabores de Fez',
+ 'restaurant': {'fr': 'La Table — Saveurs de Fès', 'en': 'The Table — Flavours of Fez', 'es': 'La Mesa — Sabores de Fez',
                 'it': 'La Tavola — Sapori di Fès', 'de': 'Die Tafel — Aromen von Fès', 'ar': 'مائدتنا — نكهات فاس',
-                'zh': '餐桌 — 费斯风味', 'ko': '다이닝 — 페스의 맛', 'ru': 'Стол — Вкусы Феса'},
+                'zh': '美食 — 非斯风味', 'ko': '다이닝 — 페스의 맛', 'ru': 'Кухня — вкусы Феса'},
  'avis': {'fr': 'Avis & Distinctions', 'en': 'Reviews & Awards', 'es': 'Opiniones y Distinciones',
           'it': 'Recensioni e Riconoscimenti', 'de': 'Bewertungen & Auszeichnungen', 'ar': 'التقييمات والتكريمات',
           'zh': '评价与荣誉', 'ko': '후기 및 수상 내역', 'ru': 'Отзывы и награды'},
@@ -361,10 +361,10 @@ TXT = {
  'fr': ('Bienvenue au Grand Alcazar', 'Découvrez Le Grand Alcazar', 'Votre parenthèse fassie commence ici'),
  'en': ('Welcome to Le Grand Alcazar', 'Discover Le Grand Alcazar', 'Your Fez retreat begins here'),
  'es': ('Bienvenidos a Le Grand Alcazar', 'Descubra Le Grand Alcazar', 'Su retiro en Fez comienza aquí'),
- 'it': ('Benvenuti a Le Grand Alcazar', 'Scopri Le Grand Alcazar', 'Il vostro rifugio a Fès comincia qui'),
+ 'it': ('Benvenuti a Le Grand Alcazar', 'Scoprite Le Grand Alcazar', 'Il vostro rifugio a Fès comincia qui'),
  'de': ('Willkommen im Le Grand Alcazar', 'Entdecken Sie Le Grand Alcazar', 'Ihre Auszeit in Fès beginnt hier'),
- 'ar': ('مرحبًا بكم في لو غران ألكازار', 'اكتشفوا لو غران ألكازار', 'استراحتكم الفاسية تبدأ هنا'),
- 'zh': ('欢迎来到 Le Grand Alcazar', '探索 Le Grand Alcazar', '您的费斯之旅，由此开始'),
+ 'ar': ('مرحبًا بكم في Le Grand Alcazar', 'اكتشفوا Le Grand Alcazar', 'استراحتكم الفاسية تبدأ هنا'),
+ 'zh': ('欢迎来到 Le Grand Alcazar', '探索 Le Grand Alcazar', '您的非斯之旅，由此开始'),
  'ko': ('Le Grand Alcazar에 오신 것을 환영합니다', 'Le Grand Alcazar를 만나보세요', '당신의 페스 휴식이 여기서 시작됩니다'),
  'ru': ('Добро пожаловать в Le Grand Alcazar', 'Откройте для себя Le Grand Alcazar', 'Ваш отдых в Фесе начинается здесь'),
 }
@@ -390,8 +390,8 @@ HERO = {
         'Le Grand Alcazar entdecken', 'Aufenthalt buchen'),
  'ar': ('عنوان سري في قلب فاس', 'روح فاس. فن الضيافة.',
         'منزلان تاريخيان. أربع عشرة غرفة وجناحًا فريدًا من نوعه. ضيافة مغربية أصيلة.',
-        'اكتشفوا لو غران ألكازار', 'احجزوا إقامتكم'),
- 'zh': ('费斯古城深处的私密居所', '费斯之魂，待客之道。',
+        'اكتشفوا Le Grand Alcazar', 'احجزوا إقامتكم'),
+ 'zh': ('非斯古城深处的私密居所', '非斯之魂，待客之道。',
         '两座历史宅邸，十四间风格各异的客房与套房，尽显摩洛哥待客之道。',
         '探索 Le Grand Alcazar', '预订您的行程'),
  'ko': ('페스 심장부의 은밀한 주소', '페스의 영혼, 환대의 기예.',
@@ -439,8 +439,8 @@ EXPERIENCES = {
  'it': ('Esperienze', "Vivere Fès in un altro modo", "Corsi di cucina, visite guidate della medina e delle mura, table d'hôtes: tanti modi per scoprire Fès con noi."),
  'de': ('Erlebnisse', 'Fès anders erleben', "Kochkurse, geführte Touren durch die Medina und die Stadtmauern, Table d'hôtes – so viele Wege, Fès mit uns zu entdecken."),
  'ar': ('التجارب', 'عيشوا فاس بشكل مختلف', 'دروس في الطبخ، وجولات مرشدة في المدينة القديمة وأسوارها، ومائدة مشتركة: طرق عديدة لاكتشاف فاس برفقتنا.'),
- 'zh': ('特色体验', '以另一种方式，体验费斯', '烹饪课程、古城与城墙向导之旅、家庭风味餐桌——与我们一同探索费斯的多种方式。'),
- 'ko': ('체험 프로그램', '색다르게 만나는 페스', '요리 수업, 메디나와 성벽 가이드 투어, 가정식 테이블 도트—우리와 함께 페스를 만나는 다양한 방법.'),
+ 'zh': ('特色体验', '以另一种方式，体验非斯', '烹饪课程、古城与城墙向导之旅、家庭风味餐桌——与我们一同探索非斯的多种方式。'),
+ 'ko': ('체험 프로그램', '색다르게 만나는 페스', '요리 수업, 메디나와 성벽 가이드 투어, 가정식 정찬—우리와 함께 페스를 만나는 다양한 방법.'),
  'ru': ('Впечатления', 'Открыть Фес по-новому', 'Кулинарные мастер-классы, экскурсии по медине и крепостным стенам, табльдот — множество способов открыть для себя Фес вместе с нами.'),
 }
 # v8 §11 (audit externe) : Expériences n'avait qu'une seule grille indifférenciée de 4
@@ -461,7 +461,7 @@ TERRASSE = {
  'it': ("Fès a perdita d'occhio", 'La nostra terrazza panoramica si estende sulle due case, con una vista a 360° sui tetti della medina e sulle colline di Fès.'),
  'de': ('Fès, so weit das Auge reicht', 'Unsere Panoramaterrasse erstreckt sich über beide Häuser und bietet einen 360°-Blick über die Dächer der Medina und die Hügel von Fès.'),
  'ar': ('فاس على مرأى من البصر', 'يمتد تراسنا البانورامي فوق المنزلين، ويطل بزاوية 360 درجة على أسطح المدينة العتيقة وتلال فاس.'),
- 'zh': ('极目远眺的费斯', '我们的全景露台横跨两座宅邸，360° 俯瞰古城屋顶与费斯的群山。'),
+ 'zh': ('极目远眺的非斯', '我们的全景露台横跨两座宅邸，360° 俯瞰古城屋顶与非斯的群山。'),
  'ko': ('시야가 닿는 끝까지, 페스', '두 채의 저택을 가로지르는 파노라마 테라스에서는 메디나의 지붕과 페스 언덕이 360도로 펼쳐집니다.'),
  'ru': ('Фес, насколько хватает взгляд', 'Наша панорамная терраса простирается над обоими домами, открывая обзор на 360° на крыши медины и холмы Феса.'),
 }
@@ -491,7 +491,7 @@ SIG_SUITES = {'fr': 'Quatorze univers, une même élégance', 'en': 'Fourteen wo
               'zh': '十四种风格，同一种优雅', 'ko': '열네 개의 세계, 하나의 우아함', 'ru': 'Четырнадцать миров, одна элегантность'}
 SIG_RESTO = {'fr': 'Fès se raconte aussi à table', 'en': 'Fez has its own story to tell at the table', 'es': 'Fez también se cuenta en la mesa',
              'it': 'Fès si racconta anche a tavola', 'de': 'Auch bei Tisch erzählt Fès seine Geschichte', 'ar': 'فاس تُروى أيضًا على المائدة',
-             'zh': '费斯的故事，也在餐桌上展开', 'ko': '페스는 식탁에서도 이야기를 들려줍니다', 'ru': 'Фес рассказывает свою историю и за столом'}
+             'zh': '非斯的故事，也在餐桌上展开', 'ko': '페스는 식탁에서도 이야기를 들려줍니다', 'ru': 'Фес рассказывает свою историю и за столом'}
 # v8 §9 (audit externe) : La Table n'avait qu'un seul bloc indifférencié (texte + 1 photo)
 # suivi d'une grille de plats sans aucune légende visible (noms/descriptions présents
 # uniquement en attributs data-t/data-d, pour la lightbox). Ces deux titres découpent la
@@ -511,8 +511,8 @@ RESTO_AMBIANCE_HEADING = {'fr': 'Terrasse ou patio', 'en': 'Terrace or patio', '
 # KICKER_* = surtitre, SIG_AVIS/SIG_CONTACT = grand titre (les grands titres de Suites et
 # Restaurant réutilisent SIG_SUITES/SIG_RESTO ci-dessus, déjà traduits pour l'accueil).
 KICKER_SUITES = {l: NAV[l]['suites-chambres-1'] for l in NAV}
-KICKER_RESTO = {'fr': 'Saveurs de Fès', 'en': 'Flavors of Fez', 'es': 'Sabores de Fez', 'it': 'Sapori di Fès',
-                 'de': 'Aromen von Fès', 'ar': 'نكهات فاس', 'zh': '费斯风味', 'ko': '페스의 맛', 'ru': 'Вкусы Феса'}
+KICKER_RESTO = {'fr': 'Saveurs de Fès', 'en': 'Flavours of Fez', 'es': 'Sabores de Fez', 'it': 'Sapori di Fès',
+                 'de': 'Aromen von Fès', 'ar': 'نكهات فاس', 'zh': '非斯风味', 'ko': '페스의 맛', 'ru': 'Вкусы Феса'}
 KICKER_AVIS = dict(PAGEH1['avis'])  # l'ancien h1 "Avis & Distinctions" devient le surtitre
 KICKER_CONTACT = {'fr': 'Contact & Conciergerie', 'en': 'Contact & Concierge', 'es': 'Contacto y Conserjería',
                    'it': 'Contatti e Concierge', 'de': 'Kontakt & Concierge', 'ar': 'التواصل وخدمة الكونسيرج',
@@ -535,7 +535,7 @@ SIG_CONTACT = {'fr': 'Au plaisir de vous recevoir', 'en': 'We look forward to we
                 'it': 'Sarà un piacere accogliervi', 'de': 'Wir freuen uns, Sie zu empfangen', 'ar': 'يسعدنا استقبالكم',
                 'zh': '期待您的光临', 'ko': '여러분을 맞이하게 되어 기쁩니다', 'ru': 'Будем рады принять вас'}
 SIG_GALERIE = {'fr': "Instants d'Alcazar", 'en': 'Moments of Alcazar', 'es': 'Instantes de Alcazar', 'it': 'Istanti di Alcazar',
-               'de': 'Alcazar-Momente', 'ar': 'لحظات من الألكازار', 'zh': 'Alcazar 的瞬间', 'ko': 'Alcazar의 순간들', 'ru': 'Мгновения Alcazar'}
+               'de': 'Alcazar-Momente', 'ar': 'لحظات من Le Grand Alcazar', 'zh': 'Alcazar 的瞬间', 'ko': 'Alcazar의 순간들', 'ru': 'Мгновения Alcazar'}
 # v8 §6 (audit externe) : lien "voir la galerie complète" ajouté en bas de la galerie réduite
 # de La Maison (cf. build_page, clé 'notre-histoire').
 GAL_LINK = {'fr': 'Voir la galerie complète', 'en': 'View the full gallery', 'es': 'Ver la galería completa',
@@ -567,8 +567,8 @@ OFFERS_NAV = OD.NAV_LABEL
 CARNET = {
  'fr': ('Carnet de Fès', 'Au-delà du Riad'), 'en': ('The Fez Journal', 'Beyond the Riad'),
  'es': ('Cuaderno de Fez', 'Más allá del Riad'), 'it': ('Taccuino di Fès', 'Oltre il Riad'),
- 'de': ('Fès-Notizbuch', 'Jenseits des Riads'), 'ar': ('دفتر فاس', 'ما وراء الرياض'),
- 'zh': ('费斯札记', '里亚德之外'), 'ko': ('페스 노트', '리아드 너머'), 'ru': ('Блокнот Феса', 'За пределами риада'),
+ 'de': ('Fès-Notizbuch', 'Jenseits des Riads'), 'ar': ('دفتر فاس', 'ما وراء رياضنا'),
+ 'zh': ('非斯札记', '里亚德之外'), 'ko': ('페스 노트', '리아드 너머'), 'ru': ('Блокнот Феса', 'За пределами риада'),
 }
 # v8 §14 (audit externe) : le Carnet de Fès ne distinguait pas les excursions réservables
 # (contenu existant de /services) des articles éditoriaux. On ajoute 2 intitulés de section
@@ -612,10 +612,10 @@ CARNET_ARTICLE = {
          "تُملأ الأحواض الحجرية بالتناوب بالجير وفضلات الحمام ثم بالأصباغ الطبيعية (الزعفران والنيلة والرمان والحناء)، لتشكّل تلك الفسيفساء الملوّنة التي تُشاهَد من الشرفات المحيطة — وهي أفضل موقع لمتابعة هذه الحرفة دون إزعاج الدبّاغين، في حيّ لا يزال يعيش على هذا الموروث المتناقَل من جيل إلى جيل.",
          "وتتم الزيارة دائمًا برفقة مرشد معتمد، يضع الدباغة في سياق تاريخ مدينة فاس الأوسع، المصنّفة تراثًا عالميًا لدى اليونسكو منذ عام 1981."]),
  'zh': ('舒瓦拉皮革染坊：千年露天手艺',
-        '距古城仅几步之遥，舒瓦拉五彩斑斓的染池诉说着费斯最古老的手艺之一。',
-        ["舒瓦拉染坊坐落于费斯古城（Fès el-Bali）中心，是城中三大历史染坊之一，也是世界上仍在运作的最古老染坊之一。这里处理皮革的方法，自中世纪以来几乎未曾改变。",
+        '距古城仅几步之遥，舒瓦拉五彩斑斓的染池诉说着非斯最古老的手艺之一。',
+        ["舒瓦拉染坊坐落于非斯古城（Fès el-Bali）中心，是城中三大历史染坊之一，也是世界上仍在运作的最古老染坊之一。这里处理皮革的方法，自中世纪以来几乎未曾改变。",
          "石制染池依次盛放石灰、鸽粪，再注入天然染料（藏红花、靛蓝、石榴、散沫花），形成从周围露台望去的斑斓色彩——这是欣赏这门手艺又不打扰匠人工作的最佳位置，这里的街区至今仍依靠代代相传的技艺维系。",
-         "参观总是由持证导游陪同，他们会将染坊置于费斯古城更宏大的历史脉络中介绍——这座古城自1981年起被联合国教科文组织列为世界遗产。"]),
+         "参观总是由持证导游陪同，他们会将染坊置于非斯古城更宏大的历史脉络中介绍——这座古城自1981年起被联合国教科文组织列为世界遗产。"]),
  'ko': ('슈아라 무두질 공방, 노천에서 이어지는 천 년의 기술',
         '메디나에서 몇 걸음 떨어진 곳, 슈아라의 색색 염색통은 페스에서 가장 오래된 수공예 중 하나를 들려줍니다.',
         ["페스 엘-발리 중심부에 자리한 슈아라 무두질 공방은 도시의 세 역사적 무두질 공방 중 하나이며, 세계에서 지금도 운영 중인 가장 오래된 곳 중 하나입니다. 이곳에서는 중세 이후 거의 변하지 않은 방식으로 가죽을 다듬습니다.",
@@ -706,7 +706,7 @@ FTR_NAV_H = {
 # v8 §4 (finalisation) : intitulés spécifiques au footer uniquement (le menu principal
 # garde "La Table" / "Avis" tels quels — portée volontairement limitée au footer).
 FTR_SAVEURS = {
- 'fr': 'Saveurs de Fès', 'en': 'Flavours of Fez', 'es': 'Sabores de Fez', 'it': 'Sapori di Fes',
+ 'fr': 'Saveurs de Fès', 'en': 'Flavours of Fez', 'es': 'Sabores de Fez', 'it': 'Sapori di Fès',
  'de': 'Aromen von Fès', 'ar': 'نكهات فاس', 'zh': '非斯风味', 'ko': '페스의 맛', 'ru': 'Вкусы Феса',
 }
 FTR_AVIS = {
@@ -715,7 +715,7 @@ FTR_AVIS = {
  'zh': '评价与荣誉', 'ko': '후기 & 수상', 'ru': 'Отзывы и награды',
 }
 FTR_RESERVER = {
- 'fr': 'Réserver', 'en': 'Book now', 'es': 'Reservar', 'it': 'Prenota',
+ 'fr': 'Réserver', 'en': 'Book now', 'es': 'Reservar', 'it': 'Prenotare',
  'de': 'Jetzt buchen', 'ar': 'احجزوا الآن', 'zh': '立即预订', 'ko': '지금 예약', 'ru': 'Забронировать',
 }
 FTR_NEWS_TAGLINE = {
@@ -997,7 +997,7 @@ _RESTO_CURATED_PHOTOS = [
         'Jawhara — la pastilla al latte, il dessert fassi per eccellenza.',
         'Jawhara — die Milch-Pastilla, das typische Dessert aus Fès.',
         'جوهرة — بسطيلة الحليب، الحلوى الفاسية بامتياز.', 'Jawhara——牛奶帕斯提拉，非斯最具代表性的甜点。',
-        'Jawhara — 밀크 파스티야, 페즈를 대표하는 디저트.', 'Джухара — молочная пастилья, фирменный десерт Феса.')),
+        'Jawhara — 밀크 파스티야, 페스를 대표하는 디저트.', 'Джухара — молочная пастилья, фирменный десерт Феса.')),
     ('/assets/media/lga-pastilla.jpg',
      _t('Pastilla, délicatement poudrée de sucre et de cannelle.', 'Pastilla, delicately dusted with sugar and cinnamon.',
         'Pastilla, delicadamente espolvoreada con azúcar y canela.', 'Pastilla, delicatamente spolverata di zucchero e cannella.',
@@ -1089,6 +1089,8 @@ def reviews_ratings_html(l, compact=False):
     calculer une note globale artificielle »)."""
     cards = ''
     for name, score, count, url in RV.OFFICIAL_RATINGS:
+        if l in ('en', 'zh', 'ko', 'ar'):
+            score = score.replace(',', '.')  # séparateur décimal de la langue
         inner = f'<span class="rt-score">{H.escape(score)}</span><span class="rt-name">{H.escape(name)}</span><span class="rt-count">{count} {H.escape(RV.REVIEWS_COUNT_LABEL[l])}</span>'
         cards += f'<a class="rt-card" href="{url}" target="_blank" rel="noopener">{inner}</a>' if url else f'<div class="rt-card">{inner}</div>'
     cls = 'rt-grid compact' if compact else 'rt-grid'
@@ -1510,8 +1512,8 @@ def build_desert_page(l):
 
     _desert_cur = DS.TARIFS_UNIT[l].split('/')[0].strip()
     calc = f'''<div class="desert-calc rv"><h2>{H.escape(DS.CALC_TITLE[l])}</h2>
-<label for="desert-travelers-{l}">{H.escape(DS.CALC_TRAVELERS_LABEL[l])}</label>
-<select id="desert-travelers-{l}" class="desert-travelers-select">
+<label for="desert-travellers-{l}">{H.escape(DS.CALC_TRAVELERS_LABEL[l])}</label>
+<select id="desert-travellers-{l}" class="desert-travellers-select">
 <option value="2">2</option><option value="3">3</option><option value="4">4</option>
 <option value="5">5</option><option value="6">6</option>
 </select>
@@ -1521,7 +1523,7 @@ def build_desert_page(l):
 </div></div>
 <script>(function(){{
 var rates={{2:{C.VALUES['desert.pax2']},3:{C.VALUES['desert.pax3']},4:{C.VALUES['desert.pax4']},5:{C.VALUES['desert.pax4']},6:{C.VALUES['desert.pax4']}}};
-var sel=document.getElementById('desert-travelers-{l}'),pp=document.getElementById('desert-pp-{l}'),tot=document.getElementById('desert-total-{l}');
+var sel=document.getElementById('desert-travellers-{l}'),pp=document.getElementById('desert-pp-{l}'),tot=document.getElementById('desert-total-{l}');
 function upd(){{var n=parseInt(sel.value,10),r=rates[n];if(!r){{pp.textContent='—';tot.textContent='—';return}}
 pp.textContent=r.toLocaleString('fr-FR')+' {_desert_cur}';tot.textContent=(r*n).toLocaleString('fr-FR')+' {_desert_cur}'}}
 sel.addEventListener('change',upd);upd();}})();</script>'''
@@ -1620,19 +1622,19 @@ def mentions_legales_body_html(l):
     """Cahier §4 — Mentions légales : identité de l'éditeur, classement, autorisation,
     direction de la publication, hébergement, autres dispositions. Contenu intégralement repris
     de legal_data.py (aucune donnée inventée)."""
-    rows41 = [(LD.L4_1_LABELS[k][l], LD.L4_1_VALUES[k]) for k in LD.L4_1_ORDER]
+    rows41 = [(LD.L4_1_LABELS[k][l], (LD.L4_1_VALUES[k][l] if isinstance(LD.L4_1_VALUES[k], dict) else LD.L4_1_VALUES[k])) for k in LD.L4_1_ORDER]
     s41 = (f'<div class="legal-sec"><h2>{H.escape(LD.L4_1_H[l])}</h2>'
            f'<p>{H.escape(LD.L4_1_COMPANY_TYPE[l])}</p>{_legal_dl(rows41)}</div>')
     rows42 = [(LD.L4_2_LABELS['type'][l], '')]
     # le type (maison d'hôtes 1ère catégorie) est un intitulé, pas une paire libellé/valeur —
     # traité à part en <p>, puis les 3 vraies paires libellé/valeur.
     rows42 = [(LD.L4_2_LABELS['decision'][l], LD.L4_2_VALUES['decision']),
-              (LD.L4_2_LABELS['date'][l], LD.L4_2_VALUES['date']),
+              (LD.L4_2_LABELS['date'][l], LD.L4_2_VALUES['date'][l]),
               (LD.L4_2_LABELS['autorite'][l], LD.L4_2_VALUES['autorite'])]
     s42 = (f'<div class="legal-sec"><h2>{H.escape(LD.L4_2_H[l])}</h2>'
            f'<p>{H.escape(LD.L4_2_LABELS["type"][l])}</p>{_legal_dl(rows42)}</div>')
     rows43 = [(LD.L4_3_LABELS['num'][l], LD.L4_3_VALUES['num']),
-              (LD.L4_3_LABELS['date'][l], LD.L4_3_VALUES['date']),
+              (LD.L4_3_LABELS['date'][l], LD.L4_3_VALUES['date'][l]),
               (LD.L4_3_LABELS['autorite'][l], LD.L4_3_VALUES['autorite'])]
     s43 = f'<div class="legal-sec"><h2>{H.escape(LD.L4_3_H[l])}</h2>{_legal_dl(rows43)}</div>'
     s44 = f'<div class="legal-sec"><h2>{H.escape(LD.L4_4_H[l])}</h2><p>{H.escape(LD.L4_4_P[l])}</p></div>'
@@ -2241,7 +2243,7 @@ def build_room_page(l, slug):
     if '/' in r['path']:  # dossier intermédiaire /chambre/ : renvoie vers la liste
         mid = os.path.join(os.path.dirname(os.path.dirname(dest)), 'index.html')
         if not os.path.exists(mid):
-            open(mid, 'w', encoding='utf8').write(f'<!DOCTYPE html><html lang="{l}"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url={list_url}"><link rel="canonical" href="{C.SITE}{list_url}"></head><body><a href="{list_url}">{list_url}</a></body></html>')
+            open(mid, 'w', encoding='utf8').write(f'<!DOCTYPE html><html lang="{l}"><head><meta charset="utf-8"><title>Le Grand Alcazar</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url={list_url}"><link rel="canonical" href="{C.SITE}{list_url}"></head><body><a href="{list_url}">{list_url}</a></body></html>')
     return dest, ready
 
 def build_rooms():
@@ -2265,6 +2267,21 @@ def build_rooms():
     print('pages suites/chambres :', n, '- publiées :', len(urls), 'URL')
 
 
+# Glossaire (tools/GLOSSAIRE.md) : en anglais et en espagnol, la ville s'écrit « Fez » (et « Meknes »).
+# Les noms propres (restaurant, adresse, administration, aéroport) gardent la graphie d'origine.
+_SP = r'(?: |%20)'
+_PLACES = re.compile(
+    '(?P<keep>Saveurs' + _SP + 'de' + _SP + '(?:Fès|F%C3%A8s)|Batha,' + _SP + '(?:Fès|F%C3%A8s)'
+    '|(?:Fès|F%C3%A8s),' + _SP + '30110|Tourisme' + _SP + '(?:à|%C3%A0)' + _SP + '(?:Fès|F%C3%A8s)'
+    '|Fès – Médina|(?:Fès|F%C3%A8s)(?=-Sa(?:ï|%C3%AF)s)|"addressLocality": ?"Fès")'
+    '|(?P<fez>F(?:ès|%C3%A8s))|(?P<mek>Mekn(?:ès|%C3%A8s))')
+
+def place_names(html, lang):
+    """Applique la graphie anglaise / espagnole des noms de villes au texte et aux messages préremplis."""
+    if lang not in ('en', 'es'):
+        return html
+    return _PLACES.sub(lambda m: m.group('keep') or ('Fez' if m.group('fez') else 'Meknes'), html)
+
 def finalize():
     """Passe finale sur toutes les pages construites :
     - adresses internes avec barre oblique finale (liens, canonical, hreflang, Open Graph, données structurées) ;
@@ -2281,6 +2298,7 @@ def finalize():
     for f in glob.glob(os.path.join(OUT, '**', '*.html'), recursive=True):
         x = open(f, encoding='utf-8').read()
         y = href.sub(slash, x)
+        y = place_names(y, os.path.relpath(f, OUT).split(os.sep)[0])
         if re.search(r'<header class="pagehead ph-[bc]', y):
             y = y.replace('<header class="hdr"><div class="hdr-in">', '<header class="hdr onlight"><div class="hdr-in">', 1)
         if y != x:

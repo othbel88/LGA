@@ -10,8 +10,8 @@ from commercial import t as _t
 HEADING = _t('À découvrir', 'Places to discover', 'Para descubrir', 'Da scoprire', 'Entdeckenswert', 'للاكتشاف', '值得探访', '둘러볼 곳',
              'Что посмотреть')
 EXPERIENCES_LINK = _t('Voir les excursions proposées par le riad', 'See the excursions offered by the riad',
-                      'Ver las excursiones que propone el riad', 'Scopri le escursioni proposte dal riad',
-                      'Die Ausflüge des Riads ansehen', 'اطّلعوا على الرحلات التي يقترحها الرياض', '查看庭院酒店提供的短途游',
+                      'Ver las excursiones que propone el riad', 'Scoprite le escursioni proposte dal riad',
+                      'Die Ausflüge des Riads ansehen', 'اطّلعوا على الرحلات التي يقترحها رياضنا', '查看庭院酒店提供的短途游',
                       '리아드에서 제공하는 투어 보기', 'Экскурсии, которые предлагает риад')
 
 PLACES = [

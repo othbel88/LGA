@@ -33,7 +33,7 @@ PAGE_INTRO = _t(
  "Nach dem Trubel der Gassen der Medina finden Sie im Le Grand Alcazar zu Sanftheit und Gelassenheit zurück.\n\nUnser Wellnessbereich lädt Sie ein, zur Ruhe zu kommen, Ihre Sinne neu zu entdecken und die marokkanischen Körperpflegetraditionen kennenzulernen.\n\nZwischen den altehrwürdigen Ritualen des Hamams, den entspannten Momenten einer Massage und der Erfrischung unseres kleinen Erfrischungspools gönnen Sie sich eine Auszeit der Ruhe im Herzen von Fès.\n\nEine intime Welt, ausschließlich unseren Hausgästen vorbehalten.",
  "بعد صخب أزقة المدينة، استعيدوا رقة وسكينة Le Grand Alcazar.\n\nتدعوكم مساحتنا المخصصة للاسترخاء إلى تهدئة الإيقاع، وإعادة التواصل مع حواسكم، واكتشاف التقاليد المغربية في العناية بالجسد.\n\nبين طقوس الحمّام العريقة، ولحظات الاسترخاء في جلسة تدليك، وانتعاش حوضنا الصغير، امنحوا أنفسكم لحظة من الهدوء في قلب فاس.\n\nعالم حميمي، مخصّص حصريًا لنزلاء دارنا.",
  "穿越麦地那喧嚣的小巷之后，在Le Grand Alcazar重拾温柔与宁静。\n\n我们的养生空间邀您放慢脚步，唤醒感官，探索摩洛哥传统的身体护理之道。\n\n在古老的土耳其浴仪式、按摩理疗的惬意时光与小型休闲泡池的清凉之间，在非斯的中心为自己留一段静谧时光。\n\n这是一处私密天地，仅为入住我们宅邸的宾客专属保留。",
- "메디나 골목의 분주함을 뒤로하고, Le Grand Alcazar에서 부드러움과 평온을 되찾으세요.\n\n저희 웰니스 공간은 속도를 늦추고 감각을 되찾으며 모로코 전통 바디 케어를 경험할 수 있도록 당신을 초대합니다.\n\n유서 깊은 함맘 의식과 편안한 마사지의 순간, 그리고 저희 소형 휴식용 풀의 청량함 사이에서, 페즈 한복판에서 고요한 휴식을 만끽하세요.\n\n저희 리아드에 머무는 투숙객만을 위한 은밀하고 특별한 공간입니다.",
+ "메디나 골목의 분주함을 뒤로하고, Le Grand Alcazar에서 부드러움과 평온을 되찾으세요.\n\n저희 웰니스 공간은 속도를 늦추고 감각을 되찾으며 모로코 전통 바디 케어를 경험할 수 있도록 당신을 초대합니다.\n\n유서 깊은 함맘 의식과 편안한 마사지의 순간, 그리고 저희 소형 휴식용 풀의 청량함 사이에서, 페스 한복판에서 고요한 휴식을 만끽하세요.\n\n저희 리아드에 머무는 투숙객만을 위한 은밀하고 특별한 공간입니다.",
  "После суеты улочек медины вновь обретите нежность и безмятежность Le Grand Alcazar.\n\nНаше пространство для отдыха приглашает вас замедлиться, заново открыть свои чувства и познакомиться с марокканскими традициями ухода за телом.\n\nМежду старинными ритуалами хаммама, расслабляющими моментами массажа и свежестью нашего небольшого бассейна для отдыха подарите себе паузу спокойствия в самом сердце Феса.\n\nЭтот камерный мир предназначен исключительно для гостей, проживающих в нашем доме.")
 
 # ---------------------------------------------------------------------------
@@ -127,7 +127,7 @@ BASSIN_TEXT = _t(
  "Im Herzen des Le Grand Alcazar lädt Sie unser kleiner Erfrischungspool zu einem entspannten Moment ein, fernab der Geschäftigkeit der Medina.\n\nIdeal, um sich nach einem Tag voller Entdeckungen in Fès abzukühlen, bietet er eine angenehme Auszeit der Ruhe im intimen Rahmen unseres Hauses.\n\nUnbeheizter Pool, kostenlos zugänglich und ausschließlich den Hausgästen des Le Grand Alcazar vorbehalten.",
  "في قلب Le Grand Alcazar، يدعوكم حوضنا الصغير المنعش للاستمتاع بلحظة من الاسترخاء، بعيدًا عن صخب المدينة.\n\nوهو مثالي للانتعاش بعد يوم من استكشاف فاس، ويمنحكم استراحة هادئة في الأجواء الحميمية لدارنا.\n\nحوض غير مُدفّأ، يُتاح مجانًا وحصريًا لنزلاء Le Grand Alcazar.",
  "在Le Grand Alcazar的中心，我们的小型清凉泡池邀您远离麦地那的喧嚣，享受一段放松时光。\n\n在游览非斯一整天后，这里是消暑纳凉的理想之选，在我们宅邸私密典雅的氛围中带来一段惬意的宁静时光。\n\n泡池不设加温，仅向Le Grand Alcazar入住客人免费开放。",
- "Le Grand Alcazar의 중심에서, 저희의 작은 휴식용 풀은 메디나의 번잡함에서 벗어나 편안한 순간을 즐기도록 당신을 초대합니다.\n\n페즈를 둘러보는 하루를 마친 뒤 더위를 식히기에 더없이 좋은 이곳은, 저희 리아드의 아늑한 분위기 속에서 고요한 휴식을 선사합니다.\n\n가열되지 않는 풀이며, Le Grand Alcazar 투숙객에 한해 무료로 이용하실 수 있습니다.",
+ "Le Grand Alcazar의 중심에서, 저희의 작은 휴식용 풀은 메디나의 번잡함에서 벗어나 편안한 순간을 즐기도록 당신을 초대합니다.\n\n페스를 둘러보는 하루를 마친 뒤 더위를 식히기에 더없이 좋은 이곳은, 저희 리아드의 아늑한 분위기 속에서 고요한 휴식을 선사합니다.\n\n가열되지 않는 풀이며, Le Grand Alcazar 투숙객에 한해 무료로 이용하실 수 있습니다.",
  "В самом сердце Le Grand Alcazar наш небольшой бассейн для отдыха приглашает вас насладиться моментом релаксации, вдали от суеты медины.\n\nИдеально подходит, чтобы освежиться после дня знакомства с Фесом, он дарит приятную паузу спокойствия в камерной атмосфере нашего дома.\n\nБассейн без подогрева, доступен бесплатно и исключительно для гостей, проживающих в Le Grand Alcazar.")
 
 # ---------------------------------------------------------------------------
@@ -141,7 +141,7 @@ BEAUTY_SURTITLE = _t('BEAUTÉ & COIFFURE', 'BEAUTY & HAIR', 'BELLEZA Y PEINADO',
 BEAUTY_TITLE = _t('Brushing', 'Blow-Dry', 'Peinado (brushing)', 'Piega (brushing)', 'Föhnen (Brushing)',
                    'تصفيف الشعر (بروشينغ)', '吹风造型', '블로우드라이', 'Укладка феном (брашинг)')
 
-BEAUTY_SIGNATURE = _t('Le confort d’un service personnalisé', 'The comfort of a personalized service',
+BEAUTY_SIGNATURE = _t('Le confort d’un service personnalisé', 'The comfort of a personalised service',
                        'La comodidad de un servicio personalizado', 'Il comfort di un servizio personalizzato',
                        'Der Komfort eines persönlichen Service', 'راحة خدمة مخصصة لكم',
                        '个性化服务的舒适体验', '맞춤형 서비스의 편안함', 'Комфорт персонального сервиса')

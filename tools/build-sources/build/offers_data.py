@@ -21,10 +21,10 @@ PAGE_SEO_DESC = _t(
  "Descubra las cuatro estancias de Le Grand Alcazar: Escapada en pareja, Escapada en familia, El Alma de Fez, Fez en Familia. Estancias a medida, presupuesto personalizado.",
  "Scoprite i quattro soggiorni di Le Grand Alcazar: Fuga in due, Fuga in famiglia, L'Anima di Fès, Fès in Famiglia. Soggiorni su misura, preventivo personalizzato.",
  "Entdecken Sie die vier Aufenthalte des Le Grand Alcazar: Kurzurlaub zu zweit, Familienkurzurlaub, Die Seele von Fès, Fès mit der Familie. Maßgeschneiderte Aufenthalte, individuelles Angebot.",
- "اكتشفوا الإقامات الأربع في الغراند الكازار: هروب لشخصين، هروب عائلي، روح فاس، فاس بصحبة العائلة. إقامات مصممة خصيصًا وعرض سعر شخصي.",
- "探索格兰德阿尔卡萨尔的四种住宿方案：双人小憩之旅、家庭小憩之旅、费斯之魂、家庭版费斯之旅。专属定制，个性化报价。",
- "르 그랑 알카자르의 네 가지 숙박 패키지를 만나보세요: 둘만의 escapade, 가족 escapade, 페스의 영혼, 가족과 함께하는 페스. 맞춤 숙박, 개인화된 견적.",
- "Откройте для себя четыре варианта пребывания в Le Grand Alcazar: побег вдвоём, семейный побег, душа Феса, Фес всей семьёй. Индивидуальное пребывание, персональный расчёт.")
+ "اكتشفوا الإقامات الأربع في Le Grand Alcazar: إقامة لشخصين، إقامة عائلية، روح فاس، فاس بصحبة العائلة. إقامات مصممة خصيصًا وعرض سعر شخصي.",
+ "探索Le Grand Alcazar的四种住宿方案：双人小憩之旅、家庭小憩之旅、非斯之魂、家庭版非斯之旅。专属定制，个性化报价。",
+ "Le Grand Alcazar의 네 가지 숙박 패키지를 만나보세요: 둘만의 여행, 가족 여행, 페스의 영혼, 가족과 함께하는 페스. 맞춤 숙박, 개인화된 견적.",
+ "Откройте для себя четыре варианта пребывания в Le Grand Alcazar: отдых вдвоём, семейный отдых, душа Феса, Фес всей семьёй. Индивидуальное пребывание, персональный расчёт.")
 
 PAGE_SURTITLE = _t('Des séjours qui vous ressemblent', 'Stays that reflect who you are',
                     'Estancias a su imagen', 'Soggiorni su misura per voi',
@@ -82,21 +82,21 @@ Ob Sie von einem romantischen Kurzurlaub, einem besonderen Familienmoment oder e
 Jedes unserer Angebote kann nach Ihren Wünschen, Ihren Reisedaten, Ihrer Familienzusammensetzung und der gewünschten Zimmerkategorie individuell gestaltet werden.
 
 Unser Team erstellt für Sie ein maßgeschneidertes Angebot.""",
-"""لكل رحلة قصتها الخاصة. في الغراند الكازار، تصورنا إقامات تجمع بين حميمية بيتنا، وثراء فاس، ومتع المطبخ المغربي، وتقاليد منطقتنا.
+"""لكل رحلة قصتها الخاصة. في Le Grand Alcazar، تصورنا إقامات تجمع بين حميمية بيتنا، وثراء فاس، ومتع المطبخ المغربي، وتقاليد منطقتنا.
 
-سواء كنتم تحلمون بهروب رومانسي، أو لحظة مميزة بصحبة العائلة، أو غوص في قلب الثقافة الفاسية، فإن عروضنا الأربعة تدعوكم لعيش المغرب على طريقتكم الخاصة.
+سواء كنتم تحلمون بإقامة رومانسية، أو لحظة مميزة بصحبة العائلة، أو غوص في قلب الثقافة الفاسية، فإن عروضنا الأربعة تدعوكم لعيش المغرب على طريقتكم الخاصة.
 
 يمكن تخصيص كل عرض من عروضنا وفق رغباتكم وتواريخ إقامتكم وتركيبة عائلتكم وفئة الغرفة المرغوبة.
 
 يُعدّ فريقنا من أجلكم عرضًا مصممًا خصيصًا لكم.""",
-"""每一次旅行都有属于自己的故事。在格兰德阿尔卡萨尔，我们精心设计了融合本宅私密氛围、费斯城市丰富底蕴、摩洛哥美食乐趣与本地区传统的住宿体验。
+"""每一次旅行都有属于自己的故事。在Le Grand Alcazar，我们精心设计了融合本宅私密氛围、非斯城市丰富底蕴、摩洛哥美食乐趣与本地区传统的住宿体验。
 
 无论您向往浪漫的二人时光、珍贵的家庭时刻，还是想深入非斯文化之中，我们的四款套餐都邀您以自己的方式探索摩洛哥。
 
 每款套餐均可根据您的喜好、入住日期、家庭成员构成及理想的房型类别进行个性化定制。
 
 我们的团队将为您精心准备一份专属方案。""",
-"""모든 여행에는 저마다의 이야기가 있습니다. 르 그랑 알카자르는 저희 리아드의 아늑함, 페스의 풍요로움, 모로코 미식의 즐거움, 그리고 이 지역의 전통을 하나로 엮은 특별한 숙박을 기획했습니다.
+"""모든 여행에는 저마다의 이야기가 있습니다. Le Grand Alcazar는 저희 리아드의 아늑함, 페스의 풍요로움, 모로코 미식의 즐거움, 그리고 이 지역의 전통을 하나로 엮은 특별한 숙박을 기획했습니다.
 
 로맨틱한 휴가를 꿈꾸시든, 특별한 가족 시간을 원하시든, 혹은 페스 문화 속으로 깊이 빠져들고 싶으시든, 저희의 네 가지 패키지는 고객님만의 방식으로 모로코를 경험할 수 있도록 안내해 드립니다.
 
@@ -126,8 +126,8 @@ O1_DURATION = _t('2 nuits, 2 personnes', '2 nights, 2 people', '2 noches, 2 pers
                   '2 notti, 2 persone', '2 Nächte, 2 Personen', 'ليلتان، شخصان',
                   '2晚，2人', '2박, 2인', '2 ночи, 2 человека')
 O1_TITLE = _t("L'Escapade à deux", 'The Getaway for Two', 'La Escapada en pareja',
-              'La Fuga in due', 'Der Kurzurlaub zu zweit', 'هروب لشخصين',
-              '双人小憩之旅', '둘만의 escapade', 'Побег вдвоём')
+              'La Fuga in due', 'Der Kurzurlaub zu zweit', 'إقامة لشخصين',
+              '双人小憩之旅', '둘만의 여행', 'Отдых вдвоём')
 O1_DESC = _t(
  "Offrez-vous une parenthèse romantique au cœur de Fès. Entre l'intimité d'une demeure fassie, les plaisirs d'un dîner traditionnel et la douceur d'un massage, savourez chaque instant à deux.",
  "Treat yourselves to a romantic break in the heart of Fès. Between the intimacy of a Fassi residence, the pleasures of a traditional dinner and the gentleness of a massage, savour every moment together.",
@@ -135,7 +135,7 @@ O1_DESC = _t(
  "Regalatevi una parentesi romantica nel cuore di Fès. Tra l'intimità di una dimora fassi, i piaceri di una cena tradizionale e la dolcezza di un massaggio, gustate ogni istante in due.",
  "Gönnen Sie sich eine romantische Auszeit im Herzen von Fès. Zwischen der Intimität eines fassischen Hauses, den Freuden eines traditionellen Abendessens und der Sanftheit einer Massage genießen Sie jeden Moment zu zweit.",
  "امنحوا أنفسكم استراحة رومانسية في قلب فاس. بين حميمية دار فاسية، ومتع عشاء تقليدي، ولطف جلسة تدليك، استمتعوا بكل لحظة سويًا.",
- "在费斯的中心，为自己留出一段浪漫时光。在非斯传统宅邸的私密氛围中，享受传统晚餐的美味与按摩的温柔呵护，细细品味二人世界的每一刻。",
+ "在非斯的中心，为自己留出一段浪漫时光。在非斯传统宅邸的私密氛围中，享受传统晚餐的美味与按摩的温柔呵护，细细品味二人世界的每一刻。",
  "페스의 중심에서 로맨틱한 휴식을 선사하세요. 전통 페스 저택의 아늑함과 전통 만찬의 즐거움, 그리고 부드러운 마사지 속에서 둘만의 순간을 만끽하세요.",
  "Подарите себе романтическую передышку в сердце Феса. Среди уюта фесского дома, удовольствия традиционного ужина и нежности массажа наслаждайтесь каждым моментом вдвоём.")
 O1_INCLUS = _t(
@@ -156,19 +156,19 @@ O1_INCLUS = _t(
   'Alcazar-Privilegien gemäß ihren Bedingungen'],
  ['ليلتان في الغرفة/الجناح المختار', 'وجبات الفطور', 'جولة خاصة مرشدة في المدينة العتيقة (نصف يوم)',
   'عشاء من قائمة المائدة المشتركة لشخصين', 'جلسة تدليك لمدة 60 دقيقة للشخص الواحد', 'ديكور رومانسي في الغرفة/الجناح',
-  'امتيازات الكازار وفق شروطها'],
+  'امتيازات Alcazar وفق شروطها'],
  ['2晚客房/套房（自选）', '含早餐', '麦地那私人向导游览（半日）',
   '双人餐桌共享菜单晚餐一份', '每人60分钟按摩一次', '客房/套房浪漫布置',
-  '阿尔卡萨尔尊享礼遇（依其条件）'],
+  'Alcazar尊享礼遇（依其条件）'],
  ['원하시는 객실/스위트 2박', '조식 포함', '메디나 프라이빗 가이드 투어(반나절)',
-  '2인용 테이블 도트 메뉴 저녁 식사 1회', '1인당 60분 마사지 1회', '객실/스위트 로맨틱 데코레이션',
-  '알카자르 프리미엄 혜택(해당 조건에 따름)'],
+  '2인용 가정식 정찬 메뉴 저녁 식사 1회', '1인당 60분 마사지 1회', '객실/스위트 로맨틱 데코레이션',
+  'Alcazar 프리미엄 혜택(해당 조건에 따름)'],
  ['2 ночи в номере/люксе на выбор', 'Завтраки', 'Частная экскурсия с гидом по медине (полдня)',
   'Ужин по меню табльдот на двоих', 'Массаж 60 минут на человека', 'Романтическое оформление номера/люкса',
   'Привилегии Alcazar согласно их условиям'])
 O1_CTA = _t('Composer mon escapade', 'Design my getaway', 'Componer mi escapada',
-            'Comporre la mia fuga', 'Meinen Kurzurlaub gestalten', 'تصميم هروبي',
-            '定制我的小憩之旅', '나만의 escapade 구성하기', 'Составить мой побег')
+            'Personalizzare il soggiorno', 'Meinen Kurzurlaub gestalten', 'تصميم إقامتي',
+            '定制我的小憩之旅', '나만의 여행 설계하기', 'Спланировать мой отдых')
 
 O2_SURTITLE = _t('Découverte & Partage', 'Discovery & Sharing', 'Descubrimiento y Compartir',
                   'Scoperta & Condivisione', 'Entdeckung & Gemeinsamkeit', 'الاكتشاف والمشاركة',
@@ -181,18 +181,18 @@ O2_DURATION = _t('2 nuits, 2 adultes + enfants', '2 nights, 2 adults + children'
                   '2 notti, 2 adulti + bambini', '2 Nächte, 2 Erwachsene + Kinder', 'ليلتان، شخصان بالغان + أطفال',
                   '2晚，2成人+儿童', '2박, 성인 2인 + 자녀', '2 ночи, 2 взрослых + дети')
 O2_TITLE = _t("L'Escapade en famille", 'The Family Getaway', 'La Escapada en familia',
-              'La Fuga in famiglia', 'Der Familienkurzurlaub', 'هروب عائلي',
-              '家庭小憩之旅', '가족 escapade', 'Семейный побег')
+              'La Fuga in famiglia', 'Der Familienkurzurlaub', 'إقامة عائلية',
+              '家庭小憩之旅', '가족 여행', 'Семейный отдых')
 O2_DESC = _t(
  "Le temps d'une escapade, découvrez les trésors de Fès en famille. Explorez les ruelles de la médina, partagez les saveurs de la cuisine marocaine et retrouvez le confort chaleureux de notre maison après une journée de découvertes.",
  "For the time of a getaway, discover the treasures of Fès as a family. Explore the medina's lanes, share the flavours of Moroccan cuisine, and return to the warm comfort of our house after a day of discoveries.",
  "Durante una escapada, descubran los tesoros de Fez en familia. Exploren las callejuelas de la medina, compartan los sabores de la cocina marroquí y reencuentren el cálido confort de nuestra casa tras un día de descubrimientos.",
  "Il tempo di una fuga, scoprite i tesori di Fès in famiglia. Esplorate i vicoli della medina, condividete i sapori della cucina marocchina e ritrovate il caldo comfort della nostra casa dopo una giornata di scoperte.",
  "Entdecken Sie während eines Kurzurlaubs die Schätze von Fès als Familie. Erkunden Sie die Gassen der Medina, teilen Sie die Aromen der marokkanischen Küche und genießen Sie den warmen Komfort unseres Hauses nach einem Tag voller Entdeckungen.",
- "خلال هروب قصير، اكتشفوا كنوز فاس بصحبة العائلة. استكشفوا أزقة المدينة العتيقة، وشاركوا نكهات المطبخ المغربي، واستعيدوا الراحة الدافئة لبيتنا بعد يوم من الاكتشافات.",
- "在短暂的假期时光里，与家人一同探索费斯的瑰宝。漫步麦地那小巷，分享摩洛哥美食的滋味，在一天的探索之后，回到我们温馨舒适的家中。",
- "짧은 escapade 동안 온 가족이 함께 페스의 보물을 발견해 보세요. 메디나의 골목길을 탐험하고, 모로코 요리의 풍미를 함께 나누며, 하루의 발견을 마친 후 저희 리아드의 따뜻한 안락함으로 돌아오세요.",
- "За время короткого побега откройте для себя сокровища Феса всей семьёй. Исследуйте улочки медины, разделите вкусы марокканской кухни и вернитесь в тёплый уют нашего дома после дня открытий.")
+ "خلال إقامة قصيرة، اكتشفوا كنوز فاس بصحبة العائلة. استكشفوا أزقة المدينة العتيقة، وشاركوا نكهات المطبخ المغربي، واستعيدوا الراحة الدافئة لبيتنا بعد يوم من الاكتشافات.",
+ "在短暂的假期时光里，与家人一同探索非斯的瑰宝。漫步麦地那小巷，分享摩洛哥美食的滋味，在一天的探索之后，回到我们温馨舒适的家中。",
+ "짧은 여행 동안 온 가족이 함께 페스의 보물을 발견해 보세요. 메디나의 골목길을 탐험하고, 모로코 요리의 풍미를 함께 나누며, 하루의 발견을 마친 후 저희 리아드의 따뜻한 안락함으로 돌아오세요.",
+ "За несколько дней отдыха откройте для себя сокровища Феса всей семьёй. Исследуйте улочки медины, разделите вкусы марокканской кухни и вернитесь в тёплый уют нашего дома после дня открытий.")
 O2_INCLUS = _t(
  ['2 nuits en hébergement familial adapté', 'Petits-déjeuners', 'Visite guidée privée de la médina (demi-journée)',
   'Un dîner Menu Table d\'hôtes en famille', 'Privilèges Alcazar selon leurs conditions'],
@@ -205,16 +205,16 @@ O2_INCLUS = _t(
  ['2 Nächte in einer passenden Familienunterkunft', 'Frühstücke', 'Private geführte Medina-Tour (halbtägig)',
   'Ein familiäres Table d\'Hôtes-Abendessen', 'Alcazar-Privilegien gemäß ihren Bedingungen'],
  ['ليلتان في إقامة عائلية مناسبة', 'وجبات الفطور', 'جولة خاصة مرشدة في المدينة العتيقة (نصف يوم)',
-  'عشاء عائلي من قائمة المائدة المشتركة', 'امتيازات الكازار وفق شروطها'],
+  'عشاء عائلي من قائمة المائدة المشتركة', 'امتيازات Alcazar وفق شروطها'],
  ['2晚合适的家庭住宿', '含早餐', '麦地那私人向导游览（半日）',
-  '家庭餐桌共享菜单晚餐一份', '阿尔卡萨尔尊享礼遇（依其条件）'],
+  '家庭餐桌共享菜单晚餐一份', 'Alcazar尊享礼遇（依其条件）'],
  ['가족에게 적합한 숙소 2박', '조식 포함', '메디나 프라이빗 가이드 투어(반나절)',
-  '가족 테이블 도트 메뉴 저녁 식사 1회', '알카자르 프리미엄 혜택(해당 조건에 따름)'],
+  '가족 가정식 정찬 메뉴 저녁 식사 1회', 'Alcazar 프리미엄 혜택(해당 조건에 따름)'],
  ['2 ночи в подходящем семейном размещении', 'Завтраки', 'Частная экскурсия с гидом по медине (полдня)',
   'Семейный ужин по меню табльдот', 'Привилегии Alcazar согласно их условиям'])
 O2_CTA = _t('Préparer mon escapade en famille', 'Plan my family getaway', 'Preparar mi escapada en familia',
-            'Preparare la mia fuga in famiglia', 'Meinen Familienkurzurlaub planen', 'تحضير هروبي العائلي',
-            '准备我的家庭小憩之旅', '가족 escapade 준비하기', 'Организовать мой семейный побег')
+            'Organizzare la fuga in famiglia', 'Meinen Familienkurzurlaub planen', 'تحضير إقامتنا العائلية',
+            '准备我的家庭小憩之旅', '가족 여행 준비하기', 'Спланировать семейный отдых')
 
 O3_SURTITLE = _t('Culture & Patrimoine', 'Culture & Heritage', 'Cultura y Patrimonio',
                   'Cultura & Patrimonio', 'Kultur & Erbe', 'الثقافة والتراث',
@@ -225,7 +225,7 @@ O3_SIG = _t('Au plus près des traditions fassies', 'As close as possible to Fas
             '近距离感受非斯传统', '페스 전통을 가장 가까이에서', 'Максимально близко к фесским традициям')
 O3_DURATION = _t('3 nuits', '3 nights', '3 noches', '3 notti', '3 Nächte', '3 ليالٍ', '3晚', '3박', '3 ночи')
 O3_TITLE = _t("L'Âme de Fès", 'The Soul of Fès', 'El Alma de Fez', "L'Anima di Fès",
-              'Die Seele von Fès', 'روح فاس', '费斯之魂', '페스의 영혼', 'Душа Феса')
+              'Die Seele von Fès', 'روح فاس', '非斯之魂', '페스의 영혼', 'Душа Феса')
 O3_DESC = _t(
  "Plongez au cœur d'une cité millénaire, explorez son patrimoine, initiez-vous à ses savoir-faire ancestraux et découvrez les secrets de sa gastronomie.",
  "Dive into the heart of a thousand-year-old city, explore its heritage, discover its ancestral know-how and uncover the secrets of its gastronomy.",
@@ -254,19 +254,19 @@ O3_INCLUS = _t(
   'Ein Table d\'Hôtes-Abendessen', 'Alcazar-Privilegien gemäß ihren Bedingungen'],
  ['3 ليالٍ في الغرفة/الجناح المختار', 'وجبات الفطور', 'جولة خاصة مرشدة في المدينة العتيقة (يوم كامل)',
   'جولة الأسوار بحافلة صغيرة خاصة', 'ورشة الزليج (ساعتان)', 'ورشة الطبخ المغربي (3-4 ساعات، المكونات مشمولة)',
-  'عشاء من قائمة المائدة المشتركة', 'امتيازات الكازار وفق شروطها'],
+  'عشاء من قائمة المائدة المشتركة', 'امتيازات Alcazar وفق شروطها'],
  ['3晚客房/套房（自选）', '含早餐', '麦地那私人向导游览（全日）',
   '私人小型面包车城墙之旅', '泽利吉瓷砖工作坊（2小时）', '摩洛哥烹饪工作坊（3-4小时，含食材）',
-  '餐桌共享菜单晚餐一份', '阿尔卡萨尔尊享礼遇（依其条件）'],
+  '餐桌共享菜单晚餐一份', 'Alcazar尊享礼遇（依其条件）'],
  ['원하시는 객실/스위트 3박', '조식 포함', '메디나 프라이빗 가이드 투어(하루 종일)',
   '전용 미니밴 성벽 투어', '젤리주 타일 워크숍(2시간)', '모로코 요리 워크숍(3~4시간, 재료 포함)',
-  '테이블 도트 메뉴 저녁 식사 1회', '알카자르 프리미엄 혜택(해당 조건에 따름)'],
+  '가정식 정찬 메뉴 저녁 식사 1회', 'Alcazar 프리미엄 혜택(해당 조건에 따름)'],
  ['3 ночи в номере/люксе на выбор', 'Завтраки', 'Частная экскурсия с гидом по медине (полный день)',
   'Частный тур на минивэне вокруг крепостных стен', 'Мастер-класс по зеллиджу (2 ч)', 'Мастер-класс марокканской кухни (3-4 ч, ингредиенты включены)',
   'Ужин по меню табльдот', 'Привилегии Alcazar согласно их условиям'])
 O3_CTA = _t("Vivre l'âme de Fès", 'Live the soul of Fès', 'Vivir el alma de Fez',
             "Vivere l'anima di Fès", 'Die Seele von Fès erleben', 'عيش روح فاس',
-            '体验费斯之魂', '페스의 영혼을 경험하기', 'Прожить душу Феса')
+            '体验非斯之魂', '페스의 영혼을 경험하기', 'Почувствовать душу Феса')
 
 O4_SURTITLE = _t('Famille & Aventure', 'Family & Adventure', 'Familia y Aventura',
                   'Famiglia & Avventura', 'Familie & Abenteuer', 'العائلة والمغامرة',
@@ -277,14 +277,14 @@ O4_SIG = _t('Les plus beaux souvenirs se partagent', 'The finest memories are sh
             '最美的回忆值得分享', '가장 아름다운 추억은 함께 나누는 것', 'Самые прекрасные воспоминания — те, которыми делятся')
 O4_DURATION = _t('4 nuits', '4 nights', '4 noches', '4 notti', '4 Nächte', '4 ليالٍ', '4晚', '4박', '4 ночи')
 O4_TITLE = _t('Fès en Famille', 'Fès as a Family', 'Fez en Familia', 'Fès in Famiglia',
-              'Fès mit der Familie', 'فاس بصحبة العائلة', '家庭版费斯之旅', '가족과 함께하는 페스', 'Фес всей семьёй')
+              'Fès mit der Familie', 'فاس بصحبة العائلة', '家庭版非斯之旅', '가족과 함께하는 페스', 'Фес всей семьёй')
 O4_DESC = _t(
  "Vivez une véritable aventure en famille, entre découvertes culturelles, expériences artisanales, plaisirs gourmands et escapades au grand air. Un séjour pensé pour éveiller la curiosité des petits comme des grands.",
  "Experience a true family adventure, between cultural discoveries, artisanal experiences, culinary pleasures and outdoor escapes. A stay designed to awaken the curiosity of young and old alike.",
  "Viva una verdadera aventura en familia, entre descubrimientos culturales, experiencias artesanales, placeres gastronómicos y escapadas al aire libre. Una estancia pensada para despertar la curiosidad de pequeños y mayores.",
  "Vivete una vera avventura in famiglia, tra scoperte culturali, esperienze artigianali, piaceri gastronomici e fughe all'aria aperta. Un soggiorno pensato per risvegliare la curiosità dei più piccoli come dei più grandi.",
  "Erleben Sie ein echtes Familienabenteuer zwischen kulturellen Entdeckungen, handwerklichen Erlebnissen, kulinarischen Genüssen und Ausflügen an der frischen Luft. Ein Aufenthalt, der die Neugier von Groß und Klein weckt.",
- "عيشوا مغامرة عائلية حقيقية، بين اكتشافات ثقافية، وتجارب حرفية، ومتع الطهي، وهروبات في الهواء الطلق. إقامة صُممت لإيقاظ فضول الصغار والكبار على حد سواء.",
+ "عيشوا مغامرة عائلية حقيقية، بين اكتشافات ثقافية، وتجارب حرفية، ومتع الطهي، ونزهات في الهواء الطلق. إقامة صُممت لإيقاظ فضول الصغار والكبار على حد سواء.",
  "开启一场真正的家庭冒险，涵盖文化探索、手工艺体验、美食乐趣与户外出游。这是一段为唤起大人与孩子好奇心而精心设计的旅程。",
  "문화 탐방, 공예 체험, 미식의 즐거움, 야외 나들이가 어우러진 진정한 가족 모험을 경험해 보세요. 어린이와 어른 모두의 호기심을 일깨우기 위해 설계된 특별한 숙박입니다.",
  "Проживите настоящее семейное приключение — культурные открытия, ремесленные мастер-классы, гастрономические удовольствия и вылазки на свежий воздух. Пребывание, созданное, чтобы пробудить любопытство и у детей, и у взрослых.")
@@ -318,17 +318,17 @@ O4_INCLUS = _t(
   'وجبات الفطور', 'جولة خاصة مرشدة في المدينة العتيقة (نصف يوم)', 'جولة الأسوار بحافلة صغيرة خاصة',
   'ورشة الطبخ المغربي بصحبة العائلة', 'ورشة الزليج (ساعتان)', 'وجبة من قائمة الاكتشاف بصحبة العائلة',
   'رحلة خاصة ليوم واحد حسب الاختيار (الأطلس المتوسط أو مكناس/وليلي/مولاي إدريس — واحدة فقط مشمولة)',
-  'امتيازات الكازار وفق شروطها'],
+  'امتيازات Alcazar وفق شروطها'],
  ['4晚家庭套房/相连客房（视可订情况及家庭构成而定）',
   '含早餐', '麦地那私人向导游览（半日）', '私人小型面包车城墙之旅',
   '家庭摩洛哥烹饪工作坊', '泽利吉瓷砖工作坊（2小时）', '家庭探索菜单用餐一份',
   '自选一日私人短途游（中阿特拉斯 或 梅克内斯/瓦卢比利斯/穆莱伊德里斯，仅含其中一项）',
-  '阿尔卡萨尔尊享礼遇（依其条件）'],
+  'Alcazar尊享礼遇（依其条件）'],
  ['가족 스위트 / 연결 객실 4박 (가용성 및 가족 구성에 따름)',
   '조식 포함', '메디나 프라이빗 가이드 투어(반나절)', '전용 미니밴 성벽 투어',
   '가족 모로코 요리 워크숍', '젤리주 타일 워크숍(2시간)', '가족 디스커버리 메뉴 식사 1회',
   '선택 가능한 당일 프라이빗 투어 (미들 아틀라스 또는 메크네스/볼루빌리스/물레이 이드리스 중 1개만 포함)',
-  '알카자르 프리미엄 혜택(해당 조건에 따름)'],
+  'Alcazar 프리미엄 혜택(해당 조건에 따름)'],
  ['4 ночи в семейном люксе / смежных номерах (в зависимости от наличия и состава семьи)',
   'Завтраки', 'Частная экскурсия с гидом по медине (полдня)', 'Частный тур на минивэне вокруг крепостных стен',
   'Семейный мастер-класс марокканской кухни', 'Мастер-класс по зеллиджу (2 ч)', 'Семейный приём пищи по меню "Открытие"',
@@ -408,7 +408,7 @@ CONTACT_PREFILL_MSG = _t(
  "Richiesta di preventivo — Offerta: {offer} / Data di arrivo: / Durata: / Numero di adulti: / Numero di bambini ed età: / Preferenza di alloggio: / Escursione scelta (se Fès in Famiglia, A = Medio Atlante o B = Meknès/Volubilis/Moulay Idriss): / Richieste particolari: ",
  "Angebotsanfrage — Angebot: {offer} / Ankunftsdatum: / Dauer: / Anzahl Erwachsene: / Anzahl Kinder und Alter: / Unterkunftspräferenz: / Gewählter Ausflug (bei Fès mit der Familie, A = Mittlerer Atlas oder B = Meknès/Volubilis/Moulay Idriss): / Besondere Wünsche: ",
  "طلب عرض سعر — العرض: {offer} / تاريخ الوصول: / المدة: / عدد البالغين: / عدد الأطفال وأعمارهم: / تفضيل الإقامة: / الرحلة المختارة (في حال فاس بصحبة العائلة، أ = الأطلس المتوسط أو ب = مكناس/وليلي/مولاي إدريس): / طلبات خاصة: ",
- "报价申请 — 套餐：{offer} / 抵达日期： / 时长： / 成人人数： / 儿童人数及年龄： / 住宿偏好： / 所选短途游（若为家庭版费斯之旅，A=中阿特拉斯 或 B=梅克内斯/瓦卢比利斯/穆莱伊德里斯）： / 特殊要求： ",
+ "报价申请 — 套餐：{offer} / 抵达日期： / 时长： / 成人人数： / 儿童人数及年龄： / 住宿偏好： / 所选短途游（若为家庭版非斯之旅，A=中阿特拉斯 或 B=梅克内斯/瓦卢比利斯/穆莱伊德里斯）： / 特殊要求： ",
  "견적 요청 — 패키지: {offer} / 도착 날짜: / 숙박 기간: / 성인 인원수: / 자녀 인원수 및 연령: / 숙소 선호 사항: / 선택 투어(가족과 함께하는 페스의 경우, A = 미들 아틀라스 또는 B = 메크네스/볼루빌리스/물레이 이드리스): / 특별 요청 사항: ",
  "Запрос на расчёт — Предложение: {offer} / Дата заезда: / Продолжительность: / Количество взрослых: / Количество детей и возраст: / Предпочтения по размещению: / Выбранная экскурсия (для «Фес всей семьёй»: A = Средний Атлас или B = Мекнес/Волюбилис/Мулай-Идрис): / Особые пожелания: ")
 
@@ -426,9 +426,9 @@ WA_MESSAGE = _t(
  "Hola, deseo solicitar un presupuesto personalizado para una estancia en Le Grand Alcazar. Oferta deseada: {offer}. ¿Podrían enviarme una propuesta? Fecha de llegada, duración, número de adultos y niños (con edades): ",
  "Buongiorno, desidero richiedere un preventivo personalizzato per un soggiorno al Grand Alcazar. Offerta desiderata: {offer}. Potreste inviarmi una proposta? Data di arrivo, durata, numero di adulti e bambini (con età): ",
  "Guten Tag, ich möchte gerne ein individuelles Angebot für einen Aufenthalt im Le Grand Alcazar anfragen. Gewünschtes Angebot: {offer}. Könnten Sie mir einen Vorschlag zusenden? Ankunftsdatum, Dauer, Anzahl Erwachsene und Kinder (mit Alter): ",
- "مرحبًا، أرغب في طلب عرض سعر مخصص لإقامة في الغراند الكازار. العرض المرغوب: {offer}. هل يمكنكم إرسال اقتراح لي؟ تاريخ الوصول، المدة، عدد البالغين والأطفال (مع أعمارهم): ",
- "您好，我想为在格兰德阿尔卡萨尔的住宿申请一份个性化报价。所选套餐：{offer}。请问能否为我提供方案？抵达日期、时长、成人及儿童人数（含年龄）：",
- "안녕하세요, 르 그랑 알카자르 숙박을 위한 맞춤 견적을 요청하고 싶습니다. 희망 패키지: {offer}. 제안서를 보내주실 수 있을까요? 도착 날짜, 숙박 기간, 성인 및 자녀 인원수(연령 포함): ",
+ "مرحبًا، أرغب في طلب عرض سعر مخصص لإقامة في Le Grand Alcazar. العرض المرغوب: {offer}. هل يمكنكم إرسال اقتراح لي؟ تاريخ الوصول، المدة، عدد البالغين والأطفال (مع أعمارهم): ",
+ "您好，我想为在Le Grand Alcazar的住宿申请一份个性化报价。所选套餐：{offer}。请问能否为我提供方案？抵达日期、时长、成人及儿童人数（含年龄）：",
+ "안녕하세요, Le Grand Alcazar 숙박을 위한 맞춤 견적을 요청하고 싶습니다. 희망 패키지: {offer}. 제안서를 보내주실 수 있을까요? 도착 날짜, 숙박 기간, 성인 및 자녀 인원수(연령 포함): ",
  "Здравствуйте, я хотел(а) бы запросить индивидуальный расчёт для пребывания в Le Grand Alcazar. Выбранное предложение: {offer}. Не могли бы вы прислать мне предложение? Дата заезда, продолжительность, количество взрослых и детей (с возрастом): ")
 
 CONNECTING_ROOMS_NOTE = _t(

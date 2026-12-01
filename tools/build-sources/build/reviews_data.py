@@ -121,7 +121,7 @@ INTRO_PARAGRAPHS = [
        'Cada estancia en Le Grand Alcazar es un encuentro, cada viajero una nueva historia.',
        'Ogni soggiorno a Le Grand Alcazar è un incontro, ogni viaggiatore una nuova storia.',
        'Jeder Aufenthalt im Le Grand Alcazar ist eine Begegnung, jeder Reisende eine neue Geschichte.',
-       'كل إقامة في القصر الكبير هي لقاء، وكل مسافر قصة جديدة.',
+       'كل إقامة في Le Grand Alcazar هي لقاء، وكل مسافر قصة جديدة.',
        '每一次入住Le Grand Alcazar都是一场相遇，每一位旅人都是一段新的故事。',
        'Le Grand Alcazar에서의 모든 투숙은 하나의 만남이며, 모든 여행객은 새로운 이야기입니다.',
        'Каждое пребывание в Le Grand Alcazar — это встреча, каждый путешественник — новая история.'),
@@ -139,7 +139,7 @@ INTRO_PARAGRAPHS = [
        'Sus palabras cuentan mejor que nosotros lo que significa hospedarse en Le Grand Alcazar.',
        'Le loro parole raccontano meglio di noi cosa significhi soggiornare a Le Grand Alcazar.',
        'Ihre Worte erzählen besser als wir, was es bedeutet, im Le Grand Alcazar zu wohnen.',
-       'كلماتهم تحكي أفضل منا ما يعنيه الإقامة في القصر الكبير.',
+       'كلماتهم تحكي أفضل منا ما يعنيه الإقامة في Le Grand Alcazar.',
        '他们的言语，比我们更能道出入住Le Grand Alcazar的真正意义。',
        '그들의 말은 저희보다 더 생생하게 Le Grand Alcazar에서 머무는 것이 어떤 의미인지 전해줍니다.',
        'Их слова лучше нас расскажут о том, что значит остановиться в Le Grand Alcazar.'),
@@ -154,7 +154,7 @@ SECTION_RECOGNISED_P = _t(
     "En 2026, Le Grand Alcazar vuelve a ser distinguido por la calidad de su hospitalidad. Premiado por Booking.com, recomendado por Restaurant Guru y clasificado entre el 10 % de los alojamientos mejor valorados del mundo en los Tripadvisor Travellers' Choice Awards, Le Grand Alcazar continúa su compromiso con un arte de recibir sincero, atento y generoso. Estas distinciones son, ante todo, las de nuestro equipo y de los viajeros que nos brindan su confianza.",
     "Nel 2026, Le Grand Alcazar viene nuovamente premiato per la qualità della sua ospitalità. Premiato da Booking.com, consigliato da Restaurant Guru e classificato tra il 10% delle strutture meglio valutate al mondo nell'ambito dei Tripadvisor Travellers' Choice Awards, Le Grand Alcazar prosegue il proprio impegno verso un'arte dell'accoglienza sincera, attenta e generosa. Questi riconoscimenti sono, prima di tutto, quelli del nostro team e dei viaggiatori che ci accordano la loro fiducia.",
     "2026 wird Le Grand Alcazar erneut für die Qualität seiner Gastfreundschaft ausgezeichnet. Prämiert von Booking.com, empfohlen von Restaurant Guru und bei den Tripadvisor Travellers' Choice Awards unter den weltweit 10 % am besten bewerteten Unterkünften eingestuft, setzt Le Grand Alcazar sein Engagement für eine aufrichtige, aufmerksame und großzügige Gastfreundschaft fort. Diese Auszeichnungen gebühren vor allem unserem Team und den Reisenden, die uns ihr Vertrauen schenken.",
-    "في عام 2026، تم تكريم القصر الكبير مجددًا لجودة ضيافته. فبعد حصوله على جائزة من Booking.com، وتوصية من Restaurant Guru، وتصنيفه ضمن أفضل 10٪ من المنشآت تقييمًا في العالم في إطار جوائز Tripadvisor Travellers' Choice، يواصل القصر الكبير التزامه بفن ضيافة صادق، مهتم وكريم. هذه التكريمات تعود أولًا إلى فريقنا وإلى المسافرين الذين يمنحوننا ثقتهم.",
+    "في عام 2026، تم تكريم Le Grand Alcazar مجددًا لجودة ضيافته. فبعد حصوله على جائزة من Booking.com، وتوصية من Restaurant Guru، وتصنيفه ضمن أفضل 10٪ من المنشآت تقييمًا في العالم في إطار جوائز Tripadvisor Travellers' Choice، يواصل Le Grand Alcazar التزامه بفن ضيافة صادق، مهتم وكريم. هذه التكريمات تعود أولًا إلى فريقنا وإلى المسافرين الذين يمنحوننا ثقتهم.",
     "2026年，Le Grand Alcazar再度因其卓越的待客品质获得认可。荣获Booking.com颁奖、获Restaurant Guru推荐，并在Tripadvisor旅行者之选奖中跻身全球评分最高的10%住宿之列，Le Grand Alcazar将继续秉持真诚、细致而慷慨的待客精神。这些荣誉首先属于我们的团队，以及始终信任我们的每一位旅人。",
     "2026년, Le Grand Alcazar는 다시 한번 환대의 품격을 인정받았습니다. Booking.com으로부터 수상하고, Restaurant Guru의 추천을 받았으며, Tripadvisor 여행자의 선택 어워드에서 전 세계 평점 상위 10% 숙소로 선정된 Le Grand Alcazar는 진실되고 세심하며 너그러운 환대의 정신을 계속 이어가고 있습니다. 이러한 영예는 무엇보다 저희 팀과, 저희를 믿고 찾아주신 여행객들의 몫입니다.",
     "В 2026 году Le Grand Alcazar вновь отмечен за качество своего гостеприимства. Удостоенный награды Booking.com, рекомендованный Restaurant Guru и вошедший в число 10% лучших объектов размещения в мире по версии Tripadvisor Travellers' Choice Awards, Le Grand Alcazar продолжает воплощать искреннее, внимательное и щедрое искусство гостеприимства. Эти награды принадлежат прежде всего нашей команде и путешественникам, которые оказывают нам доверие.",
@@ -162,8 +162,8 @@ SECTION_RECOGNISED_P = _t(
 
 SECTION_LIVED_H = _t("Ils ont vécu l'expérience Alcazar", 'They have lived the Alcazar experience',
                       'Vivieron la experiencia Alcazar', "Hanno vissuto l'esperienza Alcazar",
-                      'Sie haben die Alcazar-Erfahrung erlebt', 'عاشوا تجربة الألكازار',
-                      '他们亲历了Alcazar的体验', '알카자르의 경험을 함께한 이들', 'Они пережили опыт Alcazar')
+                      'Sie haben die Alcazar-Erfahrung erlebt', 'عاشوا تجربة Le Grand Alcazar',
+                      '他们亲历了Alcazar的体验', 'Le Grand Alcazar를 경험한 분들', 'Они пережили опыт Alcazar')
 SECTION_LIVED_P = _t('Découvrez les témoignages de celles et ceux qui ont partagé un instant de leur voyage avec nous, au cœur de la médina de Fès.',
                       'Discover the accounts of those who shared a moment of their journey with us, in the heart of the Fez medina.',
                       'Descubra los testimonios de quienes compartieron un instante de su viaje con nosotros, en el corazón de la medina de Fez.',

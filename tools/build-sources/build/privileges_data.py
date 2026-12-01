@@ -21,7 +21,7 @@ NAME = _t('Les Privilèges Alcazar', 'The Alcazar Privileges', 'Los Privilegios 
           'Alcazar尊享礼遇', 'Alcazar 특전', 'Привилегии Alcazar')
 
 TAGLINE = _t('Réservez en direct. Vivez davantage.', 'Book direct. Experience more.',
-             'Reserve en directo. Viva más.', 'Prenota diretto. Vivi di più.',
+             'Reserve en directo. Viva más.', 'Prenotate direttamente. Vivete di più.',
              'Buchen Sie direkt. Erleben Sie mehr.', 'احجزوا مباشرة. عيشوا أكثر.',
              '直订尊享，体验更多。', '다이렉트 예약, 더 특별한 경험.',
              'Бронируйте напрямую. Получайте больше впечатлений.')
@@ -49,13 +49,13 @@ TITLE = NAME  # « Les Privilèges Alcazar » (titre de section = nom officiel)
 
 INTRO = _t(
  "Parce que les plus beaux séjours commencent par une relation privilégiée, Le Grand Alcazar réserve des attentions exclusives aux voyageurs qui choisissent de réserver directement auprès de notre maison.\n\nProfitez d’avantages exclusifs, d’une garantie d’alignement tarifaire et d’un accompagnement personnalisé pour vivre Fès autrement.",
- "Because the finest stays begin with a privileged relationship, Le Grand Alcazar reserves exclusive attentions for travelers who choose to book directly with our house.\n\nEnjoy exclusive benefits, a Price Match Guarantee and personalized support to experience Fez differently.",
+ "Because the finest stays begin with a privileged relationship, Le Grand Alcazar reserves exclusive attentions for travellers who choose to book directly with our house.\n\nEnjoy exclusive benefits, a Price Match Guarantee and personalised support to experience Fez differently.",
  "Porque las estancias más hermosas comienzan con una relación privilegiada, Le Grand Alcazar reserva atenciones exclusivas a los viajeros que eligen reservar directamente con nuestra casa.\n\nDisfrute de ventajas exclusivas, de una garantía de alineación tarifaria y de un acompañamiento personalizado para vivir Fez de otra manera.",
  "Perché i soggiorni più belli nascono da una relazione privilegiata, Le Grand Alcazar riserva attenzioni esclusive ai viaggiatori che scelgono di prenotare direttamente con la nostra maison.\n\nApprofittate di vantaggi esclusivi, di una garanzia di allineamento tariffario e di un accompagnamento personalizzato per vivere Fès in modo diverso.",
  "Weil die schönsten Aufenthalte mit einer privilegierten Beziehung beginnen, hält Le Grand Alcazar exklusive Aufmerksamkeiten für Reisende bereit, die sich für eine Direktbuchung bei unserem Haus entscheiden.\n\nGenießen Sie exklusive Vorteile, eine Preisanpassungsgarantie und eine persönliche Betreuung, um Fès auf andere Weise zu erleben.",
  "لأن أجمل الإقامات تبدأ بعلاقة مميزة، يخصّ Le Grand Alcazar المسافرين الذين يختارون الحجز المباشر لدى دارنا باهتمامات حصرية.\n\nاستفيدوا من مزايا حصرية، وضمان مطابقة السعر، ومرافقة شخصية لعيش فاس بشكل مختلف.",
  "因为最美好的旅程始于一段特殊的关系，Le Grand Alcazar为选择直接向我们预订的旅客保留专属礼遇。\n\n尽享专属优惠、价格匹配保证及个性化的贴心服务，以不同方式体验非斯。",
- "가장 아름다운 체류는 특별한 관계에서 시작되기에, Le Grand Alcazar는 직접 예약을 선택한 여행객을 위해 특별한 배려를 마련합니다.\n\n독점 혜택, 가격 매칭 보장, 그리고 맞춤형 지원을 통해 페즈를 또 다른 방식으로 경험해 보세요.",
+ "가장 아름다운 체류는 특별한 관계에서 시작되기에, Le Grand Alcazar는 직접 예약을 선택한 여행객을 위해 특별한 배려를 마련합니다.\n\n독점 혜택, 가격 매칭 보장, 그리고 맞춤형 지원을 통해 페스를 또 다른 방식으로 경험해 보세요.",
  "Потому что самые прекрасные путешествия начинаются с особых отношений, Le Grand Alcazar предусматривает эксклюзивное внимание для путешественников, выбирающих прямое бронирование у нас.\n\nВоспользуйтесь эксклюзивными преимуществами, гарантией соответствия цены и персональным сопровождением, чтобы открыть Фес по-новому.")
 
 # Les 8 avantages officiels — ordre et libellés définitifs (cahier §3 et §5). Clé interne
@@ -210,7 +210,7 @@ BENEFITS = [
              'عروض حصرية', '专属优惠', '독점 혜택', 'Эксклюзивные предложения'),
    desc=_t(
      "Accédez à des offres et attentions spécialement réservées aux voyageurs qui choisissent de réserver directement.",
-     "Gain access to offers and attentions reserved specially for travelers who choose to book direct.",
+     "Gain access to offers and attentions reserved specially for travellers who choose to book direct.",
      "Acceda a ofertas y atenciones reservadas especialmente para los viajeros que eligen reservar en directo.",
      "Accedete a offerte e attenzioni riservate in modo speciale ai viaggiatori che scelgono di prenotare direttamente.",
      "Erhalten Sie Zugang zu Angeboten und Aufmerksamkeiten, die speziell für Reisende reserviert sind, die sich für die Direktbuchung entscheiden.",
@@ -220,7 +220,7 @@ BENEFITS = [
      "Получите доступ к предложениям и знакам внимания, предназначенным специально для гостей, выбравших прямое бронирование."),
    desc_short=_t(
      "Des offres et attentions réservées aux voyageurs qui réservent en direct.",
-     "Offers and attentions reserved for travelers who book direct.",
+     "Offers and attentions reserved for travellers who book direct.",
      "Ofertas y atenciones reservadas a quienes reservan en directo.",
      "Offerte e attenzioni riservate a chi prenota direttamente.",
      "Angebote und Aufmerksamkeiten für Gäste, die direkt buchen.",
@@ -229,7 +229,7 @@ BENEFITS = [
      "다이렉트 예약 고객만을 위한 혜택과 세심한 배려.",
      "Предложения и внимание, предназначенные для гостей с прямым бронированием.")),
  dict(key='concierge', icon='pv_concierge',
-   title=_t('Conciergerie personnalisée', 'Personalized Concierge', 'Conserjería personalizada',
+   title=_t('Conciergerie personnalisée', 'Personalised Concierge', 'Conserjería personalizada',
              'Concierge personalizzato', 'Persönlicher Concierge-Service', 'خدمة كونسيرج شخصية',
              '专属礼宾礼遇', '맞춤형 컨시어지', 'Персональный консьерж'),
    desc=_t(
@@ -240,11 +240,11 @@ BENEFITS = [
      "Schon vor Ihrer Ankunft unterstützt Sie unser Team bei der Organisation Ihres Aufenthalts, Ihrer Entdeckungen und Ihrer Erlebnisse in Fès.",
      "حتى قبل وصولكم، يرافقكم فريقنا في تنظيم إقامتكم واكتشافاتكم وتجاربكم في فاس.",
      "早在您抵达之前，我们的团队便会协助您安排行程、探索发现与非斯的独特体验。",
-     "도착 전부터 저희 팀이 체류 일정과 페즈에서의 발견, 경험을 세심하게 함께 준비해 드립니다.",
+     "도착 전부터 저희 팀이 체류 일정과 페스에서의 발견, 경험을 세심하게 함께 준비해 드립니다.",
      "Еще до вашего приезда наша команда поможет организовать ваше пребывание, открытия и впечатления в Фесе."),
    desc_short=_t(
      "Notre équipe vous accompagne dès avant votre arrivée pour organiser votre séjour.",
-     "Our team assists you from before your arrival to organize your stay.",
+     "Our team assists you from before your arrival to organise your stay.",
      "Nuestro equipo le acompaña desde antes de su llegada para organizar su estancia.",
      "Il nostro team vi accompagna già prima del vostro arrivo per organizzare il soggiorno.",
      "Unser Team unterstützt Sie schon vor Ihrer Ankunft bei der Organisation.",
@@ -285,7 +285,7 @@ BENEFITS = [
      "От 3 ночей при прямом бронировании, вне высокого сезона: бесплатный трансфер из аэропорта (в одну сторону, 1 на бронирование).")),
 ]
 
-CTA_PRIMARY = _t('Réserver mon séjour', 'Book My Stay', 'Reservar mi estancia', 'Prenota il mio soggiorno',
+CTA_PRIMARY = _t('Réserver mon séjour', 'Book My Stay', 'Reservar mi estancia', 'Prenotare il mio soggiorno',
                   'Meinen Aufenthalt buchen', 'احجز إقامتي', '预订我的行程', '내 숙박 예약하기',
                   'Забронировать мое проживание')
 
@@ -333,7 +333,7 @@ GUARANTEE_BULLETS = [
  _t('Les mêmes dates de séjour.', 'The same stay dates.', 'Las mismas fechas de estancia.',
     'Le stesse date di soggiorno.', 'Denselben Aufenthaltsdaten.', 'نفس تواريخ الإقامة.',
     '相同的入住日期。', '동일한 숙박 날짜.', 'Тем же датам проживания.'),
- _t('Le même nombre de voyageurs.', 'The same number of travelers.', 'El mismo número de viajeros.',
+ _t('Le même nombre de voyageurs.', 'The same number of travellers.', 'El mismo número de viajeros.',
     'Lo stesso numero di viaggiatori.', 'Derselben Anzahl an Reisenden.', 'نفس عدد المسافرين.',
     '相同的旅客人数。', '동일한 투숙객 수.', 'Тому же количеству гостей.'),
  _t('Les mêmes prestations incluses.', 'The same included services.', 'Los mismos servicios incluidos.',
@@ -400,7 +400,7 @@ GUARANTEE_NOTE = _t(
 # ---------------------------------------------------------------------------
 
 WA_CTA = _t('Demander un alignement tarifaire', 'Request a Price Match', 'Solicitar una alineación tarifaria',
-            'Richiedi un allineamento tariffario', 'Preisanpassung anfragen', 'طلب مطابقة السعر',
+            'Richiedere un allineamento tariffario', 'Preisanpassung anfragen', 'طلب مطابقة السعر',
             '申请价格匹配', '가격 매칭 요청하기', 'Запросить соответствие цены')
 
 WA_MESSAGE = _t(
@@ -423,7 +423,7 @@ PRICE_MATCH_CATEGORY = _t('Demande d’alignement tarifaire', 'Price match reque
 # ---------------------------------------------------------------------------
 
 BANNER_TITLE = _t('Réservez en direct, profitez de nos privilèges.', 'Book direct, enjoy our privileges.',
-                   'Reserve en directo y disfrute de nuestros privilegios.', 'Prenota diretto e goditi i nostri privilegi.',
+                   'Reserve en directo y disfrute de nuestros privilegios.', 'Prenotate direttamente e godetevi i nostri privilegi.',
                    'Buchen Sie direkt und genießen Sie unsere Privilegien.', 'احجزوا مباشرة واستمتعوا بامتيازاتنا.',
                    '直接预订，尊享我们的专属礼遇。', '다이렉트로 예약하고 저희의 특전을 누려보세요.',
                    'Бронируйте напрямую и получайте наши привилегии.')
@@ -452,7 +452,7 @@ BANNER_ITEMS = [
 ]
 
 LINK_DISCOVER_ALL = _t('Découvrir tous nos privilèges', 'Discover all our privileges',
-                        'Descubra todos nuestros privilegios', 'Scopri tutti i nostri privilegi',
+                        'Descubra todos nuestros privilegios', 'Scoprite tutti i nostri privilegi',
                         'Entdecken Sie alle unsere Privilegien', 'اكتشفوا جميع امتيازاتنا',
                         '探索我们所有的尊享礼遇', '모든 특전 살펴보기', 'Откройте для себя все наши привилегии')
 
@@ -472,7 +472,7 @@ CATALOG_TEXT = _t(
  "Бронируйте напрямую у нас и пользуйтесь нашей гарантией соответствия цены, а также привилегиями Alcazar.")
 
 LINK_DISCOVER = _t('Découvrir nos privilèges', 'Discover our privileges', 'Descubra nuestros privilegios',
-                    'Scopri i nostri privilegi', 'Entdecken Sie unsere Privilegien', 'اكتشفوا امتيازاتنا',
+                    'Scoprite i nostri privilegi', 'Entdecken Sie unsere Privilegien', 'اكتشفوا امتيازاتنا',
                     '探索我们的尊享礼遇', '특전 살펴보기', 'Откройте для себя наши привилегии')
 
 # ---------------------------------------------------------------------------
@@ -483,7 +483,7 @@ ROOM_CARD_ITEMS = ['price_match', 'welcome_tea', 'upgrade', None, 'massage_disco
 ROOM_CARD_EARLY_LATE = BANNER_ITEMS[2]['text']  # réutilise le libellé combiné du bandeau d'accueil
 
 LINK_DISCOVER_BENEFITS = _t('Découvrir tous nos avantages', 'Discover all our benefits',
-                             'Descubra todas nuestras ventajas', 'Scopri tutti i nostri vantaggi',
+                             'Descubra todas nuestras ventajas', 'Scoprite tutti i nostri vantaggi',
                              'Entdecken Sie alle unsere Vorteile', 'اكتشفوا جميع مزايانا',
                              '探索我们所有的专属礼遇', '모든 혜택 살펴보기', 'Откройте для себя все наши преимущества')
 
@@ -514,14 +514,14 @@ OFFERS_TEXT = _t(
  "Jede Reise ist einzigartig. Im Le Grand Alcazar glauben wir, dass sich ein Aufenthalt nach Ihren eigenen Wünschen gestalten sollte – zwischen kulturellen Entdeckungen, kulinarischen Genüssen und Momenten des Wohlbefindens.\n\nIndem Sie direkt bei unserem Haus buchen, genießen Sie die Alcazar-Privilegien: eine Reihe exklusiver Vorteile, die Ihr Erlebnis noch persönlicher machen sollen.\n\nGenießen Sie unsere Preisanpassungsgarantie, einen Empfang mit marokkanischem Tee, 10 % Rabatt auf unsere Massagen und bevorzugte Aufmerksamkeit während Ihres gesamten Aufenthalts.\n\nJe nach Verfügbarkeit bieten wir Ihnen gerne auch ein Upgrade, einen frühen Check-in oder einen späten Check-out an.\n\nUnser Team steht Ihnen gerne zur Verfügung, um gemeinsam mit Ihnen einen romantischen Kurzurlaub, einen Familienaufenthalt oder ein Eintauchen in die fassischen Traditionen zu gestalten.",
  "كل رحلة فريدة من نوعها. في Le Grand Alcazar، نؤمن بأن الإقامة ينبغي أن تُصاغ وفق رغباتكم، بين الاكتشافات الثقافية والمتع الفنية في الطهي ولحظات الاسترخاء.\n\nبالحجز المباشر لدى دارنا، تستفيدون من امتيازات Alcazar: مجموعة من المزايا الحصرية المصممة لجعل تجربتكم أكثر خصوصية.\n\nاستفيدوا من ضمان مطابقة السعر لدينا، واستقبال بشاي مغربي، وخصم 10% على جلسات المساج، واهتمام مميز طوال إقامتكم.\n\nحسب التوفر، يسعدنا أيضًا أن نقترح عليكم ترقية، أو تسجيل وصول مبكر، أو مغادرة متأخرة.\n\nيبقى فريقنا في خدمتكم لتصميم إقامة رومانسية ثنائية، أو إقامة عائلية، أو غمرة في التقاليد الفاسية.",
  "每一次旅程都独一无二。在Le Grand Alcazar，我们相信旅居生活应依您的心意而定——文化探索、美食乐趣与养生时光交相辉映。\n\n直接向我们预订，您即可尊享Alcazar礼遇：一系列专属礼遇，让您的体验更添私人韵味。\n\n尽享我们的价格匹配保证、摩洛哥茶式迎宾礼、按摩9折优惠，以及贯穿整个旅程的尊贵关怀。\n\n视客房情况而定，我们也乐于为您提供升级、提前入住或延迟退房的安排。\n\n我们的团队随时为您悉心策划浪漫双人之旅、家庭假期，或深入非斯传统文化的沉浸体验。",
- "모든 여정은 특별합니다. Le Grand Alcazar는 문화적 발견, 미식의 즐거움, 그리고 웰니스의 순간들 속에서 당신만의 바람대로 체류가 구성되어야 한다고 믿습니다.\n\n저희 리아드에 다이렉트로 예약하시면 Alcazar 특전을 누리실 수 있습니다. 보다 특별한 경험을 선사하기 위해 마련된 독점 혜택들입니다.\n\n가격 매칭 보장, 모로코식 차로 맞이하는 환영, 마사지 10% 할인, 그리고 체류 내내 이어지는 세심한 배려를 누려보세요.\n\n객실 상황에 따라 업그레이드, 얼리 체크인 또는 레이트 체크아웃도 기꺼이 제안해 드립니다.\n\n저희 팀은 로맨틱한 둘만의 여행, 가족 여행, 또는 페즈 전통 속으로의 몰입을 함께 그려드리기 위해 항상 준비되어 있습니다.",
+ "모든 여정은 특별합니다. Le Grand Alcazar는 문화적 발견, 미식의 즐거움, 그리고 웰니스의 순간들 속에서 당신만의 바람대로 체류가 구성되어야 한다고 믿습니다.\n\n저희 리아드에 다이렉트로 예약하시면 Alcazar 특전을 누리실 수 있습니다. 보다 특별한 경험을 선사하기 위해 마련된 독점 혜택들입니다.\n\n가격 매칭 보장, 모로코식 차로 맞이하는 환영, 마사지 10% 할인, 그리고 체류 내내 이어지는 세심한 배려를 누려보세요.\n\n객실 상황에 따라 업그레이드, 얼리 체크인 또는 레이트 체크아웃도 기꺼이 제안해 드립니다.\n\n저희 팀은 로맨틱한 둘만의 여행, 가족 여행, 또는 페스 전통 속으로의 몰입을 함께 그려드리기 위해 항상 준비되어 있습니다.",
  "Каждое путешествие уникально. В Le Grand Alcazar мы считаем, что отдых должен складываться по вашему собственному желанию — из культурных открытий, гастрономических удовольствий и моментов умиротворения.\n\nБронируя напрямую у нас, вы пользуетесь привилегиями Alcazar: набором эксклюзивных преимуществ, призванных сделать ваш опыт еще более личным.\n\nВоспользуйтесь нашей гарантией соответствия цены, встречей с марокканским чаем, скидкой 10% на массаж и особым вниманием на протяжении всего пребывания.\n\nВ зависимости от наличия номеров мы будем также рады предложить вам повышение категории, ранний заезд или поздний выезд.\n\nНаша команда всегда готова помочь вам спланировать романтическое путешествие вдвоем, семейный отдых или погружение в фесские традиции.")
 
 OFFERS_CTA1 = _t('Composer mon séjour.', 'Compose My Stay.', 'Componer mi estancia.', 'Comporre il mio soggiorno.',
                   'Meinen Aufenthalt gestalten.', 'تصميم إقامتي.', '定制我的行程。', '내 체류 구성하기.',
                   'Составить мое пребывание.')
 
-OFFERS_CTA2 = _t('Réserver en direct.', 'Book Direct.', 'Reservar en directo.', 'Prenota diretto.', 'Direkt buchen.',
+OFFERS_CTA2 = _t('Réserver en direct.', 'Book Direct.', 'Reservar en directo.', 'Prenotate direttamente.', 'Direkt buchen.',
                   'الحجز المباشر.', '直接预订。', '다이렉트 예약.', 'Забронировать напрямую.')
 
 # ---------------------------------------------------------------------------
@@ -586,7 +586,7 @@ WELLNESS_CTA = _t('Réserver un massage', 'Book a Massage', 'Reservar un masaje'
 # ---------------------------------------------------------------------------
 
 FOOTER_MENTION = _t('Réservez en direct et bénéficiez des Privilèges Alcazar.', 'Book direct and enjoy the Alcazar Privileges.',
-                     'Reserve en directo y disfrute de los Privilegios Alcazar.', 'Prenota diretto e beneficia dei Privilegi Alcazar.',
+                     'Reserve en directo y disfrute de los Privilegios Alcazar.', 'Prenotate direttamente e approfittate dei Privilegi Alcazar.',
                      'Buchen Sie direkt und genießen Sie die Alcazar-Privilegien.', 'احجزوا مباشرة واستفيدوا من امتيازات Alcazar.',
                      '直接预订，尊享Alcazar礼遇。', '다이렉트로 예약하고 Alcazar 특전을 누리세요.',
                      'Бронируйте напрямую и получайте привилегии Alcazar.')
@@ -604,7 +604,7 @@ TERMS_TITLE = _t('Conditions générales des Privilèges Alcazar', 'Alcazar Priv
 
 TERMS_BULLETS = [
  _t("Les Privilèges Alcazar sont réservés aux voyageurs ayant effectué leur réservation d’hébergement directement auprès du Grand Alcazar, via son site officiel ou son équipe de réservation, sans intermédiaire.",
-    "The Alcazar Privileges are reserved for travelers who have booked their accommodation directly with Le Grand Alcazar, through its official website or its reservations team, without an intermediary.",
+    "The Alcazar Privileges are reserved for travellers who have booked their accommodation directly with Le Grand Alcazar, through its official website or its reservations team, without an intermediary.",
     "Los Privilegios Alcazar están reservados a los viajeros que hayan realizado su reserva de alojamiento directamente con Le Grand Alcazar, a través de su sitio web oficial o de su equipo de reservas, sin intermediarios.",
     "I Privilegi Alcazar sono riservati ai viaggiatori che hanno effettuato la prenotazione del proprio soggiorno direttamente con Le Grand Alcazar, tramite il sito ufficiale o il team prenotazioni, senza intermediari.",
     "Die Alcazar-Privilegien sind Reisenden vorbehalten, die ihre Unterkunft direkt bei Le Grand Alcazar gebucht haben – über die offizielle Website oder das Reservierungsteam, ohne Vermittler.",

@@ -22,7 +22,7 @@ CGV_TAG = _t("Hébergement et prestations complémentaires du Riad Le Grand Alca
              'Alojamiento y prestaciones complementarias del Riad Le Grand Alcazar.',
              'Soggiorno e prestazioni complementari del Riad Le Grand Alcazar.',
              'Unterkunft und ergänzende Leistungen im Riad Le Grand Alcazar.',
-             'الإقامة والخدمات التكميلية برياض لو غران القصر.',
+             'الإقامة والخدمات التكميلية برياض Le Grand Alcazar.',
              'Le Grand Alcazar里亚德的住宿及附加服务。',
              'Le Grand Alcazar 리아드의 숙박 및 부대 서비스.',
              'Проживание и дополнительные услуги в риаде Le Grand Alcazar.')
@@ -43,7 +43,7 @@ CGV_INTRO = _t(
     "Le Grand Alcazar — soggiorno (Parte 1) e prestazioni complementari (Parte 2).",
     "Diese Allgemeinen Geschäftsbedingungen regeln Direktbuchungen beim Riad Le Grand Alcazar — "
     "Unterkunft (Teil 1) und ergänzende Leistungen (Teil 2).",
-    "تنظم هذه الشروط العامة للبيع الحجوزات المباشرة لدى رياض لو غران القصر — الإقامة (الجزء 1) "
+    "تنظم هذه الشروط العامة للبيع الحجوزات المباشرة لدى رياض Le Grand Alcazar — الإقامة (الجزء 1) "
     "والخدمات التكميلية (الجزء 2).",
     "本销售总条款适用于Le Grand Alcazar里亚德的直接预订——住宿（第一部分）及附加服务（第二部分）。",
     "본 일반 판매 약관은 Le Grand Alcazar 리아드의 직접 예약 — 숙박(제1부) 및 부대 서비스(제2부) — 에 "
@@ -95,7 +95,7 @@ _a(1, _t('Identification', 'Identification', 'Identificación', 'Identificazione
         "eingestuftes Gästehaus (Einstufungsbescheid Nr. 17 vom 20. Mai 2021, Regionale "
         "Tourismusdelegation Fès), unter der Betriebsgenehmigung Nr. 19/65 474 vom 31. Januar 2019 "
         "(Fès – Medina). Die vollständigen Angaben zum Betreiber finden sich im Impressum.",
-        "تدير شركة LE GRAND ALCAZAR S.A.R.L. رياض لو غران القصر، وهو دار ضيافة مصنفة في الصنف الأول "
+        "تدير شركة LE GRAND ALCAZAR S.A.R.L. رياض Le Grand Alcazar، وهو دار ضيافة مصنفة في الصنف الأول "
         "(قرار التصنيف رقم 17 بتاريخ 20 ماي 2021، المندوبية الجهوية للسياحة بفاس)، بموجب رخصة "
         "الاستغلال رقم 19/65 474 بتاريخ 31 يناير 2019 (فاس – المدينة). وترد الهوية الكاملة للناشر في "
         "الإشعار القانوني.",
@@ -613,7 +613,7 @@ _a(13, _t('Arrivée et départ', 'Arrival and departure', 'Llegada y salida', 'A
         "Gebühren nach sich ziehen.",
         "يتم الوصول (تسجيل الدخول) ابتداءً من الساعة 15:00 وتتم المغادرة (تسجيل الخروج) في أجل أقصاه "
         "الساعة 12:00. ويمكن منح وصول مبكر أو مغادرة متأخرة بناءً على الطلب وحسب التوفر؛ وعند "
-        "تأكيدهما، تكون هذه المزايا مجانية بالنسبة للحجوزات المباشرة، طبقًا لامتيازات القصر. وقد "
+        "تأكيدهما، تكون هذه المزايا مجانية بالنسبة للحجوزات المباشرة، طبقًا لامتيازات Alcazar. وقد "
         "يترتب عن أي تجاوز غير مرخَّص به مصاريف تُبلَّغ مسبقًا.",
         "入住（Check-in）时间为下午3点起，退房（Check-out）时间最迟为中午12点。提前入住或延迟退房可根据"
         "请求及房态予以安排；一旦确认，该等优惠对直接预订客人免费提供，依据Alcazar尊享礼遇执行。未经授权的"
@@ -926,7 +926,7 @@ _a(20, _t('Bassin de fraîcheur', 'Plunge pool', 'Piscina refrescante', 'Piscina
 ])
 
 _a(21, _t('Privilèges Alcazar', 'Alcazar Privileges', 'Privilegios Alcazar', 'Privilegi Alcazar',
-          'Alcazar-Privilegien', 'امتيازات القصر', 'Alcazar尊享礼遇', 'Alcazar 프리빌리지',
+          'Alcazar-Privilegien', 'امتيازات Alcazar', 'Alcazar尊享礼遇', 'Alcazar 프리빌리지',
           'Привилегии Alcazar'), [
     ('p', _t(
         "Les neuf avantages des Privilèges Alcazar s'appliquent tels que présentés sur le site ; les "
@@ -948,7 +948,7 @@ _a(21, _t('Privilèges Alcazar', 'Alcazar Privileges', 'Privilegios Alcazar', 'P
         "verfügbarkeitsabhängige Vorteile sind nicht garantiert. Für eine Direktbuchung ist keine "
         "Mindestaufenthaltsdauer vorgeschrieben: Ein Gast kann eine einzelne Nacht buchen, sofern "
         "diese in HotelRunner verfügbar ist.",
-        "تُطبَّق المزايا التسع لامتيازات القصر كما هي معروضة في الموقع؛ ولا تُضمَن المزايا الخاضعة "
+        "تُطبَّق المزايا التسع لامتيازات Alcazar كما هي معروضة في الموقع؛ ولا تُضمَن المزايا الخاضعة "
         "للتوفر. ولا تُفرض أي مدة إقامة دنيا بالنسبة للحجز المباشر: يمكن للعميل حجز ليلة واحدة فقط "
         "إذا كانت متوفرة في HotelRunner.",
         "Alcazar尊享礼遇的九项优惠均按网站所列内容执行；视供应情况提供的优惠不作保证。直接预订不设最低"
@@ -1925,38 +1925,15 @@ _b(38, _t('Offres de séjour', 'Stay packages', 'Ofertas de estancia', 'Offerte 
           'Aufenthaltsangebote', 'عروض الإقامة', '住宿套餐', '스테이 패키지',
           'Пакетные предложения'), [
     ('p', _t(
-        "Quatre offres sont proposées : L'Escapade à deux (deux nuits), L'Escapade en famille "
-        "(deux nuits), L'Âme de Fès (trois nuits) et Fès en Famille (quatre nuits). Elles sont "
-        "exclusivement accessibles sur réservation directe et devis personnalisé ; aucun prix fixe "
-        "ou tarif enfant n'est publié pour ces offres.",
-        "Four packages are offered: L'Escapade à deux (two nights), L'Escapade en famille (two "
-        "nights), L'Âme de Fès (three nights) and Fès en Famille (four nights). They are available "
-        "exclusively through direct booking and a tailor-made quote; no fixed price or child rate "
-        "is published for these packages.",
-        "Se proponen cuatro ofertas: L'Escapade à deux (dos noches), L'Escapade en famille (dos "
-        "noches), L'Âme de Fès (tres noches) y Fès en Famille (cuatro noches). Son accesibles "
-        "exclusivamente mediante reserva directa y presupuesto personalizado; no se publica ningún "
-        "precio fijo ni tarifa infantil para estas ofertas.",
-        "Vengono proposte quattro offerte: L'Escapade à deux (due notti), L'Escapade en famille "
-        "(due notti), L'Âme de Fès (tre notti) e Fès en Famille (quattro notti). Sono accessibili "
-        "esclusivamente su prenotazione diretta e preventivo personalizzato; nessun prezzo fisso o "
-        "tariffa bambino è pubblicato per queste offerte.",
-        "Es werden vier Angebote vorgeschlagen: L'Escapade à deux (zwei Nächte), L'Escapade en "
-        "famille (zwei Nächte), L'Âme de Fès (drei Nächte) und Fès en Famille (vier Nächte). Sie "
-        "sind ausschließlich über Direktbuchung und ein individuelles Angebot zugänglich; für diese "
-        "Angebote wird kein fester Preis oder Kindertarif veröffentlicht.",
-        "تُقترح أربعة عروض: نزهة للاثنين (ليلتان)، نزهة عائلية (ليلتان)، روح فاس (ثلاث ليالٍ)، وفاس "
-        "بين العائلة (أربع ليالٍ). ولا يمكن الوصول إليها إلا عبر الحجز المباشر وعرض سعر مخصص؛ ولا "
-        "يُنشر أي سعر ثابت أو تعريفة للأطفال بخصوص هذه العروض.",
-        "本店提供四种住宿套餐：双人小憩（两晚）、家庭小憩（两晚）、非斯之魂（三晚）及非斯全家游（四晚）。"
-        "上述套餐仅限直接预订并通过个性化报价获取；不对外公布固定价格或儿童价格。",
-        "총 4가지 패키지가 제공됩니다: 커플 에스케이프(2박), 가족 에스케이프(2박), 페스의 영혼(3박), "
-        "가족과 함께하는 페스(4박). 이들 패키지는 직접 예약 및 맞춤 견적을 통해서만 이용 가능하며, 고정 "
-        "가격이나 아동 요금은 공개되지 않습니다.",
-        "Предлагаются четыре пакета: L'Escapade à deux (две ночи), L'Escapade en famille (две "
-        "ночи), L'Âme de Fès (три ночи) и Fès en Famille (четыре ночи). Они доступны исключительно "
-        "по прямому бронированию и индивидуальному расчёту; фиксированная цена или детский тариф "
-        "для этих пакетов не публикуются.")),
+        "Quatre offres sont proposées : L'Escapade à deux (deux nuits), L'Escapade en famille (deux nuits), L'Âme de Fès (trois nuits) et Fès en Famille (quatre nuits). Elles sont exclusivement accessibles sur réservation directe et devis personnalisé ; aucun prix fixe ou tarif enfant n'est publié pour ces offres.",
+        "Four packages are offered: The Getaway for Two (two nights), The Family Getaway (two nights), The Soul of Fès (three nights) and Fès as a Family (four nights). They are available exclusively through direct booking and a tailor-made quote; no fixed price or child rate is published for these packages.",
+        "Se proponen cuatro ofertas: La Escapada en pareja (dos noches), La Escapada en familia (dos noches), El Alma de Fez (tres noches) y Fez en Familia (cuatro noches). Son accesibles exclusivamente mediante reserva directa y presupuesto personalizado; no se publica ningún precio fijo ni tarifa infantil para estas ofertas.",
+        "Vengono proposte quattro offerte: La Fuga in due (due notti), La Fuga in famiglia (due notti), L'Anima di Fès (tre notti) e Fès in Famiglia (quattro notti). Sono accessibili esclusivamente su prenotazione diretta e preventivo personalizzato; nessun prezzo fisso o tariffa bambino è pubblicato per queste offerte.",
+        "Es werden vier Angebote vorgeschlagen: Der Kurzurlaub zu zweit (zwei Nächte), Der Familienkurzurlaub (zwei Nächte), Die Seele von Fès (drei Nächte) und Fès mit der Familie (vier Nächte). Sie sind ausschließlich über Direktbuchung und ein individuelles Angebot zugänglich; für diese Angebote wird kein fester Preis oder Kindertarif veröffentlicht.",
+        "تُقترح أربعة عروض: إقامة لشخصين (ليلتان)، إقامة عائلية (ليلتان)، روح فاس (ثلاث ليالٍ)، وفاس بصحبة العائلة (أربع ليالٍ). ولا يمكن الوصول إليها إلا عبر الحجز المباشر وعرض سعر مخصص؛ ولا يُنشر أي سعر ثابت أو تعريفة للأطفال بخصوص هذه العروض.",
+        "本店提供四种住宿套餐：双人小憩之旅（两晚）、家庭小憩之旅（两晚）、非斯之魂（三晚）及家庭版非斯之旅（四晚）。上述套餐仅限直接预订并通过个性化报价获取；不对外公布固定价格或儿童价格。",
+        "총 4가지 패키지가 제공됩니다: 둘만의 여행(2박), 가족 여행(2박), 페스의 영혼(3박), 가족과 함께하는 페스(4박). 이들 패키지는 직접 예약 및 맞춤 견적을 통해서만 이용 가능하며, 고정 가격이나 아동 요금은 공개되지 않습니다.",
+        "Предлагаются четыре пакета: Отдых вдвоём (две ночи), Семейный отдых (две ночи), Душа Феса (три ночи) и Фес всей семьёй (четыре ночи). Они доступны исключительно по прямому бронированию и индивидуальному расчёту; фиксированная цена или детский тариф для этих пакетов не публикуются.")),
     ('p', _t(
         "Les conditions de paiement, de modification et d'annulation sont précisées dans chaque "
         "devis ; les conditions du tarif flexible ne s'appliquent pas automatiquement à l'ensemble "
@@ -1976,7 +1953,7 @@ _b(38, _t('Offres de séjour', 'Stay packages', 'Ofertas de estancia', 'Offerte 
         "festgelegt; die Bedingungen des flexiblen Tarifs gelten nicht automatisch für das gesamte "
         "Paket. Die Alcazar-Privilegien gelten gemäß den jeweiligen Bedingungen jedes Vorteils.",
         "تُحدَّد شروط الأداء والتعديل والإلغاء في كل عرض سعر على حدة؛ ولا تُطبَّق شروط التعريفة "
-        "المرنة تلقائيًا على مجمل العرض. وتُطبَّق امتيازات القصر وفق الشروط الخاصة بكل ميزة.",
+        "المرنة تلقائيًا على مجمل العرض. وتُطبَّق امتيازات Alcazar وفق الشروط الخاصة بكل ميزة.",
         "付款、变更及取消条款将在每份报价单中具体说明；灵活价格的相关条款并不自动适用于整个套餐。Alcazar"
         "尊享礼遇按各项优惠自身的适用条件执行。",
         "결제, 변경 및 취소 조건은 각 견적서에 명시됩니다. 유연 요금제 조건이 패키지 전체에 자동으로 "

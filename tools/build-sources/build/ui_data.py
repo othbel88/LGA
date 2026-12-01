@@ -90,7 +90,7 @@ SERVICE_MASSAGE = {
 }
 RESIDENTS = _t('Résidents uniquement', 'Residents only', 'Solo para huéspedes', 'Solo per gli ospiti', 'Nur für Hausgäste',
                'لنزلاء الدار فقط', '仅限入住客人', '투숙객 전용', 'Только для гостей дома')
-AT_RIAD = _t('Au riad', 'At the riad', 'En el riad', 'Al riad', 'Im Riad', 'داخل الرياض', '在里亚德内', '리아드 내', 'В риаде')
+AT_RIAD = _t('Au riad', 'At the riad', 'En el riad', 'Al riad', 'Im Riad', 'داخل رياضنا', '在里亚德内', '리아드 내', 'В риаде')
 PER_PERSON = _t('{p} / personne', '{p} / person', '{p} / persona', '{p} / persona', '{p} / Person', '{p} / للشخص', '{p} / 每人',
                 '{p} / 1인', '{p} / чел.')
 PER_GROUP = _t('{p} / groupe de {a} à {b}', '{p} / group of {a}–{b}', '{p} / grupo de {a} a {b}', '{p} / gruppo da {a} a {b}',

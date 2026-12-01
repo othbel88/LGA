@@ -18,7 +18,7 @@ PAGE_SURTITLE = _t('Au-delà du séjour', 'Beyond your stay', 'Más allá de la 
 
 PAGE_TITLE = _t('Fès et ses horizons', 'Fès and beyond', 'Fez y sus horizontes',
                  'Fès e i suoi orizzonti', 'Fès und seine Horizonte', 'فاس وآفاقها',
-                 '费斯及其远方', '페스와 그 너머', 'Фес и его горизонты')
+                 '非斯及其远方', '페스와 그 너머', 'Фес и его горизонты')
 
 PAGE_SIGNATURE = _t('Des découvertes qui deviennent des souvenirs',
                      'Discoveries that become memories',
@@ -56,17 +56,17 @@ Il nostro team vi accompagna nella scelta e nell'organizzazione delle vostre esp
 Von den jahrhundertealten Gassen der Medina bis zu den Werkstätten ihrer Handwerker, von den kulinarischen Traditionen von Fès bis zu den Landschaften des Mittleren Atlas – jede Entdeckung ist eine neue Art, Marokko zu erleben.
 
 Unser Team begleitet Sie bei der Auswahl und Organisation Ihrer Erlebnisse, ganz nach Ihren Wünschen, Ihrem Rhythmus und Ihrer Neugier.""",
-"""الإقامة في الغراند الكازار هي أيضًا فرصة للانفتاح على منطقة ذات ثراء استثنائي.
+"""الإقامة في Le Grand Alcazar هي أيضًا فرصة للانفتاح على منطقة ذات ثراء استثنائي.
 
 من أزقة المدينة العتيقة التي يعود تاريخها إلى آلاف السنين إلى ورشات حرفييها، ومن التقاليد الطهوية الفاسية إلى مناظر الأطلس المتوسط، يقدم كل اكتشاف طريقة جديدة لعيش المغرب.
 
 يرافقكم فريقنا في اختيار وتنظيم تجاربكم، وفق رغباتكم وإيقاعكم وفضولكم.""",
-"""入住格兰德阿尔卡萨尔，也意味着向一片极为丰富多彩的土地敞开大门。
+"""入住Le Grand Alcazar，也意味着向一片极为丰富多彩的土地敞开大门。
 
 从古城麦地那千年的小巷到工匠们的作坊，从非斯的烹饪传统到中阿特拉斯山脉的风光，每一次探索都带来体验摩洛哥的新方式。
 
 我们的团队将根据您的喜好、节奏和好奇心，陪伴您选择并安排各类体验活动。""",
-"""르 그랑 알카자르에 머문다는 것은 특별히 풍요로운 지역을 향해 마음을 여는 일이기도 합니다.
+"""Le Grand Alcazar에 머문다는 것은 특별히 풍요로운 지역을 향해 마음을 여는 일이기도 합니다.
 
 수천 년 역사를 간직한 메디나의 골목길에서 장인들의 작업장에 이르기까지, 페스의 요리 전통에서 미들 아틀라스의 풍경에 이르기까지, 모든 발견은 모로코를 경험하는 새로운 방식을 선사합니다.
 
@@ -93,7 +93,7 @@ ACCESS_NOTE = _t(
 # ---------------------------------------------------------------------------
 
 U1_TITLE = _t('Découvrir Fès', 'Discovering Fès', 'Descubrir Fez', 'Scoprire Fès', 'Fès entdecken',
-              'اكتشاف فاس', '探索费斯', '페스 탐방', 'Знакомство с Фесом')
+              'اكتشاف فاس', '探索非斯', '페스 탐방', 'Знакомство с Фесом')
 U2_TITLE = _t('Vivre les traditions', 'Living the traditions', 'Vivir las tradiciones',
               'Vivere le tradizioni', 'Traditionen erleben', 'عيش التقاليد', '体验传统文化',
               '전통 체험', 'Жить традициями')
@@ -123,7 +123,7 @@ U1_MEDINA_HALF_TITLE = _t("Les secrets de la médina — Demi-journée",
 U1_MEDINA_HALF_SIG = _t("Une rencontre avec l'âme de Fès", "An encounter with the soul of Fès",
                          "Un encuentro con el alma de Fez", "Un incontro con l'anima di Fès",
                          "Eine Begegnung mit der Seele von Fès", "لقاء مع روح فاس",
-                         "与费斯灵魂的邂逅", "페스의 영혼과의 만남", "Встреча с душой Феса")
+                         "与非斯灵魂的邂逅", "페스의 영혼과의 만남", "Встреча с душой Феса")
 U1_MEDINA_HALF_DESC = _t(
  "Visite guidée piétonne d'une partie de l'ancienne médina.",
  "Guided walking tour of part of the old medina.",
@@ -239,9 +239,9 @@ U2_COOKING_STEPS = _t(
  [('01', 'Elegir', 'el plato'), ('02', 'Explorar', 'zoco, compras'), ('03', 'Cocinar', 'de vuelta en Le Grand Alcazar'), ('04', 'Degustar', '')],
  [('01', 'Scegliere', 'il piatto'), ('02', 'Esplorare', 'souk, acquisti'), ('03', 'Cucinare', 'di ritorno al Grand Alcazar'), ('04', 'Degustare', '')],
  [('01', 'Auswählen', 'das Gericht'), ('02', 'Erkunden', 'Souk, Einkäufe'), ('03', 'Kochen', 'zurück im Le Grand Alcazar'), ('04', 'Genießen', '')],
- [('01', 'الاختيار', 'الطبق'), ('02', 'الاستكشاف', 'السوق والتسوق'), ('03', 'الطهي', 'العودة إلى الغراند الكازار'), ('04', 'التذوق', '')],
- [('01', '选择', '菜品'), ('02', '探索', '市集采购'), ('03', '烹饪', '返回格兰德阿尔卡萨尔'), ('04', '品尝', '')],
- [('01', '선택하기', '요리 메뉴'), ('02', '탐방하기', '수크 시장에서 장보기'), ('03', '요리하기', '르 그랑 알카자르로 돌아와서'), ('04', '시식하기', '')],
+ [('01', 'الاختيار', 'الطبق'), ('02', 'الاستكشاف', 'السوق والتسوق'), ('03', 'الطهي', 'العودة إلى Le Grand Alcazar'), ('04', 'التذوق', '')],
+ [('01', '选择', '菜品'), ('02', '探索', '市集采购'), ('03', '烹饪', '返回Le Grand Alcazar'), ('04', '品尝', '')],
+ [('01', '선택하기', '요리 메뉴'), ('02', '탐방하기', '수크 시장에서 장보기'), ('03', '요리하기', 'Le Grand Alcazar로 돌아와서'), ('04', '시식하기', '')],
  [('01', 'Выбор', 'блюда'), ('02', 'Исследование', 'рынок, покупки'), ('03', 'Приготовление', 'по возвращении в Le Grand Alcazar'), ('04', 'Дегустация', '')])
 
 U2_ZELLIGE_TITLE = _t("L'art du zellige", 'The art of zellige', 'El arte del zellige',
@@ -266,9 +266,9 @@ U2_ZELLIGE_NOTE = _t(
  "Se desarrolla por defecto en un taller artesanal fuera del riad. Para grupos de 10 personas o más, el taller también puede organizarse en Le Grand Alcazar.",
  "Si svolge di norma in un laboratorio artigianale al di fuori del riad. Per gruppi di 10 persone o più, il laboratorio può essere organizzato anche al Grand Alcazar.",
  "Findet standardmäßig in einer Handwerkswerkstatt außerhalb des Riads statt. Für Gruppen ab 10 Personen kann der Workshop auch im Le Grand Alcazar organisiert werden.",
- "تُقام هذه الورشة افتراضيًا في محترف حرفي خارج الرياض. أما بالنسبة للمجموعات التي تضم 10 أشخاص أو أكثر، فيمكن تنظيمها أيضًا داخل الغراند الكازار.",
- "默认在里亚德之外的传统手工艺作坊进行。10人及以上的团体，工作坊也可安排在格兰德阿尔卡萨尔内举行。",
- "기본적으로 리아드 외부의 전통 공방에서 진행됩니다. 10인 이상 단체의 경우 르 그랑 알카자르 내에서도 진행할 수 있습니다.",
+ "تُقام هذه الورشة افتراضيًا في محترف حرفي خارج الرياض. أما بالنسبة للمجموعات التي تضم 10 أشخاص أو أكثر، فيمكن تنظيمها أيضًا داخل Le Grand Alcazar.",
+ "默认在里亚德之外的传统手工艺作坊进行。10人及以上的团体，工作坊也可安排在Le Grand Alcazar内举行。",
+ "기본적으로 리아드 외부의 전통 공방에서 진행됩니다. 10인 이상 단체의 경우 Le Grand Alcazar 내에서도 진행할 수 있습니다.",
  "По умолчанию проходит в ремесленной мастерской за пределами риада. Для групп от 10 человек мастер-класс может быть организован и в Le Grand Alcazar.")
 
 # --- Univers 3 — Explorer les horizons -----------------------------------------
@@ -335,7 +335,7 @@ U4_TEASER = _t(
  "Un tour privato di tre giorni tra Fès e Marrakech, attraverso i paesaggi del Medio e dell'Alto Atlante, le kasbah e le dune del deserto di Merzouga.",
  "Eine private Dreitagestour zwischen Fès und Marrakesch, durch die Landschaften des Mittleren und Hohen Atlas, die Kasbahs und die Dünen der Wüste von Merzouga.",
  "جولة خاصة لمدة ثلاثة أيام بين فاس ومراكش، عبر مناظر الأطلس المتوسط والكبير، والقصبات وكثبان صحراء مرزوكة.",
- "一场往返于费斯与马拉喀什之间的三天私人之旅，穿越中阿特拉斯与高阿特拉斯山脉风光、卡斯巴古堡与梅尔祖卡沙漠的沙丘。",
+ "一场往返于非斯与马拉喀什之间的三天私人之旅，穿越中阿特拉斯与高阿特拉斯山脉风光、卡斯巴古堡与梅尔祖卡沙漠的沙丘。",
  "페스와 마라케시를 잇는 3일간의 프라이빗 투어로, 미들 아틀라스와 하이 아틀라스의 풍경, 카스바 요새, 메르주가 사막의 모래언덕을 가로지릅니다.",
  "Частный трёхдневный маршрут между Фесом и Марракешем через пейзажи Среднего и Высокого Атласа, касбы и дюны пустыни Мерзуга.")
 
@@ -362,7 +362,7 @@ U5_INTRO = _t(
  "Per tutti i vostri spostamenti a Fès, viaggiate con la mente serena grazie ai nostri transfer privati.",
  "Reisen Sie bei all Ihren Fahrten in Fès entspannt dank unserer privaten Transfers.",
  "لجميع تنقلاتكم في فاس، سافروا براحة بال بفضل خدمات النقل الخاصة التي نوفرها.",
- "在费斯的每一次出行，都有我们的私人接送服务，让您安心无忧。",
+ "在非斯的每一次出行，都有我们的私人接送服务，让您安心无忧。",
  "페스에서의 모든 이동을 저희의 프라이빗 전용 차량 서비스와 함께 편안하게 즐기세요.",
  "Все ваши поездки по Фесу — со спокойной душой благодаря нашим частным трансферам.")
 
@@ -380,8 +380,8 @@ U5_TRAIN_PRICE = _t('⟦transfer.station⟧ MAD/trajet/véhicule', '⟦transfer.
                      '⟦transfer.station⟧迪拉姆/单程/车', '⟦transfer.station⟧ MAD/편도/차량', '⟦transfer.station⟧ MAD/поездка/автомобиль')
 
 U5_PRIV_SURTITLE = _t('Les Privilèges Alcazar', 'The Alcazar Privileges', 'Los Privilegios Alcazar',
-                       'I Privilegi Alcazar', 'Die Alcazar-Privilegien', 'امتيازات الكازار',
-                       '阿尔卡萨尔尊享礼遇', '알카자르 프리미엄 혜택', 'Привилегии Alcazar')
+                       'I Privilegi Alcazar', 'Die Alcazar-Privilegien', 'امتيازات Alcazar',
+                       'Alcazar尊享礼遇', 'Alcazar 프리미엄 혜택', 'Привилегии Alcazar')
 U5_PRIV_TITLE = _t('Votre arrivée, offerte', 'Your arrival, on us', 'Su llegada, de regalo',
                     'Il vostro arrivo, offerto', 'Ihre Ankunft, geschenkt', 'وصولكم على حسابنا',
                     '免费接机，欢迎抵达', '도착, 무료로 제공해 드립니다', 'Ваш трансфер при заезде — в подарок')
@@ -406,9 +406,9 @@ WA_MESSAGE_TRANSFER = _t(
  "Hola, deseo organizar un traslado privado con Le Grand Alcazar. ¿Podrían confirmarme la disponibilidad? Sentido (aeropuerto/estación, ida/vuelta), fecha, hora, número de vuelo o tren y número de pasajeros: ",
  "Buongiorno, desidero organizzare un transfer privato con il Grand Alcazar. Potreste confermarmi la disponibilità? Direzione (aeroporto/stazione, andata/ritorno), data, ora, numero di volo o treno e numero di passeggeri: ",
  "Guten Tag, ich möchte gerne einen privaten Transfer mit dem Le Grand Alcazar organisieren. Könnten Sie mir die Verfügbarkeit bestätigen? Richtung (Flughafen/Bahnhof, Hin-/Rückfahrt), Datum, Uhrzeit, Flug- oder Zugnummer und Anzahl der Passagiere: ",
- "مرحبًا، أرغب في تنظيم نقل خاص مع الغراند الكازار. هل يمكنكم تأكيد التوفر؟ الاتجاه (المطار/المحطة، ذهاب/إياب)، التاريخ، الوقت، رقم الرحلة أو القطار وعدد الركاب: ",
- "您好，我想与格兰德阿尔卡萨尔安排一次私人接送服务，请问能否确认是否有空位？请提供方向（机场/火车站，单程/往返）、日期、时间、航班或火车号及乘客人数：",
- "안녕하세요, 르 그랑 알카자르와 함께 전용 차량 서비스를 예약하고 싶습니다. 예약 가능 여부를 확인해 주시겠어요? 방향(공항/기차역, 편도/왕복), 날짜, 시간, 항공편 또는 기차 번호, 탑승 인원 수: ",
+ "مرحبًا، أرغب في تنظيم نقل خاص مع Le Grand Alcazar. هل يمكنكم تأكيد التوفر؟ الاتجاه (المطار/المحطة، ذهاب/إياب)، التاريخ، الوقت، رقم الرحلة أو القطار وعدد الركاب: ",
+ "您好，我想与Le Grand Alcazar安排一次私人接送服务，请问能否确认是否有空位？请提供方向（机场/火车站，单程/往返）、日期、时间、航班或火车号及乘客人数：",
+ "안녕하세요, Le Grand Alcazar와 함께 전용 차량 서비스를 예약하고 싶습니다. 예약 가능 여부를 확인해 주시겠어요? 방향(공항/기차역, 편도/왕복), 날짜, 시간, 항공편 또는 기차 번호, 탑승 인원 수: ",
  "Здравствуйте, я хотел(а) бы организовать частный трансфер с Le Grand Alcazar. Не могли бы вы подтвердить наличие? Направление (аэропорт/вокзал, туда/обратно), дата, время, номер рейса или поезда и количество пассажиров: ")
 
 CONTACT_CATEGORY_LABEL = {  # doit correspondre exactement à l'option "Visite guidée ou excursion" (build.py)
@@ -423,7 +423,7 @@ WA_MESSAGE_EXPERIENCE = _t(
  "Hola, deseo reservar una experiencia con Le Grand Alcazar. ¿Podrían confirmarme la disponibilidad? Experiencia deseada, fecha y número de participantes: ",
  "Buongiorno, desidero prenotare un'esperienza con il Grand Alcazar. Potreste confermarmi la disponibilità? Esperienza desiderata, data e numero di partecipanti: ",
  "Guten Tag, ich möchte gerne ein Erlebnis mit dem Le Grand Alcazar buchen. Könnten Sie mir die Verfügbarkeit bestätigen? Gewünschtes Erlebnis, Datum und Teilnehmerzahl: ",
- "مرحبًا، أرغب في حجز إحدى التجارب مع الغراند الكازار. هل يمكنكم تأكيد التوفر؟ التجربة المرغوبة والتاريخ وعدد المشاركين: ",
- "您好，我想预订格兰德阿尔卡萨尔的一项体验活动，请问能否确认是否有空位？请提供所选体验项目、日期及参加人数：",
- "안녕하세요, 르 그랑 알카자르와 함께 체험 프로그램을 예약하고 싶습니다. 예약 가능 여부를 확인해 주시겠어요? 원하시는 체험, 날짜, 참가 인원 수: ",
+ "مرحبًا، أرغب في حجز إحدى التجارب مع Le Grand Alcazar. هل يمكنكم تأكيد التوفر؟ التجربة المرغوبة والتاريخ وعدد المشاركين: ",
+ "您好，我想预订Le Grand Alcazar的一项体验活动，请问能否确认是否有空位？请提供所选体验项目、日期及参加人数：",
+ "안녕하세요, Le Grand Alcazar와 함께 체험 프로그램을 예약하고 싶습니다. 예약 가능 여부를 확인해 주시겠어요? 원하시는 체험, 날짜, 참가 인원 수: ",
  "Здравствуйте, я хотел(а) бы забронировать впечатление с Le Grand Alcazar. Не могли бы вы подтвердить наличие? Выбранное впечатление, дата и количество участников: ")

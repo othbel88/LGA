@@ -75,7 +75,9 @@ L4_1_VALUES = {
  'capital': '100 000 MAD', 'rc': '56123', 'ice': '002090055000011', 'if_': '25299230',
  'tp': '13900082', 'cnss': '5957800',
  'siege': '15 Derb El Guebbas, Batha, Fès, 30110, Maroc',
- 'gerants': 'Omar Belkhayat et Othmane Belkhayat',
+ 'gerants': _t('Omar Belkhayat et Othmane Belkhayat', 'Omar Belkhayat and Othmane Belkhayat', 'Omar Belkhayat y Othmane Belkhayat',
+                'Omar Belkhayat e Othmane Belkhayat', 'Omar Belkhayat und Othmane Belkhayat', 'عمر بلخياط وعثمان بلخياط',
+                'Omar Belkhayat、Othmane Belkhayat', 'Omar Belkhayat, Othmane Belkhayat', 'Omar Belkhayat и Othmane Belkhayat'),
  'tel': '+212 662 460 760', 'email': 'legrandalcazar@gmail.com',
  'site': 'https://www.legrandalcazar.com/',
 }
@@ -96,7 +98,9 @@ L4_2_LABELS = {
  'autorite': _t('Autorité', 'Authority', 'Autoridad', 'Autorità', 'Zuständige Behörde', 'الجهة المختصة',
                 '主管机关', '관할 기관', 'Орган власти'),
 }
-L4_2_VALUES = {'decision': '17', 'date': '20 mai 2021',
+L4_2_VALUES = {'decision': '17',
+               'date': _t('20 mai 2021', '20 May 2021', '20 de mayo de 2021', '20 maggio 2021', '20. Mai 2021', '20 ماي 2021',
+                          '2021年5月20日', '2021년 5월 20일', '20 мая 2021 г.'),
                'autorite': 'Délégation Régionale du Tourisme à Fès'}
 
 # ------------------------------------------------------------------ 4.3 autorisation d'exploitation
@@ -111,7 +115,9 @@ L4_3_LABELS = {
                 'Autorità comunicata', 'Angegebene Behörde', 'الجهة المصرَّح بها',
                 '登记机关', '통보된 관할 기관', 'Указанный орган власти'),
 }
-L4_3_VALUES = {'num': '19/65 474', 'date': '31 janvier 2019', 'autorite': 'Fès – Médina'}
+L4_3_VALUES = {'num': '19/65 474',
+               'date': _t('31 janvier 2019', '31 January 2019', '31 de enero de 2019', '31 gennaio 2019', '31. Januar 2019', '31 يناير 2019',
+                          '2019年1月31日', '2019년 1월 31일', '31 января 2019 г.'), 'autorite': 'Fès – Médina'}
 
 # ------------------------------------------------------------------ 4.4 direction de la publication
 L4_4_H = _t('Direction de la publication', 'Publication management', 'Dirección de la publicación',
@@ -245,7 +251,7 @@ L4_6_INFO_P = [
     'Le Grand Alcazar se esfuerza por presentar información exacta y actualizada.',
     'Le Grand Alcazar si impegna a presentare informazioni esatte e aggiornate.',
     'Le Grand Alcazar bemüht sich, genaue und aktuelle Informationen bereitzustellen.',
-    'يحرص «لو غران القصر» على تقديم معلومات دقيقة ومحدَّثة.',
+    'يحرص «Le Grand Alcazar» على تقديم معلومات دقيقة ومحدَّثة.',
     'Le Grand Alcazar致力于提供准确、最新的信息。',
     'Le Grand Alcazar는 정확하고 최신의 정보를 제공하기 위해 노력합니다.',
     'Le Grand Alcazar стремится предоставлять точную и актуальную информацию.'),

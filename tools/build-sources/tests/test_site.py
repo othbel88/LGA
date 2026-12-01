@@ -352,6 +352,11 @@ for u, t in texts.items():
     for w in BAD.get(lang_of(u), []):
         if w in t:
             probs.append(f'{u} : terme à corriger « {w} » ×{t.count(w)}')
+KEEP_FES = r'Saveurs de Fès|Batha, Fès|Fès, 30110|Tourisme à Fès|Fès – Médina|Fès-Saïs'
+for u, t in texts.items():
+    if lang_of(u) in ('en', 'es'):
+        for m in re.finditer(r'.{0,30}\bFès\b.{0,20}', re.sub(KEEP_FES, '', t)):
+            probs.append(f'{u} : « Fez » attendu : {m.group(0)}')
 for w in ('لو غران', '勒格朗', '르 그랑', 'Ле Гран'):
     probs += [f'{u} : marque translittérée « {w} »' for u, t in texts.items() if w in t]
 check('traductions résiduelles ciblées et marque', probs)
