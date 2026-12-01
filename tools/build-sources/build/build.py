@@ -2538,7 +2538,7 @@ def generate_sitemap():
     linguistique, avec les alternates hreflang complets (dont x-default) sur chacune."""
     base = C.SITE
     exclude = set()
-    skip_dirs = {'assets', 'api', 'js', 'css', 'embeds', 'fonts'}
+    skip_dirs = {'assets', 'api', 'js', 'css', 'fonts'}
     clusters = {}
     for root, dirs, files in os.walk(OUT):
         if 'index.html' not in files:
@@ -2588,12 +2588,6 @@ def main():
         # recette v6 : interdiction d'indexation totale (en plus du noindex par page) + pas de
         # sitemap pour une version qui ne doit jamais apparaître dans un moteur de recherche.
         open(os.path.join(OUT, 'robots.txt'), 'w', encoding='utf-8').write('User-agent: *\nDisallow: /\n')
-    for f in ('account.js', 'main.js'):
-        p = os.path.join(OUT, 'js', f)
-        if os.path.exists(p): os.remove(p)
-    for f in ('auth.php','oauth.php'):
-        p=os.path.join(OUT,'api',f)
-        if os.path.exists(p): os.remove(p)
     # nouveaux assets
     os.makedirs(os.path.join(OUT, 'assets/img'), exist_ok=True)
     for f in glob.glob(os.path.join(BUILD, 'img/*')): shutil.copy2(f, os.path.join(OUT, 'assets/img'))
