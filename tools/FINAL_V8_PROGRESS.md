@@ -73,7 +73,7 @@ l'hôtellerie de charme au Maroc, aussi performante commercialement que soignée
 | §6 | Préservation des contenus commerciaux validés (vérification uniquement, pas de refonte) | **Fait** — vérification effectuée (pas de refonte) : Privilèges Alcazar, horaires/menus restaurant, 4 offres de séjour, 5 univers d'expériences tous intacts après §4/§5 |
 | §7 | Politique de confidentialité | **Fait** — `privacy_data.py`, page `politique-de-confidentialite`, 9 langues : responsable du traitement, cadre légal, données collectées, finalités, prestataires (actifs vs prévus), HotelRunner, newsletter The Fez Journal, destinataires/sécurité, enfants, conservation (durées indicatives), droits et contact |
 | §8 | Politique de cookies et consentement | **Fait** — `cookies_data.py`, page `politique-de-cookies`, 9 langues ; bandeau de consentement + gestionnaire de préférences (`cookie-consent.js`) ; Google Consent Mode v2 Basic (valeurs par défaut refusées) ; mécanisme de déblocage conditionnel préparé pour Meta Pixel/GA4/Ads (aucun ID inventé, rien d'actif) |
-| §9 | Hébergement, messagerie et formulaires (préparation/documentation uniquement) | À faire |
+| §9 | Hébergement, messagerie et formulaires (préparation/documentation uniquement) | **Fait** — architecture documentée (ni commande OVH, ni compte créé, ni MX modifié) ; formulaires déjà conformes (vérifiés) + lien politique de confidentialité ajouté sous le formulaire de contact |
 | §10 | Newsletter et outils marketing (préparation/documentation uniquement) | À faire |
 | §11 | Charte éditoriale multilingue (application transverse) | À faire |
 | §12 | Organisation des sources / reproductibilité | À faire |
@@ -401,4 +401,57 @@ l'hôtellerie de charme au Maroc, aussi performante commercialement que soignée
     (hébergement/messagerie/formulaires, documentation uniquement), §10 (newsletter/marketing,
     documentation uniquement), §11 (charte éditoriale — déjà appliquée en continu), §12
     (organisation des sources), §13 (recette ciblée et clôture du lot).
+
+- **01/12/2026 — §9 réalisé** (poursuite autonome, sans arrêt intermédiaire pour validation) :
+  - **§9.1 — Hébergement retenu** : OVHcloud Startup confirmé comme cible (100 Go SSD,
+    jusqu'à 1 vCore/1 Go RAM, 10 adresses e-mail, 5 bases de données). Le site reste
+    statique ; l'architecture actuelle (HTML statique + scripts PHP isolés dans `api/`,
+    sans WordPress ni serveur Node permanent) est déjà compatible avec un hébergement
+    mutualisé OVH et des formulaires PHP classiques — aucune modification de code requise
+    pour cette compatibilité. Aucune commande d'hébergement passée, aucune intervention
+    dans l'espace client OVH (hors périmètre de ce lot).
+  - **§9.2 — Messagerie professionnelle** : sept adresses prévues documentées
+    (contact@, reservations@, direction@, restaurant@, conciergerie@, newsletter@,
+    privacy@legrandalcazar.com), destinées à être hébergées chez OVH (offre Startup),
+    direction sur Apple Mail (Mac/iPhone), réception sur Mozilla Thunderbird (PC Windows),
+    IMAP/SMTP à configurer lors de l'activation réelle. Le compte Gmail historique
+    (legrandalcazar@gmail.com) reste la seule adresse active et visible sur les pages
+    publiques tant que les nouvelles adresses ne sont pas créées — aucun compte créé, aucun
+    enregistrement MX modifié pendant ce lot, conformément au cahier.
+  - **§9.3 — Routage futur des formulaires** : table de correspondance catégorie →
+    adresse future documentée (contact général → contact@, réservations/offres →
+    reservations@, restaurant → restaurant@, bien-être et expériences/transferts →
+    conciergerie@, partenariats → direction@, données personnelles → privacy@). Vérifié :
+    la destination des e-mails est déjà définie **côté serveur** dans `api/contact.php`
+    (`$to='legrandalcazar@gmail.com'` codé en dur côté PHP, jamais transmis par le
+    navigateur) — conforme à l'exigence du cahier sans modification nécessaire. Aucun envoi
+    vers les nouvelles adresses activé ; la catégorie circuit désert reste cantonnée aux
+    sources et à la prévisualisation (inchangé, cf. garde-fou `DESERT_CIRCUIT_PUBLISHED`).
+  - **§9.4 — Formulaires** : audit du formulaire de contact (`api/contact.php`,
+    `api/subscribe.php`, `api/guard.php`) et vérifications effectuées : préremplissage des
+    catégories et messages de devis (Restaurant, Transferts, Offres & Séjours) contrôlé sur
+    plusieurs langues (fr/en/ar) — fonctionne correctement grâce aux URL de CTA déjà
+    paramétrées (`?cat=...&msg=...#contact-form`) et à `main.js`. Protections déjà en place
+    (héritées des lots précédents, revérifiées) : validation côté serveur (email,
+    longueurs, champs requis), anti-spam (piège « website » + vérification d'origine +
+    limitation par IP dans `guard.php`), prévention des injections d'en-tête e-mail
+    (`strip_tags` + suppression des retours à la ligne sur les champs libres), messages de
+    succès localisés par langue, gestion des erreurs réseau (repli `mailto:` automatique
+    dans `main.js`). Ajout de ce lot : une mention de protection des données avec lien vers
+    la nouvelle politique de confidentialité (§7), affichée directement sous le formulaire
+    de contact dans les neuf langues (en plus du lien déjà présent dans le footer).
+    Cloudflare Turnstile reste non activé (clés non encore disponibles) — préparé pour
+    activation future, aucune clé inventée. Aucune clé secrète exposée côté client ou dans
+    le dépôt ; aucun relais SMTP ouvert ; aucun faux message de succès (le message de succès
+    n'est affiché qu'après une réponse HTTP 200 réelle de l'endpoint PHP).
+  - **§9.5 — Demandes de devis pour les offres** : vérifié déjà conforme (réalisé dans un
+    lot commercial antérieur) : chaque CTA d'offre pointe vers `/contact?cat=...&msg=...`
+    avec un message pré-rempli couvrant l'offre sélectionnée, les dates d'arrivée, la durée,
+    le nombre d'adultes, le nombre et l'âge des enfants, la préférence d'hébergement,
+    l'excursion choisie (si pertinent) et un champ demandes particulières — aucun paiement
+    automatique, aucun nouveau produit HotelRunner créé.
+  - Build vérifié : 162 pages en préview, 153 en simulation production, **0 lien cassé et 0
+    asset manquant** (28999 liens contrôlés).
+  - Poursuite immédiate : §10 (newsletter/marketing, documentation), §11 (déjà appliqué),
+    §12 (organisation des sources), §13 (recette finale et clôture du lot).
 
