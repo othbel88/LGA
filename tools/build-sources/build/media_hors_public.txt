@@ -49,3 +49,17 @@ assets/media/lga-petit-dejeuner.jpg
 assets/media/lga-table-detail.jpg
 assets/media/lga-table-vue-dessus.jpg
 assets/media/lga-tajine.jpg
+
+# Contre-audit : originaux publiés sous forme de versions allégées uniquement, et deux petits fichiers sans usage
+assets/img/star.png
+assets/img/tour-poster.jpg
+assets/media/a0420c_011a87d4883b44b4bb8ab301d964b423_mv2.png
+assets/media/a0420c_035281ef726045c1a12c6fd989cdd00e_mv2.jpg
+assets/media/a0420c_0662fa270f824b1fad4c53b01a3b2683_mv2.jpg
+assets/media/a0420c_9202c4e6d9c349ea917215d9c1b47c69_mv2.jpg
+assets/media/a0420c_b73b2e40549b45078d56789b371dd8ae_mv2.jpg
+assets/media/lga-fontaine-zellige.jpg
+assets/media/lga-patio-hero.jpg
+assets/media/lga-portes-sculptees.jpg
+assets/media/lga-salon-traditionnel.jpg
+assets/media/lga-terrasse-soir.jpg
