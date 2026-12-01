@@ -10,6 +10,7 @@ identique au cahier des charges §14) — tarifs privilège = -10 %, calculés i
 """
 
 import commercial as C
+from commercial import with_transfer_confirm
 from rooms_data import LANGS, _t
 
 # ---------------------------------------------------------------------------
@@ -263,7 +264,7 @@ BENEFITS = [
    title=_t('Transfert aéroport offert', 'Complimentary Airport Transfer', 'Traslado al aeropuerto de cortesía',
              'Transfer aeroportuale in omaggio', 'Kostenloser Flughafentransfer', 'نقل مجاني من/إلى المطار',
              '免费机场接送', '공항 셔틀 무료 제공', 'Бесплатный трансфер из аэропорта'),
-   desc=_t(
+   desc=with_transfer_confirm(_t(
      "Pour tout séjour de 3 nuits ou plus réservé en direct, avec une date d’arrivée en dehors de la haute saison, bénéficiez d’un transfert aéroport offert (trajet aller uniquement, un transfert par réservation). Cumulable avec les autres Privilèges Alcazar.",
      "For any stay of 3 nights or more booked directly, with an arrival date outside high season, enjoy a complimentary airport transfer (one-way only, one transfer per booking). Can be combined with the other Alcazar Privileges.",
      "Para toda estancia de 3 noches o más reservada en directo, con una fecha de llegada fuera de temporada alta, disfrute de un traslado al aeropuerto de cortesía (solo trayecto de ida, un traslado por reserva). Acumulable con los demás Privilegios Alcazar.",
@@ -272,7 +273,7 @@ BENEFITS = [
      "لكل إقامة من 3 ليالٍ فأكثر محجوزة مباشرة، وبتاريخ وصول خارج موسم الذروة، استفيدوا من نقل مجاني من المطار (اتجاه واحد فقط، نقل واحد لكل حجز). يمكن الجمع بينه وبين باقي امتيازات Alcazar.",
      "凡直接预订3晚及以上、抵达日期不在旺季的住宿，均可享受免费机场接送服务（仅限单程，每笔预订限一次）。可与其他Alcazar尊享礼遇叠加使用。",
      "다이렉트로 3박 이상 예약하시고 도착일이 성수기가 아닌 경우, 공항 셔틀을 무료로 제공해 드립니다(편도 1회, 예약당 1회 한정). 다른 Alcazar 특전과 함께 이용하실 수 있습니다.",
-     "При прямом бронировании проживания на 3 ночи и более с датой заезда вне высокого сезона вы получаете бесплатный трансфер из аэропорта (только в одну сторону, один трансфер на одно бронирование). Можно сочетать с другими привилегиями Alcazar."),
+     "При прямом бронировании проживания на 3 ночи и более с датой заезда вне высокого сезона вы получаете бесплатный трансфер из аэропорта (только в одну сторону, один трансфер на одно бронирование). Можно сочетать с другими привилегиями Alcazar.")),
    desc_short=_t(
      "Dès 3 nuits réservées en direct, hors haute saison : transfert aéroport offert (aller, 1 par réservation).",
      "From 3 nights booked direct, outside high season: complimentary airport transfer (one-way, 1 per booking).",

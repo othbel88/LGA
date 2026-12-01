@@ -4,6 +4,8 @@ COMMERCIAL_SPECIFICATIONS.md §7. Suppression de l'ancien forfait « Parenthèse
 Politique tarifaire strictement sur devis — aucun prix fixe, forfaitaire ou tarif enfant
 inventé nulle part dans ce module."""
 
+from commercial import with_transfer_confirm
+
 LANGS = ['fr', 'en', 'es', 'it', 'de', 'ar', 'zh', 'ko', 'ru']
 def _t(*v): return dict(zip(LANGS, v))
 
@@ -392,6 +394,7 @@ TARIFF_ELIGIBILITY_NOTE = _t(
  "免费机场接机：两款2晚套餐不自动包含此服务（仅当住宿延长至3晚及以上，且抵达日期在淡季或平季时方可享有）；3晚及4晚套餐在相同季节条件下可享有此服务。",
  "무료 공항 영접: 2박 패키지 두 가지는 자동으로 포함되지 않습니다(3박 이상으로 연장하고, 도착일이 비수기 또는 중간 시즌에 해당하는 경우에만 적용). 3박 및 4박 패키지는 동일한 시즌 조건 하에 적용됩니다.",
  "Бесплатный трансфер из аэропорта: два предложения на 2 ночи не включают его автоматически (право на него возникает только при продлении пребывания до 3 ночей и более, и если дата заезда приходится на низкий или средний сезон); предложения на 3 и 4 ночи имеют право на него при тех же сезонных условиях.")
+TARIFF_ELIGIBILITY_NOTE = with_transfer_confirm(TARIFF_ELIGIBILITY_NOTE)
 
 # ---------------------------------------------------------------------------
 # Demande de devis

@@ -162,3 +162,21 @@ CGV_VERSION = '2026-12-01'
 def cgv_t(*v):
     """Comme t(), mais avec l'instantané contractuel de la version de CGV publiée."""
     return {l: fill(s, l, CGV_VERSIONS[CGV_VERSION]) for l, s in zip(LANGS, v)}
+
+# Le calendrier des saisons n'est pas publié : l'équipe confirme l'éligibilité au transfert offert.
+TRANSFER_CONFIRM = {
+    'fr': 'Notre équipe confirme l’éligibilité selon vos dates.',
+    'en': 'Our team confirms eligibility for your dates.',
+    'es': 'Nuestro equipo confirma si sus fechas cumplen las condiciones.',
+    'it': 'Il nostro team conferma l’idoneità in base alle vostre date.',
+    'de': 'Unser Team bestätigt die Berechtigung für Ihre Reisedaten.',
+    'ar': 'يؤكد فريقنا استحقاقكم حسب تواريخ إقامتكم.',
+    'zh': '我们的团队将根据您的日期确认是否符合条件。',
+    'ko': '일정에 따른 적용 여부는 저희 팀이 확인해 드립니다.',
+    'ru': 'Наша команда подтвердит право на трансфер с учётом ваших дат.',
+}
+
+
+def with_transfer_confirm(d):
+    """Ajoute à un texte multilingue la confirmation d'éligibilité par l'équipe."""
+    return {l: v + ('' if l == 'zh' else ' ') + TRANSFER_CONFIRM[l] for l, v in d.items()}
