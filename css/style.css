@@ -989,5 +989,47 @@ body.preview .mnav{inset:28px 0 0 0}
 .ftr-priv .link{margin-top:0;color:var(--gold-l);border-color:var(--gold-l)}
 .ftr-priv .link:hover{color:#fff;border-color:#fff}
 
+/* Liens légaux footer (cahier v8 §4/§5/§7/§8) */
+.ftr-legal{grid-column:1/-1;margin-top:4px}
+.ftr-legal nav{display:flex;flex-wrap:wrap;gap:8px 22px}
+.ftr-legal nav a,.ftr-legal nav .cookie-manage{color:rgba(255,255,255,.62);font-size:12.5px;background:none;border:0;padding:0;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.ftr-legal nav a:hover,.ftr-legal nav .cookie-manage:hover{color:#fff}
+@media(max-width:980px){.ftr-legal{justify-self:stretch}.ftr-legal nav{justify-content:center}}
+
+/* Pages légales (cahier v8 §4/§5/§7/§8) — mentions légales, CGV, confidentialité, cookies */
+.legal-page{text-align:start}
+.legal-sec{margin:0 0 44px}
+.legal-sec:last-child{margin-bottom:0}
+.legal-sec h2{font:600 22px/1.3 var(--fd);margin:0 0 16px}
+.legal-sec h3{font:600 16px/1.4 var(--fb);margin:26px 0 8px;color:var(--ink)}
+.legal-sec h3:first-of-type{margin-top:0}
+.legal-sec p{color:var(--muted);line-height:1.7;margin:0 0 10px;max-width:68ch}
+.legal-sec .legal-note{font-style:italic;font-size:14px}
+.legal-dl{display:grid;grid-template-columns:minmax(180px,260px) 1fr;gap:8px 20px;margin:14px 0 18px;max-width:68ch}
+.legal-row{display:contents}
+.legal-row dt{font-weight:600;color:var(--ink);margin:0}
+.legal-row dd{margin:0;color:var(--muted)}
+.legal-sec .link.arrow{display:inline-block;margin-top:0}
+@media(max-width:620px){.legal-dl{grid-template-columns:1fr}.legal-row dt{margin-top:10px}}
+
+/* CGV (cahier v8 §5) — sommaire, articles, tableau d'annulation */
+.legal-sommaire-h{margin-top:0}
+.legal-sommaire{margin:0 0 22px;max-width:68ch}
+.legal-sommaire ol{margin:0;padding-inline-start:1.3em;color:var(--muted);line-height:1.9;columns:1;font-size:14.5px}
+.legal-sommaire a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.legal-sommaire a:hover{color:var(--gold-d)}
+.legal-art{margin:0 0 30px;scroll-margin-top:100px}
+.legal-art:last-child{margin-bottom:0}
+.legal-art h3{font:600 16.5px/1.4 var(--fb);margin:0 0 8px;color:var(--ink)}
+.legal-art p,.legal-art ul{color:var(--muted);line-height:1.7;max-width:68ch;margin:0 0 10px}
+.legal-art ul{padding-inline-start:1.3em}
+.legal-art li{margin-bottom:4px}
+.legal-table{border-collapse:collapse;margin:10px 0 16px;max-width:68ch;width:100%;font-size:14.5px}
+.legal-table td{border:1px solid var(--line);padding:8px 12px;color:var(--muted)}
+.legal-table tr:first-child td{font-weight:600;color:var(--ink);background:#faf7f2}
+@media(max-width:620px){.legal-table{display:block;overflow-x:auto;white-space:nowrap}}
+body.l-ar .legal-sommaire ol{padding-inline-start:0;padding-inline-end:1.3em}
+body.l-ar .legal-art ul{padding-inline-start:0;padding-inline-end:1.3em}
+
 body.l-ar .pv-room ul li{padding-inline-start:0;padding-inline-end:1.3em}
 body.l-ar .pv-room ul li::before{inset-inline-start:auto;inset-inline-end:0}
