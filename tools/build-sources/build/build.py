@@ -12,6 +12,8 @@ from rooms_data import _t
 import privileges_data as PV
 import restaurant_data as RD
 import wellbeing_data as WB
+import experiences_data as ED
+import desert_data as DS
 import respimg
 
 SRC, OUT = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
@@ -192,6 +194,89 @@ def _wb_service_card_html(l, surtitle, title, signature, bullets, cta_label, wa_
     return (f'<div class="wb-card rv"><p class="eyebrow">{H.escape(surtitle[l])}</p><h2>{H.escape(title[l])}</h2>'
             f'<p class="sig">{H.escape(signature[l])}</p><ul class="wb-card-list">{items}</ul>'
             f'<a class="btn hot" href="{wa_href}" target="_blank" rel="noopener">{H.escape(cta_label[l])}</a></div>')
+
+def _wa_href(l, wa_msg):
+    import urllib.parse
+    return f'{WA}?text={urllib.parse.quote(wa_msg.get(l, wa_msg["fr"]))}'
+
+def _exp_activity_card_html(l, title, sig, desc, price_line, dur_line, extra_html=''):
+    """Carte d'activité Expériences §4 — même composition visuelle que .wb-card, avec une
+    ligne tarif + une ligne durée toujours sur la même ligne chacune (pas de prix inventé)."""
+    sig_html = f'<p class="sig">{H.escape(sig)}</p>' if sig else ''
+    return (f'<div class="wb-card exp-card rv"><h3>{H.escape(title)}</h3>{sig_html}'
+            f'<p class="exp-desc">{H.escape(desc)}</p>'
+            f'<p class="exp-meta"><span class="exp-price">{H.escape(price_line)}</span>'
+            f'<span class="exp-dur">{H.escape(dur_line)}</span></p>{extra_html}</div>')
+
+def _exp_stops_html(stops):
+    return '<ul class="exp-stops">' + ''.join(f'<li>{H.escape(s)}</li>' for s in stops) + '</ul>'
+
+def _exp_steps_html(steps):
+    xs = ''
+    for num, verb, detail in steps:
+        d = f' <span class="exp-step-detail">({H.escape(detail)})</span>' if detail else ''
+        xs += f'<li><span class="exp-step-n">{H.escape(num)}</span> <span class="exp-step-v">{H.escape(verb)}</span>{d}</li>'
+    return f'<ol class="exp-steps">{xs}</ol>'
+
+def experiences_full_html(l, U):
+    """Lot consolidé §4 — réécriture complète de la page Expériences & Découvertes : cinq
+    univers dans l'ordre impératif du cahier, contenu/tarifs/étapes exacts, aucune donnée
+    héritée de l'ancien système générique de prestations (book-online)."""
+    intro_html = ''.join(f'<p>{H.escape(p)}</p>' for p in ED.PAGE_INTRO[l].split('\n\n'))
+
+    # Univers 1 — Découvrir Fès
+    c1 = _exp_activity_card_html(l, ED.U1_MEDINA_HALF_TITLE[l], ED.U1_MEDINA_HALF_SIG[l], ED.U1_MEDINA_HALF_DESC[l],
+                                  ED.U_PRICE_GROUP[l].format(p='500'), '2-3h')
+    c2 = _exp_activity_card_html(l, ED.U1_MEDINA_FULL_TITLE[l], '', ED.U1_MEDINA_FULL_DESC[l],
+                                  ED.U_PRICE_GROUP[l].format(p='800'), '4-6h')
+    c3 = _exp_activity_card_html(l, ED.U1_RAMPARTS_TITLE[l], ED.U1_RAMPARTS_SIG[l], ED.U1_RAMPARTS_DESC[l],
+                                  ED.U_PRICE_VEHICLE[l].format(p='400'), '2-3h',
+                                  extra_html=_exp_stops_html(ED.U1_RAMPARTS_STOPS[l]))
+    u1 = (f'<div class="wb-sec exp-sec rv"><h2>{H.escape(ED.U1_TITLE[l])}</h2>'
+          f'<div class="exp-grid">{c1}{c2}{c3}</div></div>')
+
+    # Univers 2 — Vivre les traditions
+    cook = _exp_activity_card_html(l, ED.U2_COOKING_TITLE[l], ED.U2_COOKING_SIG[l], ED.U2_COOKING_DESC[l],
+                                    ED.U_PRICE_PERSON[l].format(p='600'), '3-4h',
+                                    extra_html=f'<p class="exp-eyebrow">{H.escape(ED.U2_COOKING_SURTITLE[l])}</p>' + _exp_steps_html(ED.U2_COOKING_STEPS[l]))
+    zell = _exp_activity_card_html(l, ED.U2_ZELLIGE_TITLE[l], ED.U2_ZELLIGE_SIG[l], ED.U2_ZELLIGE_DESC[l],
+                                    ED.U_PRICE_PERSON[l].format(p='300'), '2h',
+                                    extra_html=f'<p class="exp-note">{H.escape(ED.U2_ZELLIGE_NOTE[l])}</p>')
+    u2 = (f'<div class="wb-sec exp-sec rv"><h2>{H.escape(ED.U2_TITLE[l])}</h2>'
+          f'<div class="exp-grid">{cook}{zell}</div></div>')
+
+    # Univers 3 — Explorer les horizons
+    e1 = _exp_activity_card_html(l, ED.U3_VOLUBILIS_TITLE[l], '', ED.U3_VOLUBILIS_DESC[l],
+                                  ED.U_PRICE_MINIVAN[l].format(p='1 490'), '')
+    e2 = _exp_activity_card_html(l, ED.U3_ATLAS_TITLE[l], '', ED.U3_ATLAS_DESC[l],
+                                  ED.U_PRICE_MINIVAN[l].format(p='1 490'), '')
+    e3 = _exp_activity_card_html(l, ED.U3_CHEFCHAOUEN_TITLE[l], '', ED.U3_CHEFCHAOUEN_DESC[l],
+                                  ED.U_PRICE_MINIVAN[l].format(p='2 590'), '')
+    u3 = (f'<div class="wb-sec exp-sec rv"><h2>{H.escape(ED.U3_TITLE[l])}</h2>'
+          f'<div class="exp-grid">{e1}{e2}{e3}</div>'
+          f'<p class="exp-note exp-note-center">{H.escape(ED.U3_CONDITIONS[l])}</p></div>')
+
+    # Univers 4 — Des dunes aux cités impériales (teaser → page dédiée §5)
+    u4 = (f'<div class="wb-sec exp-sec exp-teaser rv"><h2>{H.escape(ED.U4_TITLE[l])}</h2>'
+          f'<p class="exp-desc">{H.escape(ED.U4_TEASER[l])}</p>'
+          f'<p class="exp-price exp-price-lg">{H.escape(ED.U4_FROM_PRICE[l].format(p="4 490"))}</p>'
+          f'<a class="btn hot" href="{U("circuit-desert")}">{H.escape(ED.U4_CTA[l])}</a></div>')
+
+    # Univers 5 — Voyager en toute sérénité (contenu complet §6, transferts privés)
+    wa_transfer = _wa_href(l, ED.WA_MESSAGE_TRANSFER)
+    u5 = (f'<div class="wb-sec exp-sec rv"><h2>{H.escape(ED.U5_TITLE[l])}</h2>'
+          f'<p class="exp-desc">{H.escape(ED.U5_INTRO[l])}</p>'
+          f'<div class="exp-transfer-cards">'
+          f'<div class="exp-transfer-card"><p class="exp-transfer-label">{H.escape(ED.U5_AIRPORT_LABEL[l])}</p>'
+          f'<p class="exp-price">{H.escape(ED.U5_AIRPORT_PRICE[l])}</p></div>'
+          f'<div class="exp-transfer-card"><p class="exp-transfer-label">{H.escape(ED.U5_TRAIN_LABEL[l])}</p>'
+          f'<p class="exp-price">{H.escape(ED.U5_TRAIN_PRICE[l])}</p></div></div>'
+          f'<div class="pv-wellness"><p class="eyebrow">{H.escape(ED.U5_PRIV_SURTITLE[l])}</p>'
+          f'<h3>{H.escape(ED.U5_PRIV_TITLE[l])}</h3><p class="pv-wellness-text">{H.escape(ED.U5_PRIV_TEXT[l])}</p></div>'
+          f'<a class="btn hot" href="{wa_transfer}" target="_blank" rel="noopener">{H.escape(ED.U5_CTA[l])}</a></div>')
+
+    access_note = f'<p class="exp-access-note rv">{H.escape(ED.ACCESS_NOTE[l])}</p>'
+    return f'<div class="wb-intro rv">{intro_html}</div>{access_note}{u1}{u2}{u3}{u4}{u5}'
 
 def priv_footer_mention_html(l, U):
     """Cahier §15 — mention discrète dans le footer déjà validé (aucune reconstruction)."""
@@ -1226,6 +1311,12 @@ def build_extra_page(l, kind):
         title, tag, desc = EXPERIENCES[l]
         groups = experience_groups
         bg_img = experience_groups[0][0]['img'] if experience_groups and experience_groups[0] else '/assets/media/bo-tour.jpg'
+        if kind == 'experiences':
+            # Lot consolidé §4 : identité éditoriale remplacée par le cahier (surtitre/titre/
+            # signature propres), même convention que Bien-être (WB) ci-dessus ; EXPERIENCES[l]
+            # reste utilisé tel quel pour le libellé court nav/footer/meta-description (desc).
+            title, tag = ED.PAGE_SURTITLE[l], ED.PAGE_TITLE[l]
+            bg_img = '/assets/media/bo-tour.jpg'
     d['title'] = f'<title>{H.escape(title)} | Le Grand Alcazar</title>'
     d['desc'] = f'<meta name="description" content="{H.escape(desc)}">'
     can = f'https://www.legrandalcazar.com{url}'
@@ -1271,21 +1362,12 @@ def build_extra_page(l, kind):
 <div class="wb-sec wb-beauty">{brushing_card}</div>
 </div></section></main>'''
     elif kind == 'experiences':
-        # v8 §11 : 2 sections thématiques réelles au lieu d'une grille indifférenciée —
-        # découpage par nature des prestations (au Riad vs sorties guidées), sans aucune
-        # catégorie ni fait inventés.
-        culinary = [g for g in groups if g[0]['base'] in EXP_CULINARY_BASES]
-        excursions = [g for g in groups if g[0]['base'] not in EXP_CULINARY_BASES]
-        culinary_cards = render_prestation_cards(l, culinary, U) if culinary else ''
-        excursion_cards = render_prestation_cards(l, excursions, U) if excursions else ''
-        sections = ''
-        if culinary_cards:
-            sections += f'<div class="wb-sec wb-massage"><h2>{H.escape(EXP_CULINARY_HEADING[l])}</h2><div class="pgrid">{culinary_cards}</div></div>'
-        if excursion_cards:
-            sections += f'<div class="wb-sec wb-massage"><h2>{H.escape(EXP_EXCURSION_HEADING[l])}</h2><div class="pgrid">{excursion_cards}</div></div>'
-        main = f'''<main id="main">{band}<section class="page suites"><div class="in" style="max-width:1120px;margin:0 auto">
-<p>{H.escape(desc)}</p>
-{sections}
+        # Lot consolidé §4 : réécriture complète — cinq univers dans l'ordre impératif du
+        # cahier, contenu/tarifs/étapes exacts (aucune donnée héritée de l'ancien système
+        # générique de prestations book-online, incompatible avec les tarifs par groupe/
+        # véhicule et les étapes imposées).
+        main = f'''<main id="main">{band}<section class="page suites wb-page"><div class="in" style="max-width:1120px;margin:0 auto">
+{experiences_full_html(l, U)}
 </div></section></main>'''
     else:
         main = f'''<main id="main">{band}<section class="page suites"><div class="in" style="max-width:1120px;margin:0 auto">
@@ -1423,6 +1505,126 @@ def build_offers_page(l):
     out = head(d, 'offres-et-sejours', url, page_image='/assets/media/bo-tour.jpg') + header(d, solid=False, active_href=url) + '\n' + main + '\n' + footer(d)
     out += d['tail'].replace('?v=451', f'?v={VER}').replace('<script src="/js/account.js"></script>', '')
     dest = os.path.join(OUT, '' if l == 'fr' else l, 'offres-et-sejours', 'index.html')
+    os.makedirs(os.path.dirname(dest), exist_ok=True)
+    open(dest, 'w', encoding='utf8').write(out)
+    return dest
+
+def _desert_itin_html(l, itin, cls):
+    days = ''
+    for i in range(0, len(itin), 2):
+        n = i // 2 + 1
+        title, desc = itin[i][l], itin[i + 1][l]
+        day_label = DS.DAY_LABEL[l].format(n=n)
+        days += (f'<div class="desert-day"><span class="desert-day-n">{H.escape(day_label)}</span>'
+                 f'<h3>{H.escape(title)}</h3><p>{H.escape(desc)}</p></div>')
+    return f'<div class="desert-itin {cls}">{days}</div>'
+
+def build_desert_page(l):
+    """Lot consolidé §5 — Circuit privé Fès-Marrakech via le désert (nouvelle page individuelle,
+    liée depuis Expériences, cf. experiences_full_html()). Source exclusive : desert_data.py
+    (lui-même fidèle à COMMERCIAL_SPECIFICATIONS.md §5). Build en LGA_PREVIEW=1 → noindex
+    global (cf. head()) : page en prévisualisation, sans mise en vente publique, conformément
+    au cahier. Aucun agrément/garantie juridique non confirmé affirmé sur cette page."""
+    h = read(l, 'book-online') or read('fr', 'book-online')
+    d = split_page(h)
+    pre = '' if l == 'fr' else f'/{l}'
+    U = lambda slug: f'{pre}/{slug}'
+    url = f'{pre}/circuit-desert'
+    title, tag = DS.SURTITLE[l], DS.TITLE[l]
+    desc = DS.SEO_LABEL[l]
+    d['title'] = f'<title>{H.escape(title)} — {H.escape(DS.TITLE[l])} | Le Grand Alcazar</title>'
+    d['desc'] = f'<meta name="description" content="{H.escape(desc)}">'
+    can = f'https://www.legrandalcazar.com{url}'
+    alts = ''
+    for x in LANGS:
+        xpre = '' if x == 'fr' else f'/{x}'
+        alts += f'<link rel="alternate" hreflang="{x}" href="https://www.legrandalcazar.com{xpre}/circuit-desert">'
+    alts += '<link rel="alternate" hreflang="x-default" href="https://www.legrandalcazar.com/circuit-desert">'
+    d['links'] = f'<link rel="canonical" href="{can}">' + alts + breadcrumb_ld(l, title, can)
+    d['body'] = f'p-circuitdesert l-{l}'
+    d['flags'] = [((('' if x == 'fr' else f'/{x}') + '/circuit-desert'), ' on' if x == l else '', x) for x in LANGS]
+    bg_img = '/assets/media/bo-tour.jpg'
+    photo_html, _band_pre = _band_photo_html(bg_img, title)
+    d['links'] += _band_pre
+    band = (f'<header class="pagehead ph-b ph-b-r"><div class="ph-grid">'
+            f'<div class="ph-txt"><i class="orn c"></i><p class="kicker">{H.escape(title)}</p><h1>{H.escape(tag)}</h1></div>{photo_html}</div></header>')
+
+    intro_html = ''.join(f'<p>{H.escape(p)}</p>' for p in DS.INTRO[l].split('\n\n'))
+    carac_html = f'<p class="desert-carac rv">{H.escape(DS.CARACTERISTIQUES[l])}</p>'
+
+    itin_a = _desert_itin_html(l, DS.ITIN_A, 'desert-itin-a')
+    itin_b = _desert_itin_html(l, DS.ITIN_B, 'desert-itin-b')
+    dir_select = (f'<div class="desert-dir-select rv">'
+                  f'<input type="radio" name="desert-dir-{l}" id="desert-dir-a-{l}" checked>'
+                  f'<label for="desert-dir-a-{l}">{H.escape(DS.DIRECTION_A[l])}</label>'
+                  f'<input type="radio" name="desert-dir-{l}" id="desert-dir-b-{l}">'
+                  f'<label for="desert-dir-b-{l}">{H.escape(DS.DIRECTION_B[l])}</label>'
+                  f'{itin_a}{itin_b}</div>')
+    dir_css_scope = (f'<style>#desert-dir-a-{l}:checked ~ .desert-itin-a{{display:block}}'
+                      f'#desert-dir-b-{l}:checked ~ .desert-itin-b{{display:block}}</style>')
+
+    mandatory_note = (f'<div class="desert-note rv"><h3>{H.escape(DS.MANDATORY_NOTE_TITLE[l])}</h3>'
+                       f'<p>{H.escape(DS.MANDATORY_NOTE[l])}</p></div>')
+
+    heberg = (f'<div class="desert-heberg rv"><h2>{H.escape(DS.HEBERGEMENTS_TITLE[l])}</h2>'
+              f'<ul class="exp-stops"><li>{H.escape(DS.HEBERGEMENT_MERZOUGA[l])}</li>'
+              f'<li>{H.escape(DS.HEBERGEMENT_AIT[l])}</li></ul>'
+              f'<p class="exp-note">{H.escape(DS.HEBERGEMENT_NOTE[l])}</p></div>')
+
+    rows_html = ''.join(
+        f'<div class="desert-tarif-row"><span>{H.escape(lbl[l])}</span>'
+        f'<span class="desert-tarif-p">{H.escape(p)}&nbsp;<span class="cur">{H.escape(DS.TARIFS_UNIT[l].split("/")[0])}</span>/{H.escape(DS.TARIFS_UNIT[l].split("/")[1])}</span></div>'
+        for lbl, p in DS.TARIFS_ROWS)
+    tarifs = (f'<div class="desert-tarifs rv"><h2>{H.escape(DS.TARIFS_TITLE[l])}</h2>'
+              f'<p class="exp-note">{H.escape(DS.TARIFS_NOTE[l])}</p>'
+              f'<div class="desert-tarif-rows">{rows_html}</div>'
+              f'<p class="exp-price exp-price-lg">{H.escape(DS.DISPLAY_FROM_PRICE[l])}</p></div>')
+
+    _desert_cur = DS.TARIFS_UNIT[l].split('/')[0].strip()
+    calc = f'''<div class="desert-calc rv"><h2>{H.escape(DS.CALC_TITLE[l])}</h2>
+<label for="desert-travelers-{l}">{H.escape(DS.CALC_TRAVELERS_LABEL[l])}</label>
+<select id="desert-travelers-{l}" class="desert-travelers-select">
+<option value="2">2</option><option value="3">3</option><option value="4">4</option>
+<option value="5">5</option><option value="6">6</option>
+</select>
+<div class="desert-calc-result">
+<p>{H.escape(DS.CALC_PER_PERSON_LABEL[l])} : <span class="desert-pp" id="desert-pp-{l}"></span></p>
+<p>{H.escape(DS.CALC_TOTAL_LABEL[l])} : <span class="desert-total" id="desert-total-{l}"></span></p>
+</div></div>
+<script>(function(){{
+var rates={{2:5990,3:4990,4:4490,5:4490,6:4490}};
+var sel=document.getElementById('desert-travelers-{l}'),pp=document.getElementById('desert-pp-{l}'),tot=document.getElementById('desert-total-{l}');
+function upd(){{var n=parseInt(sel.value,10),r=rates[n];if(!r){{pp.textContent='—';tot.textContent='—';return}}
+pp.textContent=r.toLocaleString('fr-FR')+' {_desert_cur}';tot.textContent=(r*n).toLocaleString('fr-FR')+' {_desert_cur}'}}
+sel.addEventListener('change',upd);upd();}})();</script>'''
+
+    inclus = (f'<div class="desert-inclus-grid rv">'
+              f'<div><h3>{H.escape(DS.INCLUS_TITLE[l])}</h3><ul class="exp-stops">'
+              + ''.join(f'<li>{H.escape(x)}</li>' for x in DS.INCLUS_ITEMS[l]) + '</ul></div>'
+              f'<div><h3>{H.escape(DS.NON_INCLUS_TITLE[l])}</h3><ul class="exp-stops">'
+              + ''.join(f'<li>{H.escape(x)}</li>' for x in DS.NON_INCLUS_ITEMS[l]) + '</ul></div></div>')
+
+    legal = f'<p class="desert-legal rv">{H.escape(DS.LEGAL_MENTION[l])}</p>'
+
+    import urllib.parse
+    wa_href = f'{WA}?text={urllib.parse.quote(DS.WA_MESSAGE.get(l, DS.WA_MESSAGE["fr"]))}'
+    cta = f'<a class="btn hot" href="{wa_href}" target="_blank" rel="noopener">{H.escape(DS.CTA[l])}</a>'
+
+    main = f'''<main id="main">{band}<section class="page suites wb-page"><div class="in" style="max-width:1120px;margin:0 auto">
+<div class="wb-intro rv">{intro_html}</div>
+{carac_html}
+{dir_css_scope}{dir_select}
+{mandatory_note}
+{heberg}
+{tarifs}
+{calc}
+{inclus}
+<div class="desert-cta-wrap rv">{cta}</div>
+{legal}
+</div></section></main>'''
+    out = head(d, 'circuit-desert', url, page_image=bg_img) + header(d, solid=False, active_href=url) + '\n' + main + '\n' + footer(d)
+    out += d['tail'].replace('?v=451', f'?v={VER}').replace('<script src="/js/account.js"></script>', '')
+    dest = os.path.join(OUT, '' if l == 'fr' else l, 'circuit-desert', 'index.html')
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     open(dest, 'w', encoding='utf8').write(out)
     return dest
@@ -1991,6 +2193,7 @@ def main():
         build_gallery_page(l); n += 1
         build_offers_page(l); n += 1
         build_carnet_page(l); n += 1
+        build_desert_page(l); n += 1
     build_rooms()
     # perf (25/11/2026) : variantes mobile/desktop des images de bandeau (cf. responsive_band()),
     # générées pendant build_page()/build_extra_page()/etc. ci-dessus, mises en cache sous
