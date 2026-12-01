@@ -1450,11 +1450,14 @@ def build_extra_page(l, kind):
     cards = render_prestation_cards(l, groups, U)
     if kind == 'bien-etre':
         # v8 §10 : 3 sections éditoriales réelles (hammam / massage / terrasse-bassin) —
-        # aucune photo ni texte inventés : la photo et la légende du bassin viennent de
-        # La Maison (déjà réelles et traduites quand elles existent), le massage réutilise
-        # la carte réservable existante ; le hammam, sans photo dédiée disponible sur le
-        # site, reste volontairement en texte seul (pas de photo de substitution inventée).
-        bassin_img = '/assets/media/a0420c_2914afb2862b46a68e9c98afb97b416e_mv2.jpg'
+        # aucune photo ni texte inventés. Le hammam, sans photo dont Othmane ait confirmé
+        # qu'elle représente l'installation actuelle (manifeste photo lot final : « confirmer
+        # installation actuelle »), reste volontairement en texte seul — pas de photo de
+        # substitution. Le bassin, en revanche, dispose désormais d'une photo professionnelle
+        # dédiée (lot final, sans réserve de confirmation dans le manifeste), qui remplace
+        # l'ancienne photo scrapée de Wix et répond à l'incertitude documentée dans le lot
+        # commercial précédent (COMMERCIAL_UPDATE_PROGRESS.md : « à confirmer... »).
+        bassin_img = '/assets/media/lga-bassin-couverture.jpg'
         bassin_photo, bassin_pre = _band_photo_html(bassin_img, WB.BASSIN_NAME.get(l, WB.BASSIN_NAME['fr']))
         d['links'] += bassin_pre
         priv_wb = priv_wellness_block_html(l, U)  # cahier §14/§8 — avantage massage -10 %, MAD non cassable
