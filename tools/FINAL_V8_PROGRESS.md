@@ -65,7 +65,7 @@ l'hôtellerie de charme au Maroc, aussi performante commercialement que soignée
 | Section | Sujet | État |
 |---|---|---|
 | §0 | Méthode de démarrage (backup/sauvegarde du cahier) | **Fait** — cahier sauvegardé, ce fichier créé, archives inspectées |
-| §1 | Bibliothèque photographique (chambres V2 + parties communes V2) | **En cours — curation terminée, en attente de validation des 14 couvertures par Othmane.** Chambres/suites (curation réelle, ordre logique, 76/132 conservées), restaurant (13/20, ordre logique), bassin, carrousel accueil, expériences (7 cartes photographiées), patios/terrasses (nouvelle section additive, 10 photos) faits. Reste : portrait fondateurs (réservé §2) et validation des couvertures. |
+| §1 | Bibliothèque photographique (chambres V2 + parties communes V2) | **Fait** — 14 couvertures validées par Othmane (cadrage desktop/mobile vérifié et corrigé sur 2), chambres/suites (ordre logique, 76/132 conservées), restaurant (13/20), bassin, carrousel accueil, expériences (7 cartes photographiées), patios/terrasses (section additive, 10 photos), hammam (2 photos confirmées et affichées) faits. Seul le portrait des fondateurs reste réservé à la page Histoire (§2). |
 | §2 | Histoire des fondateurs / presse | À faire |
 | §3 | Avis clients / distinctions | À faire |
 | §4 | Mentions légales | À faire |
@@ -189,3 +189,34 @@ l'hôtellerie de charme au Maroc, aussi performante commercialement que soignée
   - **Reste à faire avant clôture définitive du §1** : présenter à Othmane les 14 couvertures
     retenues pour validation (cf. tableau du rapport) ; une fois validées (ou ajustées selon son
     retour), §1 pourra passer à **Fait**.
+
+- **01/12/2026** — **§1 clos : validation définitive d'Othmane reçue sur les 14 couvertures.**
+  Choix (indépendamment de l'origine réelle des fichiers, selon ses propres colonnes
+  ANCIENNE/NOUVELLE des planches comparatives) : couvertures **anciennes** conservées pour
+  Lilas, Lotus, Rubis, Turquoise, Dahlia, Diamant, Émeraude, Grenadine (8 chambres) ;
+  couvertures **nouvelles** retenues pour Saphir, Moulay Driss, Lalla Meriem, Ambre, Grenat,
+  Junior Violette (6 chambres). Pour les 6 chambres où le choix d'Othmane diffère de la
+  proposition initiale (Diamant, Émeraude, Grenadine, Rubis, Turquoise, Dahlia), la photo
+  retenue a été reconstituée depuis son numéro d'origine (récupérée dans `_retired/` quand
+  nécessaire) et replacée en position 1, le reste de l'ordre logique précédemment établi étant
+  conservé à la suite — `1-card.jpg` régénéré pour chacune. Photos non retenues comme couverture
+  restées disponibles dans leur galerie (aucune suppression).
+  - **Cadrage des couvertures verticales (cartes `.rph`, grille suites, desktop+mobile,
+    box 4:5 identique sur les deux)** : vérifié une à une par simulation du recadrage
+    `object-fit:cover`. 12 des 14 cadrages par défaut (centre) jugés satisfaisants. 2 corrigés
+    par un point de focalisation CSS (`object-position`, nouveau dict `ROOM_COVER_FOCAL` dans
+    `build.py`) — jamais un recadrage physique du fichier (photo intacte, identique en
+    galerie/lightbox) : **Suite Grenat** (72% horizontal — le lit n'apparaissait que par une
+    fine bande) et **Suite Rubis** (68% horizontal — le lit à baldaquin, élément distinctif de
+    la suite, était quasiment hors cadre). Design des cartes inchangé.
+  - **Hammam** : attribution confirmée par Othmane — la photo aux deux douchettes et à la
+    grande banquette en marbre (`lga-hammam-principal.jpg`) est l'image principale, l'autre
+    (`lga-hammam-complement.jpg`) la complémentaire. Les deux affichées en tête de la carte
+    Hammam de la page Bien-être (nouveau bloc `.wb-hammam-photos`, image principale 2/3 +
+    complémentaire 1/3), sans modification du reste de la carte (bullets/CTA WhatsApp
+    inchangés).
+  - Build vérifié : 126 pages, 0 lien cassé, 0 asset manquant.
+  - **§1 est maintenant considéré comme terminé.** Reste uniquement, comme convenu, l'audit
+    général complet qu'Othmane lancera lui-même dans une conversation Cowork dédiée, à
+    contexte vierge, une fois la V8 entièrement finalisée (cf. feuille de route ci-dessus) —
+    **ne pas le lancer ici**.

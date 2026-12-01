@@ -2671,3 +2671,31 @@ obligation d'utiliser les 22.
 
 Build complet relancé après curation : **126 pages générées, 0 lien cassé, 0 asset manquant**
 (vérifié par script sur l'ensemble des fichiers HTML produits).
+
+## VALIDATION OTHMANE — 01/12/2026
+
+Retour reçu sur le comparatif de couvertures envoyé (`comparatif_couvertures_1.jpg` /
+`_2.jpg`) :
+
+> Oui, absolument [...] ANCIENNES COUVERTURES À CONSERVER : Lilas, Lotus, Rubis, Turquoise,
+> Dahlia, Diamant, Émeraude, Grenadine. NOUVELLES COUVERTURES PROPOSÉES À RETENIR : Saphir,
+> Moulay Driss, Lalla Meriem, Ambre, Grenat, Junior Violette. Ces choix correspondent aux
+> colonnes ANCIENNE et NOUVELLE de tes deux planches comparatives, indépendamment de l'origine
+> réelle des fichiers. Les photographies non retenues comme couvertures peuvent rester dans les
+> galeries lorsqu'elles apportent une vue complémentaire intéressante. Vérifie particulièrement
+> le cadrage des couvertures verticales dans les cartes des chambres sur desktop et mobile.
+> Ajuste leur point de focalisation si nécessaire, sans déformer les photographies ni modifier
+> le design des cartes. Concernant les deux photographies du hammam [...] la photographie avec
+> les deux douchettes et la grande banquette en marbre est privilégiée comme image principale,
+> l'autre comme complémentaire. Je valide le principe des autres modifications du §1 :
+> sélection des galeries, restaurant, expériences, patios et terrasses.
+
+**Mise en œuvre** : les 6 couvertures où son choix diffère de la proposition initiale
+(Diamant, Émeraude, Grenadine, Rubis, Turquoise, Dahlia) ont été replacées en position 1 de
+leur galerie respective (photo reconstituée depuis `_retired/` le cas échéant), `1-card.jpg`
+régénéré. Cadrage des 14 couvertures vérifié par simulation du recadrage réel de la carte
+`.rph` (box 4:5, identique desktop/mobile) : 2 corrigées par point de focalisation CSS
+(`object-position`, jamais un recadrage physique du fichier) — Suite Grenat (72%) et Suite
+Rubis (68%, pour révéler le lit à baldaquin resté quasiment hors cadre au centrage par défaut).
+Hammam : attribution confirmée, les 2 photos affichées (principale + complémentaire) en tête
+de la carte Hammam de la page Bien-être. **§1 est maintenant clos.**

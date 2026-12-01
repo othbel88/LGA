@@ -475,6 +475,10 @@ a.gi:after{content:"";position:absolute;inset:0;background:linear-gradient(180de
    cette page .page (même piège de spécificité que Bien-être v8 et Restaurant §2). */
 .wb-page .wb-intro{max-width:720px;margin:0 auto clamp(40px,5vw,64px);text-align:center}
 .wb-card{background:#fff;border-radius:var(--rad);box-shadow:var(--shadow-s);padding:clamp(28px,4vw,40px) clamp(24px,4vw,36px);text-align:center;max-width:560px;margin:0 auto}
+/* v8 addendum §1 (01/12/2026) : bloc photo(s) optionnel en tête de carte wb-card (ex. Hammam) —
+   image principale + complémentaire, sans toucher au reste de la carte (bullets/CTA inchangés) */
+.wb-hammam-photos{margin:-28px -24px 18px;display:grid;grid-template-columns:2fr 1fr;gap:4px;border-radius:var(--rad) var(--rad) 0 0;overflow:hidden}
+.wb-hammam-photos img{width:100%;height:170px;object-fit:cover;display:block}
 .wb-card .eyebrow{color:var(--gold-d)}
 .wb-card .sig{color:var(--gold-d);font-family:var(--fb);font-style:italic;margin:4px 0 22px}
 .wb-card-list{list-style:none;margin:0 0 26px;padding:0;display:flex;flex-direction:column;gap:8px;text-align:start;max-width:380px;margin-inline:auto}

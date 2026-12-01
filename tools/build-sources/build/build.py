@@ -192,13 +192,16 @@ def priv_wellness_block_html(l, U):
             f'<p class="pv-mention">{mention}</p>'
             f'<a class="btn hot" href="{U("book-online")}">{cta}</a></div>')
 
-def _wb_service_card_html(l, surtitle, title, signature, bullets, cta_label, wa_msg):
+def _wb_service_card_html(l, surtitle, title, signature, bullets, cta_label, wa_msg, top_html=''):
     """Carte de service bien-être générique (Hammam / Brushing), cahier « LOT CONSOLIDÉ » §3 —
-    toujours WhatsApp (jamais HotelRunner), bullets factuels sans aucune invention."""
+    toujours WhatsApp (jamais HotelRunner), bullets factuels sans aucune invention.
+    v8 addendum §1 (01/12/2026) : top_html optionnel (bloc photo(s) en tête de carte, référence
+    statique locale directe) — n'altère ni les bullets, ni le CTA, ni le design général de la
+    carte."""
     import urllib.parse
     wa_href = f'{WA}?text={urllib.parse.quote(wa_msg.get(l, wa_msg["fr"]))}'
     items = ''.join(f'<li>{H.escape(b[l])}</li>' for b in bullets)
-    return (f'<div class="wb-card rv"><p class="eyebrow">{H.escape(surtitle[l])}</p><h2>{H.escape(title[l])}</h2>'
+    return (f'<div class="wb-card rv">{top_html}<p class="eyebrow">{H.escape(surtitle[l])}</p><h2>{H.escape(title[l])}</h2>'
             f'<p class="sig">{H.escape(signature[l])}</p><ul class="wb-card-list">{items}</ul>'
             f'<a class="btn hot" href="{wa_href}" target="_blank" rel="noopener">{H.escape(cta_label[l])}</a></div>')
 
@@ -1468,20 +1471,29 @@ def build_extra_page(l, kind):
     cards = render_prestation_cards(l, groups, U)
     if kind == 'bien-etre':
         # v8 §10 : 3 sections éditoriales réelles (hammam / massage / terrasse-bassin) —
-        # aucune photo ni texte inventés. Le hammam, sans photo dont Othmane ait confirmé
-        # qu'elle représente l'installation actuelle (manifeste photo lot final : « confirmer
-        # installation actuelle »), reste volontairement en texte seul — pas de photo de
-        # substitution. Le bassin, en revanche, dispose désormais d'une photo professionnelle
-        # dédiée (lot final, sans réserve de confirmation dans le manifeste), qui remplace
-        # l'ancienne photo scrapée de Wix et répond à l'incertitude documentée dans le lot
-        # commercial précédent (COMMERCIAL_UPDATE_PROGRESS.md : « à confirmer... »).
+        # aucune photo ni texte inventés. Le bassin dispose d'une photo professionnelle dédiée
+        # (lot final, sans réserve de confirmation dans le manifeste), qui remplace l'ancienne
+        # photo scrapée de Wix et répond à l'incertitude documentée dans le lot commercial
+        # précédent (COMMERCIAL_UPDATE_PROGRESS.md : « à confirmer... »).
+        # v8 addendum §1 (01/12/2026) : les 2 photos hammam, envoyées à Othmane pour
+        # identification (manifeste : « confirmer installation actuelle »), sont confirmées —
+        # attribution reçue le 01/12/2026 : la photo aux deux douchettes + grande banquette en
+        # marbre est l'image principale, l'autre complémentaire. Affichées en tête de la carte
+        # Hammam (référence statique locale directe), sans modifier le design de la carte.
         bassin_img = '/assets/media/lga-bassin-couverture.jpg'
         bassin_photo, bassin_pre = _band_photo_html(bassin_img, WB.BASSIN_NAME.get(l, WB.BASSIN_NAME['fr']))
         d['links'] += bassin_pre
         priv_wb = priv_wellness_block_html(l, U)  # cahier §14/§8 — avantage massage -10 %, MAD non cassable
         intro_html = ''.join(f'<p>{H.escape(p)}</p>' for p in WB.PAGE_INTRO[l].split('\n\n'))
+        hammam_title_txt = WB.HAMMAM_TITLE[l]
+        hammam_top_html = (
+            '<div class="wb-hammam-photos">'
+            f'<img src="/assets/media/lga-hammam-principal.jpg" alt="{H.escape(hammam_title_txt)}" loading="lazy" width="400" height="300">'
+            f'<img src="/assets/media/lga-hammam-complement.jpg" alt="{H.escape(hammam_title_txt)}" loading="lazy" width="200" height="300">'
+            '</div>')
         hammam_card = _wb_service_card_html(l, WB.HAMMAM_SURTITLE, WB.HAMMAM_TITLE, WB.HAMMAM_SIGNATURE,
-                                             WB.HAMMAM_BULLETS, WB.HAMMAM_CTA, WB.WA_MESSAGE_HAMMAM)
+                                             WB.HAMMAM_BULLETS, WB.HAMMAM_CTA, WB.WA_MESSAGE_HAMMAM,
+                                             top_html=hammam_top_html)
         brushing_card = _wb_service_card_html(l, WB.BEAUTY_SURTITLE, WB.BEAUTY_TITLE, WB.BEAUTY_SIGNATURE,
                                                WB.BEAUTY_BULLETS, WB.BEAUTY_CTA, WB.WA_MESSAGE_BRUSHING)
         main = f'''<main id="main">{band}<section class="page suites wb-page"><div class="in" style="max-width:1120px;margin:0 auto">
@@ -2088,6 +2100,19 @@ def room_facts(l, r):
     if r.get('floor'): out.append((T('floor'), R.FLOOR[r['floor']][l]))
     return out
 
+# v8 addendum §1 (01/12/2026) : point de focalisation (object-position) pour les couvertures de
+# chambres dont le cadrage par défaut (centre, 50% 50%) de la carte .rph (box 4:5, identique
+# desktop/mobile) coupait un élément important de la photo — jamais un recadrage physique du
+# fichier (qui reste intact, même image que la galerie/lightbox), juste un décalage du point de
+# recadrage CSS. Vérifié par simulation : suite-grenat (le lit n'apparaissait que par une fine
+# bande à droite) et suite-rubis (le lit à baldaquin, élément distinctif de cette suite, était
+# quasiment hors cadre). Les 12 autres couvertures restent au centre par défaut (vérifiées une à
+# une, cadrage déjà satisfaisant).
+ROOM_COVER_FOCAL = {
+    'suite-grenat': '72% 50%',
+    'suite-rubis': '68% 50%',
+}
+
 def room_card(l, slug, eager=False):
     r = R.ROOMS[slug]; ph = room_photos(slug); T = lambda k: R.UI[k][l]
     ready = room_ready(slug)
@@ -2107,8 +2132,10 @@ def room_card(l, slug, eager=False):
         # qui n'est pas la ressource LCP), mais ce n'est pas ce qui explique le score restant.
         ld = '' if eager else ' loading="lazy"'
         fp = ''
+        focal = ROOM_COVER_FOCAL.get(slug)
+        style_attr = f' style="object-position:{focal}"' if focal else ''
         resp = room_card_responsive(slug)
-        img_tag = f'<img src="{src}" alt="{H.escape(r["name"])}"{ld}{fp} width="{w}" height="{h}">'
+        img_tag = f'<img src="{src}" alt="{H.escape(r["name"])}"{ld}{fp}{style_attr} width="{w}" height="{h}">'
         if resp:
             # 2 colonnes (mobile/tablette, <=980px) : cartes ~45vw ; 3 colonnes (desktop) : ~33vw
             # plafonnées à la largeur réelle de la grille (conteneur max 1120px, 3 colonnes).
@@ -2118,7 +2145,7 @@ def room_card(l, slug, eager=False):
             img_tag = (f'<picture>'
                        f'<source type="image/webp" srcset="{webp_srcset}" sizes="{sizes}">'
                        f'<img src="{src}" srcset="{jpg_srcset}" sizes="{sizes}" '
-                       f'alt="{H.escape(r["name"])}"{ld}{fp} width="{w}" height="{h}">'
+                       f'alt="{H.escape(r["name"])}"{ld}{fp}{style_attr} width="{w}" height="{h}">'
                        f'</picture>')
         img = f'<div class="rph">{img_tag}</div>'
     else:
