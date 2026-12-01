@@ -1456,7 +1456,11 @@ def build_offers_page(l):
     d = split_page(h)
     nav_map = {u.split('/')[-1]: t for u, t in d['nav']}
     pre = '' if l == 'fr' else f'/{l}'
-    U = lambda slug: f'{pre}/{slug}'
+    # fix (pré-existant, repéré lors de la vérification finale §10) : priv_offers_block_html()
+    # appelle U("home") pour renvoyer vers le bloc Privilèges Alcazar de l'accueil — l'accueil
+    # est servi à la racine (pre + '/'), jamais à pre + '/home' (même convention que U ailleurs
+    # dans ce fichier, ex. build_page/build_room_page).
+    U = lambda slug: (pre if pre else '/') if slug == 'home' else f'{pre}/{slug}'
     url = f'{pre}/offres-et-sejours'
     title, tag, desc = OD.NAV_LABEL[l], OD.PAGE_TITLE[l], OD.PAGE_SEO_DESC[l]
     surt_page, sig_page = OD.PAGE_SURTITLE[l], OD.PAGE_SIGNATURE[l]
