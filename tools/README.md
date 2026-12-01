@@ -68,6 +68,7 @@ Aucune copie vers un autre dossier n'est nécessaire : le build se lance depuis 
 
 **Attention** : le dossier de sortie est effacé avant chaque build. Ne jamais donner la racine du
 dépôt comme destination.
+Lancer les deux builds l’un après l’autre, jamais en même temps : ils préparent les images au même endroit.
 
 ```
 build-sources/

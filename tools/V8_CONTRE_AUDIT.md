@@ -6,7 +6,7 @@ Spécification : `V8_CORRECTIONS_SPECIFICATIONS.md`, §16. Registre des 60 const
 
 | Contrôle | Résultat | Limite |
 | --- | --- | --- |
-| Builds production et prévisualisation, puis reconstruction depuis une copie neuve | Sans erreur, fichiers identiques | Même machine |
+| Builds production et prévisualisation, puis reconstruction depuis une copie neuve | Sans erreur ; production et prévisualisation identiques au fichier près (revérifié sur la version finale) | Même machine ; ne pas lancer deux builds en même temps |
 | Contrôles du site (`tests/test_site.py`) : liens, fichiers, prix, désert, langues, métadonnées | 18/18 dans les deux modes | — |
 | Formulaires (`tests/test_forms.py`) | 93/93 | E-mails interceptés en local, aucun envoi réel |
 | Clavier, accessibilité, consentement, événements (`tests/test_a11y.py`) | 74/74 | API simulée pour une partie ; aucun traceur actif |
