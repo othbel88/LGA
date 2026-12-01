@@ -22,8 +22,8 @@ Spécification : `V8_CORRECTIONS_SPECIFICATIONS.md`.
 | P1-09 | Corriger | Corrigé et vérifié | style.css | Expériences, privilèges, titres, chronologie arabe, pied de page | tests/test_visual.py (270 pages, 320 à 1440 px) | 0 problème sur 1 200 affichages | e7dbb4de | — |
 | P1-10 | Corriger | Corrigé et vérifié | style.css | Grille du pied de page réorganisée ; champ e-mail d’au moins 220 px | tests/test_visual.py (270 pages, 320 à 1440 px) | 0 problème | e7dbb4de | — |
 | P1-11 | Corriger | À traiter | — | — | — | — | — | — |
-| P1-12 | Corriger | À traiter | — | — | — | — | — | — |
-| P1-13 | Corriger | À traiter | — | — | — | — | — | — |
+| P1-12 | Corriger | Corrigé et vérifié | native.py, main.js | Libellés associés, champs obligatoires, erreurs écrites et annoncées, focus | tests/test_a11y.py (62/62) | Réussi | f1d68018 | Envoi réel à tester chez OVH |
+| P1-13 | Corriger | Corrigé et vérifié | build/cookie_consent.js.tmpl, style.css | Noms des cases, focus, tabulation, Échap, retour du focus, rien de focalisable fermé ; fermer ≠ accepter | tests/test_a11y.py (62/62) | Réussi | f1d68018 | Aucun traceur activé |
 | P1-14 | Corriger | À traiter | — | — | — | — | — | — |
 | P1-15 | Corriger | À traiter | — | — | — | — | — | — |
 | P1-16 | Corriger | À traiter | — | — | — | — | — | — |
@@ -42,28 +42,28 @@ Spécification : `V8_CORRECTIONS_SPECIFICATIONS.md`.
 | P2-08 | Corriger | Corrigé et vérifié | src/robots.txt | Ligne Sitemap en production ; prévisualisation bloquée | tests/test_site.py | Réussi | e7dbb4de | — |
 | P2-09 | Corriger | Corrigé et vérifié | build.py, redirects.py | Page Services retirée, redirigée vers Expériences | tests/test_site.py ; tests/test_redirects.py (Apache local) | Réussi | e7dbb4de | — |
 | P2-10 | Corriger | Corrigé et vérifié | carnet_data.py, cgv_data.py | Merzouga conservé en éditorial ; aucune proposition commerciale en production | tests/test_site.py | Réussi | e7dbb4de | — |
-| P2-11 | Corriger | À traiter | — | — | — | — | — | — |
+| P2-11 | Corriger | Corrigé et vérifié | build.py, reviews_data.py, style.css | Certificats entiers et agrandissables, légendes détachées, titre et boutons non répétés, section sans témoignage retirée | tests/test_a11y.py (62/62) ; captures d’écran | Réussi | f1d68018 | Témoignages : à fournir par la direction si souhaité |
 | P2-12 | Corriger | À traiter | — | — | — | — | — | — |
 | P2-13 | Corriger | À traiter | — | — | — | — | — | — |
 | P2-14 | Corriger | À traiter | — | — | — | — | — | — |
 | P2-15 | Corriger | À traiter | — | — | — | — | — | — |
 | P2-16 | Corriger | À traiter | — | — | — | — | — | — |
 | P2-17 | Corriger | À traiter | — | — | — | — | — | — |
-| P2-18 | Corriger | À traiter | — | — | — | — | — | — |
-| P2-19 | Corriger | À traiter | — | — | — | — | — | — |
-| P2-20 | Corriger | À traiter | — | — | — | — | — | — |
+| P2-18 | Corriger | Corrigé et vérifié | src/js/booking.js | Focus géré, date et horaire manquants expliqués en toutes lettres | tests/test_a11y.py (62/62) | Réussi | f1d68018 | — |
+| P2-19 | Corriger | Corrigé et vérifié | style.css, build.py | Contrastes ciblés (or foncé légèrement assombri, voile sous le menu), noms des liens photo, tableaux au clavier, sélecteur de langue, titres | axe-core : 20 pages, mobile et ordinateur | Aucune anomalie détectée (contrôle automatique) | f1d68018 | — |
+| P2-20 | Corriger | Corrigé et vérifié | src/js/gallery.js, main.js | Visionneuse au clavier, retour du focus, bouton pause, mouvement réduit | tests/test_a11y.py (62/62) | Réussi | f1d68018 | — |
 | P2-21 | Créer la page 404 | Corrigé et vérifié | native.py, redirects.py | Page 404 dans les 9 langues avec statut 404 réel | tests/test_redirects.py (Apache local) ; tests/test_visual.py (270 pages, 320 à 1440 px) | Réussi | e7dbb4de | .htaccess à servir par l’hébergement |
 | P2-22 | Dépôt privé différé après préproduction | À traiter | — | — | — | — | — | — |
 | P2-23 | Centralisation ciblée | Corrigé et vérifié | commercial.py, native.py, ui_data.py, seo_data.py, tools/SOURCES_UNIQUES.md | Sources uniques et gabarits natifs | tests/test_site.py (17/17 production et prévisualisation) | 17/17 | 3587c21c | notre-histoire reste alimentée par les pages sources de src/ |
 | P2-24 | Ambre : 35 m² | Corrigé et vérifié | rooms_data.py | Ambre 35 m² (fiche, cartes, données structurées, 9 langues) | tests/test_site.py | Réussi | e7dbb4de | — |
 | P3-01 | Exclure du build | À traiter | — | — | — | — | — | — |
 | P3-02 | Nettoyage prudent | À traiter | — | — | — | — | — | — |
-| P3-03 | Corriger les défauts réels | À traiter | — | — | — | — | — | — |
-| P3-04 | Conserver le sélecteur, améliorer la lisibilité | À traiter | — | — | — | — | — | — |
+| P3-03 | Corriger les défauts réels | Corrigé et vérifié | build.py, style.css, src/notre-histoire | Galerie et restaurant rééquilibrés, arche réduite, cartes « Découvrez aussi » alignées, répétition retirée sur La Maison, bandeau tannerie remplacé sur Offres et pages légales | tests/test_visual.py (1 200 affichages) ; captures d’écran | Réussi | f1d68018 | Chefchaouen sans image (pas de photo authentique) ; noms d’offres et portrait inchangés |
+| P3-04 | Conserver le sélecteur, améliorer la lisibilité | Corrigé et vérifié | build.py, ui_data.py | Organisation conservée ; libellé accessible reprenant le code affiché et le nom de la langue | axe-core : 20 pages, mobile et ordinateur | Réussi | f1d68018 | Option visuelle possible : drapeaux masqués au profit des noms |
 | P3-05 | Localiser | Corrigé et vérifié | build/legal_data.py, build.py (place_names), cgv_data.py | Dates, notes d’avis et noms de villes au format de chaque langue | tests/test_site.py (17/17 production et prévisualisation) | Réussi | 3587c21c | — |
 | P3-06 | Reproductibilité et décompte | À traiter | — | — | — | — | — | — |
 | P3-07 | Vérifier dans HotelRunner | À traiter | — | — | — | — | — | — |
-| P3-08 | Agrandir les zones tactiles | À traiter | — | — | — | — | — | — |
+| P3-08 | Agrandir les zones tactiles | Corrigé et vérifié | style.css | Liens légaux, bouton de fermeture et interrupteurs agrandis | tests/test_a11y.py (62/62) ; axe-core : 20 pages, mobile et ordinateur | Réussi | f1d68018 | — |
 | P3-09 | Coordonnées uniques | À traiter | — | — | — | — | — | — |
 | P3-10 | Lien presse seulement si authentique | À traiter | — | — | — | — | — | — |
 
@@ -72,3 +72,4 @@ Spécification : `V8_CORRECTIONS_SPECIFICATIONS.md`.
 - 01/12/2026 — Lot 1 : sauvegarde du contexte (documents de référence).
 - 01/12/2026 — Lots P0 et architecture (commit e7dbb4de) : test_site 15/16 (reste : traductions), test_redirects 518/518, test_visual 0 problème.
 - 01/12/2026 — Lot multilingue (commit 3587c21c) : test_site 17/17 (production et prévisualisation), test_redirects 518/518, test_visual 1 200 affichages sans problème. Traductions non relues par des locuteurs natifs.
+- 01/12/2026 — Lot affichage et accessibilité : test_a11y 62/62, axe-core sans anomalie, test_visual 1 200 affichages sans problème.
