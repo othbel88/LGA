@@ -1,4 +1,6 @@
-# Le Grand Alcazar - branche maintest
+# Le Grand Alcazar — V8 corrigée (branche `redesign-grand-alcazar-v2`)
 
-Correctifs de sécurité : origine obligatoire, limite anti-spam propre au site, newsletter protégée par .htaccess, CSP durcie (empreintes des scripts).
-Aperçu GitHub Pages sous /LGA/ (formulaires PHP inactifs ici).
+- À la racine : le site de production généré (destiné à un hébergement Apache + PHP ; rien n'est encore déployé).
+- `tools/` : sources, tests et documentation (commencer par `tools/README.md`).
+
+Ne pas modifier les pages à la racine : elles sont régénérées à partir de `tools/build-sources/`.
