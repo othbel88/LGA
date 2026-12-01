@@ -2508,3 +2508,57 @@ Le lot se termine à la livraison d'une prévisualisation V8 finalisée, avec le
 Ne pas commencer le déploiement OVH sans instruction explicite de la direction.
 
 FIN DU CAHIER DES CHARGES.
+
+---
+
+# ADDENDUM — Correctif §1 (Photothèque) du 01/12/2026
+
+Complément reçu d'Othmane après un premier passage sur le §1 (intégré en pur ajout, sans
+curation). Remplace et précise les attentes du §1 ci-dessus. Verbatim :
+
+> Je n'ai pas demandé une intégration systématique en pur ajout. Les nouvelles photographies
+> doivent être comparées individuellement avec les anciennes afin de sélectionner les
+> meilleures. L'objectif est d'obtenir des galeries qualitatives, cohérentes et sans
+> redondance. Conserver les anciennes photographies lorsqu'elles sont meilleures ou présentent
+> un angle complémentaire intéressant, mais remplacer celles qui sont moins bonnes ou
+> redondantes. Bien entendu, sauvegarder les anciennes photographies et ne pas les supprimer
+> irréversiblement.
+>
+> Couvertures des chambres : les couvertures candidates proposées dans le cahier des charges
+> doivent être réellement comparées avec les couvertures existantes. Je ne souhaite pas
+> qu'elles soient simplement ajoutées en fin de galerie. Sélectionner la meilleure couverture
+> pour chacune des 14 chambres, en tenant compte de la qualité, de la composition, de
+> l'attractivité commerciale et du cadrage desktop/mobile. Conserver une ancienne couverture
+> si elle est effectivement meilleure. Faire cette sélection soi-même et présenter les choix
+> pour validation.
+>
+> Ordre des photographies : organiser chaque galerie dans un ordre logique — meilleures vues
+> générales en premier, angles complémentaires ensuite, détails architecturaux et salles de
+> bains lorsque disponibles. Éviter les répétitions. Appliquer également cette logique à la
+> galerie du restaurant : disposer de 20 photographies ne signifie pas qu'il faut toutes les
+> afficher.
+>
+> Expériences, patios et terrasses : ne pas laisser de côté les 18 photos expériences, 18
+> photos patios et 4 photos terrasses en raison du mécanisme de scraping existant. Examiner la
+> possibilité d'utiliser des références locales directes vers les photographies optimisées, ou
+> des manifestes statiques, afin de les intégrer proprement sans dépendre du mécanisme
+> d'extraction existant. Préserver intégralement le design, les galeries et les fonctionnalités
+> actuelles — il ne s'agit pas d'une refonte graphique, mais d'une amélioration ciblée de la
+> gestion des photographies. Sélectionner les meilleures parmi les anciennes et les nouvelles,
+> sans obligation d'utiliser les 40 photographies.
+>
+> Hammam : préciser quelle photographie nécessite une confirmation et la présenter pour
+> identification.
+>
+> Rapport photographique : le rapport final doit permettre de comparer clairement les anciennes
+> et les nouvelles couvertures, les images conservées, remplacées ou écartées, ainsi que les
+> nombres définitifs de photographies par galerie.
+>
+> Poursuivre les autres sections du cahier des charges est permis, mais le §1 n'est pas
+> définitivement terminé avant ces ajustements. Ne pas recommencer les travaux déjà
+> correctement réalisés. Ne pas lancer de nouvel audit général. Préserver la V8 et les
+> contraintes précédemment communiquées.
+
+Conséquence opérationnelle : les photos « écartées » lors de la curation ne sont jamais
+supprimées — déplacées dans un sous-dossier `_retired/` (hors du glob utilisé par le site),
+jamais effacées du disque ni de l'historique git.
