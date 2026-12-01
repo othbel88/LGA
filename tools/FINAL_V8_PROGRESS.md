@@ -21,7 +21,7 @@ officiellement.
 | Section | Sujet | État |
 |---|---|---|
 | §0 | Méthode de démarrage (backup/sauvegarde du cahier) | **Fait** — cahier sauvegardé, ce fichier créé, archives inspectées |
-| §1 | Bibliothèque photographique (chambres V2 + parties communes V2) | **En cours** — chambres/suites faites (80 photos), parties communes à faire |
+| §1 | Bibliothèque photographique (chambres V2 + parties communes V2) | **En cours** — chambres/suites + restaurant + bassin + carrousel accueil faits (101 photos) ; expériences/patios(galerie)/portrait fondateurs restants |
 | §2 | Histoire des fondateurs / presse | À faire |
 | §3 | Avis clients / distinctions | À faire |
 | §4 | Mentions légales | À faire |
@@ -58,6 +58,44 @@ officiellement.
   `preview-recette-v8@d30dec4` — tous deux poussés sur origin avec succès.
   Reste pour §1 : volet parties communes (`LGA_selection_parties_communes_web_V2.zip`, 62
   photos — portrait fondateurs, terrasses, restaurant, expériences, bien-être, patios).
+- **01/12/2026** — §1 volet parties communes (partiel) : 16 des 16 photos "Restaurant et
+  gastronomie" intégrées dans la galerie déjà prévue sur la fiche Restaurant (slot
+  `_RESTO_REAL_PHOTOS`, passée de 4 à 20 photos), légendes volontairement génériques sur les
+  plats marqués "confirmer avant légendage" (pastilla, dessert feuilleté, tajines) — aucune
+  recette ni garniture non confirmée n'est nommée. La photo du bassin (page Bien-être) a été
+  remplacée par une photo professionnelle dédiée du nouveau lot (sans réserve de confirmation
+  dans le manifeste), répondant à l'incertitude documentée dans le lot commercial précédent.
+  Le hammam reste volontairement en texte seul : sa photo candidate est marquée "confirmer
+  installation actuelle" par Othmane — pas affichée tant que non confirmée. 5 photos parties
+  communes (patio, terrasse, portes sculptées, salon traditionnel, fontaine) ajoutées en fin
+  du carrousel d'accueil (`js/slides.json`), sans toucher à la première image (LCP). Build
+  vérifié à chaque étape (126 pages, 0 lien cassé). Commits :
+  `redesign-grand-alcazar-v2@b362bf3` puis `@885e6e6`, `preview-recette-v8@d3e53ed` puis
+  `@7fbf412` — tous poussés sur origin.
+
+  **Bilan §1 à ce stade — photos non encore utilisées (conservées, aucune supprimée) :**
+  - Portrait officiel des fondateurs (`fondateurs/portrait-officiel.webp`) : réservé à la page
+    Histoire enrichie (§2), pas encore traité.
+  - 18 photos "Expériences et artisanat" (médina, tanneries, Volubilis, artisans…) : la page
+    Expériences actuelle est généré par extraction (scraping) d'une page HTML historique
+    (`book-online`) à raison d'une seule image par prestation réservable — architecture non
+    adaptée à une galerie libre sans risque de régression. Non intégrées dans ce lot ; à
+    traiter via une évolution dédiée si Othmane le souhaite (hors périmètre "ne pas transformer
+    cette étape en nouvel audit intégral").
+  - 2 photos bien-être restantes (`bassin-frontal`, `bassin-detail`) : déjà copiées dans
+    `assets/media/` (`lga-bassin-frontal.jpg`, `lga-bassin-detail.jpg`) mais pas encore
+    affichées (la section bassin n'a qu'un seul emplacement photo) — disponibles pour un futur
+    usage (page Galerie générale, par exemple).
+  - 18 photos "Patios et parties communes" restantes (hors les 1 retenue pour le carrousel
+    d'accueil) : copiées nulle part pour l'instant, disponibles si Othmane souhaite enrichir la
+    page Galerie générale (`.gal-sec`) — mécanisme plus complexe (scraping + fusion avec la page
+    Histoire), non modifié dans ce lot pour éviter tout risque de régression sur une page déjà
+    validée.
+  - 4 photos "Terrasses et vues panoramiques" restantes (hors les 1 retenue pour le carrousel) :
+    idem, disponibles mais non affectées à un emplacement dans ce lot.
+  Aucune de ces photos non utilisées n'est perdue : toutes restent disponibles dans l'archive
+  d'origine (`/mnt/user-data/uploads/LGA_selection_parties_communes_web_V2.zip`) pour un usage
+  ultérieur.
 
 ## Points à ne pas redemander à Othmane (déjà fournis dans le cahier ou les archives)
 - Toutes les données légales (§4), le texte CGV intégral (§5), les tableaux d'avis/distinctions
