@@ -70,8 +70,9 @@ GEO = (34.059989, -4.9799971)
 SITE = 'https://www.legrandalcazar.com'
 BOOKING_ENGINE = 'https://le-grand-alcazar-riad.hotelrunner.com/bv3/search'
 WHATSAPP = 'https://wa.me/212662460760'
-# Page Booking.com publique de l'établissement, sans paramètre de suivi ni d'affiliation (P2-12 ; à vérifier en ligne).
-BOOKING_COM = 'https://www.booking.com/reviews/ma/hotel/le-grand-alcazar.html'
+# Fiche officielle Booking.com, sans paramètre de suivi ni d'affiliation (P2-12 ; adresse retrouvée dans les
+# résultats de recherche le 1er décembre 2026, avec le nom et l'adresse du riad).
+BOOKING_COM = 'https://www.booking.com/hotel/ma/le-grand-alcazar.html'
 SOCIAL = {
     'tripadvisor': 'https://www.tripadvisor.fr/Hotel_Review-g293733-d16805556-Reviews-Le_Grand_Alcazar-Fes_Fes_Boulemane_Region.html',
     'facebook': 'https://www.facebook.com/legrandalcazar/',

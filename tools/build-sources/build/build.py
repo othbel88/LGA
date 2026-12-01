@@ -839,8 +839,7 @@ def head(d, page_key, active_url, page_image=None):
             d['links'] += f'<link rel="alternate" hreflang="x-default" href="{m.group(1)}">'
     ld = ''
     if page_key == 'home':
-        ld = '''<script type="application/ld+json">{"@context":"https://schema.org","@type":"Hotel","name":"Le Grand Alcazar - Riad","url":"https://www.legrandalcazar.com/","image":"https://www.legrandalcazar.com/assets/img/og.jpg","telephone":"+212662460760","email":"legrandalcazar@gmail.com","address":{"@type":"PostalAddress","streetAddress":"15, Derb El Guebbas, Batha","addressLocality":"Fès","postalCode":"30110","addressCountry":"MA"},"geo":{"@type":"GeoCoordinates","latitude":34.059989,"longitude":-4.9799971},"sameAs":["https://www.facebook.com/legrandalcazar/","https://www.instagram.com/legrandalcazar/"],"checkinTime":"14:00","petsAllowed":false}</script>'''
-        ld = ld.replace(',"checkinTime":"14:00","petsAllowed":false', '')  # on n'invente pas d'horaires
+        ld = ld_script(hotel_ld(d['lang']))
     return f'''<!DOCTYPE html>
 <html lang="{d['lang']}" dir="{d['dir']}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
@@ -872,16 +871,49 @@ BAND_FAMILY = {
 # dans ce fichier (build_extra_page, build_gallery_page, build_offers_page, build_carnet_page) —
 # elles ne passent pas par page_head_band().
 
-def breadcrumb_ld(l, label, url):
+HOTEL_ID = C.SITE + '/#hotel'
+RESTAURANT_ID = C.SITE + '/#restaurant'
+# équipements confirmés de la maison (présentation validée par la direction)
+WB_POOL_NAME = {'fr': 'Bassin de fraîcheur', 'en': 'Plunge pool', 'es': 'Pequeña piscina de relax', 'it': 'Piccola piscina relax',
+                'de': 'Kleiner Erfrischungspool', 'ar': 'حوض صغير للاسترخاء والانتعاش', 'zh': '小型休闲泡池', 'ko': '소형 휴식용 풀', 'ru': 'Небольшой бассейн для отдыха'}
+HOTEL_AMENITIES = ('restaurant', 'hammam', 'massage', 'terraces', 'pool')
+AMENITY_NAMES = {
+    'restaurant': {'fr': 'Restaurant', 'en': 'Restaurant', 'es': 'Restaurante', 'it': 'Ristorante', 'de': 'Restaurant', 'ar': 'مطعم', 'zh': '餐厅', 'ko': '레스토랑', 'ru': 'Ресторан'},
+    'hammam': {'fr': 'Hammam', 'en': 'Hammam', 'es': 'Hammam', 'it': 'Hammam', 'de': 'Hammam', 'ar': 'الحمام المغربي', 'zh': '土耳其浴', 'ko': '함맘', 'ru': 'Хаммам'},
+    'massage': {'fr': 'Massages', 'en': 'Massages', 'es': 'Masajes', 'it': 'Massaggi', 'de': 'Massagen', 'ar': 'تدليك', 'zh': '按摩', 'ko': '마사지', 'ru': 'Массаж'},
+    'terraces': {'fr': 'Terrasses', 'en': 'Terraces', 'es': 'Terrazas', 'it': 'Terrazze', 'de': 'Terrassen', 'ar': 'سطوح', 'zh': '露台', 'ko': '테라스', 'ru': 'Террасы'},
+    'pool': WB_POOL_NAME,
+}
+
+def ld_script(obj):
+    return f'<script type="application/ld+json">{json.dumps(obj, ensure_ascii=False)}</script>'
+
+def postal_address():
+    return {'@type': 'PostalAddress', 'streetAddress': C.STREET, 'addressLocality': C.CITY,
+            'postalCode': C.POSTAL, 'addressCountry': C.COUNTRY_CODE}
+
+def hotel_ld(l):
+    """Hotel : uniquement des faits publiés sur le site (aucun prix, aucune étoile, aucune note)."""
+    return {'@context': 'https://schema.org', '@type': 'Hotel', '@id': HOTEL_ID, 'name': C.BRAND, 'legalName': C.LEGAL_NAME,
+            'url': C.SITE + N.path(l), 'image': C.SITE + '/assets/img/og.jpg', 'telephone': C.PHONE_E164, 'email': C.EMAIL,
+            'address': postal_address(), 'geo': {'@type': 'GeoCoordinates', 'latitude': C.GEO[0], 'longitude': C.GEO[1]},
+            'sameAs': list(C.SOCIAL.values()), 'numberOfRooms': len(R.ORDER),
+            'checkinTime': f'{C.CHECKIN:02d}:00', 'checkoutTime': f'{C.CHECKOUT:02d}:00',
+            'amenityFeature': [{'@type': 'LocationFeatureSpecification', 'name': AMENITY_NAMES[a][l], 'value': True} for a in HOTEL_AMENITIES],
+            'containsPlace': [{'@type': 'HotelRoom', 'name': N.room_name(l, r), 'url': C.SITE + room_url(l, r)} for r in R.ORDER if room_photos(r)]
+                             + [{'@type': 'Restaurant', '@id': RESTAURANT_ID, 'name': 'Saveurs de Fès', 'url': C.SITE + N.path(l, 'restaurant')}]}
+
+def breadcrumb_ld(l, label, url, parents=()):
     """SEO v7 §20 : BreadcrumbList pour les pages construites par leurs fonctions dédiées
     (Bien-être, Expériences, Galerie, Offres & Séjours, Carnet de Fès), qui ne passent pas
     par build_page(). Mêmes règles que pour les autres pages : aucune URL/texte inventé."""
     home_item = C.SITE + N.path(l)
     crumb_ld = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': NAV[l].get('home', 'Accueil'), 'item': home_item},
-        {'@type': 'ListItem', 'position': 2, 'name': label, 'item': url},
     ]}
-    return f'<script type="application/ld+json">{json.dumps(crumb_ld, ensure_ascii=False)}</script>'
+    for name, item in [*parents, (label, url)]:
+        crumb_ld['itemListElement'].append({'@type': 'ListItem', 'position': len(crumb_ld['itemListElement']) + 1, 'name': name, 'item': item})
+    return ld_script(crumb_ld)
 
 BAND_SIZES = {'b': '(max-width: 900px) calc(100vw - 42px), 600px', 'c': '(max-width: 1180px) calc(100vw - 42px), 1120px'}
 BAND_WIDTHS = (480, 720, 960, 1280, 1600)
@@ -1984,10 +2016,10 @@ def build_page(l, slug):
         d['links'] += breadcrumb_ld(l, NAV[l].get(slug, key), C.SITE + d['url'])
     # schéma Restaurant sur la page La Table (faits publiés uniquement).
     if key == 'restaurant':
-        resto_ld = {'@context': 'https://schema.org', '@type': 'Restaurant', 'name': 'Le Grand Alcazar - Riad',
+        resto_ld = {'@context': 'https://schema.org', '@type': 'Restaurant', '@id': RESTAURANT_ID, 'name': 'Saveurs de Fès',
+                    'containedInPlace': {'@type': 'Hotel', '@id': HOTEL_ID, 'name': C.BRAND}, 'acceptsReservations': True,
                     'servesCuisine': 'Moroccan', 'priceRange': f"{C.VALUES['resto.discovery']}-{C.VALUES['resto.table']} MAD",
-                    'address': {'@type': 'PostalAddress', 'streetAddress': '15, Derb El Guebbas, Batha',
-                                'addressLocality': 'Fès', 'postalCode': '30110', 'addressCountry': 'MA'},
+                    'address': postal_address(),
                     'telephone': C.PHONE_E164, 'url': C.SITE + d['url'],
                     # Horaires réels confirmés (cahier « LOT CONSOLIDÉ » §2) : petit-déjeuner 7h-12h,
                     # déjeuner/dîner en service continu 12h-minuit, 7j/7.
@@ -1995,11 +2027,11 @@ def build_page(l, slug):
                         {'@type': 'OpeningHoursSpecification', 'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
                          'opens': '07:00', 'closes': '00:00'}],
                     'hasMenu': {'@type': 'Menu', 'hasMenuSection': [
-                        {'@type': 'MenuSection', 'name': 'Menu Découverte',
-                         'hasMenuItem': [{'@type': 'MenuItem', 'name': n['fr']} for n in RD.MAINS_DECOUVERTE],
+                        {'@type': 'MenuSection', 'name': RD.MENU_DECOUVERTE_NAME[l],
+                         'hasMenuItem': [{'@type': 'MenuItem', 'name': n[l]} for n in RD.MAINS_DECOUVERTE],
                          'offers': {'@type': 'Offer', 'price': str(C.VALUES['resto.discovery']), 'priceCurrency': 'MAD'}},
-                        {'@type': 'MenuSection', 'name': "Menu Table d'Hôtes",
-                         'hasMenuItem': [{'@type': 'MenuItem', 'name': n['fr']} for n in RD.MAINS_TABLEHOTES],
+                        {'@type': 'MenuSection', 'name': RD.MENU_TABLEHOTES_NAME[l],
+                         'hasMenuItem': [{'@type': 'MenuItem', 'name': n[l]} for n in RD.MAINS_TABLEHOTES],
                          'offers': {'@type': 'Offer', 'price': str(C.VALUES['resto.table']), 'priceCurrency': 'MAD'}},
                     ]}}
         if band_img: resto_ld['image'] = C.SITE + band_img
@@ -2169,7 +2201,8 @@ def build_room_page(l, slug):
     d = chrome(l, f"suites-chambres-1/{r['path']}", 'room', title=SEO.ROOM_TITLE[l].format(name=name),
                desc=SEO.ROOM_DESC[l].format(name=name, facts=' · '.join(v for k, v in facts[:2])), noindex=not ready)
     if ready:
-        d['links'] += breadcrumb_ld(l, name, C.SITE + d['url'])
+        d['links'] += breadcrumb_ld(l, name, C.SITE + d['url'],
+                                    [(NAV[l]['suites-chambres-1'], C.SITE + N.path(l, 'suites-chambres-1'))])
     active = list_url
     # --- bandeau (v8 §8, audit externe) : famille C (Photographique), comme le catalogue
     # Suites & Chambres et la Galerie — remplace l'ancien bandeau photo plein format + filtre
@@ -2234,12 +2267,13 @@ def build_room_page(l, slug):
             room_ld = {
                 '@context': 'https://schema.org', '@type': 'HotelRoom', 'name': name,
                 'description': re.sub(r'\s+', ' ', r['desc'][l]).strip(),
+                'url': C.SITE + d['url'], 'containedInPlace': {'@type': 'Hotel', '@id': HOTEL_ID, 'name': C.BRAND},
             }
             if ph: room_ld['image'] = C.SITE + ph[0]
             if r.get('people'): room_ld['occupancy'] = {'@type': 'QuantitativeValue', 'maxValue': r['people']}
             if r.get('size'): room_ld['floorSize'] = {'@type': 'QuantitativeValue', 'value': r['size'], 'unitCode': 'MTK'}
             if r.get('amen'):
-                room_ld['amenityFeature'] = [{'@type': 'LocationFeatureSpecification', 'name': R.AMEN[a]['en']} for a in r['amen']]
+                room_ld['amenityFeature'] = [{'@type': 'LocationFeatureSpecification', 'name': R.AMEN[a][l]} for a in r['amen']]
             d['links'] += f'<script type="application/ld+json">{json.dumps(room_ld, ensure_ascii=False)}</script>'
         else:
             body = (f'<div class="rtop">{gal}{card}</div><div class="rsoon rsoon-s"><p>{H.escape(T("soon"))}</p></div>')

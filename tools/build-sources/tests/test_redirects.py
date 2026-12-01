@@ -61,6 +61,22 @@ for old, new, lang, kind, note in RDR.mapping():
             loc = get(old + '?utm_source=test')[1] or ''
             expect(old, loc.endswith('?utm_source=test'), f'paramètres perdus : {loc}')
 
+# 1 bis. inventaire de l'audit : chaque adresse aboutit (directement ou en un seul saut) ou répond 410
+inventory = RDR.inventory()
+mapped = {r[0] for r in rows}
+kept, gone = [], sum(1 for r in rows if r[0] in inventory and r[1] is None)
+moved = sum(1 for r in rows if r[0] in inventory and r[1] is not None)
+expect('inventaire : 173 adresses distinctes', len(inventory) == 173, str(len(inventory)))
+for old in inventory:
+    if old in mapped:
+        continue
+    s_, loc, _h, _b = get(old)
+    ok = s_ == 200
+    if s_ == 301 and loc == C.SITE + old + '/':
+        ok = get(old + '/')[0] == 200
+    expect(f'inventaire {old}', ok, f'→ {s_} {loc}')
+    kept.append((old, old if old.endswith('/') else old + '/', s_, ok))
+
 # 2. pages conservées : réponse directe, ou un seul saut pour la barre finale
 for l in C.LANGS:
     p = RDR.prefix(l)
@@ -126,6 +142,12 @@ if REPORT:
            '| Ancienne adresse | Nouvelle adresse | Langue | Type | Test local | Commentaire |', '| --- | --- | --- | --- | --- | --- |']
     for old, new, lang, kind, note, ok in rows:
         out.append(f'| `{old}` | {"`" + new + "`" if new else "410 (supprimée)"} | {lang} | {kind} | {"réussi" if ok else "ÉCHEC"} | {note} |')
+    out += ['', '## Inventaire de l’audit (174 entrées, 173 adresses distinctes)', '',
+            f'{moved} redirigées et {gone} supprimées (410), détaillées ci-dessus ; {len(kept)} conservées, ci-dessous. '
+            'Le tableau précédent couvre aussi des variantes ajoutées par précaution.', '',
+            '| Adresse conservée | Réponse | Test local |', '| --- | --- | --- |']
+    for old, new, st, ok in kept:
+        out.append(f'| `{old}` | {"directe" if st == 200 else "301 vers `" + new + "`"} | {"réussi" if ok else "ÉCHEC"} |')
     open(REPORT, 'w', encoding='utf-8').write('\n'.join(out) + '\n')
 
 print(f'{count - len(failures)}/{count} vérifications réussies — {len(rows)} anciennes adresses')

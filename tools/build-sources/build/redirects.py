@@ -43,6 +43,25 @@ SINGLE = [
 ]
 
 
+# Inventaire de l'audit du 1er décembre 2026 : 174 entrées dont une en double (« /it/suites-chambres »),
+# soit 173 adresses distinctes. Non exhaustif : à compléter avec Search Console.
+_INV_PAGES = ('', 'notre-histoire', 'suites-chambres-1', 'suites-chambres', 'services', 'commentaires-et-distinctions',
+              'book-online', 'contact', 'restaurant', 'covid-19', 'fès-gourmet')
+_INV_SERVICES = ('massage-1-h', 'massage-30-min', 'visite-guidée-médina-demi-journée', 'table-d-hôtes-de-spécialités-maison',
+                 'cours-de-cuisine-by-le-grand-alcazar', 'visite-guidée-médina-journée-complète', 'visite-des-remparts-de-la-médina')
+_INV_OTHER = ('/service-page/massage', '/service-page/visite-guidée-de-la-médina', '/en/accueil', '/en/service-page/massage',
+              '/zh-cn/suites/rubis-suite-honeymoon-suite', '/it/suites-chambres', '/compte', '/post/covid-19', '/llms.txt',
+              '/pages-sitemap.xml', '/booking-services-sitemap.xml', '/fr')
+
+
+def inventory():
+    out = []
+    for l in LANGS:
+        out += [f'{prefix(l)}/{x}' if x else (prefix(l) or '/') for x in _INV_PAGES]
+        out += [f'{prefix(l)}/service-page/{x}' for x in _INV_SERVICES]
+    return list(dict.fromkeys(out + list(_INV_OTHER)))
+
+
 def prefix(l):
     return '' if l == 'fr' else f'/{l}'
 

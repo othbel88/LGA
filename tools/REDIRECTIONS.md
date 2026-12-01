@@ -173,3 +173,64 @@ Testé sur un Apache local ; **rien n’est actif sur le site Wix**. À complét
 | `/llms.txt` | 410 (supprimée) | fr | fichier généré par Wix | réussi | Non recréé (410) |
 | `/fr` | `/` | fr | préfixe linguistique | réussi | Le français est à la racine |
 | `/zh-cn` | `/zh/` | zh | préfixe linguistique | réussi | Ancien préfixe chinois |
+
+## Inventaire de l’audit (174 entrées, 173 adresses distinctes)
+
+107 redirigées et 12 supprimées (410), détaillées ci-dessus ; 54 conservées, ci-dessous. Le tableau précédent couvre aussi des variantes ajoutées par précaution.
+
+| Adresse conservée | Réponse | Test local |
+| --- | --- | --- |
+| `/` | directe | réussi |
+| `/notre-histoire` | 301 vers `/notre-histoire/` | réussi |
+| `/suites-chambres-1` | 301 vers `/suites-chambres-1/` | réussi |
+| `/commentaires-et-distinctions` | 301 vers `/commentaires-et-distinctions/` | réussi |
+| `/contact` | 301 vers `/contact/` | réussi |
+| `/restaurant` | 301 vers `/restaurant/` | réussi |
+| `/en` | 301 vers `/en/` | réussi |
+| `/en/notre-histoire` | 301 vers `/en/notre-histoire/` | réussi |
+| `/en/suites-chambres-1` | 301 vers `/en/suites-chambres-1/` | réussi |
+| `/en/commentaires-et-distinctions` | 301 vers `/en/commentaires-et-distinctions/` | réussi |
+| `/en/contact` | 301 vers `/en/contact/` | réussi |
+| `/en/restaurant` | 301 vers `/en/restaurant/` | réussi |
+| `/es` | 301 vers `/es/` | réussi |
+| `/es/notre-histoire` | 301 vers `/es/notre-histoire/` | réussi |
+| `/es/suites-chambres-1` | 301 vers `/es/suites-chambres-1/` | réussi |
+| `/es/commentaires-et-distinctions` | 301 vers `/es/commentaires-et-distinctions/` | réussi |
+| `/es/contact` | 301 vers `/es/contact/` | réussi |
+| `/es/restaurant` | 301 vers `/es/restaurant/` | réussi |
+| `/it` | 301 vers `/it/` | réussi |
+| `/it/notre-histoire` | 301 vers `/it/notre-histoire/` | réussi |
+| `/it/suites-chambres-1` | 301 vers `/it/suites-chambres-1/` | réussi |
+| `/it/commentaires-et-distinctions` | 301 vers `/it/commentaires-et-distinctions/` | réussi |
+| `/it/contact` | 301 vers `/it/contact/` | réussi |
+| `/it/restaurant` | 301 vers `/it/restaurant/` | réussi |
+| `/de` | 301 vers `/de/` | réussi |
+| `/de/notre-histoire` | 301 vers `/de/notre-histoire/` | réussi |
+| `/de/suites-chambres-1` | 301 vers `/de/suites-chambres-1/` | réussi |
+| `/de/commentaires-et-distinctions` | 301 vers `/de/commentaires-et-distinctions/` | réussi |
+| `/de/contact` | 301 vers `/de/contact/` | réussi |
+| `/de/restaurant` | 301 vers `/de/restaurant/` | réussi |
+| `/ar` | 301 vers `/ar/` | réussi |
+| `/ar/notre-histoire` | 301 vers `/ar/notre-histoire/` | réussi |
+| `/ar/suites-chambres-1` | 301 vers `/ar/suites-chambres-1/` | réussi |
+| `/ar/commentaires-et-distinctions` | 301 vers `/ar/commentaires-et-distinctions/` | réussi |
+| `/ar/contact` | 301 vers `/ar/contact/` | réussi |
+| `/ar/restaurant` | 301 vers `/ar/restaurant/` | réussi |
+| `/zh` | 301 vers `/zh/` | réussi |
+| `/zh/notre-histoire` | 301 vers `/zh/notre-histoire/` | réussi |
+| `/zh/suites-chambres-1` | 301 vers `/zh/suites-chambres-1/` | réussi |
+| `/zh/commentaires-et-distinctions` | 301 vers `/zh/commentaires-et-distinctions/` | réussi |
+| `/zh/contact` | 301 vers `/zh/contact/` | réussi |
+| `/zh/restaurant` | 301 vers `/zh/restaurant/` | réussi |
+| `/ko` | 301 vers `/ko/` | réussi |
+| `/ko/notre-histoire` | 301 vers `/ko/notre-histoire/` | réussi |
+| `/ko/suites-chambres-1` | 301 vers `/ko/suites-chambres-1/` | réussi |
+| `/ko/commentaires-et-distinctions` | 301 vers `/ko/commentaires-et-distinctions/` | réussi |
+| `/ko/contact` | 301 vers `/ko/contact/` | réussi |
+| `/ko/restaurant` | 301 vers `/ko/restaurant/` | réussi |
+| `/ru` | 301 vers `/ru/` | réussi |
+| `/ru/notre-histoire` | 301 vers `/ru/notre-histoire/` | réussi |
+| `/ru/suites-chambres-1` | 301 vers `/ru/suites-chambres-1/` | réussi |
+| `/ru/commentaires-et-distinctions` | 301 vers `/ru/commentaires-et-distinctions/` | réussi |
+| `/ru/contact` | 301 vers `/ru/contact/` | réussi |
+| `/ru/restaurant` | 301 vers `/ru/restaurant/` | réussi |

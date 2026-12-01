@@ -1,0 +1,54 @@
+# V8 — Référencement et préparation de la bascule
+
+Rien n'est actif sur le site Wix ni sur les DNS. Contrôles faits sur le build local et un Apache local.
+
+## Convention d'adresses
+
+- Domaine officiel : `https://www.legrandalcazar.com/`, adresses avec barre finale (dossiers `index.html`).
+- Français à la racine ; `/en/ /es/ /it/ /de/ /ar/ /zh/ /ko/ /ru/` pour les autres langues.
+- Canonical, Open Graph, hreflang (avec `x-default`), JSON-LD et sitemap suivent la même forme
+  (`tests/test_site.py`).
+- HTTPS et www sont forcés pour le seul domaine officiel ; localhost, la prévisualisation et une
+  adresse temporaire OVH restent accessibles (`tests/test_redirects.py`).
+
+## Pourquoi 279 fichiers HTML pour 225 adresses dans le sitemap
+
+| Groupe (build de production) | Fichiers | Dans le sitemap |
+| --- | --- | --- |
+| Pages indexables : 25 pages × 9 langues | 225 | oui |
+| Pages juridiques en `noindex` (CGV, mentions légales, confidentialité, cookies) | 36 | non, volontairement |
+| Pages d'erreur 404 | 9 | non |
+| Renvois internes `…/suites-chambres-1/chambre/` | 9 | non |
+| **Total** | **279** | **225** |
+
+Le build audité comptait 279 pages de contenu pour 234 adresses : 36 pages juridiques en
+`noindex` et 9 pages `/book-online` exclues du sitemap (page transactionnelle, supprimée
+depuis). L'ancien sitemap listait aussi `/services`, retirée.
+
+## Inventaire des anciennes adresses
+
+174 entrées dans l'audit, dont un doublon (`/it/suites-chambres`), soit 173 adresses :
+107 redirigées en un saut, 12 en « 410 » (contenus retirés), 54 conservées. Détail et résultat
+de chaque test : `REDIRECTIONS.md`.
+
+## Données structurées
+
+- `Hotel` sur l'accueil de chaque langue : dénomination, adresse, 14 chambres, arrivée 15 h,
+  départ 12 h, équipements, lien vers les fiches et le restaurant.
+- `HotelRoom` par fiche, `Restaurant` (Saveurs de Fès), fil d'Ariane à trois niveaux sur les fiches.
+- Volontairement absents : prix des chambres, disponibilités, étoiles, avis et notes agrégées.
+
+## Liens externes
+
+- Booking.com : `https://www.booking.com/hotel/ma/le-grand-alcazar.html` (adresse sans identifiant
+  d'affiliation, retrouvée par recherche ; **à ouvrir une fois pour confirmer la destination**).
+- Article « Trajectoires jumelles » (Le Temps, 20 novembre 2020) : adresse authentique non retrouvée ;
+  article et résumé conservés sans lien.
+
+## Avant et pendant la bascule
+
+- [ ] Exporter depuis Search Console les adresses les plus visitées et les ajouter à `build/redirects.py`.
+- [ ] Rejouer `tests/test_redirects.py` sur la préproduction OVH.
+- [ ] Le jour même : vérifier redirections, `robots.txt`, absence de `noindex` en production, sitemap.
+- [ ] Soumettre le sitemap dans Search Console.
+- [ ] Mettre à jour la présentation HotelRunner (14 chambres et suites).

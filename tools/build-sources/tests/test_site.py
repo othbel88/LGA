@@ -192,6 +192,16 @@ for l in LANGS:
         types = [json.loads(s.string).get('@type') for s in real[url][2].find_all('script', type='application/ld+json')]
         if typ not in types:
             probs.append(f'{url} : {typ} absent')
+    ld = {json.loads(s.string).get('@type'): json.loads(s.string) for s in real[home][2].find_all('script', type='application/ld+json')}
+    h = ld.get('Hotel', {})
+    if (h.get('numberOfRooms'), h.get('checkinTime'), h.get('checkoutTime'), h.get('url')) != (len(R.ORDER), f'{C.CHECKIN:02d}:00', f'{C.CHECKOUT:02d}:00', C.SITE + home):
+        probs.append(f'{home} : Hotel incohérent')
+for url, (_, text, soup) in real.items():
+    for s in soup.find_all('script', type='application/ld+json'):
+        if re.search(r'"(aggregateRating|starRating|review)"', s.string) or ('HotelRoom' in s.string and '"offers"' in s.string):
+            probs.append(f'{url} : balisage non confirmé (notes, étoiles ou prix de chambre)')
+        if 'BreadcrumbList' in s.string and re.search(r'/suites-chambres-1/[^/]+', url) and len(json.loads(s.string)['itemListElement']) != 3:
+            probs.append(f'{url} : fil d’Ariane des fiches incomplet')
 check('données structurées', probs)
 
 # ------------------------------------------------------------------ 5. pages obsolètes, désert, résidus
