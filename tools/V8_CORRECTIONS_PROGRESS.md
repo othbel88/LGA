@@ -28,7 +28,7 @@ Spécification : `V8_CORRECTIONS_SPECIFICATIONS.md`.
 | P1-15 | Corriger | À traiter | — | — | — | — | — | — |
 | P1-16 | Corriger | À traiter | — | — | — | — | — | — |
 | P1-17 | Corriger | À traiter | — | — | — | — | — | — |
-| P1-18 | Corriger | À traiter | — | — | — | — | — | — |
+| P1-18 | Corriger | Corrigé et vérifié | respimg.py, build.py, main.js | Cause traitée : photos originales en pleine taille et double chargement du bandeau ; variantes adaptées, priorités revues | Lighthouse avant/après (tools/V8_PERFORMANCE.md) | Moulay Driss mobile : LCP 30,8 s → 4,9 s ; La Maison ordinateur 16 → 2,4 Mo. Objectif 2,5 s non atteint sur mobile pour 5 pages | 9afc4895 | À mesurer de nouveau chez OVH |
 | P1-19 | Hors site : à faire dans HotelRunner | À traiter | — | — | — | — | — | — |
 | P1-20 | Hors site : paramétrage HotelRunner à vérifier | À traiter | — | — | — | — | — | — |
 | P1-21 | Corriger | À traiter | — | — | — | — | — | — |
@@ -44,9 +44,9 @@ Spécification : `V8_CORRECTIONS_SPECIFICATIONS.md`.
 | P2-10 | Corriger | Corrigé et vérifié | carnet_data.py, cgv_data.py | Merzouga conservé en éditorial ; aucune proposition commerciale en production | tests/test_site.py | Réussi | e7dbb4de | — |
 | P2-11 | Corriger | Corrigé et vérifié | build.py, reviews_data.py, style.css | Certificats entiers et agrandissables, légendes détachées, titre et boutons non répétés, section sans témoignage retirée | tests/test_a11y.py (62/62) ; captures d’écran | Réussi | f1d68018 | Témoignages : à fournir par la direction si souhaité |
 | P2-12 | Corriger | À traiter | — | — | — | — | — | — |
-| P2-13 | Corriger | À traiter | — | — | — | — | — | — |
-| P2-14 | Corriger | À traiter | — | — | — | — | — | — |
-| P2-15 | Corriger | À traiter | — | — | — | — | — | — |
+| P2-13 | Corriger | Corrigé et vérifié | build.py | Photo 3 identique à la photo 1 retirée de l’affichage (Grenadine, Diamant, Émeraude, Moulay Driss), fichiers conservés | tests/test_site.py (18/18) ; comparaison visuelle | Réussi | 9afc4895 | — |
+| P2-14 | Corriger | Corrigé et vérifié | build.py | Dimensions calculées sur les fichiers réels, srcset et sizes cohérents | tests/test_site.py (18/18) | 8 919 images : aucune dimension absente ou fausse, aucun lien cassé | 9afc4895 | — |
+| P2-15 | Corriger | Préparé pour OVH | src/.htaccess | Cache : pages revalidées, versions et dérivés un an, autres images 30 jours, compression du texte | tests/test_redirects.py (520/520, Apache local) | Réussi en local | 9afc4895 | En-têtes et HTTP/2 à vérifier chez OVH |
 | P2-16 | Corriger | À traiter | — | — | — | — | — | — |
 | P2-17 | Corriger | À traiter | — | — | — | — | — | — |
 | P2-18 | Corriger | Corrigé et vérifié | src/js/booking.js | Focus géré, date et horaire manquants expliqués en toutes lettres | tests/test_a11y.py (62/62) | Réussi | f1d68018 | — |
@@ -56,7 +56,7 @@ Spécification : `V8_CORRECTIONS_SPECIFICATIONS.md`.
 | P2-22 | Dépôt privé différé après préproduction | À traiter | — | — | — | — | — | — |
 | P2-23 | Centralisation ciblée | Corrigé et vérifié | commercial.py, native.py, ui_data.py, seo_data.py, tools/SOURCES_UNIQUES.md | Sources uniques et gabarits natifs | tests/test_site.py (17/17 production et prévisualisation) | 17/17 | 3587c21c | notre-histoire reste alimentée par les pages sources de src/ |
 | P2-24 | Ambre : 35 m² | Corrigé et vérifié | rooms_data.py | Ambre 35 m² (fiche, cartes, données structurées, 9 langues) | tests/test_site.py | Réussi | e7dbb4de | — |
-| P3-01 | Exclure du build | À traiter | — | — | — | — | — | — |
+| P3-01 | Exclure du build | Corrigé et vérifié | build/media_hors_public.txt | 38 fichiers inutilisés (icônes Wix, menu 2022, Covid, anciennes récompenses, photos non retenues) non publiés, conservés dans les sources | tests/test_site.py (18/18) ; contrôle visuel | Réussi (production et prévisualisation) | 9afc4895 | — |
 | P3-02 | Nettoyage prudent | À traiter | — | — | — | — | — | — |
 | P3-03 | Corriger les défauts réels | Corrigé et vérifié | build.py, style.css, src/notre-histoire | Galerie et restaurant rééquilibrés, arche réduite, cartes « Découvrez aussi » alignées, répétition retirée sur La Maison, bandeau tannerie remplacé sur Offres et pages légales | tests/test_visual.py (1 200 affichages) ; captures d’écran | Réussi | f1d68018 | Chefchaouen sans image (pas de photo authentique) ; noms d’offres et portrait inchangés |
 | P3-04 | Conserver le sélecteur, améliorer la lisibilité | Corrigé et vérifié | build.py, ui_data.py | Organisation conservée ; libellé accessible reprenant le code affiché et le nom de la langue | axe-core : 20 pages, mobile et ordinateur | Réussi | f1d68018 | Option visuelle possible : drapeaux masqués au profit des noms |
@@ -73,3 +73,4 @@ Spécification : `V8_CORRECTIONS_SPECIFICATIONS.md`.
 - 01/12/2026 — Lots P0 et architecture (commit e7dbb4de) : test_site 15/16 (reste : traductions), test_redirects 518/518, test_visual 0 problème.
 - 01/12/2026 — Lot multilingue (commit 3587c21c) : test_site 17/17 (production et prévisualisation), test_redirects 518/518, test_visual 1 200 affichages sans problème. Traductions non relues par des locuteurs natifs.
 - 01/12/2026 — Lot affichage et accessibilité : test_a11y 62/62, axe-core sans anomalie, test_visual 1 200 affichages sans problème.
+- 01/12/2026 — Lot photos et performance : mesures dans tools/V8_PERFORMANCE.md ; test_site 18/18 (prod et prévisualisation), redirections 520/520, affichages 1 200 sans problème, accessibilité 62/62 ; construction identique après suppression du cache.
