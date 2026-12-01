@@ -16,6 +16,50 @@ Lighthouse ; pas de tentative de contournement de la restriction GitHub sur le p
 `DESERT_CIRCUIT_PUBLISHED` reste `False` sauf instruction explicite ; ne rien publier
 officiellement.
 
+**Précision reçue d'Othmane le 01/12/2026 sur le refus d'audit général actuel** : ce refus
+pendant le lot V8 est uniquement pour ne pas consommer son quota pendant que le site est encore
+en développement — il considère au contraire un audit général complet comme **indispensable
+avant la mise en ligne officielle**, et prévoit de le lancer lui-même, volontairement, dans une
+**nouvelle conversation Claude Cowork à contexte vierge** avec accès aux sources du site, pour un
+regard neuf non influencé par les décisions déjà prises dans cette conversation. Il fera aussi sa
+propre contre-analyse du rapport produit. Ne pas lancer cet audit ici tant qu'il ne le demande pas
+explicitement dans cette conversation précise.
+
+## Feuille de route globale (communiquée par Othmane le 01/12/2026)
+
+1. Design et architecture — **Terminé**
+2. Contenus commerciaux — **Terminé**
+3. Finalisation photographique et éditoriale — **en cours (ce lot V8)**
+4. Audit général complet de la V8 — analyse approfondie de l'ensemble du site (nouvelle
+   conversation Cowork dédiée, contexte vierge, cf. ci-dessus)
+5. Corrections et améliorations issues de l'audit — après validation d'Othmane
+6. Installation et configuration OVH — environnement de préproduction
+7. Audit technique et fonctionnel final — tests en conditions réelles (OVH)
+8. Mise en ligne officielle — migration Wix → OVH
+9. Contrôle post-lancement — vérification référencement et fonctionnement réel
+
+### Périmètre prévu pour l'audit général (étape 4 — à faire dans la future conversation dédiée)
+Domaines à couvrir, avec plusieurs points de vue (développeur senior, directeur artistique,
+expert SEO, client international réservant un séjour), classement des recommandations par
+priorité, rapport soumis **avant** toute modification importante :
+design/UX, responsive (mobile/tablette/ordinateur), photographies (qualité/cadrage/doublons/
+attribution/poids), 9 langues (traductions, cohérence, arabe RTL), contenu commercial (chambres,
+tarifs, prestations, horaires, conditions), SEO (titles, descriptions, H1, hreflang, canonical,
+JSON-LD), performance (Lighthouse, Core Web Vitals, images, CSS, JS), accessibilité (contrastes,
+clavier, alt), code source (code inutile, doublons, dépendances, maintenabilité),
+fonctionnalités (boutons, formulaires, galeries, liens, HotelRunner), conversion (réservation
+directe, CTA, parcours client), sécurité (formulaires, scripts, données personnelles),
+concurrence (comparaison avec sites d'hôtels/riads haut de gamme).
+
+### Périmètre prévu pour l'audit final OVH (étape 7 — opérationnel, non testable sur la préview
+GitHub) : performances serveur réelles, HTTPS, envoi/réception des formulaires, messagerie
+professionnelle, inscription/désabonnement Brevo, Google Analytics/Ads + Meta Pixel, gestion
+effective du consentement, parcours de réservation HotelRunner, redirections des anciennes URL
+Wix (préservation SEO), configuration Google Search Console, sécurité et sauvegardes.
+
+Objectif final d'Othmane : non pas simplement un site fonctionnel, mais une référence de
+l'hôtellerie de charme au Maroc, aussi performante commercialement que soignée esthétiquement.
+
 ## État d'avancement par section
 
 | Section | Sujet | État |
