@@ -98,6 +98,17 @@ for l in LANGS:
             probs.append(f'{url} : données structurées HotelRoom absentes')
         elif room.get('floorSize', {}).get('value') != r.get('size') or room.get('occupancy', {}).get('maxValue') != r.get('people'):
             probs.append(f'{url} : HotelRoom incohérent')
+        # équipements affichés = données ; Grenadine : baignoire oui, bidet non (08/12/2026)
+        shown = [x.get_text(strip=True) for x in soup.select('.ramen li')]
+        if shown != [R.AMEN[k][l] for k in r.get('amen', [])]:
+            probs.append(f'{url} : équipements affichés ≠ données')
+        if slug == 'chambre-grenadine':
+            bidet = [R.AMEN['bidet'][x] for x in LANGS] + ['bidet', 'bidé', 'биде', '비데', 'Bidet']
+            hay = ' '.join(shown) + ' ' + json.dumps(ld, ensure_ascii=False) + ' ' + (soup.find('meta', attrs={'name': 'description'}) or {}).get('content', '')
+            if 'bidet' in r['amen'] or any(b.lower() in hay.lower() for b in bidet):
+                probs.append(f'{url} : bidet mentionné pour Grenadine')
+            if 'bath' not in r['amen'] or R.AMEN['bath'][l] not in shown or r['size'] != 12:
+                probs.append(f'{url} : baignoire ou 12 m² de Grenadine manquants')
     grid = ('' if l == 'fr' else f'/{l}') + '/suites-chambres-1/'
     n = len(real[grid][2].select('.rgrid a.rcard')) if grid in real else 0
     if n != len(R.ORDER):
