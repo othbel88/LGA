@@ -69,6 +69,25 @@ def visible_text(soup):
     return re.sub(r'[\s ⁦⁩]+', ' ', s.get_text(' '))
 
 
+# Référentiel validé (cahier lot HotelRunner 10/12/2026) : slug -> (surface, capacité, bidet, salle de bains, (qualificatif FR, EN))
+REF = {
+ 'suite-moulay-driss': (40, 4, True, 'tub', ('Suite royale', 'Royal Suite')),
+ 'suite-lalla-meriem': (35, 4, True, 'tub', ('Suite présidentielle', 'Presidential Suite')),
+ 'suite-diamant': (35, 4, False, 'shower', ('Suite de luxe', 'Luxury Suite')),
+ 'suite-saphir': (35, 4, True, 'tub', ('Suite Premium', 'Premium Suite')),
+ 'suite-turquoise': (40, 3, True, 'tub', ('Suite Signature', 'Signature Suite')),
+ 'suite-rubis': (35, 4, True, 'tub', ('Suite Lune de miel', 'Honeymoon Suite')),
+ 'suite-emeraude': (35, 4, True, 'tub', ('Suite majestueuse', 'Grand Suite')),
+ 'suite-ambre': (35, 3, True, 'tub', ('Suite Supérieure', 'Superior Suite')),
+ 'suite-grenat': (25, 4, False, 'tub', ('Suite panoramique avec balcon privatif', 'Panoramic Suite with Private Balcony')),
+ 'suite-dahlia': (25, 4, False, 'tub', ('Suite romantique', 'Romantic Suite')),
+ 'suite-junior-violette': (19, 2, False, 'shower', ('Junior Suite', 'Junior Suite')),
+ 'chambre-grenadine': (12, 2, False, 'tub', ('Chambre double Deluxe', 'Deluxe Double Room')),
+ 'chambre-lotus': (9, 2, False, 'shower', ('Chambre double Standard', 'Standard Double Room')),
+ 'chambre-lilas': (8, 1, False, 'shower', ('Chambre individuelle Standard', 'Standard Single Room')),
+}
+assert sum(v[0] for v in REF.values()) == 388 and sum(v[1] for v in REF.values()) == 45
+
 texts = {u: visible_text(v[2]) for u, v in real.items()}
 
 # ------------------------------------------------------------------ 1. chambres
@@ -98,19 +117,62 @@ for l in LANGS:
             probs.append(f'{url} : données structurées HotelRoom absentes')
         elif room.get('floorSize', {}).get('value') != r.get('size') or room.get('occupancy', {}).get('maxValue') != r.get('people'):
             probs.append(f'{url} : HotelRoom incohérent')
-        # équipements affichés = données ; Grenadine : baignoire oui, bidet non (08/12/2026)
+        # équipements affichés = données
         shown = [x.get_text(strip=True) for x in soup.select('.ramen li')]
         if shown != [R.AMEN[k][l] for k in r.get('amen', [])]:
             probs.append(f'{url} : équipements affichés ≠ données')
-        if slug == 'chambre-grenadine':
-            bidet = [R.AMEN['bidet'][x] for x in LANGS] + ['bidet', 'bidé', 'биде', '비데', 'Bidet']
-            hay = ' '.join(shown) + ' ' + json.dumps(ld, ensure_ascii=False) + ' ' + (soup.find('meta', attrs={'name': 'description'}) or {}).get('content', '')
-            if 'bidet' in r['amen'] or any(b.lower() in hay.lower() for b in bidet):
-                probs.append(f'{url} : bidet mentionné pour Grenadine')
-            if 'bath' not in r['amen'] or R.AMEN['bath'][l] not in shown or r['size'] != 12:
-                probs.append(f'{url} : baignoire ou 12 m² de Grenadine manquants')
+        # lot HotelRunner 10/12/2026 — référentiel validé (cahier §3, §4, §8, §9) vérifié sur le HTML généré
+        EXP = REF[slug]
+        if (r['size'], r['people']) != EXP[:2]:
+            probs.append(f'{slug} : surface/capacité {r["size"]}/{r["people"]} ≠ référentiel {EXP[:2]}')
+        am = set(r['amen'])
+        if ('bidet' in am) != EXP[2]:
+            probs.append(f'{slug} : bidet {"présent" if "bidet" in am else "absent"} ≠ référentiel')
+        if (('bath' in am) or ('bath_small' in am)) != (EXP[3] != 'shower') or (('shower' in am) == (EXP[3] != 'shower')):
+            probs.append(f'{slug} : baignoire/douche ≠ référentiel')
+        if ('bathrobe' in am) != (slug == 'suite-moulay-driss'):
+            probs.append(f'{slug} : peignoirs (exclusivement Moulay Driss)')
+        if 'minibar' in am or 'minibar' in R.AMEN:
+            probs.append('minibar présent dans les données')
+        if slug in ('chambre-lotus', 'chambre-lilas') and 'safe' not in am:
+            probs.append(f'{slug} : coffre-fort manquant')
+        if (R.TAG[r['tag']]['fr'], R.TAG[r['tag']]['en']) != EXP[4]:
+            probs.append(f'{slug} : qualificatif commercial ≠ référentiel')
+        if R.TAG[r['tag']][l] not in soup.get_text(' ', strip=True):
+            probs.append(f'{url} : qualificatif absent de la page')
+        hay = ' '.join(shown) + ' ' + re.sub(r'\s+', ' ', soup.find('meta', attrs={'name': 'description'}).get('content', '')) + ' ' + json.dumps(ld, ensure_ascii=False)
+        body_txt = soup.get_text(' ', strip=True).lower()
+        if not EXP[2] and any(b.lower() in (' '.join(shown) + ' ' + R.ROOMS[slug]['desc'][l]).lower() for b in {R.AMEN['bidet'][l], 'bidet'}):
+            probs.append(f'{url} : bidet mentionné alors qu\'absent')
+        if slug != 'suite-moulay-driss' and any(w in (' '.join(shown) + ' ' + R.ROOMS[slug]['desc'][l]).lower() for w in ('peignoir', 'bathrobe', 'albornoz', 'accappatoi', 'bademant', 'bademäntel', 'أرواب', '浴袍', '가운', 'халат')):
+            probs.append(f'{url} : peignoirs mentionnés hors Moulay Driss')
+        if re.search(r'mini-?bar|ميني بار|迷你吧|미니바|мини-бар', hay + body_txt, re.I):
+            probs.append(f'{url} : minibar mentionné')
+        if slug in ('chambre-lotus', 'chambre-lilas'):
+            if soup.select_one('.rside a[href*="hotelrunner"], .rside a.btn.hot[target]'):
+                probs.append(f'{url} : CTA de réservation directe sur une chambre sur demande')
+            cta = soup.select_one('.rside a.cta-contact')
+            if not cta or cta.get_text(strip=True) != R.UI['contact'][l] or 'msg=' not in cta['href']:
+                probs.append(f'{url} : CTA « Nous contacter » absent')
+            if R.UI['onreq'][l] not in soup.get_text(' ', strip=True):
+                probs.append(f'{url} : mention « sur demande » absente')
+            if room and (room.get('offers') or 'Offer' in json.dumps(room)):
+                probs.append(f'{url} : Offer dans les données structurées')
+        else:
+            if not soup.select_one('.rside a.btn.hot[target]'):
+                probs.append(f'{url} : bouton de réservation absent')
+        if slug in ('suite-grenat', 'chambre-grenadine'):
+            if '37' not in R.COMBO_GRENAT_GRENADINE[l] or '47' in R.COMBO_GRENAT_GRENADINE[l]:
+                probs.append(f'{url} : combo ≠ 37 m²')
+            box = soup.select_one('.rcombo-box .rcombo')
+            if not box or '37' not in box.get_text():
+                probs.append(f'{url} : encart combiné 37 m² absent')
+        if slug == 'suite-moulay-driss' and 'La plus spacieuse des suites du Grand Alcazar' not in R.ROOMS[slug]['desc']['fr']:
+            probs.append('Moulay Driss : mention « la plus spacieuse » absente')
+        if re.search(r'\b(47|45) ?m', R.ROOMS[slug]['desc'][l]):
+            probs.append(f'{url} : surface obsolète dans la description')
     grid = ('' if l == 'fr' else f'/{l}') + '/suites-chambres-1/'
-    n = len(real[grid][2].select('.rgrid a.rcard')) if grid in real else 0
+    n = len(real[grid][2].select('.rgrid .rcard')) if grid in real else 0
     if n != len(R.ORDER):
         probs.append(f'{grid} : {n} cartes au lieu de {len(R.ORDER)}')
 check('14 chambres × 9 langues : pages, noms, capacités, superficies', probs)

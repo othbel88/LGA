@@ -1263,7 +1263,9 @@ def home_room_card(l, slug):
         jpg = ', '.join(f"{v['jpg']} {k}w" for k, v in resp.items())
         img = (f'<picture><source type="image/webp" srcset="{webp}" sizes="{sizes}">'
                f'<img src="{src}" srcset="{jpg}" sizes="{sizes}" alt="{H.escape(name)}" loading="lazy" width="{w}" height="{h}"{style}></picture>')
-    return f'<a class="card" href="{room_url(l, slug)}"><div class="ph">{img}</div><h3>{H.escape(name)}</h3><p>{H.escape(meta)}</p></a>'
+    tag = R.TAG[r['tag']][l] if r.get('tag') else ''
+    q = f'<p class="cq">{H.escape(tag)}</p>' if tag else ''
+    return f'<a class="card" href="{room_url(l, slug)}"><div class="ph">{img}</div><h3>{H.escape(name)}</h3>{q}<p>{H.escape(meta)}</p></a>'
 
 def home_main(l, d):
     label = lambda slug: NAV[l].get(slug, '')
@@ -2097,6 +2099,10 @@ def room_card_responsive(slug):
     }
 
 def room_ready(slug): return bool(room_photos(slug)) and bool(R.ROOMS[slug].get('desc'))
+def room_contact_url(l, name):
+    """Parcours de contact existant, objet (message) pré-rempli avec le nom de la chambre (cf. main.js ?msg=)."""
+    return N.path(l, 'contact') + '?msg=' + urllib.parse.quote(name)
+
 def room_url(l, slug): return ('' if l == 'fr' else f'/{l}') + '/suites-chambres-1/' + R.ROOMS[slug]['path'] + '/'
 
 def room_meta(l, r):
@@ -2185,6 +2191,14 @@ def room_card(l, slug, eager=False):
         sub = (f'<p class="rt">{H.escape(tag)}</p>' if tag else '') + (f'<p class="rm">{H.escape(meta)}</p>' if meta else '')
     else:
         cls, sub = 'rcard is-soon', f'<p class="rt">{H.escape(T("soon"))}</p>'
+    if ready and r.get('on_request'):
+        # lot HotelRunner (10/12/2026, cahier §6) : Lotus / Lilas restent visibles mais ne se réservent pas en ligne —
+        # mention « sur demande » + CTA « Nous contacter » (parcours de contact existant, objet pré-rempli).
+        # Le CTA n'est pas imbriqué dans le lien de la fiche (pas de <a> dans <a>) : image et titre pointent vers la fiche.
+        sub += f'<p class="rm onreq">{H.escape(T("onreq_short"))}</p>'
+        ph_html = f'<a class="rph-link" href="{href}" tabindex="-1" aria-hidden="true">{img}</a>'
+        return (f'<div class="{cls} rv on-req">{ph_html}<div class="rb"><h3><a href="{href}">{H.escape(name)}</a></h3>{sub}'
+                f'<a class="go cta-contact" href="{room_contact_url(l, name)}">{H.escape(T("contact"))}</a></div></div>')
     return f'<a class="{cls} rv" href="{href}">{img}<div class="rb"><h3>{H.escape(name)}</h3>{sub}<span class="go">{H.escape(T("view"))}</span></div></a>'
 
 def rooms_grid(l):
@@ -2231,8 +2245,13 @@ def build_room_page(l, slug):
         fl = ''.join(f'<div><dt>{H.escape(k)}</dt><dd>{H.escape(v)}</dd></div>' for k, v in facts)
         am = ''.join(f'<li>{H.escape(R.AMEN[a][l])}</li>' for a in r.get('amen', []))
         room_U = lambda slug2: N.path(l, slug2)
+        if r.get('on_request'):
+            cta = (f'<p class="ronreq">{H.escape(T("onreq"))}</p>'
+                   f'<a class="btn hot cta-contact" href="{room_contact_url(l, name)}">{H.escape(T("contact"))}</a>')
+        else:
+            cta = f'<a class="btn hot" href="{HOT}" target="_blank" rel="noopener">{d["book"]}</a>'
         card = (f'<aside class="rside"><dl class="rfacts">{fl}</dl><p class="rincl">{H.escape(T("incl"))}</p>'
-                f'<a class="btn hot" href="{HOT}" target="_blank" rel="noopener">{d["book"]}</a>'
+                f'{cta}'
                 f'<a class="rwa" href="{WA}" target="_blank" rel="noopener">{ICON_SVG["wa"]}<span>{H.escape(T("wa"))}</span></a>'
                 f'<p class="rtimes">{H.escape(T("ci"))}<br>{H.escape(T("co"))}</p>'
                 f'{priv_room_card_html(l, room_U)}</aside>')
@@ -2272,6 +2291,10 @@ def build_room_page(l, slug):
             if ph: room_ld['image'] = C.SITE + ph[0]
             if r.get('people'): room_ld['occupancy'] = {'@type': 'QuantitativeValue', 'maxValue': r['people']}
             if r.get('size'): room_ld['floorSize'] = {'@type': 'QuantitativeValue', 'value': r['size'], 'unitCode': 'MTK'}
+            if r.get('beds'):
+                # literie standard uniquement (les configurations alternatives restent dans la description visible)
+                room_ld['bed'] = [{'@type': 'BedDetails', 'numberOfBeds': n, 'typeOfBed': R.BED[t]['en'].format(n=1).replace('1 ', '', 1)}
+                                  for n, t in r['beds']]
             if r.get('amen'):
                 room_ld['amenityFeature'] = [{'@type': 'LocationFeatureSpecification', 'name': R.AMEN[a][l]} for a in r['amen']]
             d['links'] += f'<script type="application/ld+json">{json.dumps(room_ld, ensure_ascii=False)}</script>'
