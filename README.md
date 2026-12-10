@@ -1,4 +1,4 @@
-# Le Grand Alcazar — prévisualisation de recette de la V8 corrigée
+# Le Grand Alcazar — prévisualisation de recette de la V9 (lot HotelRunner du 10/12/2026)
 
 - Site généré en mode prévisualisation : non indexable, circuit désert visible pour recette uniquement.
 - Les formulaires (PHP) et le fichier `.htaccess` ne fonctionnent pas sur cet hébergement de prévisualisation.

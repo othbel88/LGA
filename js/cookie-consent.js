@@ -205,7 +205,7 @@ function buildUI(){
      tools/prev.py) : on le réutilise tel quel plutôt que de reconstruire un chemin qui
      serait faux en préview. */
   var existingCookiesLink = D.querySelector('.ftr-legal a[href*="politique-de-cookies"]');
-  var policyHref = existingCookiesLink ? existingCookiesLink.getAttribute('href') : '/othbel88/LGA/preview-recette-v8/politique-de-cookies';
+  var policyHref = existingCookiesLink ? existingCookiesLink.getAttribute('href') : '/othbel88/LGA/preview-recette-v9/politique-de-cookies';
   foot.appendChild(el('a', { 'class': 'link', href: policyHref }, STR.policyLink));
   var saveBtn = el('button', { type: 'button', 'class': 'btn ck-save' }, STR.save);
   foot.appendChild(saveBtn);

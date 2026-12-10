@@ -95,7 +95,7 @@ function submit(e){
  body.append('date',date);body.append('heure',slot);body.append('people',f.people.value);body.append('lang',L.lang);body.append('website',f.website.value);body.append('message',msg);
  var st=q('.form-status'),btn=form.querySelector('button[type=submit]'),fb=q('.mailto-fb');
  busy=true;btn.disabled=true;btn.textContent=L.sending;fb.hidden=true;st.textContent='';st.className='form-status';
- fetch('/othbel88/LGA/preview-recette-v8/api/contact.php',{method:'POST',body:body}).then(function(r){
+ fetch('/othbel88/LGA/preview-recette-v9/api/contact.php',{method:'POST',body:body}).then(function(r){
   if(!r.ok)throw 0;return r.json().catch(function(){return {}});
  }).then(function(j){
   busy=false;btn.textContent=L.send;st.textContent=L.ok;st.className='form-status ok';
