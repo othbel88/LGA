@@ -22,3 +22,17 @@ Le nom de la suite Violette devient « Suite Violette » (qualificatif « Junior
 2. Violette : « Junior Suite » seule (nom « Suite Violette ») ; équipements historiques (coffre-fort, téléphone) conservés car non contredits.
 3. Grenadine : équipements historiques conservés sauf « minibar » (non confirmé) — voir `AMENITIES_REPRISE.md`.
 4. ZIP : photo n°2 de Violette prise dans la source 2000 × 1500 (même cliché que le site, 1800 × 1350).
+
+## Résultats des contrôles (exécutés le 10/12/2026 sur le build final)
+| Contrôle | Résultat |
+| --- | --- |
+| `test_site.py` production / prévisualisation | 18/18 (261 pages / 270 pages testées) |
+| Fichiers HTML générés | 279 production, 288 prévisualisation, 225 URL au sitemap — identiques à la référence V8 (aucune page ajoutée ni supprimée) |
+| `test_forms.py` | 93/93 |
+| `test_a11y.py` | 74/74 |
+| `test_redirects.py` | 575/575 (168 anciennes adresses) |
+| `test_visual.py` (1 200 affichages, 270 pages, 320 → 1440 px) | 0 problème — un premier passage avait révélé un débordement des listes d'équipements en allemand à 320 px (« Flachbildfernseher »…), corrigé dans `style.css` |
+| axe-core (12 pages × mobile/ordinateur, dont Lotus, Lilas, Grenat, versions AR/DE/KO/RU/ZH) | 0 violation |
+| Titres/descriptions (225 URL) | 0 doublon, 0 titre ou description hors gabarit |
+| Pré-remplissage du formulaire (`?msg=Chambre Lotus`) | vérifié |
+Non exécutés : Safari réel sur iPhone, OVHcloud, réservation HotelRunner, Lighthouse (aucune modification de poids ni d'images).
