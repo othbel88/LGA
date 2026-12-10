@@ -134,6 +134,19 @@ for l in LANGS:
             probs.append(f'{slug} : peignoirs (exclusivement Moulay Driss)')
         if 'minibar' in am or 'minibar' in R.AMEN:
             probs.append('minibar présent dans les données')
+        # lot du 10/12/2026 (décisions définitives) : téléphone supprimé, serviettes + non-fumeur partout, clim/chauffage groupés
+        if 'phone' in am or 'phone' in R.AMEN:
+            probs.append(f'{slug} : téléphone présent dans les données')
+        if not {'towels', 'nosmoke', 'safe', 'climheat'} <= am or 'ac' in am or 'heat' in am:
+            probs.append(f'{slug} : serviettes / non-fumeur / coffre-fort / clim+chauffage groupés incohérents')
+        if slug in ('suite-junior-violette', 'chambre-grenadine') and am & {'desk', 'fridge'}:
+            probs.append(f'{slug} : bureau ou mini-réfrigérateur présent (déclarés absents)')
+        if re.search(r'téléphon|telephone|teléfono|telefono|telefon\b|هاتف|电话|전화|телефон', (' '.join(shown) + ' ' + R.ROOMS[slug]['desc'][l]).lower()):
+            probs.append(f'{url} : téléphone mentionné comme équipement')
+        if re.search(r'réversible|reversible|reversibile|عكسي|冷暖两用|겸용|реверсив|chauffage inclus|heating included', (' '.join(shown) + ' ' + R.ROOMS[slug]['desc'][l]), re.I):
+            probs.append(f'{url} : ancienne formulation clim réversible / chauffage')
+        if any(w in (' '.join(shown)).lower() for w in ('emporter', 'cadeau', 'gift', 'take away')):
+            probs.append(f'{url} : formulation laissant entendre un cadeau')
         if slug in ('chambre-lotus', 'chambre-lilas') and 'safe' not in am:
             probs.append(f'{slug} : coffre-fort manquant')
         if (R.TAG[r['tag']]['fr'], R.TAG[r['tag']]['en']) != EXP[4]:

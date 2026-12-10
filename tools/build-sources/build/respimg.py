@@ -61,6 +61,36 @@ def delivery_set(disk_path, widths=DELIVERY_WIDTHS, orig_url=None):
     return out
 
 
+def crop_set(disk_path, aspect, widths=DELIVERY_WIDTHS, tag_suffix=None):
+    """Variantes WebP recadrées AU CENTRE au format `aspect` (largeur / hauteur), dérivées de l'original (jamais d'un dérivé).
+    Réservé aux sources plus hautes que ce format, affichées dans un cadre de ce format (object-fit: cover, centré) :
+    l'image affichée est strictement la même, seuls les octets inutiles (zone recadrée par le navigateur) disparaissent.
+    Retourne [(url, largeur)] en ordre croissant."""
+    with Image.open(disk_path) as im:
+        full_w, full_h = im.size
+    crop_h = round(full_w / aspect)
+    if crop_h >= full_h:
+        return None
+    top = (full_h - crop_h) // 2
+    wanted = sorted({min(w, full_w) for w in widths})
+    base = os.path.splitext(os.path.basename(disk_path))[0]
+    tag = _content_tag(disk_path)
+    suffix = tag_suffix or f'c{round(aspect * 100)}'
+    out = []
+    for w in wanted:
+        name = f'{base}-{tag}-{suffix}-{w}.webp'
+        out_path = os.path.join(BAND_CACHE_DIR, name)
+        if not (os.path.isfile(out_path) and os.path.getmtime(out_path) >= os.path.getmtime(disk_path)):
+            with Image.open(disk_path) as im:
+                im = im.convert('RGB').crop((0, top, full_w, top + crop_h))
+                if im.width > w:
+                    im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+                im.save(out_path, 'WEBP', quality=DELIVERY_QUALITY, method=6)
+        USED.add(name)
+        out.append((f'/assets/media/_resp/{name}', w))
+    return out
+
+
 def srcset(variants):
     return ', '.join(f'{u} {w}w' for u, w in variants)
 

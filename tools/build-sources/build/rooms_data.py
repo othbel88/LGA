@@ -18,7 +18,7 @@ ORDER = ['chambre-grenadine', 'suite-junior-violette', 'suite-ambre', 'suite-eme
 
 # --- équipements (clés de AMEN). Pas de « minibar » : les mini-réfrigérateurs sont vides (cahier §9.3).
 # Suite « habituelle » = équipements validés pour Ambre (cahier §9.2).
-_PRE = ['ac', 'heat', 'wifi', 'tv', 'safe', 'fridge', 'phone', 'desk']
+_PRE = ['climheat', 'wifi', 'tv', 'safe', 'fridge', 'desk']
 _POST = ['towels', 'nosmoke', 'hair']
 # Salle de bains : baignoire (pommeau inclus) OU douche, jamais les deux (cahier §8).
 AM_TUB = _PRE + ['bath', 'bidet'] + _POST
@@ -51,17 +51,17 @@ ROOMS = {
  # Violette / Grenadine : on ne leur applique pas la liste intégrale des suites (cahier §9.2) — équipements
  # historiques conservés sauf contradiction (minibar retiré ; baignoire/douche/bidet selon §8).
  'suite-junior-violette': dict(name='Suite Violette', kind='suite', path='suite-junior-violette', tag='suite-junior-violette', floor='f1', people=2, size=19,
-   beds=[(1, 'queen')], amen=['ac', 'heat', 'wifi', 'tv', 'safe', 'phone', 'shower', 'towels', 'nosmoke', 'hair']),
+   beds=[(1, 'queen')], amen=['climheat', 'wifi', 'tv', 'safe', 'shower', 'towels', 'nosmoke', 'hair']),
  'chambre-grenadine': dict(name='Chambre Grenadine', kind='chambre', path='chambre/grenadine', tag='chambre-grenadine', floor='f3', people=2, size=12,
    beds=[(1, 'queen')], beds_alt=True, link_room='suite-grenat',
-   amen=['ac', 'heat', 'wifi', 'tv', 'safe', 'phone', 'desk', 'bath_small', 'sink1', 'towels', 'nosmoke', 'hair']),
+   amen=['climheat', 'wifi', 'tv', 'safe', 'bath_small', 'sink1', 'towels', 'nosmoke', 'hair']),
  # Lotus / Lilas : disponibles exclusivement sur demande (cahier §6) — fiches conservées, CTA « Nous contacter ».
  'chambre-lotus': dict(name='Chambre Lotus', kind='chambre', path='chambre/lotus', tag='chambre-lotus', floor='f1', people=2, size=9,
    beds=[(1, 'queen160')], beds_alt=True, on_request=True,
-   amen=['ac', 'heat', 'wifi', 'tv32', 'safe', 'shower', 'hair']),
+   amen=['climheat', 'wifi', 'tv32', 'safe', 'shower', 'towels', 'nosmoke', 'hair']),
  'chambre-lilas': dict(name='Chambre Lilas', kind='chambre', path='chambre/lilas', tag='chambre-lilas', floor='f1', people=1, size=8,
    beds=[(1, 'double140')], on_request=True,
-   amen=['ac', 'heat', 'wifi', 'tv32', 'safe', 'shower', 'towels', 'nosmoke', 'hair']),
+   amen=['climheat', 'wifi', 'tv32', 'safe', 'shower', 'towels', 'nosmoke', 'hair']),
 }
 for _s, _r in ROOMS.items():
     _r['desc'] = _all_desc(_s)
@@ -90,15 +90,16 @@ UI = {
 
 UI['onreq'] = _t('Cette chambre est disponible exclusivement sur demande auprès de notre équipe.',
                  'This room is available exclusively upon request through our team.',
-                 'Esta habitación está disponible exclusivamente bajo petición a nuestro equipo.',
+                 'Esta habitación está disponible exclusivamente previa solicitud a nuestro equipo.',
                  'Questa camera è disponibile esclusivamente su richiesta al nostro staff.',
                  'Dieses Zimmer ist ausschließlich auf Anfrage bei unserem Team verfügbar.',
                  'هذه الغرفة متاحة حصريًا عند الطلب من فريقنا.',
-                 '此客房仅接受通过我们的服务团队提出的预订申请。',
+                 '此客房仅限通过我们的团队申请预订。',
                  '이 객실은 저희 직원에게 직접 문의하시는 경우에만 예약하실 수 있습니다.',
                  'Этот номер доступен исключительно по запросу через нашу команду.')
-UI['contact'] = _t('Nous contacter', 'Contact us', 'Contactar con nosotros', 'Contattaci', 'Kontakt aufnehmen', 'تواصلوا معنا', '联系我们', '문의하기', 'Связаться с нами')
-UI['onreq_short'] = _t('Disponible exclusivement sur demande', 'Available exclusively upon request', 'Disponible exclusivamente bajo petición', 'Disponibile esclusivamente su richiesta', 'Ausschließlich auf Anfrage verfügbar', 'متاحة حصريًا عند الطلب', '仅限预订申请', '문의를 통해서만 예약 가능', 'Только по запросу')
+from ui_data import CONTACT_US as _CONTACT_US
+UI['contact'] = _CONTACT_US  # même libellé que les autres appels à l'action « Nous contacter » du site
+UI['onreq_short'] = _t('Disponible exclusivement sur demande', 'Available exclusively upon request', 'Disponible exclusivamente previa solicitud', 'Disponibile esclusivamente su richiesta', 'Ausschließlich auf Anfrage verfügbar', 'متاحة حصريًا عند الطلب', '仅限预订申请', '문의를 통해서만 예약 가능', 'Только по запросу')
 FLOOR = {
  'ground': _t('Rez-de-chaussée', 'Ground floor', 'Planta baja', 'Piano terra', 'Erdgeschoss', 'الطابق الأرضي', '一楼（底层）', '1층(지상층)', 'Первый этаж (уровень земли)'),
  'f1': _t('1er étage', 'First floor above ground level', 'Primera planta (sobre la planta baja)', '1º piano (sopra il piano terra)', 'Erstes Obergeschoss', 'الطابق الأول (فوق الطابق الأرضي)', '二楼（底层之上第一层）', '2층(지상 기준 첫 번째 층)', 'Второй этаж (первый над уровнем земли)'),
@@ -112,7 +113,7 @@ TAG = {
  'suite-lalla-meriem': _q('Suite présidentielle', 'Presidential Suite', 'Suite Presidencial', 'Suite Presidenziale', 'Präsidentensuite', 'جناح رئاسي', '总统套房', '프레지덴셜 스위트', 'Президентский люкс'),
  'suite-diamant': _q('Suite de luxe', 'Luxury Suite', 'Suite de Lujo', 'Suite di Lusso', 'Luxussuite', 'جناح فاخر', '奢华套房', '럭셔리 스위트', 'Роскошный люкс'),
  'suite-saphir': _q('Suite Premium', 'Premium Suite', 'Suite Premium', 'Suite Premium', 'Premium-Suite', 'جناح بريميوم', '尊贵套房', '프리미엄 스위트', 'Люкс Премиум'),
- 'suite-turquoise': _q('Suite Signature', 'Signature Suite', 'Suite Signature', 'Suite Signature', 'Signature-Suite', 'جناح سيغنتشر', '特色套房', '시그니처 스위트', 'Фирменный люкс'),
+ 'suite-turquoise': _q('Suite Signature', 'Signature Suite', 'Suite Signature', 'Suite Signature', 'Signature-Suite', 'جناح سيغنتشر', '特色套房', '시그니처 스위트', 'Люкс Signature'),
  'suite-rubis': _q('Suite Lune de miel', 'Honeymoon Suite', 'Suite Luna de Miel', 'Suite Luna di Miele', 'Flitterwochensuite', 'جناح شهر العسل', '蜜月套房', '허니문 스위트', 'Люкс для молодожёнов'),
  'suite-emeraude': _q('Suite majestueuse', 'Grand Suite', 'Suite Majestuosa', 'Suite Maestosa', 'Grand Suite', 'جناح مهيب', '华丽套房', '그랜드 스위트', 'Величественный люкс'),
  'suite-ambre': _q('Suite Supérieure', 'Superior Suite', 'Suite Superior', 'Suite Superior', 'Superior-Suite', 'جناح سوبيريور', '高级套房', '슈페리어 스위트', 'Улучшенный люкс'),
@@ -141,15 +142,13 @@ BED_ALT_TWIN = _t(', séparable en 2 lits 1 place', ', can be split into 2 singl
                   ', separabile in 2 letti singoli', ', in 2 Einzelbetten trennbar', '، قابل للفصل إلى سريرين منفردين',
                   '，可拆分为2张单人床', ', 싱글 침대 2개로 분리 가능', ', можно разделить на 2 односпальные кровати')
 AMEN = {
- 'ac':      _t('Climatisation réversible', 'Reversible air conditioning', 'Aire acondicionado reversible', 'Aria condizionata reversibile', 'Reversible Klimaanlage', 'تكييف عكسي', '冷暖两用空调', '냉난방 겸용 에어컨', 'Реверсивный кондиционер'),
- 'heat':    _t('Chauffage', 'Heating', 'Calefacción', 'Riscaldamento', 'Heizung', 'تدفئة', '暖气', '난방', 'Отопление'),
+ 'climheat': _t('Climatisation et chauffage individuels', 'Individual air conditioning and heating', 'Aire acondicionado y calefacción individuales', 'Aria condizionata e riscaldamento individuali', 'Individuelle Klimaanlage und Heizung', 'تكييف وتدفئة بتحكم فردي', '独立调节空调与暖气', '개별 냉난방', 'Индивидуальный кондиционер и отопление'),
  'wifi':    _t('Wi-Fi gratuit', 'Free Wi-Fi', 'Wi-Fi gratuito', 'Wi-Fi gratuito', 'Kostenloses WLAN', 'واي فاي مجاني', '免费无线网络', '무료 Wi-Fi', 'Бесплатный Wi-Fi'),
  'tv':      _t('Télévision à écran plat', 'Flat-screen television', 'Televisión de pantalla plana', 'Televisore a schermo piatto', 'Flachbildfernseher', 'تلفزيون بشاشة مسطحة', '平板电视', '평면 TV', 'Телевизор с плоским экраном'),
  'tv32':    _t('Télévision à écran plat de 32 pouces', '32-inch flat-screen television', 'Televisión de pantalla plana de 32 pulgadas', 'Televisore a schermo piatto da 32 pollici', '32-Zoll-Flachbildfernseher', 'تلفزيون بشاشة مسطحة مقاس 32 بوصة', '32英寸平板电视', '32인치 평면 TV', '32-дюймовый телевизор с плоским экраном'),
  'safe':    _t('Coffre-fort', 'Safe', 'Caja fuerte', 'Cassaforte', 'Safe', 'خزنة', '保险箱', '금고', 'Сейф'),
  'fridge':  _t('Mini-réfrigérateur', 'Mini refrigerator', 'Pequeña nevera', 'Mini-frigorifero', 'Kleiner Kühlschrank', 'ثلاجة صغيرة', '小型冰箱', '소형 냉장고', 'Мини-холодильник'),
  'shower':  _t('Douche', 'Shower', 'Ducha', 'Doccia', 'Dusche', 'دش', '淋浴', '샤워', 'Душ'),
- 'phone':   _t('Téléphone', 'Telephone', 'Teléfono', 'Telefono', 'Telefon', 'هاتف', '电话', '전화', 'Телефон'),
  'bath':    _t('Baignoire', 'Bathtub', 'Bañera', 'Vasca da bagno', 'Badewanne', 'حوض استحمام', '浴缸', '욕조', 'Ванна'),
  'bath_small': _t('Petite baignoire', 'Small bathtub', 'Bañera pequeña', 'Piccola vasca da bagno', 'Kleine Badewanne', 'حوض استحمام صغير', '小型浴缸', '작은 욕조', 'Небольшая ванна'),
  'desk':    _t('Bureau', 'Desk', 'Escritorio', 'Scrivania', 'Schreibtisch', 'مكتب', '书桌', '책상', 'Рабочий стол'),
@@ -160,7 +159,7 @@ AMEN = {
  'sink1':   _t('Une vasque', 'One washbasin', 'Un lavabo', 'Un lavabo', 'Ein Waschbecken', 'مغسلة واحدة', '一个洗手盆', '세면대 1개', 'Одна раковина'),
  'sink2':   _t('Double vasque', 'Double washbasin', 'Doble lavabo', 'Doppio lavabo', 'Doppelwaschtisch', 'مغسلة مزدوجة', '双洗手台', '더블 세면대', 'Двойная раковина'),
  'balcony': _t('Balcon privatif', 'Private balcony', 'Balcón privado', 'Balcone privato', 'Privatbalkon', 'شرفة خاصة', '私人阳台', '전용 발코니', 'Собственный балкон'),
- 'bathrobe': _t('Peignoirs mis gracieusement à disposition pendant le séjour', 'Complimentary bathrobes during your stay', 'Albornoces a su disposición, sin coste, durante la estancia', 'Accappatoi a disposizione, senza costi, durante il soggiorno', 'Bademäntel kostenfrei während Ihres Aufenthalts', 'أرواب استحمام متاحة مجانًا طوال الإقامة', '住宿期间免费提供浴袍', '숙박 기간 중 가운 무료 이용', 'Банные халаты бесплатно на время проживания'),
+ 'bathrobe': _t('Peignoirs mis gracieusement à disposition pendant le séjour', 'Complimentary bathrobes provided for use during your stay', 'Albornoces de cortesía a su disposición durante la estancia', 'Accappatoi messi gratuitamente a disposizione durante il soggiorno', 'Bademäntel stehen Ihnen während Ihres Aufenthalts kostenfrei zur Verfügung', 'أرواب استحمام متاحة للاستخدام مجانًا طوال مدة الإقامة', '住宿期间免费提供浴袍供您使用', '숙박 기간 중 가운 무료 이용', 'Банные халаты предоставляются бесплатно на время проживания'),
 }
 UI['communicating'] = _t('Communicante avec {n}', 'Connects with {n}', 'Comunicada con {n}', 'Comunicante con {n}', 'Verbunden mit {n}', 'متصلة بـ{n}', '与{n}相通', '{n}과(와) 연결됨', 'Сообщается с {n}')
 # Offre combinée Grenat + Grenadine (cahier §5) — informatif, sous réserve de disponibilité simultanée ;

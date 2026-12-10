@@ -13,17 +13,17 @@ JOIN = _t(' ', ' ', ' ', ' ', ' ', ' ', '', ' ', ' ')
 
 # ---- situation + vue
 LOC = {
- 'ground': _t('Au rez-de-chaussée', 'On the ground floor', 'En la planta baja', 'Al piano terra', 'Im Erdgeschoss', 'في الطابق الأرضي', '位于一楼（底层）', '1층(지상층)에 위치', 'На первом этаже (на уровне земли)'),
- 'f1': _t('Au premier étage', 'On the first floor above ground level', 'En la primera planta', 'Al primo piano', 'Im ersten Obergeschoss', 'في الطابق الأول', '位于二楼（底层之上第一层）', '2층(지상 기준 첫 번째 층)에 위치', 'На втором этаже (первый над уровнем земли)'),
- 'f2': _t('Au deuxième étage', 'On the second floor above ground level', 'En la segunda planta', 'Al secondo piano', 'Im zweiten Obergeschoss', 'في الطابق الثاني', '位于三楼（底层之上第二层）', '3층(지상 기준 두 번째 층)에 위치', 'На третьем этаже (второй над уровнем земли)'),
- 'f3': _t("Au troisième étage, au niveau de la terrasse du riad", "On the third floor above ground level, at the level of the riad's terrace", 'En la tercera planta, a la altura de la terraza del riad', "Al terzo piano, all'altezza della terrazza del riad", 'Im dritten Obergeschoss, auf Höhe der Riad-Terrasse', 'في الطابق الثالث، على مستوى تراس الرياض', '位于四楼（底层之上第三层），与庭院露台同层', '4층(지상 기준 세 번째 층), 리야드 테라스와 같은 높이에 위치', 'На четвёртом этаже (третий над уровнем земли), на уровне террасы риада'),
+ 'ground': _t('Au rez-de-chaussée', 'On the ground floor', 'En la planta baja', 'Al piano terra', 'Im Erdgeschoss', 'في الطابق الأرضي', '位于一楼（底层）', '1층(지상층)에 위치하며', 'На первом этаже (на уровне земли)'),
+ 'f1': _t('Au premier étage', 'On the first floor above ground level', 'En la primera planta', 'Al primo piano', 'Im ersten Obergeschoss', 'في الطابق الأول', '位于二楼（底层之上第一层）', '2층에 위치하며', 'На втором этаже (первый над уровнем земли)'),
+ 'f2': _t('Au deuxième étage', 'On the second floor above ground level', 'En la segunda planta', 'Al secondo piano', 'Im zweiten Obergeschoss', 'في الطابق الثاني', '位于三楼（底层之上第二层）', '3층에 위치하며', 'На третьем этаже (второй над уровнем земли)'),
+ 'f3': _t("Au troisième étage, au niveau de la terrasse du riad", "On the third floor above ground level, at the level of the riad's terrace", 'En la tercera planta, a la altura de la terraza del riad', "Al terzo piano, all'altezza della terrazza del riad", 'Im dritten Obergeschoss, auf Höhe der Riad-Terrasse', 'في الطابق الثالث، على مستوى تراس الرياض', '位于四楼（底层之上第三层），与庭院露台同层', '4층, 리야드 테라스와 같은 높이에 위치하며', 'На четвёртом этаже (третий над уровнем земли), на уровне террасы риада'),
 }
 VIEW = {
- 'patio_bassin': _t('avec vue sur le patio et le bassin de fraîcheur', 'overlooking the patio and the plunge pool', 'con vistas al patio y a la pequeña piscina de relax', 'con vista sul patio e sulla piccola piscina relax', 'mit Blick auf den Patio und den kleinen Erfrischungspool', 'تطل على الباحة والحوض الصغير للاسترخاء والانتعاش', '可俯瞰庭院与小型休闲泡池', '중정과 소형 휴식용 풀 전망', 'с видом на патио и небольшой бассейн для отдыха'),
- 'patio': _t('avec vue sur le patio', 'overlooking the patio', 'con vistas al patio', 'con vista sul patio', 'mit Blick auf den Patio', 'تطل على الباحة', '可俯瞰庭院', '중정 전망', 'с видом на патио'),
- 'terrasse_medina': _t('avec vue sur la terrasse et la médina de Fès', 'with views of the terrace and the medina of Fez', 'con vistas a la terraza y a la medina de Fez', 'con vista sulla terrazza e sulla medina di Fès', 'mit Blick auf die Terrasse und die Medina von Fès', 'تطل على التراس والمدينة العتيقة لفاس', '可眺望露台与非斯麦地那', '테라스와 페스 메디나 전망', 'с видом на террасу и медину Феса'),
- 'terrasse': _t('avec vue sur la terrasse du riad', "with views of the riad's terrace", 'con vistas a la terraza del riad', 'con vista sulla terrazza del riad', 'mit Blick auf die Riad-Terrasse', 'تطل على تراس الرياض', '可眺望庭院露台', '리야드 테라스 전망', 'с видом на террасу риада'),
- 'balcon_medina': _t("avec, depuis son balcon privatif, vue sur la médina historique de Fès", 'with views of the historic medina of Fez from its private balcony', 'con vistas a la medina histórica de Fez desde su balcón privado', 'con vista, dal balcone privato, sulla medina storica di Fès', 'mit Blick vom Privatbalkon auf die historische Medina von Fès', 'تطل من شرفتها الخاصة على المدينة العتيقة التاريخية لفاس', '私人阳台可眺望非斯历史麦地那', '전용 발코니에서 페스 역사 지구 메디나 전망', 'с видом на историческую медину Феса с собственного балкона'),
+ 'patio_bassin': _t('avec vue sur le patio et le bassin de fraîcheur', 'overlooking the patio and the plunge pool', 'con vistas al patio y a la pequeña piscina de relax', 'con vista sul patio e sulla piccola piscina relax', 'mit Blick auf den Patio und den kleinen Erfrischungspool', 'تطل على الباحة والحوض الصغير للاسترخاء والانتعاش', '可俯瞰庭院与小型休闲泡池', '중정과 소형 휴식용 풀이 내려다보입니다', 'с видом на патио и небольшой бассейн для отдыха'),
+ 'patio': _t('avec vue sur le patio', 'overlooking the patio', 'con vistas al patio', 'con vista sul patio', 'mit Blick auf den Patio', 'تطل على الباحة', '可俯瞰庭院', '중정이 내려다보입니다', 'с видом на патио'),
+ 'terrasse_medina': _t('avec vue sur la terrasse et la médina de Fès', 'with views of the terrace and the medina of Fez', 'con vistas a la terraza y a la medina de Fez', 'con vista sulla terrazza e sulla medina di Fès', 'mit Blick auf die Terrasse und die Medina von Fès', 'تطل على التراس والمدينة العتيقة لفاس', '可眺望露台与非斯麦地那', '테라스와 페스 메디나가 보입니다', 'с видом на террасу и медину Феса'),
+ 'terrasse': _t('avec vue sur la terrasse du riad', "with views of the riad's terrace", 'con vistas a la terraza del riad', 'con vista sulla terrazza del riad', 'mit Blick auf die Riad-Terrasse', 'تطل على تراس الرياض', '可眺望庭院露台', '리야드 테라스가 보입니다', 'с видом на террасу риада'),
+ 'balcon_medina': _t("avec vue sur la médina historique de Fès depuis son balcon privatif", 'with views of the historic medina of Fez from its private balcony', 'con vistas a la medina histórica de Fez desde su balcón privado', 'con vista sulla medina storica di Fès dal balcone privato', 'mit Blick vom Privatbalkon auf die historische Medina von Fès', 'تطل من شرفتها الخاصة على المدينة العتيقة التاريخية لفاس', '私人阳台可眺望非斯历史麦地那', '전용 발코니에서 페스 역사 지구의 메디나가 보입니다', 'с видом на историческую медину Феса с собственного балкона'),
 }
 # ---- architecture / décor
 ARCH = {
@@ -36,7 +36,7 @@ ARCH = {
  'c_bois': _t('plafond traditionnel en bois', 'traditional wood ceiling', 'techo tradicional de madera', 'soffitto tradizionale in legno', 'traditionelle Holzdecke', 'سقف تقليدي من الخشب', '传统木质天花板', '전통 목재 천장', 'традиционный деревянный потолок'),
  'c_platre_sc': _t('plafond en plâtre sculpté', 'sculpted plaster ceiling', 'techo de yeso esculpido', 'soffitto in gesso scolpito', 'Decke aus modelliertem Stuck', 'سقف من الجص المنحوت', '雕花石膏天花板', '조각 석고 천장', 'потолок из лепного гипса'),
  'c_platre': _t('plafond traditionnel en plâtre', 'traditional plaster ceiling', 'techo tradicional de yeso', 'soffitto tradizionale in gesso', 'traditionelle Stuckdecke', 'سقف تقليدي من الجص', '传统石膏天花板', '전통 석고 천장', 'традиционный гипсовый потолок'),
- 'c_rustique': _t('plafond en bois rustique', 'rustic wood ceiling', 'techo de madera rústica', 'soffitto in legno rustico', 'rustikale Holzdecke', 'سقف من الخشب الريفي', '质朴木质天花板', '소박한 목재 천장', 'потолок из грубой древесины'),
+ 'c_rustique': _t('plafond en bois rustique', 'rustic wood ceiling', 'techo de madera rústica', 'soffitto in legno rustico', 'rustikale Holzdecke', 'سقف من الخشب الريفي', '质朴木质天花板', '소박한 목재 천장', 'деревянный потолок в рустикальном стиле'),
  'o_platre': _t('ornements en plâtre sculpté', 'sculpted plaster ornaments', 'ornamentos de yeso esculpido', 'ornamenti in gesso scolpito', 'Ornamente aus modelliertem Stuck', 'زخارف من الجص المنحوت', '雕花石膏装饰', '조각 석고 장식', 'лепные гипсовые украшения'),
  'boiseries': _t('boiseries traditionnelles', 'traditional woodwork', 'carpintería tradicional', 'boiserie tradizionali', 'traditionelle Holzvertäfelungen', 'أعمال خشبية تقليدية', '传统木饰', '전통 목공 장식', 'традиционная деревянная отделка'),
  'zellige': _t('zellige marocain', 'Moroccan zellige', 'zellige marroquí', 'zellige marocchino', 'marokkanischer Zellige', 'زليج مغربي', '摩洛哥瓷砖拼花（zellige）', '모로코 젤리지 타일', 'марокканский зеллидж'),
@@ -86,18 +86,16 @@ BTH = {
 }
 BTHLEAD = _t('Salle de bains privative : ', 'Private bathroom: ', 'Baño privado: ', 'Bagno privato: ', 'Eigenes Bad: ', 'حمام خاص: ', '独立浴室：', '전용 욕실: ', 'Собственная ванная комната: ')
 # ---- équipements
-CLIM = _t('climatisation réversible (chauffage inclus)', 'reversible air conditioning (heating included)', 'aire acondicionado reversible (calefacción incluida)', 'aria condizionata reversibile (riscaldamento incluso)', 'reversible Klimaanlage (inklusive Heizung)', 'تكييف عكسي (يشمل التدفئة)', '冷暖两用空调（含暖气）', '냉난방 겸용 에어컨(난방 포함)', 'реверсивный кондиционер (отопление включено)')
-CLIM_IND = _t('climatisation réversible à réglage individuel (chauffage inclus)', 'individually controlled reversible air conditioning (heating included)', 'aire acondicionado reversible de ajuste individual (calefacción incluida)', 'aria condizionata reversibile a regolazione individuale (riscaldamento incluso)', 'individuell regelbare, reversible Klimaanlage (inklusive Heizung)', 'تكييف عكسي بتحكم فردي (يشمل التدفئة)', '可单独调节的冷暖两用空调（含暖气）', '개별 조절 가능한 냉난방 겸용 에어컨(난방 포함)', 'реверсивный кондиционер с индивидуальной регулировкой (отопление включено)')
+CLIM = _t('climatisation et chauffage à réglage individuel', 'individually controlled air conditioning and heating', 'aire acondicionado y calefacción de control individual', 'aria condizionata e riscaldamento a regolazione individuale', 'individuell regelbare Klimaanlage und Heizung', 'تكييف وتدفئة بتحكم فردي', '可单独调节的空调与暖气', '개별 조절 가능한 냉난방', 'кондиционер и отопление с индивидуальной регулировкой')
 TVF = _t('télévision à écran plat', 'flat-screen television', 'televisión de pantalla plana', 'televisore a schermo piatto', 'Flachbildfernseher', 'تلفزيون بشاشة مسطحة', '平板电视', '평면 TV', 'телевизор с плоским экраном')
 TV32 = _t('télévision à écran plat de 32 pouces', '32-inch flat-screen television', 'televisión de pantalla plana de 32 pulgadas', 'televisore a schermo piatto da 32 pollici', '32-Zoll-Flachbildfernseher', 'تلفزيون بشاشة مسطحة مقاس 32 بوصة', '32英寸平板电视', '32인치 평면 TV', '32-дюймовый телевизор с плоским экраном')
 EQ = {
- 'phone': _t('téléphone', 'telephone', 'teléfono', 'telefono', 'Telefon', 'هاتف', '电话', '전화', 'телефон'),
  'fridge': _t('mini-réfrigérateur', 'mini refrigerator', 'pequeña nevera', 'mini-frigorifero', 'kleiner Kühlschrank', 'ثلاجة صغيرة', '小型冰箱', '소형 냉장고', 'мини-холодильник'),
  'desk': _t('bureau', 'desk', 'escritorio', 'scrivania', 'Schreibtisch', 'مكتب', '书桌', '책상', 'рабочий стол'),
  'safe': _t('coffre-fort', 'safe', 'caja fuerte', 'cassaforte', 'Safe', 'خزنة', '保险箱', '금고', 'сейф'),
  'wifi': _t('Wi-Fi gratuit', 'free Wi-Fi', 'Wi-Fi gratuito', 'Wi-Fi gratuito', 'kostenloses WLAN', 'واي فاي مجاني', '免费无线网络', '무료 Wi-Fi', 'бесплатный Wi-Fi'),
  'bkf': _t('petit-déjeuner inclus', 'breakfast included', 'desayuno incluido', 'colazione inclusa', 'Frühstück inklusive', 'الفطور مشمول', '含早餐', '조식 포함', 'завтрак включён'),
- 'robes': _t('peignoirs mis gracieusement à disposition pendant le séjour', 'bathrobes graciously provided for the duration of your stay', 'albornoces a su disposición, sin coste, durante la estancia', 'accappatoi messi gratuitamente a disposizione durante il soggiorno', 'Bademäntel stehen Ihnen während Ihres Aufenthalts kostenfrei zur Verfügung', 'أرواب استحمام متاحة لكم مجانًا طوال مدة الإقامة', '住宿期间免费提供浴袍供您使用', '숙박 기간 동안 가운을 무료로 이용하실 수 있습니다', 'банные халаты предоставляются бесплатно на время проживания'),
+ 'robes': _t('peignoirs mis gracieusement à disposition pendant le séjour', 'complimentary bathrobes provided for use during your stay', 'albornoces de cortesía a su disposición durante la estancia', 'accappatoi messi gratuitamente a disposizione durante il soggiorno', 'Bademäntel stehen Ihnen während Ihres Aufenthalts kostenfrei zur Verfügung', 'أرواب استحمام متاحة للاستخدام مجانًا طوال مدة الإقامة', '住宿期间免费提供浴袍供您使用', '숙박 기간 동안 가운을 무료로 이용하실 수 있습니다', 'банные халаты предоставляются бесплатно на время проживания'),
 }
 EQLEAD = _t('Équipements : ', 'Amenities: ', 'Servicios: ', 'Servizi: ', 'Ausstattung: ', 'المرافق: ', '设施：', '편의시설: ', 'Удобства: ')
 BALC = _t('balcon privatif', 'private balcony', 'balcón privado', 'balcone privato', 'Privatbalkon', 'شرفة خاصة', '私人阳台', '전용 발코니', 'собственный балкон')
@@ -130,21 +128,21 @@ SPEC = {
                              bth=['tub_s', 'sink1', 'bidet', 'hair'], eq='suite'),
  'suite-diamant':       dict(view='patio_bassin', arch=['h6', 'c_peint', 'zellige_trad', 'salon'], bed=('king_dais', True, 2, 'quatre'),
                              bth=['shower', 'hair'], eq='suite'),
- 'suite-saphir':        dict(view='terrasse_medina', arch=['h4', 'c_sculpte_main', 'zellige_trad', 'salon'], bed=('king', False, 2, None),
+ 'suite-saphir':        dict(view='terrasse_medina', loc_short=True, arch=['h4', 'c_sculpte_main', 'zellige_trad', 'salon'], bed=('king', False, 2, None),
                              bth=['tub', 'bidet', 'hair'], eq='suite'),
- 'suite-turquoise':     dict(view='patio', arch=['h6', 'c_peint', 'n_turq_bleu', 'zellige', 'salon'], bed=('queen160', False, 1, None),
+ 'suite-turquoise':     dict(view='patio', arch=['h6', 'c_peint', 'zellige', 'salon'], bed=('queen160', False, 1, None),
                              bth=['tub', 'bidet', 'hair'], eq='suite'),
  'suite-rubis':         dict(view='patio', arch=['h6', 'c_sculpte', 'zellige', 'salon'], bed=('king_dais', False, 2, None),
                              bth=['tub', 'bidet', 'hair'], eq='suite'),
  'suite-emeraude':      dict(view='patio', arch=['h6', 'c_bois', 'zellige', 'salon'], bed=('queen160', False, 2, None),
                              bth=['tub', 'bidet', 'hair'], eq='suite'),
- 'suite-ambre':         dict(view='patio', arch=['h6', 'n_ambre', 'boiseries', 'zellige', 'salon'], bed=('superking', False, 1, None),
+ 'suite-ambre':         dict(view='patio', arch=['h6', 'boiseries', 'zellige', 'salon'], bed=('superking', False, 1, None),
                              bth=['tub', 'bidet', 'hair'], eq='suite'),
  'suite-grenat':        dict(view='balcon_medina', arch=['h4', 'c_platre_sc', 'n_grenat', 'zellige', 'salon', 'BALC'], bed=('king', True, 2, 'quatre'),
                              bth=['tub_s', 'sink1', 'hair'], eq='suite'),
- 'suite-dahlia':        dict(view='terrasse', arch=['h4', 'c_peint', 'n_bordeaux', 'zellige', 'salon'], bed=('king', True, 2, 'quatre'),
+ 'suite-dahlia':        dict(view='terrasse', loc_short=True, arch=['h4', 'c_peint', 'n_bordeaux', 'zellige', 'salon'], bed=('king', True, 2, 'quatre'),
                              bth=['tub_s', 'sink1', 'hair'], eq='suite'),
- 'suite-junior-violette': dict(view=None, arch=['n_violet', 'c_bois', 'boiseries', 'zellige', 'salon'], bed=('queen', False, 0, None),
+ 'suite-junior-violette': dict(view=None, arch=['c_bois', 'boiseries', 'zellige', 'salon'], bed=('queen', False, 0, None),
                              bth=['shower'], eq='basic'),
  'chambre-grenadine':   dict(view=None, arch=['n_rose', 'c_platre', 'zellige'], bed=('queen', True, 0, 'twin'),
                              bth=['tub_s', 'sink1', 'hair'], eq='basic'),
@@ -165,7 +163,11 @@ def build_desc(slug, l):
     sep, end = SEP[l], END[l]
     out = [INTRO[slug][l]]
     if sp.get('spacious'): out.append(SPACIOUS[l])
-    loc = LOC[FLOORS[slug]][l] + ((sep + VIEW[sp['view']][l]) if sp['view'] else '')
+    base = LOC[FLOORS[slug]][l]
+    if sp.get('loc_short'):  # l'étage seul : la vue (terrasse) dit déjà « à hauteur de terrasse »
+        base = '4층에 위치하며' if l == 'ko' else base.split(sep)[0]
+    loc = base + ((sep + VIEW[sp['view']][l]) if sp['view'] else '')
+    if l == 'ko' and not sp['view']: loc = loc[:-2] + '합니다'  # « …에 위치하며 » → « …에 위치합니다 »
     out.append(_cap(loc) + end)
     arch = [(BALC[l] if k == 'BALC' else ARCH[k][l]) for k in sp['arch']]
     out.append(_cap(sep.join(arch)) + end)
@@ -174,11 +176,11 @@ def build_desc(slug, l):
     b = BMAIN[kind][l] + (BSEP[l] if sepbl else '') + (BEX[extra][l] if extra else '') + (BALT[alt][l] if alt else '')
     out.append(BLEAD[l] + b + end)
     out.append(BTHLEAD[l] + sep.join(BTH[k][l] for k in sp['bth']) + end)
-    clim = CLIM_IND[l] if sp['eq'] == 'suite' else CLIM[l]
+    clim = CLIM[l]
     if sp['eq'] == 'suite':
-        items = [clim, TVF[l]] + [EQ[k][l] for k in ('phone', 'fridge', 'desk', 'safe', 'wifi')]
+        items = [clim, TVF[l]] + [EQ[k][l] for k in ('fridge', 'desk', 'safe', 'wifi')]
     elif sp['eq'] == 'basic':
-        items = [clim, TVF[l], EQ['wifi'][l]]
+        items = [clim, TVF[l], EQ['safe'][l], EQ['wifi'][l]]
     else:
         items = [clim, TV32[l], EQ['safe'][l], EQ['wifi'][l]]
     items.append(EQ['bkf'][l])

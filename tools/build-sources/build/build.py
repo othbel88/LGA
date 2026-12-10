@@ -16,6 +16,7 @@ import ui_data as UI
 import seo_data as SEO
 import carnet_data as CN
 import rooms_data as R
+from photo_alts import photo_alt as _photo_alt
 from rooms_data import _t
 import privileges_data as PV
 import restaurant_data as RD
@@ -930,8 +931,19 @@ def _band_photo_html(img, alt='', fam='b'):
         w, h = im.size
     pre = (f'<link rel="preload" as="image" href="{v[-1][0]}" imagesrcset="{respimg.srcset(v)}" '
            f'imagesizes="{sizes}" fetchpriority="high">')
-    return (f'<div class="ph-photo"><img src="{v[-1][0]}" srcset="{respimg.srcset(v)}" sizes="{sizes}" '
-            f'alt="{H.escape(alt)}" width="{w}" height="{h}" fetchpriority="high"></div>'), pre
+    img_tag = (f'<img src="{v[-1][0]}" srcset="{respimg.srcset(v)}" sizes="{sizes}" '
+               f'alt="{H.escape(alt)}" width="{w}" height="{h}" fetchpriority="high">')
+    # famille C : cadre centré plus large que haut (max-height 52vw) ; en dessous de 980 px il est toujours plus large que 1,70:1,
+    # une source portrait est donc livrée recadrée au centre (1,65:1) — même image affichée, beaucoup moins d'octets.
+    mob = respimg.crop_set(disk, 1.65, (480, 720, 960)) if fam == 'c' and w / h < 1.65 else None
+    if mob:
+        msz = '(max-width: 980px) calc(100vw - 42px)'
+        pre = (f'<link rel="preload" as="image" media="(max-width: 980px)" href="{mob[-1][0]}" imagesrcset="{respimg.srcset(mob)}" '
+               f'imagesizes="calc(100vw - 42px)" fetchpriority="high">'
+               f'<link rel="preload" as="image" media="(min-width: 981px)" href="{v[-1][0]}" imagesrcset="{respimg.srcset(v)}" '
+               f'imagesizes="{sizes}" fetchpriority="high">')
+        img_tag = (f'<picture><source media="(max-width: 980px)" srcset="{respimg.srcset(mob)}" sizes="calc(100vw - 42px)">' + img_tag + '</picture>')
+    return f'<div class="ph-photo">{img_tag}</div>', pre
 
 def media_file(url):
     """Fichier source d'une adresse /assets/… (sources du site ou photos des chambres)."""
@@ -2225,7 +2237,7 @@ def build_room_page(l, slug):
     # page_head_band pour les autres pages de famille C.
     sub = tag or kind
     if ph:
-        photo_html, _band_pre = _band_photo_html(ph[0], name, 'c')
+        photo_html, _band_pre = _band_photo_html(ph[0], _photo_alt(slug, os.path.basename(ph[0]), l, name), 'c')
         d['links'] += _band_pre
     else:
         photo_html = ''
@@ -2240,7 +2252,7 @@ def build_room_page(l, slug):
         num_offset = 2 if len(ph) > 1 else 1
         thumbs = ''
         for i, p in enumerate(gal_photos):
-            thumbs += f'<a class="gi rgal-{"m" if i == 0 else "s"}" href="{p}" data-g="room" data-t="{H.escape(name)}"><img src="{p}" alt="{H.escape(name)} – {i+num_offset}" {'fetchpriority="high" ' if i == 0 else 'loading="lazy" fetchpriority="low" '}decoding="async" width="1200" height="900"></a>'
+            thumbs += f'<a class="gi rgal-{"m" if i == 0 else "s"}" href="{p}" data-g="room" data-t="{H.escape(name)}"><img src="{p}" alt="{H.escape(_photo_alt(slug, os.path.basename(p), l, name))}" {'fetchpriority="high" ' if i == 0 else 'loading="lazy" fetchpriority="low" '}decoding="async" width="1200" height="900"></a>'
         gal = f'<div class="rgal">{thumbs}</div>'
         fl = ''.join(f'<div><dt>{H.escape(k)}</dt><dd>{H.escape(v)}</dd></div>' for k, v in facts)
         am = ''.join(f'<li>{H.escape(R.AMEN[a][l])}</li>' for a in r.get('amen', []))
@@ -2460,7 +2472,12 @@ def responsive_images(html):
         elif os.path.getsize(disk) > 60_000 and w > 420:
             near = before[-260:] + tag
             sizes = next((s for key, s in IMG_SIZES if key in near), IMG_SIZES_DEFAULT)
-            extra += f' srcset="{respimg.srcset(respimg.delivery_set(disk, orig_url=url))}" sizes="{sizes}"'
+            cropped = respimg.crop_set(disk, 1.5) if 'rgal-m' in near else None  # cadre fixe 3/2, centré : on ne livre que la zone visible
+            if cropped:
+                tag = tag.replace(url, cropped[-1][0])
+                extra = f' width="{cropped[-1][1]}" height="{round(cropped[-1][1] / 1.5)}" srcset="{respimg.srcset(cropped)}" sizes="{sizes}"'
+            else:
+                extra += f' srcset="{respimg.srcset(respimg.delivery_set(disk, orig_url=url))}" sizes="{sizes}"'
         return tag[:4] + extra + tag[4:]
     html = re.sub(r'<img\b[^>]*>', fix, html)
     if 'poster="/assets/img/tour-poster.jpg"' in html:  # image d'attente de la vidéo : copie WebP
