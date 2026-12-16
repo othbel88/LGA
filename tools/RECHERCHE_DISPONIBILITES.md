@@ -7,7 +7,7 @@ aucune réservation n'a été saisie ni finalisée pendant les tests.
 ## Où
 - Accueil : bandeau sous le héros (photos non masquées). Page Suites et chambres : au-dessus de la grille. Fiches des chambres réservables : sous la galerie.
 - Absent des fiches Lotus et Lilas (« sur demande », bouton « Nous contacter » inchangé), des 4 offres de séjour (sur devis), expériences, restaurant, bien-être, Privilèges.
-- Boutons « Réserver » existants conservés : leur lien reçoit désormais `?locale=<code moteur>` (langue conservée).
+- Boutons « Réserver » existants : leur lien reçoit `?locale=<code moteur>` (langue conservée) ; voir § Fenêtre de réservation.
 
 ## Paramètres vérifiés (navigateur intégré)
 | Paramètre | Valeur | Résultat |
@@ -42,3 +42,12 @@ Suivi préparé, sans outil installé : événement `availability_search` pouss�
 - Le moteur plafonne à 10 adultes et 6 enfants par chambre et ne passe pas la langue via `lang` ; le sélecteur interne de langue recharge sans critères.
 - Non testés : réservation complète (volontairement), navigation clavier dans le moteur lui-même.
 - Aperçu GitHub (raw.githack) : fichiers JS parfois servis depuis un cache ancien après un push ; vérifier après quelques minutes.
+
+## Lot 2 (16/12/2026) — fenêtre de réservation et harmonisation des boutons
+**Principe** : tous les liens d'hébergement vers `…hotelrunner.com/bv3/search` (2 043 occurrences, 9 langues × 15 pages) restent dans le HTML comme solution de secours sans JavaScript. `main.js` intercepte leur clic (sauf clic avec Ctrl/Cmd/Maj ou lien de secours `.av-direct`) et ouvre la fenêtre `#av-modal`, qui contient **le même formulaire** (`avail_data.form_html`, contexte `modal`) — un seul système. Aucun autre point d'entrée vers le moteur n'existe (vérifié par recensement du HTML généré : seuls des liens `/bv3/search`).
+
+**Inventaire des boutons concernés** (classes générées) : Réserver du menu (`a.book`), Réserver du menu mobile (`#mnav .btn.hot`), bouton fixe mobile (`.stick .btn.hot`), « Réserver votre séjour » du héros, bloc Suites de l'accueil, page Suites et chambres, fiches individuelles (y compris fiches « bientôt »), section Privilèges / offres (`pv-cta`), section restaurant (réservation d'hébergement), pied de page, bandeau de réservation avec téléphone, liens issus des pages sources reprises. Exceptions préservées : Lotus et Lilas (« Nous contacter »), offres sur devis, restaurant/hammam/massages/excursions/expériences (formulaires de demande, non modifiés).
+
+**Fenêtre** : croix et Échap ferment ; clic sur le fond ferme ; focus placé sur « Arrivée » puis rendu au bouton d'origine ; Tab piégé dans la fenêtre ; défilement de la page bloqué ; z-index 150, **sous** la bannière de consentement (210/220) qui reste utilisable ; critères conservés pendant la navigation (`sessionStorage`, dates et voyageurs uniquement, aucune donnée personnelle) et synchronisés entre formulaires intégrés et fenêtre. Bouton « Vérifier les disponibilités » placé après la répartition des voyageurs. Une recherche valide ferme la fenêtre.
+
+**Suivi** : `availability_search` (1 seul événement par recherche valide, pas à l'ouverture), `hotelrunner_click` conservé sur les boutons Réserver. Aucun outil activé.

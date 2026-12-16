@@ -539,11 +539,12 @@ for l in LANGS:
             if k in ('lotus', 'lilas'): continue
             probs.append(f'{l}/{k} : page absente'); continue
         h = read(f)
-        n = h.count('data-avail')
+        n = h.count('class="avail-band')
+        if h.count('id="av-modal"') != 1: probs.append(f'{l}/{k} : fenêtre de réservation absente ou en double')
         if k in ('lotus', 'lilas'):
-            if n: probs.append(f'{l}/{k} : formulaire présent sur une chambre « sur demande »')
+            if n: probs.append(f'{l}/{k} : formulaire intégré présent sur une chambre « sur demande »')
             continue
-        if n != 1: probs.append(f'{l}/{k} : {n} formulaire(s) au lieu de 1')
+        if n != 1: probs.append(f'{l}/{k} : {n} formulaire(s) intégré(s) au lieu de 1')
         if f'data-locale="{loc}"' not in h: probs.append(f'{l}/{k} : code de langue moteur incorrect')
         if 'form action' in h.split('data-avail', 1)[-1][:3000].lower(): probs.append(f'{l}/{k} : action de formulaire inter-domaine')
     h = read(os.path.join(base, 'index.html'))

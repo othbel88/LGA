@@ -23,6 +23,7 @@ S = {
                'Niños de 0 a 11 años; a partir de 12 años, indique un adulto.', 'Bambini da 0 a 11 anni; dai 12 anni, indicare un adulto.',
                'Kinder von 0 bis 11 Jahren; ab 12 Jahren bitte als Erwachsenen angeben.', 'الأطفال من 0 إلى 11 سنة؛ ابتداءً من 12 سنة يُرجى احتسابه بالغًا.',
                '儿童年龄为0至11岁；满12岁请按成人填写。', '어린이는 0~11세이며, 12세부터는 성인으로 입력해 주세요.', 'Дети от 0 до 11 лет; с 12 лет указывайте как взрослого.'),
+ 'close': _t('Fermer', 'Close', 'Cerrar', 'Chiudi', 'Schließen', 'إغلاق', '关闭', '닫기', 'Закрыть'),
  'cta': _t('Vérifier les disponibilités', 'Check availability', 'Consultar disponibilidad', 'Verifica disponibilità', 'Verfügbarkeit prüfen',
            'تحقق من التوفر', '查询空房', '객실 현황 확인', 'Проверить наличие'),
  'note': _t('Disponibilités et tarifs en temps réel sur notre moteur de réservation sécurisé HotelRunner, qui s\'ouvre dans un nouvel onglet.',
@@ -68,10 +69,18 @@ def form_html(l, esc, engine, ctx=''):
             f'<div class="avail-row"><div class="af"><label for="av-in-{ctx or "x"}">{g("in")}</label><input type="date" id="av-in-{ctx or "x"}" name="in" required></div>'
             f'<div class="af"><label for="av-out-{ctx or "x"}">{g("out")}</label><input type="date" id="av-out-{ctx or "x"}" name="out" required></div>'
             f'<div class="af af-r"><label for="av-rooms-{ctx or "x"}">{g("rooms")}</label><select id="av-rooms-{ctx or "x"}" name="rooms">{rooms}</select></div>'
-            f'<button type="submit" class="btn hot av-go">{g("cta")}</button></div>'
+            f'</div>'
             f'<div class="av-guests" data-tpl-adults="{esc(adults)}" data-tpl-kids="{esc(kids)}"></div>'
+            f'<button type="submit" class="btn hot av-go">{g("cta")}</button>'
             f'<p class="av-err" role="alert" hidden></p>'
             f'<p class="av-note">{g("note")} <a class="av-direct" href="{esc(engine)}?locale={loc}" target="_blank" rel="noopener">{g("direct")}</a></p>'
             f'</form><script type="application/json" class="av-i18n">'
             + __import__('json').dumps({k: S[k][l] for k in ('room', 'adults', 'children', 'age', 'agepick', 'agehint', 'e_dates', 'e_past', 'e_order', 'e_age')}, ensure_ascii=False)
             + '</script></section>')
+
+
+def modal_html(l, esc, engine):
+    """Fenêtre de réservation : même formulaire que les formulaires intégrés (un seul système), affichée par main.js."""
+    return (f'<div class="av-modal" id="av-modal" role="dialog" aria-modal="true" aria-labelledby="av-mt" hidden>'
+            f'<div class="av-mbox"><button type="button" class="av-x" aria-label="{esc(S["close"][l])}"><span aria-hidden="true">&times;</span></button>'
+            f'<h2 id="av-mt">{esc(S["label"][l])}</h2>{form_html(l, esc, engine, "modal")}</div></div>')

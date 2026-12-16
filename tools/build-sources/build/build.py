@@ -2530,6 +2530,8 @@ def finalize():
         y = href.sub(slash, x)
         first = os.path.relpath(f, OUT).split(os.sep)[0]
         y = place_names(y, first)
+        if 'hotelrunner.com/bv3/search' in y and '<script defer src="/js/gallery.js' in y:
+            y = y.replace('<script defer src="/js/gallery.js', AV.modal_html(first if first in LANGS else 'fr', H.escape, HOT) + '<script defer src="/js/gallery.js', 1)
         y = y.replace('href="' + HOT + '"', 'href="' + HOT + '?locale=' + AV.ENGINE_LOCALE.get(first, 'fr-FR') + '"')
         y = name_gallery_links(y, first if first in LANGS else 'fr')
         y = size_collage_photos(y)

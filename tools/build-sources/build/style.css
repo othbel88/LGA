@@ -1204,3 +1204,22 @@ body.l-ar .card .cq{letter-spacing:0}
 .av-direct{color:var(--cobalt);text-decoration:underline}
 @media(max-width:640px){.avail-row>.af{flex:1 1 44%}.avail-row .av-go{flex:1 1 100%}.av-room .af{flex:1 1 40%}}
 html[dir=rtl] .av-note,html[dir=rtl] .av-hint{text-align:right}
+
+/* fenêtre de réservation (au-dessus de l'en-tête, sous la bannière de consentement : z-index 150 < 210) */
+html.av-lock{overflow:hidden}
+.av-modal{position:fixed;inset:0;z-index:150;background:rgba(19,27,59,.55);display:flex;align-items:flex-start;justify-content:center;padding:calc(var(--hh) * .6) 14px 14px;overflow:auto}
+.av-modal[hidden]{display:none}
+.av-mbox{position:relative;background:var(--ivory);border-radius:var(--rad);box-shadow:var(--shadow);width:min(760px,100%);padding:26px 24px 22px}
+.av-mbox h2{font:500 clamp(1.5rem,4vw,2rem) var(--fd);color:var(--night);margin:0 0 14px;padding-inline-end:44px}
+.av-x{position:absolute;top:10px;inset-inline-end:10px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--night);font-size:2rem;line-height:1;cursor:pointer}
+.av-x:hover{background:var(--sand)}.av-x:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
+.av-mbox .avail{margin:0}
+@media(max-width:640px){.av-modal{padding:10px}.av-mbox{padding:20px 16px 16px;margin-top:calc(var(--hh) * .5)}}
+.avail-f{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.avail-row{display:contents}
+.av-guests{margin-top:0;flex-direction:row;flex-wrap:wrap;align-items:flex-end}
+.av-guests.multi{flex:1 1 100%;flex-direction:column}
+.avail-f>.av-err,.avail-f>.av-note{flex:1 1 100%}
+.av-guests .av-hint{flex:1 1 100%;margin:0}
+@media(max-width:640px){.avail-f>.av-go{flex:1 1 100%}.av-guests{flex:1 1 100%}.av-guests .av-room{width:100%}}
+@media(max-width:640px){.av-room .av-rt{flex:1 1 100%;padding:0}.av-room .af{flex:1 1 40%}.av-room .af select{width:100%}}
