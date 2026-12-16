@@ -16,19 +16,19 @@ LOC = {
  'ground': _t('Au rez-de-chaussée', 'On the ground floor', 'En la planta baja', 'Al piano terra', 'Im Erdgeschoss', 'في الطابق الأرضي', '位于一楼（底层）', '1층(지상층)에 위치하며', 'На первом этаже (на уровне земли)'),
  'f1': _t('Au premier étage', 'On the first floor above ground level', 'En la primera planta', 'Al primo piano', 'Im ersten Obergeschoss', 'في الطابق الأول', '位于二楼（底层之上第一层）', '2층에 위치하며', 'На втором этаже (первый над уровнем земли)'),
  'f2': _t('Au deuxième étage', 'On the second floor above ground level', 'En la segunda planta', 'Al secondo piano', 'Im zweiten Obergeschoss', 'في الطابق الثاني', '位于三楼（底层之上第二层）', '3층에 위치하며', 'На третьем этаже (второй над уровнем земли)'),
- 'f3': _t("Au troisième étage, au niveau de la terrasse du riad", "On the third floor above ground level, at the level of the riad's terrace", 'En la tercera planta, a la altura de la terraza del riad', "Al terzo piano, all'altezza della terrazza del riad", 'Im dritten Obergeschoss, auf Höhe der Riad-Terrasse', 'في الطابق الثالث، على مستوى تراس الرياض', '位于四楼（底层之上第三层），与庭院露台同层', '4층, 리야드 테라스와 같은 높이에 위치하며', 'На четвёртом этаже (третий над уровнем земли), на уровне террасы риада'),
+ 'f3': _t("Au troisième étage, au niveau de la terrasse du riad", "On the third floor above ground level, at the level of the riad's terrace", 'En la tercera planta, a la altura de la terraza del riad', "Al terzo piano, all'altezza della terrazza del riad", 'Im dritten Obergeschoss, auf Höhe der Riad-Terrasse', 'في الطابق الثالث، على مستوى تراس الرياض', '位于四楼（底层之上第三层），与里亚德露台同层', '4층, 리아드 테라스와 같은 높이에 위치하며', 'На четвёртом этаже (третий над уровнем земли), на уровне террасы риада'),
 }
 VIEW = {
  'patio_bassin': _t('avec vue sur le patio et le bassin de fraîcheur', 'overlooking the patio and the plunge pool', 'con vistas al patio y a la pequeña piscina de relax', 'con vista sul patio e sulla piccola piscina relax', 'mit Blick auf den Patio und den kleinen Erfrischungspool', 'تطل على الباحة والحوض الصغير للاسترخاء والانتعاش', '可俯瞰庭院与小型休闲泡池', '중정과 소형 휴식용 풀이 내려다보입니다', 'с видом на патио и небольшой бассейн для отдыха'),
  'patio': _t('avec vue sur le patio', 'overlooking the patio', 'con vistas al patio', 'con vista sul patio', 'mit Blick auf den Patio', 'تطل على الباحة', '可俯瞰庭院', '중정이 내려다보입니다', 'с видом на патио'),
  'terrasse_medina': _t('avec vue sur la terrasse et la médina de Fès', 'with views of the terrace and the medina of Fez', 'con vistas a la terraza y a la medina de Fez', 'con vista sulla terrazza e sulla medina di Fès', 'mit Blick auf die Terrasse und die Medina von Fès', 'تطل على التراس والمدينة العتيقة لفاس', '可眺望露台与非斯麦地那', '테라스와 페스 메디나가 보입니다', 'с видом на террасу и медину Феса'),
- 'terrasse': _t('avec vue sur la terrasse du riad', "with views of the riad's terrace", 'con vistas a la terraza del riad', 'con vista sulla terrazza del riad', 'mit Blick auf die Riad-Terrasse', 'تطل على تراس الرياض', '可眺望庭院露台', '리야드 테라스가 보입니다', 'с видом на террасу риада'),
+ 'terrasse': _t('avec vue sur la terrasse du riad', "with views of the riad's terrace", 'con vistas a la terraza del riad', 'con vista sulla terrazza del riad', 'mit Blick auf die Riad-Terrasse', 'تطل على تراس الرياض', '可眺望里亚德露台', '리아드 테라스가 보입니다', 'с видом на террасу риада'),
  'balcon_medina': _t("avec vue sur la médina historique de Fès depuis son balcon privatif", 'with views of the historic medina of Fez from its private balcony', 'con vistas a la medina histórica de Fez desde su balcón privado', 'con vista sulla medina storica di Fès dal balcone privato', 'mit Blick vom Privatbalkon auf die historische Medina von Fès', 'تطل من شرفتها الخاصة على المدينة العتيقة التاريخية لفاس', '私人阳台可眺望非斯历史麦地那', '전용 발코니에서 페스 역사 지구의 메디나가 보입니다', 'с видом на историческую медину Феса с собственного балкона'),
 }
 # ---- architecture / décor
 ARCH = {
- 'h6': _t("hauteur sous plafond d'environ six mètres", 'ceiling height of about six metres', 'altura de techo de unos seis metros', "altezza del soffitto di circa sei metri", 'Deckenhöhe von etwa sechs Metern', 'ارتفاع السقف نحو ستة أمتار', '层高约六米', '천장 높이 약 6m', 'высота потолков около шести метров'),
- 'h4': _t("hauteur sous plafond d'environ quatre mètres", 'ceiling height of about four metres', 'altura de techo de unos cuatro metros', "altezza del soffitto di circa quattro metri", 'Deckenhöhe von etwa vier Metern', 'ارتفاع السقف نحو أربعة أمتار', '层高约四米', '천장 높이 약 4m', 'высота потолков около четырёх метров'),
+ 'h6': _t("hauteur sous plafond de six mètres", 'ceiling height of six metres', 'altura de techo de seis metros', "altezza del soffitto di sei metri", 'Deckenhöhe von sechs Metern', 'ارتفاع السقف ستة أمتار', '层高六米', '천장 높이 6m', 'высота потолков шесть метров'),
+ 'h4': _t("hauteur sous plafond de quatre mètres", 'ceiling height of four metres', 'altura de techo de cuatro metros', "altezza del soffitto di quattro metri", 'Deckenhöhe von vier Metern', 'ارتفاع السقف أربعة أمتار', '层高四米', '천장 높이 4m', 'высота потолков четыре метра'),
  'h25': _t('hauteur sous plafond de 2,5 mètres', 'ceiling height of 2.5 metres', 'altura de techo de 2,5 metros', 'altezza del soffitto di 2,5 metri', 'Deckenhöhe von 2,5 Metern', 'ارتفاع السقف 2.5 متر', '层高2.5米', '천장 높이 2.5m', 'высота потолков 2,5 метра'),
  'c_peint': _t('plafond traditionnel en bois peint', 'traditional painted wood ceiling', 'techo tradicional de madera pintada', 'soffitto tradizionale in legno dipinto', 'traditionelle bemalte Holzdecke', 'سقف تقليدي من الخشب المرسوم', '传统彩绘木质天花板', '전통 채색 목재 천장', 'традиционный расписной деревянный потолок'),
  'c_sculpte': _t('plafond traditionnel en bois sculpté', 'traditional carved wood ceiling', 'techo tradicional de madera tallada', 'soffitto tradizionale in legno intagliato', 'traditionelle geschnitzte Holzdecke', 'سقف تقليدي من الخشب المنحوت', '传统雕刻木质天花板', '전통 조각 목재 천장', 'традиционный резной деревянный потолок'),
@@ -68,6 +68,12 @@ BSEP['es'] = ', separable en dos camas individuales'
 BEX = {
  1: _t(', et un lit individuel supplémentaire', ', plus one additional single bed', ', y una cama individual adicional', ', e un letto singolo aggiuntivo', ', sowie ein zusätzliches Einzelbett', '، إضافة إلى سرير منفرد واحد', '，另配一张单人床', ', 추가 싱글 침대 1개', ', и одна дополнительная односпальная кровать'),
  2: _t(', et deux lits individuels supplémentaires', ', plus two additional single beds', ', y dos camas individuales adicionales', ', e due letti singoli aggiuntivi', ', sowie zwei zusätzliche Einzelbetten', '، إضافة إلى سريرين منفردين', '，另配两张单人床', ', 추가 싱글 침대 2개', ', и две дополнительные односпальные кровати'),
+}
+# Les lits individuels supplémentaires des suites sont de vrais lits, aménagés en banquettes de salon en journée :
+# ne jamais les qualifier de canapés-lits (aucune langue).
+BDAY = {
+ 1: _t(', aménagé en banquette de salon en journée', ', arranged as seating in the sitting area during the day', ', dispuesta como asiento de la zona de estar durante el día', ', allestito come seduta del salotto durante il giorno', ', das tagsüber als Sitzbank in der Sitzecke dient', '، يُستخدم نهارًا مقعدًا في ركن الجلوس', '（日间布置为休息区座榻）', ' (낮에는 휴식 공간의 좌석으로 활용)', ', которая днём служит местом для сидения в гостином уголке'),
+ 2: _t(', aménagés en banquettes de salon en journée', ', arranged as seating in the sitting area during the day', ', dispuestas como asientos de la zona de estar durante el día', ', allestiti come sedute del salotto durante il giorno', ', die tagsüber als Sitzbänke in der Sitzecke dienen', '، يُستخدمان نهارًا مقعدين في ركن الجلوس', '（日间布置为休息区座榻）', ' (낮에는 휴식 공간의 좌석으로 활용)', ', которые днём служат местами для сидения в гостином уголке'),
 }
 BALT = {
  'quatre': _t(' (configuration alternative : quatre lits individuels)', ' (alternative configuration: four single beds)', ' (configuración alternativa: cuatro camas individuales)', ' (configurazione alternativa: quattro letti singoli)', ' (alternative Konfiguration: vier Einzelbetten)', ' (تهيئة بديلة: أربعة أسرّة منفردة)', '（另一种配置：四张单人床）', ' (대체 구성: 싱글 침대 4개)', ' (альтернативная конфигурация: четыре односпальные кровати)'),
@@ -121,34 +127,41 @@ INTRO = {
 }
 
 # ---- fiche par chambre : (étage, vue, [arch...], literie, [salle de bains...], équipements, extras)
+# Hauteurs exactes sous plafond, en mètres (validation du propriétaire, 16/12/2026) — source unique.
+CEILING = {
+ **dict.fromkeys(('suite-ambre', 'suite-emeraude', 'suite-rubis', 'suite-turquoise', 'suite-moulay-driss', 'suite-lalla-meriem', 'suite-diamant'), 6),
+ **dict.fromkeys(('suite-saphir', 'suite-dahlia', 'suite-grenat', 'chambre-grenadine'), 4),
+ **dict.fromkeys(('suite-junior-violette', 'chambre-lilas', 'chambre-lotus'), 2.5),
+}
+CEILING_KEY = {6: 'h6', 4: 'h4', 2.5: 'h25'}
 SPEC = {
- 'suite-moulay-driss':  dict(view='patio_bassin', arch=['h6', 'c_peint', 'o_platre', 'n_turquoise', 'zellige', 'salon_spacieux'], bed=('king', True, 2, 'quatre'),
+ 'suite-moulay-driss':  dict(view='patio_bassin', arch=['c_peint', 'o_platre', 'n_turquoise', 'zellige', 'salon_spacieux'], bed=('king', True, 2, 'quatre'),
                              bth=['tub_s', 'sink2', 'bidet', 'hair'], eq='suite', robes=True, spacious=True),
- 'suite-lalla-meriem':  dict(view='patio_bassin', arch=['h6', 'c_peint', 'o_platre', 'zellige', 'salon'], bed=('king_dais', True, 2, 'quatre'),
+ 'suite-lalla-meriem':  dict(view='patio_bassin', arch=['c_peint', 'o_platre', 'zellige', 'salon'], bed=('king_dais', True, 2, 'quatre'),
                              bth=['tub_s', 'sink1', 'bidet', 'hair'], eq='suite'),
- 'suite-diamant':       dict(view='patio_bassin', arch=['h6', 'c_peint', 'zellige_trad', 'salon'], bed=('king_dais', True, 2, 'quatre'),
+ 'suite-diamant':       dict(view='patio_bassin', arch=['c_peint', 'zellige_trad', 'salon'], bed=('king_dais', True, 2, 'quatre'),
                              bth=['shower', 'hair'], eq='suite'),
- 'suite-saphir':        dict(view='terrasse_medina', loc_short=True, arch=['h4', 'c_sculpte_main', 'zellige_trad', 'salon'], bed=('king', False, 2, None),
+ 'suite-saphir':        dict(view='terrasse_medina', loc_short=True, arch=['c_sculpte_main', 'zellige_trad', 'salon'], bed=('king', False, 2, None),
                              bth=['tub', 'bidet', 'hair'], eq='suite'),
- 'suite-turquoise':     dict(view='patio', arch=['h6', 'c_peint', 'zellige', 'salon'], bed=('queen160', False, 1, None),
+ 'suite-turquoise':     dict(view='patio', arch=['c_peint', 'zellige', 'salon'], bed=('queen160', False, 1, None),
                              bth=['tub', 'bidet', 'hair'], eq='suite'),
- 'suite-rubis':         dict(view='patio', arch=['h6', 'c_sculpte', 'zellige', 'salon'], bed=('king_dais', False, 2, None),
+ 'suite-rubis':         dict(view='patio', arch=['c_sculpte', 'zellige', 'salon'], bed=('king_dais', False, 2, None),
                              bth=['tub', 'bidet', 'hair'], eq='suite'),
- 'suite-emeraude':      dict(view='patio', arch=['h6', 'c_bois', 'zellige', 'salon'], bed=('queen160', False, 2, None),
+ 'suite-emeraude':      dict(view='patio', arch=['c_bois', 'zellige', 'salon'], bed=('queen160', False, 2, None),
                              bth=['tub', 'bidet', 'hair'], eq='suite'),
- 'suite-ambre':         dict(view='patio', arch=['h6', 'boiseries', 'zellige', 'salon'], bed=('superking', False, 1, None),
+ 'suite-ambre':         dict(view='patio', arch=['boiseries', 'zellige', 'salon'], bed=('superking', False, 1, None),
                              bth=['tub', 'bidet', 'hair'], eq='suite'),
- 'suite-grenat':        dict(view='balcon_medina', arch=['h4', 'c_platre_sc', 'n_grenat', 'zellige', 'salon', 'BALC'], bed=('king', True, 2, 'quatre'),
+ 'suite-grenat':        dict(view='balcon_medina', arch=['c_platre_sc', 'n_grenat', 'zellige', 'salon', 'BALC'], bed=('king', True, 2, 'quatre'),
                              bth=['tub_s', 'sink1', 'hair'], eq='suite'),
- 'suite-dahlia':        dict(view='terrasse', loc_short=True, arch=['h4', 'c_peint', 'n_bordeaux', 'zellige', 'salon'], bed=('king', True, 2, 'quatre'),
+ 'suite-dahlia':        dict(view='terrasse', loc_short=True, arch=['c_peint', 'n_bordeaux', 'zellige', 'salon'], bed=('king', True, 2, 'quatre'),
                              bth=['tub_s', 'sink1', 'hair'], eq='suite'),
- 'suite-junior-violette': dict(view=None, arch=['c_bois', 'boiseries', 'zellige', 'salon'], bed=('queen', False, 0, None),
+ 'suite-junior-violette': dict(view='patio', arch=['c_bois', 'boiseries', 'zellige', 'salon'], bed=('queen', False, 0, None),
                              bth=['shower'], eq='basic'),
  'chambre-grenadine':   dict(view=None, arch=['n_rose', 'c_platre', 'zellige'], bed=('queen', True, 0, 'twin'),
                              bth=['tub_s', 'sink1', 'hair'], eq='basic'),
- 'chambre-lotus':       dict(view='patio_bassin', arch=['h25', 'c_rustique'], bed=('queen160', True, 0, 'twin'),
+ 'chambre-lotus':       dict(view='patio_bassin', arch=['c_rustique'], bed=('queen160', True, 0, 'twin'),
                              bth=['shower', 'hair'], eq='small', compact=True),
- 'chambre-lilas':       dict(view='patio', arch=['h25', 'c_rustique'], bed=('double140', False, 0, None),
+ 'chambre-lilas':       dict(view='patio', arch=['c_rustique'], bed=('double140', False, 0, None),
                              bth=['shower', 'hair'], eq='small', compact=True),
 }
 FLOORS = {'suite-moulay-driss': 'f2', 'suite-lalla-meriem': 'f2', 'suite-diamant': 'ground', 'suite-saphir': 'f3', 'suite-turquoise': 'f2',
@@ -169,11 +182,11 @@ def build_desc(slug, l):
     loc = base + ((sep + VIEW[sp['view']][l]) if sp['view'] else '')
     if l == 'ko' and not sp['view']: loc = loc[:-2] + '합니다'  # « …에 위치하며 » → « …에 위치합니다 »
     out.append(_cap(loc) + end)
-    arch = [(BALC[l] if k == 'BALC' else ARCH[k][l]) for k in sp['arch']]
+    arch = [(BALC[l] if k == 'BALC' else ARCH[k][l]) for k in [CEILING_KEY[CEILING[slug]]] + sp['arch']]
     out.append(_cap(sep.join(arch)) + end)
     if sp.get('compact'): out.append(COMPACT[l])
     kind, sepbl, extra, alt = sp['bed']
-    b = BMAIN[kind][l] + (BSEP[l] if sepbl else '') + (BEX[extra][l] if extra else '') + (BALT[alt][l] if alt else '')
+    b = BMAIN[kind][l] + (BSEP[l] if sepbl else '') + (BEX[extra][l] + BDAY[extra][l] if extra else '') + (BALT[alt][l] if alt else '')
     out.append(BLEAD[l] + b + end)
     out.append(BTHLEAD[l] + sep.join(BTH[k][l] for k in sp['bth']) + end)
     clim = CLIM[l]

@@ -86,6 +86,18 @@ REF = {
  'chambre-lotus': (9, 2, False, 'shower', ('Chambre double Standard', 'Standard Double Room')),
  'chambre-lilas': (8, 1, False, 'shower', ('Chambre individuelle Standard', 'Standard Single Room')),
 }
+# Validation exhaustive du propriétaire (16/12/2026), écrite ici indépendamment des données
+ALL14 = {'climheat', 'vent', 'wifi', 'safe', 'kettle', 'toiletries', 'towels', 'hair', 'linen', 'windows', 'smoke', 'nosmoke'}
+CEIL = {'suite-ambre': 6, 'suite-emeraude': 6, 'suite-rubis': 6, 'suite-turquoise': 6, 'suite-moulay-driss': 6, 'suite-lalla-meriem': 6,
+        'suite-diamant': 6, 'suite-saphir': 4, 'suite-dahlia': 4, 'suite-grenat': 4, 'chambre-grenadine': 4,
+        'suite-junior-violette': 2.5, 'chambre-lilas': 2.5, 'chambre-lotus': 2.5}
+CEIL_FR = {6: 'auteur sous plafond de six mètres', 4: 'auteur sous plafond de quatre mètres', 2.5: 'auteur sous plafond de 2,5 mètres'}
+NO_PATIO = {'suite-saphir', 'suite-dahlia', 'suite-grenat', 'chambre-grenadine'}
+NO_DESK = {'suite-junior-violette', 'chambre-grenadine', 'chambre-lotus', 'chambre-lilas'}
+SMALL = {'chambre-grenadine', 'chambre-lotus', 'chambre-lilas'}
+PATIO = {'fr': 'patio', 'en': 'patio', 'es': 'patio', 'it': 'patio', 'de': 'patio', 'ar': 'الباحة', 'zh': '庭院', 'ko': '중정', 'ru': 'патио'}
+FORBIDDEN = re.compile(r'canapé[- ]?lit|sofa[- ]?bed|sofá[- ]?cama|divano[- ]?letto|schlafsofa|bettsofa|أريكة سرير|سرير أريكة|沙发床|소파 ?베드|диван-кроват|раскладн'
+                       r'|réveil\b|alarm clock|despertador|\bsveglia\b|wecker|منبه|闹钟|알람|будильник|\bradio\b|راديو|收音机|라디오|радио\b', re.I)
 assert sum(v[0] for v in REF.values()) == 388 and sum(v[1] for v in REF.values()) == 45
 
 texts = {u: visible_text(v[2]) for u, v in real.items()}
@@ -132,6 +144,27 @@ for l in LANGS:
             probs.append(f'{slug} : baignoire/douche ≠ référentiel')
         if ('bathrobe' in am) != (slug == 'suite-moulay-driss'):
             probs.append(f'{slug} : peignoirs (exclusivement Moulay Driss)')
+        want = ALL14 | {'tv32' if slug in ('chambre-lotus', 'chambre-lilas') else 'tv'}
+        if not want <= am:
+            probs.append(f'{slug} : équipements communs manquants {sorted(want - am)}')
+        for key, ok in (('mosquito', slug in NO_PATIO), ('bathwin', slug != 'chambre-lilas'), ('bkspace', slug not in SMALL),
+                        ('luggage', slug not in SMALL), ('fridge', slug not in NO_DESK), ('desk', slug not in NO_DESK), ('balcony', slug == 'suite-grenat')):
+            if (key in am) != ok:
+                probs.append(f'{slug} : {key} ≠ validation du propriétaire')
+        dsc = R.ROOMS[slug]['desc'][l]
+        if dsc not in soup.get_text(' ', strip=True):
+            probs.append(f'{url} : description affichée ≠ données')
+        if (PATIO[l] in dsc.lower()) != (slug not in NO_PATIO):
+            probs.append(f'{url} : vue sur le patio ≠ validation du propriétaire')
+        if r['ceiling'] != CEIL[slug] or CEIL_FR[CEIL[slug]] not in R.ROOMS[slug]['desc']['fr']:
+            probs.append(f'{slug} : hauteur sous plafond')
+        if not re.search({6: r'six|seis|\bsei\b|sechs|ستة|六|6m|шесть', 4: r'four|quatre|cuatro|quattro|vier|أربعة|四米|4m|четыре метра', 2.5: r'2[.,]5'}[CEIL[slug]], dsc):
+            probs.append(f'{url} : hauteur sous plafond absente')
+        if room and ([x['name'] for x in room.get('amenityFeature', [])] != shown or room.get('description') != dsc):
+            probs.append(f'{url} : JSON-LD (équipements ou description) ≠ page')
+        m = FORBIDDEN.search(' '.join(shown) + ' ' + dsc)
+        if m:
+            probs.append(f'{url} : équipement inexistant mentionné « {m.group(0)} »')
         if 'minibar' in am or 'minibar' in R.AMEN:
             probs.append('minibar présent dans les données')
         # lot du 10/12/2026 (décisions définitives) : téléphone supprimé, serviettes + non-fumeur partout, clim/chauffage groupés

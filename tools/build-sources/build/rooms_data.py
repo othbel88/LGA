@@ -5,7 +5,7 @@ Référentiel central validé par la direction (lot HotelRunner, 10/12/2026) : s
 literie, équipements confirmés et appellations commerciales (TAG) des 14 chambres. Les descriptions sont
 composées dans rooms_desc.py à partir de ces mêmes faits.
 Tant qu'une fiche n'a pas de photo, sa page est "à venir" (noindex)."""
-from rooms_desc import all_desc as _all_desc
+from rooms_desc import all_desc as _all_desc, CEILING as _CEILING
 
 LANGS = ['fr', 'en', 'es', 'it', 'de', 'ar', 'zh', 'ko', 'ru']
 # clés : fr en es it de ar zh ko ru
@@ -17,54 +17,61 @@ ORDER = ['chambre-grenadine', 'suite-junior-violette', 'suite-ambre', 'suite-eme
          'chambre-lotus', 'chambre-lilas']
 
 # --- équipements (clés de AMEN). Pas de « minibar » : les mini-réfrigérateurs sont vides (cahier §9.3).
-# Suite « habituelle » = équipements validés pour Ambre (cahier §9.2).
-_PRE = ['climheat', 'wifi', 'tv', 'safe', 'fridge', 'desk']
-_POST = ['towels', 'nosmoke', 'hair']
+# Validation exhaustive du propriétaire (16/12/2026) : équipements communs aux 14 chambres, puis par groupe.
+# Inexistants partout : téléphone, canapé-lit, réveil, radio, minibar, espace séparé de stockage des bagages.
+def _amen(bath, suite=True, fridge_desk=True, tv='tv', bathwin=True, mosquito=False, extra=()):
+    """Liste ordonnée : confort, espace, salle de bains, literie/sécurité, particularités."""
+    return (['climheat', 'vent', 'wifi', tv, 'safe']
+            + (['fridge', 'desk'] if fridge_desk else []) + ['kettle']
+            + (['bkspace', 'luggage'] if suite else [])           # toutes les suites, Violette comprise
+            + list(bath) + (['bathwin'] if bathwin else [])       # fenêtre de salle de bains : partout sauf Lilas
+            + ['toiletries', 'towels', 'hair', 'linen', 'windows']
+            + (['mosquito'] if mosquito else [])                  # Saphir, Dahlia, Grenat, Grenadine uniquement
+            + ['smoke', 'nosmoke'] + list(extra))
 # Salle de bains : baignoire (pommeau inclus) OU douche, jamais les deux (cahier §8).
-AM_TUB = _PRE + ['bath', 'bidet'] + _POST
-AM_TUB_SMALL_NOBIDET = _PRE + ['bath_small', 'sink1'] + _POST
-AM_SHOWER = _PRE + ['shower'] + _POST
+_TUB = ['bath', 'bidet']
+_TUB_S1 = ['bath_small', 'sink1']
 
 # slug -> fiche (français = source des chiffres). tag = clé de TAG (qualificatif commercial).
 ROOMS = {
  'suite-emeraude': dict(name='Suite Emeraude', kind='suite', path='suite-emeraude', tag='suite-emeraude', floor='ground', people=4, size=35,
-   beds=[(1, 'queen160'), (2, 'single')], amen=AM_TUB),
+   beds=[(1, 'queen160'), (2, 'single')], amen=_amen(_TUB)),
  'suite-ambre': dict(name='Suite Ambre', kind='suite', path='suite-ambre', tag='suite-ambre', floor='ground', people=3, size=35,
-   beds=[(1, 'superking'), (1, 'single')], amen=AM_TUB),
+   beds=[(1, 'superking'), (1, 'single')], amen=_amen(_TUB)),
  'suite-diamant': dict(name='Suite Diamant', kind='suite', path='suite-diamant', tag='suite-diamant', floor='ground', people=4, size=35,
-   beds=[(1, 'king'), (2, 'single')], beds_alt=True, amen=AM_SHOWER),
+   beds=[(1, 'king'), (2, 'single')], beds_alt=True, amen=_amen(['shower'])),
  'suite-turquoise': dict(name='Suite Turquoise', kind='suite', path='suite-turquoise', tag='suite-turquoise', floor='f2', people=3, size=40,
-   beds=[(1, 'queen160'), (1, 'single')], amen=AM_TUB),
+   beds=[(1, 'queen160'), (1, 'single')], amen=_amen(_TUB)),
  'suite-rubis': dict(name='Suite Rubis', kind='suite', path='suite-rubis', tag='suite-rubis', floor='f2', people=4, size=35,
-   beds=[(1, 'king'), (2, 'single')], amen=AM_TUB),
+   beds=[(1, 'king'), (2, 'single')], amen=_amen(_TUB)),
  'suite-moulay-driss': dict(name='Suite Moulay Driss', kind='suite', path='suite-moulay-driss', tag='suite-moulay-driss', floor='f2', people=4, size=40,
    beds=[(1, 'king'), (2, 'single')], beds_alt=True,
-   amen=_PRE + ['bath_small', 'sink2', 'bidet'] + _POST + ['bathrobe']),
+   amen=_amen(['bath_small', 'sink2', 'bidet'], extra=['bathrobe'])),
  'suite-lalla-meriem': dict(name='Suite Lalla Meriem', kind='suite', path='suite-lalla-meriem', tag='suite-lalla-meriem', floor='f2', people=4, size=35,
-   beds=[(1, 'king'), (2, 'single')], beds_alt=True, amen=_PRE + ['bath_small', 'sink1', 'bidet'] + _POST),
+   beds=[(1, 'king'), (2, 'single')], beds_alt=True, amen=_amen(_TUB_S1 + ['bidet'])),
  'suite-saphir': dict(name='Suite Saphir', kind='suite', path='suite-saphir', tag='suite-saphir', floor='f3', people=4, size=35,
-   beds=[(1, 'king'), (2, 'single')], amen=AM_TUB),
+   beds=[(1, 'king'), (2, 'single')], amen=_amen(_TUB, mosquito=True)),
  'suite-dahlia': dict(name='Suite Dahlia', kind='suite', path='suite-dahlia', tag='suite-dahlia', floor='f3', people=4, size=25,
-   beds=[(1, 'king'), (2, 'single')], beds_alt=True, amen=AM_TUB_SMALL_NOBIDET),
+   beds=[(1, 'king'), (2, 'single')], beds_alt=True, amen=_amen(_TUB_S1, mosquito=True)),
  'suite-grenat': dict(name='Suite Grenat', kind='suite', path='suite-grenat', tag='suite-grenat', floor='f3', people=4, size=25,
-   beds=[(1, 'king'), (2, 'single')], beds_alt=True, amen=AM_TUB_SMALL_NOBIDET + ['balcony'], link_room='chambre-grenadine'),
- # Violette / Grenadine : on ne leur applique pas la liste intégrale des suites (cahier §9.2) — équipements
- # historiques conservés sauf contradiction (minibar retiré ; baignoire/douche/bidet selon §8).
+   beds=[(1, 'king'), (2, 'single')], beds_alt=True, amen=_amen(_TUB_S1, mosquito=True, extra=['balcony']), link_room='chambre-grenadine'),
+ # Violette / Grenadine : ni bureau ni mini-réfrigérateur ; Violette a l'espace petit-déjeuner et le porte-bagages des suites.
  'suite-junior-violette': dict(name='Suite Violette', kind='suite', path='suite-junior-violette', tag='suite-junior-violette', floor='f1', people=2, size=19,
-   beds=[(1, 'queen')], amen=['climheat', 'wifi', 'tv', 'safe', 'shower', 'towels', 'nosmoke', 'hair']),
+   beds=[(1, 'queen')], amen=_amen(['shower'], fridge_desk=False)),
  'chambre-grenadine': dict(name='Chambre Grenadine', kind='chambre', path='chambre/grenadine', tag='chambre-grenadine', floor='f3', people=2, size=12,
    beds=[(1, 'queen')], beds_alt=True, link_room='suite-grenat',
-   amen=['climheat', 'wifi', 'tv', 'safe', 'bath_small', 'sink1', 'towels', 'nosmoke', 'hair']),
+   amen=_amen(_TUB_S1, suite=False, fridge_desk=False, mosquito=True)),
  # Lotus / Lilas : disponibles exclusivement sur demande (cahier §6) — fiches conservées, CTA « Nous contacter ».
  'chambre-lotus': dict(name='Chambre Lotus', kind='chambre', path='chambre/lotus', tag='chambre-lotus', floor='f1', people=2, size=9,
    beds=[(1, 'queen160')], beds_alt=True, on_request=True,
-   amen=['climheat', 'wifi', 'tv32', 'safe', 'shower', 'towels', 'nosmoke', 'hair']),
+   amen=_amen(['shower'], suite=False, fridge_desk=False, tv='tv32')),
  'chambre-lilas': dict(name='Chambre Lilas', kind='chambre', path='chambre/lilas', tag='chambre-lilas', floor='f1', people=1, size=8,
    beds=[(1, 'double140')], on_request=True,
-   amen=['climheat', 'wifi', 'tv32', 'safe', 'shower', 'towels', 'nosmoke', 'hair']),
+   amen=_amen(['shower'], suite=False, fridge_desk=False, tv='tv32', bathwin=False)),
 }
 for _s, _r in ROOMS.items():
     _r['desc'] = _all_desc(_s)
+    _r['ceiling'] = _CEILING[_s]  # hauteur exacte sous plafond (m)
 
 # ------------------------------------------------------------------ libellés
 UI = {
@@ -144,21 +151,32 @@ BED_ALT_TWIN = _t(', séparable en 2 lits 1 place', ', can be split into 2 singl
 AMEN = {
  'climheat': _t('Climatisation et chauffage individuels', 'Individual air conditioning and heating', 'Aire acondicionado y calefacción individuales', 'Aria condizionata e riscaldamento individuali', 'Individuelle Klimaanlage und Heizung', 'تكييف وتدفئة بتحكم فردي', '独立调节空调与暖气', '개별 냉난방', 'Индивидуальный кондиционер и отопление'),
  'wifi':    _t('Wi-Fi gratuit', 'Free Wi-Fi', 'Wi-Fi gratuito', 'Wi-Fi gratuito', 'Kostenloses WLAN', 'واي فاي مجاني', '免费无线网络', '무료 Wi-Fi', 'Бесплатный Wi-Fi'),
- 'tv':      _t('Télévision à écran plat', 'Flat-screen television', 'Televisión de pantalla plana', 'Televisore a schermo piatto', 'Flachbildfernseher', 'تلفزيون بشاشة مسطحة', '平板电视', '평면 TV', 'Телевизор с плоским экраном'),
- 'tv32':    _t('Télévision à écran plat de 32 pouces', '32-inch flat-screen television', 'Televisión de pantalla plana de 32 pulgadas', 'Televisore a schermo piatto da 32 pollici', '32-Zoll-Flachbildfernseher', 'تلفزيون بشاشة مسطحة مقاس 32 بوصة', '32英寸平板电视', '32인치 평면 TV', '32-дюймовый телевизор с плоским экраном'),
+ 'tv':      _t('Télévision satellite à écran plat avec télécommande', 'Flat-screen satellite television with remote control', 'Televisión por satélite de pantalla plana con mando a distancia', 'TV satellitare a schermo piatto con telecomando', 'Satelliten-Flachbildfernseher mit Fernbedienung', 'تلفزيون فضائي بشاشة مسطحة مع جهاز تحكم عن بُعد', '平板卫星电视（配遥控器）', '평면 위성 TV (리모컨 포함)', 'Телевизор с плоским экраном, спутниковыми каналами и пультом'),
+ 'tv32':    _t('Télévision satellite à écran plat de 32 pouces avec télécommande', '32-inch flat-screen satellite television with remote control', 'Televisión por satélite de pantalla plana de 32 pulgadas con mando a distancia', 'TV satellitare a schermo piatto da 32 pollici con telecomando', '32-Zoll-Satelliten-Flachbildfernseher mit Fernbedienung', 'تلفزيون فضائي بشاشة مسطحة مقاس 32 بوصة مع جهاز تحكم عن بُعد', '32英寸平板卫星电视（配遥控器）', '32인치 평면 위성 TV (리모컨 포함)', '32-дюймовый телевизор с плоским экраном, спутниковыми каналами и пультом'),
  'safe':    _t('Coffre-fort', 'Safe', 'Caja fuerte', 'Cassaforte', 'Safe', 'خزنة', '保险箱', '금고', 'Сейф'),
  'fridge':  _t('Mini-réfrigérateur', 'Mini refrigerator', 'Pequeña nevera', 'Mini-frigorifero', 'Kleiner Kühlschrank', 'ثلاجة صغيرة', '小型冰箱', '소형 냉장고', 'Мини-холодильник'),
  'shower':  _t('Douche', 'Shower', 'Ducha', 'Doccia', 'Dusche', 'دش', '淋浴', '샤워', 'Душ'),
  'bath':    _t('Baignoire', 'Bathtub', 'Bañera', 'Vasca da bagno', 'Badewanne', 'حوض استحمام', '浴缸', '욕조', 'Ванна'),
  'bath_small': _t('Petite baignoire', 'Small bathtub', 'Bañera pequeña', 'Piccola vasca da bagno', 'Kleine Badewanne', 'حوض استحمام صغير', '小型浴缸', '작은 욕조', 'Небольшая ванна'),
  'desk':    _t('Bureau', 'Desk', 'Escritorio', 'Scrivania', 'Schreibtisch', 'مكتب', '书桌', '책상', 'Рабочий стол'),
- 'towels':  _t('Serviettes', 'Towels', 'Toallas', 'Asciugamani', 'Handtücher', 'مناشف', '毛巾', '수건', 'Полотенца'),
+ 'towels':  _t('Serviettes de toilette', 'Towels', 'Toallas', 'Asciugamani', 'Handtücher', 'مناشف', '毛巾', '수건', 'Полотенца'),
  'nosmoke': _t('Non-fumeur', 'Non-smoking', 'No fumadores', 'Non fumatori', 'Nichtraucher', 'ممنوع التدخين', '禁烟', '금연', 'Для некурящих'),
  'hair':    _t('Sèche-cheveux', 'Hairdryer', 'Secador de pelo', 'Asciugacapelli', 'Haartrockner', 'مجفف شعر', '吹风机', '헤어드라이어', 'Фен'),
  'bidet':   _t('Bidet', 'Bidet', 'Bidé', 'Bidet', 'Bidet', 'بيديه', '坐浴盆', '비데', 'Биде'),
  'sink1':   _t('Une vasque', 'One washbasin', 'Un lavabo', 'Un lavabo', 'Ein Waschbecken', 'مغسلة واحدة', '一个洗手盆', '세면대 1개', 'Одна раковина'),
  'sink2':   _t('Double vasque', 'Double washbasin', 'Doble lavabo', 'Doppio lavabo', 'Doppelwaschtisch', 'مغسلة مزدوجة', '双洗手台', '더블 세면대', 'Двойная раковина'),
  'balcony': _t('Balcon privatif', 'Private balcony', 'Balcón privado', 'Balcone privato', 'Privatbalkon', 'شرفة خاصة', '私人阳台', '전용 발코니', 'Собственный балкон'),
+ # ajouts validés par le propriétaire le 16/12/2026
+ 'vent':    _t('Ventilation individuelle', 'Individual ventilation', 'Ventilación individual', 'Ventilazione individuale', 'Individuelle Lüftung', 'تهوية مستقلة', '独立通风', '개별 환기', 'Индивидуальная вентиляция'),
+ 'kettle':  _t('Bouilloire électrique', 'Electric kettle', 'Hervidor eléctrico', 'Bollitore elettrico', 'Wasserkocher', 'غلاية كهربائية', '电热水壶', '전기 주전자', 'Электрический чайник'),
+ 'bkspace': _t('Espace petit-déjeuner dans la suite', 'In-suite breakfast area', 'Zona para desayunar en la suite', 'Angolo colazione nella suite', 'Frühstücksbereich in der Suite', 'ركن لتناول الفطور داخل الجناح', '套房内早餐区', '스위트 내 조식 공간', 'Зона для завтрака в люксе'),
+ 'luggage': _t('Porte-bagages', 'Luggage rack', 'Soporte para maletas', 'Reggivaligie', 'Kofferablage', 'حامل أمتعة', '行李架', '수하물 받침대', 'Подставка для багажа'),
+ 'bathwin': _t('Fenêtre dans la salle de bains', 'Bathroom window', 'Ventana en el baño', 'Finestra in bagno', 'Fenster im Bad', 'نافذة في الحمام', '浴室带窗', '욕실 창문', 'Окно в ванной комнате'),
+ 'toiletries': _t('Articles de toilette gratuits', 'Free toiletries', 'Artículos de aseo gratuitos', 'Articoli da toeletta gratuiti', 'Kostenlose Pflegeprodukte', 'مستلزمات استحمام مجانية', '免费洗浴用品', '무료 세면도구', 'Бесплатные туалетные принадлежности'),
+ 'linen':   _t('Linge de lit', 'Bed linen', 'Ropa de cama', 'Biancheria da letto', 'Bettwäsche', 'بياضات الأسرّة', '床上用品', '침구', 'Постельное бельё'),
+ 'windows': _t('Fenêtres ouvrables', 'Windows that open', 'Ventanas que se abren', 'Finestre apribili', 'Fenster zum Öffnen', 'نوافذ قابلة للفتح', '可开启的窗户', '개폐 가능한 창문', 'Открывающиеся окна'),
+ 'mosquito': _t('Moustiquaires', 'Mosquito netting', 'Mosquiteras', 'Zanzariere', 'Mückenschutznetze', 'شباك واقية من البعوض', '防蚊网', '모기장', 'Москитные сетки'),
+ 'smoke':   _t('Détecteur de fumée', 'Smoke detector', 'Detector de humo', 'Rilevatore di fumo', 'Rauchmelder', 'كاشف دخان', '烟雾探测器', '연기 감지기', 'Датчик дыма'),
  'bathrobe': _t('Peignoirs mis gracieusement à disposition pendant le séjour', 'Complimentary bathrobes provided for use during your stay', 'Albornoces de cortesía a su disposición durante la estancia', 'Accappatoi messi gratuitamente a disposizione durante il soggiorno', 'Bademäntel stehen Ihnen während Ihres Aufenthalts kostenfrei zur Verfügung', 'أرواب استحمام متاحة للاستخدام مجانًا طوال مدة الإقامة', '住宿期间免费提供浴袍供您使用', '숙박 기간 중 가운 무료 이용', 'Банные халаты предоставляются бесплатно на время проживания'),
 }
 UI['communicating'] = _t('Communicante avec {n}', 'Connects with {n}', 'Comunicada con {n}', 'Comunicante con {n}', 'Verbunden mit {n}', 'متصلة بـ{n}', '与{n}相通', '{n}과(와) 연결됨', 'Сообщается с {n}')

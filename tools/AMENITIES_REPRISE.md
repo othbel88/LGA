@@ -16,13 +16,25 @@ Ces informations prévalent sur les anciennes données, les précédents rapport
 | Peignoirs | uniquement Suite royale Moulay Driss, mis gracieusement à disposition pendant le séjour (propriété du Grand Alcazar, jamais un cadeau) | appliqué | à vérifier |
 | Mini-réfrigérateur / minibar | mini-réfrigérateur seulement (jamais « minibar ») | appliqué | à aligner |
 
+### Compléments validés le 16/12/2026 (appliqués au site, à reporter dans HotelRunner)
+| Sujet | Chambres concernées |
+| --- | --- |
+| Bouilloire, TV satellite avec télécommande, articles de toilette gratuits, linge de lit, détecteur de fumée, fenêtres ouvrables, ventilation individuelle | les 14 |
+| Espace petit-déjeuner, porte-bagages | les 11 suites (Violette comprise) ; pas Grenadine, Lotus, Lilas |
+| Fenêtre de salle de bains | toutes sauf Lilas |
+| Moustiquaires | Saphir, Dahlia, Grenat, Grenadine |
+| Hauts plafonds | 6 m : Ambre, Émeraude, Rubis, Turquoise, Moulay Driss, Lalla Meriem, Diamant ; 4 m : Saphir, Dahlia, Grenat, Grenadine (2,50 m, donc non : Violette, Lilas, Lotus) |
+| Vue sur le patio | ajouter Violette ; retirer si présente : Saphir, Dahlia, Grenat, Grenadine |
+| À ne sélectionner nulle part | téléphone, canapé-lit, réveil, radio, minibar, espace séparé de stockage des bagages |
+| Moulay Driss | 40 m² : l'ancienne description anglaise de HotelRunner indique encore 45 m² |
+
 ## 2. Méthode proposée pour le prochain lot
 1. Relever dans HotelRunner les Amenities réellement enregistrées par chambre (manuellement, après correction du bug).
 2. Comparer avec `build/rooms_data.py` (`ROOMS[...]['amen']`) ; traiter les écarts un par un, sans suppression automatique.
 3. Ne pas utiliser les cases « Bed types » de HotelRunner comme source de vérité tant que le bug persiste (Queen + Twin, King + Single).
 
 ## 3. Points restant à harmoniser (hors décisions closes)
-- Liste « habituelle » des suites (équipements validés pour Ambre, cahier §9.2) appliquée aux 10 suites concernées, sous réserve de l'harmonisation exhaustive ultérieure.
+- (clos le 16/12/2026) Liste « habituelle » des suites : remplacée par la validation exhaustive du propriétaire.
 - Dahlia : petite baignoire confirmée par le cahier, non identifiable sur les photos de la galerie.
 
 ## 4. Photographies à réaliser ultérieurement (ne bloquent pas le lot V9)
