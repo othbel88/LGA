@@ -320,21 +320,15 @@ _a(6, _t('Moyens de paiement', 'Means of payment', 'Medios de pago', 'Mezzi di p
 _a(7, _t('Garantie et paiement', 'Guarantee and payment', 'Garantía y pago', 'Garanzia e pagamento',
          'Garantie und Zahlung', 'الضمان والأداء', '担保与付款', '보증 및 결제', 'Гарантия и оплата'), [
     ('ul', [_t(
-        "Tarif flexible : avance de 50 % ou carte bancaire valide à titre de garantie ; solde "
-        "payable à l'arrivée.",
-        "Flexible rate: 50% deposit or a valid card as a guarantee; balance payable on arrival.",
-        "Tarifa flexible: anticipo del 50 % o tarjeta bancaria válida como garantía; saldo pagadero "
-        "a la llegada.",
-        "Tariffa flessibile: anticipo del 50% o carta bancaria valida a titolo di garanzia; saldo "
-        "pagabile all'arrivo.",
-        "Flexibler Tarif: 50 % Anzahlung oder eine gültige Karte als Garantie; Restbetrag bei "
-        "Anreise fällig.",
-        "التعريفة المرنة: دفعة مسبقة بنسبة 50% أو بطاقة بنكية سارية كضمان؛ ويُؤدَّى الباقي عند "
-        "الوصول.",
-        "灵活价格：预付50%定金或提供有效银行卡作为担保；余款于抵达时支付。",
-        "유연 요금제: 50% 선입금 또는 유효한 카드 보증; 잔액은 도착 시 결제합니다.",
-        "Гибкий тариф: предоплата 50 % или действующая карта в качестве гарантии; остаток "
-        "оплачивается по прибытии."),
+        "Tarif flexible : aucun acompte à la réservation ; une carte bancaire valide est demandée uniquement à titre de garantie ; le séjour est réglé à l'arrivée.",
+        "Flexible rate: no deposit at booking; a valid bank card is required only as a guarantee; the stay is paid on arrival.",
+        "Tarifa flexible: sin anticipo en la reserva; se exige una tarjeta bancaria válida únicamente como garantía; la estancia se abona a la llegada.",
+        "Tariffa flessibile: nessun anticipo alla prenotazione; è richiesta una carta bancaria valida solo a titolo di garanzia; il soggiorno si salda all'arrivo.",
+        "Flexibler Tarif: keine Anzahlung bei der Buchung; eine gültige Bankkarte wird ausschließlich als Garantie verlangt; der Aufenthalt wird bei Anreise bezahlt.",
+        "التعريفة المرنة: لا دفعة مسبقة عند الحجز؛ تُطلب بطاقة بنكية سارية كضمان فقط؛ ويُؤدَّى ثمن الإقامة عند الوصول.",
+        "灵活价格：预订时无需预付定金；仅需提供有效银行卡作为担保；住宿费用于抵达时支付。",
+        "유연 요금제: 예약 시 선입금 없음; 유효한 은행 카드는 보증 용도로만 요구되며, 숙박 요금은 도착 시 결제합니다.",
+        "Гибкий тариф: предоплата при бронировании не требуется; действующая банковская карта запрашивается только в качестве гарантии; проживание оплачивается по прибытии."),
         _t(
         "Tarif non remboursable : paiement intégral immédiat.",
         "Non-refundable rate: full payment immediately.",
@@ -405,35 +399,15 @@ _a(8, _t('Tarif flexible', 'Flexible rate', 'Tarifa flexible', 'Tariffa flessibi
         "календарных дней до даты заезда. Пример: при заезде 20 мая бесплатная отмена действует до "
         "13 мая 00:00 (полночь между 12 и 13 мая).")),
     ('p', _t(
-        "Passé ce délai, le montant dû correspond à 100 % du montant de l'hébergement réservé, hors "
-        "taxes touristiques non exigibles. Les avances déjà versées sont remboursées en cas "
-        "d'annulation dans le délai gratuit, et déduites des montants restant dus en cas "
-        "d'annulation tardive.",
-        "After this deadline, the amount due is 100% of the accommodation price booked, excluding "
-        "any tourist tax not yet due. Deposits already paid are refunded if cancelled within the "
-        "free period, and deducted from amounts still owed in the event of a late cancellation.",
-        "Pasado este plazo, el importe adeudado corresponde al 100 % del importe del alojamiento "
-        "reservado, excluidas las tasas turísticas no exigibles. Los anticipos ya abonados se "
-        "reembolsan en caso de cancelación dentro del plazo gratuito, y se deducen de los importes "
-        "pendientes en caso de cancelación tardía.",
-        "Trascorso tale termine, l'importo dovuto corrisponde al 100% dell'importo del soggiorno "
-        "prenotato, escluse le tasse di soggiorno non esigibili. Gli anticipi già versati vengono "
-        "rimborsati in caso di cancellazione entro il termine gratuito, e dedotti dagli importi "
-        "ancora dovuti in caso di cancellazione tardiva.",
-        "Nach Ablauf dieser Frist entspricht der fällige Betrag 100 % des Preises der gebuchten "
-        "Unterkunft, ohne nicht fällige Tourismusabgaben. Bereits geleistete Anzahlungen werden bei "
-        "einer Stornierung innerhalb der kostenlosen Frist erstattet und bei einer verspäteten "
-        "Stornierung von den noch geschuldeten Beträgen abgezogen.",
-        "بعد انقضاء هذا الأجل، يُستحق كامل مبلغ الإقامة المحجوزة (100%)، باستثناء الرسوم السياحية "
-        "غير المستحقة. وتُرَدّ الدفعات المسبقة المؤداة سلفًا في حال الإلغاء داخل الأجل المجاني، "
-        "وتُخصَم من المبالغ المتبقية في حال الإلغاء المتأخر.",
-        "超过此期限，须支付所订住宿金额的100%（不含尚未产生的旅游税）。若在免费取消期限内取消，已付定金将予"
-        "退还；若逾期取消，已付款项将从应付余额中扣除。",
-        "이 기한이 지나면 예약된 숙박 요금의 100%(미발생 관광세 제외)가 청구됩니다. 무료 취소 기한 내 "
-        "취소 시 선입금은 환불되며, 기한 경과 후 취소 시에는 선입금이 잔여 금액에서 차감됩니다.",
-        "По истечении этого срока взимается 100 % стоимости забронированного проживания, за "
-        "исключением ещё не начисленного туристического сбора. Уже внесённые авансы возвращаются "
-        "при отмене в бесплатный период и вычитаются из оставшейся суммы при поздней отмене.")),
+        "Passé ce délai, le montant dû correspond à 100 % du montant de l'hébergement réservé, hors taxes touristiques non exigibles.",
+        "After this deadline, the amount due is 100% of the accommodation price booked, excluding any tourist tax not yet due.",
+        "Pasado este plazo, el importe adeudado corresponde al 100 % del importe del alojamiento reservado, excluidas las tasas turísticas no exigibles.",
+        "Trascorso tale termine, l'importo dovuto corrisponde al 100% dell'importo del soggiorno prenotato, escluse le tasse di soggiorno non esigibili.",
+        "Nach Ablauf dieser Frist entspricht der fällige Betrag 100 % des Preises der gebuchten Unterkunft, ohne nicht fällige Tourismusabgaben.",
+        "بعد انقضاء هذا الأجل، يُستحق كامل مبلغ الإقامة المحجوزة (100%)، باستثناء الرسوم السياحية غير المستحقة.",
+        "超过此期限，须支付所订住宿金额的100%（不含尚未产生的旅游税）。",
+        "이 기한이 지나면 예약된 숙박 요금의 100%(미발생 관광세 제외)가 청구됩니다.",
+        "По истечении этого срока взимается 100 % стоимости забронированного проживания, за исключением ещё не начисленного туристического сбора.")),
     ('p', _t(
         "L'annulation s'effectue par écrit ou auprès du canal de réservation initial. Toute "
         "modification est possible selon la disponibilité, le tarif et les conditions d'annulation "
@@ -2172,23 +2146,15 @@ SYNTH_H = _t('Présentation synthétique des conditions tarifaires',
 SYNTH_FLEX_H = _t('Tarif flexible', 'Flexible rate', 'Tarifa flexible', 'Tariffa flessibile',
                    'Flexibler Tarif', 'التعريفة المرنة', '灵活价格', '유연 요금제', 'Гибкий тариф')
 SYNTH_FLEX_P = _t(
-    "Petit-déjeuner inclus. Annulation gratuite jusqu'à J-7 à 00h00. Avance de 50 % ou carte "
-    "bancaire de garantie ; solde à l'arrivée.",
-    "Breakfast included. Free cancellation up to midnight 7 days before arrival. 50% deposit or "
-    "a guarantee card; balance on arrival.",
-    "Desayuno incluido. Cancelación gratuita hasta las 00h00 del día J-7. Anticipo del 50 % o "
-    "tarjeta bancaria de garantía; saldo a la llegada.",
-    "Colazione inclusa. Cancellazione gratuita fino alle ore 00:00 di J-7. Anticipo del 50% o "
-    "carta bancaria di garanzia; saldo all'arrivo.",
-    "Frühstück inbegriffen. Kostenlose Stornierung bis 00:00 Uhr am Tag J-7. 50 % Anzahlung oder "
-    "Garantiekarte; Restbetrag bei Anreise.",
-    "يشمل الإفطار. الإلغاء مجاني إلى غاية الساعة 00:00 من اليوم السابق بسبعة أيام (J-7). دفعة "
-    "مسبقة بنسبة 50% أو بطاقة بنكية كضمان؛ ويُؤدَّى الباقي عند الوصول.",
-    "含早餐。可在抵达前第7日（J-7）0点前免费取消。预付50%定金或提供银行卡担保；余款于抵达时支付。",
-    "조식 포함. 도착 7일 전(J-7) 자정까지 무료 취소 가능. 50% 선입금 또는 카드 보증; 잔액은 도착 시 "
-    "결제.",
-    "Завтрак включён. Бесплатная отмена до 00:00 за 7 дней (J-7) до заезда. Предоплата 50 % или "
-    "гарантийная карта; остаток по прибытии.")
+    "Petit-déjeuner inclus. Annulation gratuite jusqu'à J-7 à 00h00. Aucun acompte ; carte bancaire demandée uniquement en garantie ; règlement du séjour à l'arrivée.",
+        "Breakfast included. Free cancellation up to midnight 7 days before arrival. No deposit; a bank card is required only as a guarantee; the stay is paid on arrival.",
+        "Desayuno incluido. Cancelación gratuita hasta las 00h00 del día J-7. Sin anticipo; tarjeta bancaria solo como garantía; la estancia se abona a la llegada.",
+        "Colazione inclusa. Cancellazione gratuita fino alle ore 00:00 di J-7. Nessun anticipo; carta bancaria solo a titolo di garanzia; soggiorno saldato all'arrivo.",
+        "Frühstück inbegriffen. Kostenlose Stornierung bis 00:00 Uhr am Tag J-7. Keine Anzahlung; Bankkarte nur als Garantie; Bezahlung des Aufenthalts bei Anreise.",
+        "يشمل الإفطار. الإلغاء مجاني إلى غاية الساعة 00:00 من اليوم السابق بسبعة أيام (J-7). لا دفعة مسبقة؛ بطاقة بنكية كضمان فقط؛ ويُؤدَّى ثمن الإقامة عند الوصول.",
+        "含早餐。可在抵达前第7日（J-7）0点前免费取消。无需预付定金；仅需银行卡作担保；住宿费用于抵达时支付。",
+        "조식 포함. 도착 7일 전(J-7) 자정까지 무료 취소 가능. 선입금 없음; 카드는 보증 용도로만 요구; 숙박 요금은 도착 시 결제.",
+        "Завтрак включён. Бесплатная отмена до 00:00 за 7 дней (J-7) до заезда. Без предоплаты; банковская карта только как гарантия; оплата проживания по прибытии.")
 SYNTH_NONREF_H = _t('Tarif non remboursable', 'Non-refundable rate', 'Tarifa no reembolsable',
                      'Tariffa non rimborsabile', 'Nicht erstattungsfähiger Tarif',
                      'التعريفة غير القابلة للاسترداد', '不可退款价格', '환불 불가 요금제',

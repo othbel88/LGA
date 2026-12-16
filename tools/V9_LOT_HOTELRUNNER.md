@@ -45,6 +45,13 @@ Cause : la 1re image de galerie (portrait 1350 × 1800 affiché en 371 × 247) �
 | Rubis / Lalla Meriem | — | 95 / 94 | 2,9 / 3,0 s |
 Objectif LCP ≤ 2,5 s non atteint sur les pages de suites (simulation de réseau lent) ; il reste le visuel de combo Grenat et les polices préchargées, laissés en l'état pour ne pas dégrader le visuel validé. Mesures locales, non comparables à PageSpeed en ligne.
 
+## Tarif Flexible : acompte supprimé (16/12/2026, décision du propriétaire, prévaut sur toute instruction antérieure)
+- Tarif Flexible : aucun acompte ; carte bancaire valide exigée uniquement à titre de garantie ; séjour réglé à l'arrivée ; annulation gratuite jusqu'à J-7 à 00h00 (heure de Fès) ; conditions de no-show et de départ anticipé inchangées. La garantie n'est présentée ni comme un débit automatique, ni comme un paiement anticipé, ni comme une préautorisation.
+- Corrigé dans la source centrale `build/cgv_data.py` (9 langues) : CGV article 7, synthèse tarifaire (page Offres/CGV), clause d'annulation (suppression de la phrase sur les « avances » remboursées/déduites). Aucune autre occurrence dans les fiches, FAQ, formulaires, JSON-LD ou référentiel commercial.
+- Non modifiés (acomptes indépendants) : prestations restaurant/services (visiteurs externes), circuit (50 % à la confirmation).
+- Tarif Non remboursable inchangé (paiement intégral à la réservation, encaissement manuel par l'établissement).
+- Reste à faire hors site, sur validation : aligner la politique Flexible dans HotelRunner (non touché).
+
 ## Décisions prises sans validation préalable
 1. Descriptions : les affirmations non confirmées de l'ancien texte ont été retirées (cèdre, « TV satellite », accès PMR, « seule suite à fenêtres sur l'extérieur », pavement d'Al-Qarawiyyin pour Saphir, mobilier « sculpté à la main »…).
 2. Violette : « Junior Suite » seule (nom « Suite Violette ») ; équipements historiques (coffre-fort, téléphone) conservés car non contredits.
