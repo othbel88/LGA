@@ -32,7 +32,7 @@ PAGE_INTRO = _t(
  "Dopo il fermento dei vicoli della medina, ritrovate la dolcezza e la serenità del Grand Alcazar.\n\nIl nostro spazio benessere vi invita a rallentare, a riconnettervi con i vostri sensi e a scoprire le tradizioni marocchine di cura del corpo.\n\nTra i rituali ancestrali dell’hammam, i momenti di relax di un massaggio e la freschezza della nostra piccola piscina relax, concedetevi una pausa di tranquillità nel cuore di Fès.\n\nUn universo intimo, riservato esclusivamente agli ospiti della nostra maison.",
  "Nach dem Trubel der Gassen der Medina finden Sie im Le Grand Alcazar zu Sanftheit und Gelassenheit zurück.\n\nUnser Wellnessbereich lädt Sie ein, zur Ruhe zu kommen, Ihre Sinne neu zu entdecken und die marokkanischen Körperpflegetraditionen kennenzulernen.\n\nZwischen den altehrwürdigen Ritualen des Hamams, den entspannten Momenten einer Massage und der Erfrischung unseres kleinen Erfrischungspools gönnen Sie sich eine Auszeit der Ruhe im Herzen von Fès.\n\nEine intime Welt, ausschließlich unseren Hausgästen vorbehalten.",
  "بعد صخب أزقة المدينة، استعيدوا رقة وسكينة Le Grand Alcazar.\n\nتدعوكم مساحتنا المخصصة للاسترخاء إلى تهدئة الإيقاع، وإعادة التواصل مع حواسكم، واكتشاف التقاليد المغربية في العناية بالجسد.\n\nبين طقوس الحمّام العريقة، ولحظات الاسترخاء في جلسة تدليك، وانتعاش حوضنا الصغير، امنحوا أنفسكم لحظة من الهدوء في قلب فاس.\n\nعالم حميمي، مخصّص حصريًا لنزلاء دارنا.",
- "穿越麦地那喧嚣的小巷之后，在Le Grand Alcazar重拾温柔与宁静。\n\n我们的养生空间邀您放慢脚步，唤醒感官，探索摩洛哥传统的身体护理之道。\n\n在古老的土耳其浴仪式、按摩理疗的惬意时光与小型休闲泡池的清凉之间，在非斯的中心为自己留一段静谧时光。\n\n这是一处私密天地，仅为入住我们宅邸的宾客专属保留。",
+ "穿越麦地那喧嚣的小巷之后，在Le Grand Alcazar重拾温柔与宁静。\n\n我们的养生空间邀您放慢脚步，唤醒感官，探索摩洛哥传统的身体护理之道。\n\n在古老的摩洛哥蒸汽浴仪式、按摩理疗的惬意时光与小型休闲泡池的清凉之间，在非斯的中心为自己留一段静谧时光。\n\n这是一处私密天地，仅为入住我们宅邸的宾客专属保留。",
  "메디나 골목의 분주함을 뒤로하고, Le Grand Alcazar에서 부드러움과 평온을 되찾으세요.\n\n저희 웰니스 공간은 속도를 늦추고 감각을 되찾으며 모로코 전통 바디 케어를 경험할 수 있도록 당신을 초대합니다.\n\n유서 깊은 함맘 의식과 편안한 마사지의 순간, 그리고 저희 소형 휴식용 풀의 청량함 사이에서, 페스 한복판에서 고요한 휴식을 만끽하세요.\n\n저희 리아드에 머무는 투숙객만을 위한 은밀하고 특별한 공간입니다.",
  "После суеты улочек медины вновь обретите нежность и безмятежность Le Grand Alcazar.\n\nНаше пространство для отдыха приглашает вас замедлиться, заново открыть свои чувства и познакомиться с марокканскими традициями ухода за телом.\n\nМежду старинными ритуалами хаммама, расслабляющими моментами массажа и свежестью нашего небольшого бассейна для отдыха подарите себе паузу спокойствия в самом сердце Феса.\n\nЭтот камерный мир предназначен исключительно для гостей, проживающих в нашем доме.")
 
@@ -45,7 +45,7 @@ HAMMAM_SURTITLE = _t('UN RITUEL ANCESTRAL', 'AN ANCESTRAL RITUAL', 'UN RITUAL AN
 
 HAMMAM_TITLE = _t('Hammam traditionnel marocain', 'Traditional Moroccan Hammam', 'Hammam tradicional marroquí',
                    'Hammam tradizionale marocchino', 'Traditionelles marokkanisches Hammam', 'الحمام المغربي التقليدي',
-                   '摩洛哥传统土耳其浴', '전통 모로코 함맘', 'Традиционный марокканский хаммам')
+                   '摩洛哥传统蒸汽浴', '전통 모로코 함맘', 'Традиционный марокканский хаммам')
 
 HAMMAM_SIGNATURE = _t('La chaleur des traditions marocaines', 'The warmth of Moroccan traditions',
                        'El calor de las tradiciones marroquíes', 'Il calore delle tradizioni marocchine',
@@ -65,14 +65,14 @@ HAMMAM_BULLETS = [
  _t('Hammam privatisé pour chaque réservation.', 'The hammam is private for each booking.',
     'Hammam privatizado para cada reserva.', 'Hammam privatizzato per ogni prenotazione.',
     'Für jede Buchung privat genutztes Hammam.', 'الحمام مخصص بشكل خاص لكل حجز.',
-    '每次预订均享私人专用土耳其浴。', '예약 시마다 단독으로 이용하는 프라이빗 함맘.', 'Хаммам предоставляется в частное пользование при каждом бронировании.'),
+    '每次预订均享私人专用摩洛哥蒸汽浴。', '예약 시마다 단독으로 이용하는 프라이빗 함맘.', 'Хаммам предоставляется в частное пользование при каждом бронировании.'),
  _t('Sur rendez-vous, résidents uniquement.', 'By appointment, residents only.', 'Con cita previa, solo para huéspedes.',
     'Su appuntamento, solo per gli ospiti.', 'Nach Vereinbarung, nur für Hausgäste.',
     'بموعد مسبق، لنزلاء الدار فقط.', '需预约，仅限入住客人。', '예약제, 투숙객 전용.', 'По предварительной записи, только для гостей дома.'),
 ]
 
 HAMMAM_CTA = _t('Réserver mon hammam', 'Book My Hammam', 'Reservar mi hammam', 'Prenotare il mio hammam',
-                 'Mein Hammam buchen', 'احجزوا جلسة الحمام الخاصة بي', '预订我的土耳其浴', '함맘 예약하기',
+                 'Mein Hammam buchen', 'احجزوا جلسة الحمام الخاصة بي', '预订我的摩洛哥蒸汽浴', '함맘 예약하기',
                  'Забронировать хаммам')
 
 HAMMAM_PRICE_DUR = _t('45 minutes', '45 minutes', '45 minutos', '45 minuti', '45 Minuten', '45 دقيقة', '45分钟',
@@ -179,7 +179,7 @@ WA_MESSAGE_HAMMAM = _t(
  "Buongiorno, desidero prenotare un hammam (45 minuti, ⟦well.hammam⟧ MAD) durante il mio soggiorno al Grand Alcazar. Potreste confermarmi la disponibilità?",
  "Guten Tag, ich möchte während meines Aufenthalts im Le Grand Alcazar ein Hammam (45 Minuten, ⟦well.hammam⟧ MAD) buchen. Könnten Sie mir die Verfügbarkeit bestätigen?",
  "مرحبًا، أرغب في حجز جلسة حمام (45 دقيقة، ⟦well.hammam⟧ درهم) خلال إقامتي في Le Grand Alcazar. هل يمكنكم تأكيد التوفر؟",
- "您好，我想在入住Le Grand Alcazar期间预订一次土耳其浴（45分钟，⟦well.hammam⟧迪拉姆），请问能否确认空位情况？",
+ "您好，我想在入住Le Grand Alcazar期间预订一次摩洛哥蒸汽浴（45分钟，⟦well.hammam⟧迪拉姆），请问能否确认空位情况？",
  "안녕하세요, Le Grand Alcazar에 머무는 동안 함맘(45분, ⟦well.hammam⟧ MAD)을 예약하고 싶습니다. 예약 가능 여부를 확인해 주시겠어요?",
  "Здравствуйте, я хотел(а) бы забронировать хаммам (45 минут, ⟦well.hammam⟧ MAD) во время моего пребывания в Le Grand Alcazar. Не могли бы вы подтвердить наличие свободного времени?")
 

@@ -63,6 +63,13 @@ Même lot que la suppression de l'acompte Flexible. Sources : `rooms_data.py` (`
 - **Moulay Driss** : « la plus spacieuse des suites » confirmé par le propriétaire (légèrement plus grande que Turquoise, les deux affichées à 40 m²) ; 40 m² confirmés dans les neuf langues (le site ne contenait plus 45 m² ; seule l'ancienne description anglaise de HotelRunner est à corriger).
 - `tests/test_site.py` contrôle chacune de ces règles sur les 126 fiches générées, JSON-LD compris.
 
+## Harmonisation des services généraux (16/12/2026, référentiel §4)
+- Équipements des 14 chambres : intégrés par le lot précédent (84b9ebd), non refaits.
+- Contact : « peut accueillir les personnes à mobilité réduite » remplacé (9 langues) par « accès sans marches depuis la rue ; espaces communs accessibles en fauteuil roulant » (aucune présentation comme intégralement PMR).
+- Chinois : le hammam n'est plus « turc » (土耳其浴) mais « 摩洛哥蒸汽浴 » (Accueil, Bien-être, Privilèges, formulaire).
+- Contrôle de contradictions (réception 24h/24, bar/alcool, transats, solarium, cheminée, ascenseur, voiturier, vélos, jet-ski, baby-sitting, extinction automatique, sécurité 24h/24) : aucune autre occurrence dans les pages hors fiches de chambres.
+- §5 (intégration éditoriale) : le texte reçu s'arrête à « Conc… » ; non appliqué au-delà. Aucun catalogue d'équipements ajouté, aucun nouveau tarif.
+
 ## Décisions prises sans validation préalable
 1. Descriptions : les affirmations non confirmées de l'ancien texte ont été retirées (cèdre, « TV satellite », accès PMR, « seule suite à fenêtres sur l'extérieur », pavement d'Al-Qarawiyyin pour Saphir, mobilier « sculpté à la main »…).
 2. Violette : « Junior Suite » seule (nom « Suite Violette ») ; équipements historiques (coffre-fort, téléphone) conservés car non contredits.

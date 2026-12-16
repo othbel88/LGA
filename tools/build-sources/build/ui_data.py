@@ -148,15 +148,15 @@ C_HOW = _t('Pour réserver une chambre, utilisez le bouton « Réserver » en ha
            '객실 예약은 페이지 상단의 ‘예약’ 버튼을 이용해 주세요. 식사, 투어, 트리트먼트 및 기타 문의는 아래 양식을 이용해 주세요.',
            'Чтобы забронировать номер, нажмите кнопку «Забронировать» в верхней части страницы. Для брони стола, экскурсии, процедуры и по другим вопросам заполните форму ниже.')
 C_ACCESS = _t(
-    '<b>Bien situé, facile d’accès :</b> à 200 m de la médersa Bouanania et de la place Batha, à 5 minutes en voiture de la ville nouvelle, à 15 km de l’aéroport de Fès-Saïs. Le riad peut accueillir les personnes à mobilité réduite.',
-    '<b>Well located, easy to reach:</b> 200 m from the Bouanania Madrasa and Batha Square, 5 minutes by car from the new town, 15 km from Fès-Saïs airport. The riad can accommodate guests with reduced mobility.',
-    '<b>Bien situado y de fácil acceso:</b> a 200 m de la madraza Bouanania y de la plaza Batha, a 5 minutos en coche de la ciudad nueva y a 15 km del aeropuerto de Fez-Saïs. El riad puede acoger a personas con movilidad reducida.',
-    '<b>Posizione comoda e facile da raggiungere:</b> a 200 m dalla madrasa Bouanania e da piazza Batha, a 5 minuti d’auto dalla città nuova, a 15 km dall’aeroporto di Fès-Saïs. Il riad può accogliere persone a mobilità ridotta.',
-    '<b>Gut gelegen und leicht erreichbar:</b> 200 m von der Medersa Bou Inania und der Place Batha, 5 Autominuten von der Neustadt, 15 km vom Flughafen Fès-Saïs. Das Riad kann Gäste mit eingeschränkter Mobilität aufnehmen.',
-    '<b>موقع مميز وسهل الوصول:</b> على بعد 200 متر من المدرسة البوعنانية وساحة البطحاء، و5 دقائق بالسيارة من المدينة الجديدة، و15 كلم من مطار فاس سايس. ويمكن للرياض استقبال الأشخاص محدودي الحركة.',
-    '<b>位置优越，交通便利：</b>距布伊纳尼亚经学院和Batha广场200米，驾车5分钟可达新城，距非斯-赛斯机场15公里。里亚德可接待行动不便的客人。',
-    '<b>편리한 위치:</b> 부 이나니아 마드라사와 바타 광장에서 200m, 신시가지까지 차로 5분, 페스-사이스 공항에서 15km 거리입니다. 거동이 불편한 분도 투숙하실 수 있습니다.',
-    '<b>Удобное расположение:</b> 200 м от медресе Бу-Инания и площади Батха, 5 минут на машине от нового города, 15 км от аэропорта Фес-Саис. Риад может принять гостей с ограниченной подвижностью.')
+    '<b>Bien situé, facile d’accès :</b> à 200 m de la médersa Bouanania et de la place Batha, à 5 minutes en voiture de la ville nouvelle, à 15 km de l’aéroport de Fès-Saïs. Accès sans marches depuis la rue ; les espaces communs sont accessibles en fauteuil roulant.',
+    '<b>Well located, easy to reach:</b> 200 m from the Bouanania Madrasa and Batha Square, 5 minutes by car from the new town, 15 km from Fès-Saïs airport. Step-free access from the street; the common areas are wheelchair accessible.',
+    '<b>Bien situado y de fácil acceso:</b> a 200 m de la madraza Bouanania y de la plaza Batha, a 5 minutos en coche de la ciudad nueva y a 15 km del aeropuerto de Fez-Saïs. Acceso sin escalones desde la calle; las zonas comunes son accesibles en silla de ruedas.',
+    '<b>Posizione comoda e facile da raggiungere:</b> a 200 m dalla madrasa Bouanania e da piazza Batha, a 5 minuti d’auto dalla città nuova, a 15 km dall’aeroporto di Fès-Saïs. Accesso senza gradini dalla strada; gli spazi comuni sono accessibili in sedia a rotelle.',
+    '<b>Gut gelegen und leicht erreichbar:</b> 200 m von der Medersa Bou Inania und der Place Batha, 5 Autominuten von der Neustadt, 15 km vom Flughafen Fès-Saïs. Stufenloser Zugang von der Straße; die Gemeinschaftsbereiche sind rollstuhlgerecht zugänglich.',
+    '<b>موقع مميز وسهل الوصول:</b> على بعد 200 متر من المدرسة البوعنانية وساحة البطحاء، و5 دقائق بالسيارة من المدينة الجديدة، و15 كلم من مطار فاس سايس. مدخل من الشارع بلا درج؛ والأماكن المشتركة يمكن الوصول إليها بالكرسي المتحرك.',
+    '<b>位置优越，交通便利：</b>距布伊纳尼亚经学院和Batha广场200米，驾车5分钟可达新城，距非斯-赛斯机场15公里。从街道进入无台阶；公共区域可供轮椅通行。',
+    '<b>편리한 위치:</b> 부 이나니아 마드라사와 바타 광장에서 200m, 신시가지까지 차로 5분, 페스-사이스 공항에서 15km 거리입니다. 거리에서 계단 없이 진입할 수 있으며, 공용 공간은 휠체어로 이용하실 수 있습니다.',
+    '<b>Удобное расположение:</b> 200 м от медресе Бу-Инания и площади Батха, 5 минут на машине от нового города, 15 км от аэропорта Фес-Саис. Вход с улицы без ступеней; общие зоны доступны для гостей на инвалидных колясках.')
 MAP_BUTTON = _t('Afficher la carte Google Maps', 'Show the Google map', 'Mostrar el mapa de Google', 'Mostra la mappa di Google',
                 'Google-Karte anzeigen', 'عرض خريطة Google', '显示 Google 地图', 'Google 지도 보기', 'Показать карту Google')
 MAP_NOTE = _t('En affichant la carte, votre navigateur se connecte aux services de Google, qui peut déposer des cookies.',

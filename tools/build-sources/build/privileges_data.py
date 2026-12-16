@@ -628,7 +628,7 @@ TERMS_BULLETS = [
     "Lo sconto del 10% si applica esclusivamente ai trattamenti di massaggio dei clienti idonei durante il loro soggiorno; non si applica all'hammam né alla piega, e non è cumulabile con altre promozioni sui massaggi.",
     "Der Rabatt von 10 % gilt ausschließlich für Massagebehandlungen berechtigter Gäste während ihres Aufenthalts; er gilt nicht für den Hamam oder das Föhnen/Styling und ist nicht mit anderen Massage-Aktionen kombinierbar.",
     "ينطبق خصم 10% حصريًا على جلسات المساج للنزلاء المؤهلين خلال إقامتهم؛ ولا ينطبق على الحمام المغربي أو تصفيف الشعر، ولا يُجمع مع عروض أخرى خاصة بالمساج.",
-    "9折优惠仅适用于符合条件的客人在其入住期间的按摩理疗服务；不适用于土耳其浴（hammam）或吹风造型服务，且不可与其他按摩优惠叠加使用。",
+    "9折优惠仅适用于符合条件的客人在其入住期间的按摩理疗服务；不适用于蒸汽浴（hammam）或吹风造型服务，且不可与其他按摩优惠叠加使用。",
     "10% 할인은 체류 기간 중 해당 요건을 충족하는 고객의 마사지 트리트먼트에만 적용되며, 하맘(함맘)이나 블로우드라이 서비스에는 적용되지 않고 다른 마사지 프로모션과 중복 적용될 수 없습니다.",
     "Скидка 10% применяется только к массажным процедурам для соответствующих гостей в течение их пребывания; она не распространяется на хаммам или укладку феном и не суммируется с другими акциями на массаж."),
  _t("Le transfert aéroport offert s’applique uniquement au trajet aller, à raison d’un transfert par réservation, pour un séjour de 3 nuits ou plus dont la date d’arrivée se situe en dehors de la haute saison ; il n’inclut pas le trajet retour.",

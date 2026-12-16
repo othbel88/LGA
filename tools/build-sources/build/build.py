@@ -414,7 +414,7 @@ WELLBEING = {
  'it': ('Benessere', 'Il tempo di rallentare', 'Un hammam privato, massaggi su misura e una piccola piscina relax: una pausa di calma nel cuore della medina.'),
  'de': ('Wellness', 'Zeit, innezuhalten', 'Ein privates Hammam, maßgeschneiderte Massagen und ein kleiner Erfrischungspool – eine ruhige Auszeit im Herzen der Medina.'),
  'ar': ('الاسترخاء والعناية', 'وقتٌ للتباطؤ', 'حمّام خاص، وجلسات تدليك مخصصة، وحوض صغير للاسترخاء والانتعاش: استراحة هادئة في قلب المدينة العتيقة.'),
- 'zh': ('养生理疗', '放慢脚步的时光', '私人土耳其浴、定制按摩，还有小型休闲泡池——古城深处的静谧时光。'),
+ 'zh': ('养生理疗', '放慢脚步的时光', '私人摩洛哥蒸汽浴、定制按摩，还有小型休闲泡池——古城深处的静谧时光。'),
  'ko': ('웰니스', '느려지는 시간', '전용 함맘, 맞춤 마사지, 그리고 소형 휴식용 풀—메디나 중심에서 누리는 고요한 휴식.'),
  'ru': ('Велнес', 'Время замедлить шаг', 'Отдельный хаммам, массаж по индивидуальному подходу и небольшой бассейн для отдыха — тихая передышка в сердце медины.'),
 }
@@ -880,7 +880,7 @@ WB_POOL_NAME = {'fr': 'Bassin de fraîcheur', 'en': 'Plunge pool', 'es': 'Peque�
 HOTEL_AMENITIES = ('restaurant', 'hammam', 'massage', 'terraces', 'pool')
 AMENITY_NAMES = {
     'restaurant': {'fr': 'Restaurant', 'en': 'Restaurant', 'es': 'Restaurante', 'it': 'Ristorante', 'de': 'Restaurant', 'ar': 'مطعم', 'zh': '餐厅', 'ko': '레스토랑', 'ru': 'Ресторан'},
-    'hammam': {'fr': 'Hammam', 'en': 'Hammam', 'es': 'Hammam', 'it': 'Hammam', 'de': 'Hammam', 'ar': 'الحمام المغربي', 'zh': '土耳其浴', 'ko': '함맘', 'ru': 'Хаммам'},
+    'hammam': {'fr': 'Hammam', 'en': 'Hammam', 'es': 'Hammam', 'it': 'Hammam', 'de': 'Hammam', 'ar': 'الحمام المغربي', 'zh': '摩洛哥蒸汽浴', 'ko': '함맘', 'ru': 'Хаммам'},
     'massage': {'fr': 'Massages', 'en': 'Massages', 'es': 'Masajes', 'it': 'Massaggi', 'de': 'Massagen', 'ar': 'تدليك', 'zh': '按摩', 'ko': '마사지', 'ru': 'Массаж'},
     'terraces': {'fr': 'Terrasses', 'en': 'Terraces', 'es': 'Terrazas', 'it': 'Terrazze', 'de': 'Terrassen', 'ar': 'سطوح', 'zh': '露台', 'ko': '테라스', 'ru': 'Террасы'},
     'pool': WB_POOL_NAME,
