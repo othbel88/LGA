@@ -57,10 +57,10 @@ Même lot que la suppression de l'acompte Flexible. Sources : `rooms_data.py` (`
 - **14 chambres** : bouilloire électrique, télévision satellite avec télécommande (un seul intitulé), articles de toilette gratuits, linge de lit, détecteur de fumée, fenêtres ouvrables, ventilation individuelle, en plus des équipements déjà validés.
 - **Inexistants partout** : téléphone, canapé-lit, réveil, radio, minibar, espace séparé de stockage des bagages. Les lits individuels supplémentaires des suites sont de vrais lits, aménagés en banquettes de salon en journée (précisé dans les 10 descriptions concernées).
 - **Fenêtre de salle de bains** : toutes sauf Lilas. **Espace petit-déjeuner et porte-bagages** : les 11 suites, Violette comprise ; pas Grenadine, Lotus, Lilas.
-- **Moustiquaires** : Saphir, Dahlia, Grenat, Grenadine uniquement.
+- **Moustiquaires aux fenêtres** (pas autour des lits) : Saphir, Dahlia, Grenat, Grenadine uniquement.
 - **Hauteurs exactes** (le mot « environ » est retiré) : 6 m Ambre, Émeraude, Rubis, Turquoise, Moulay Driss, Lalla Meriem, Diamant ; 4 m Saphir, Dahlia, Grenat, Grenadine ; 2,50 m Violette, Lilas, Lotus.
 - **Vue sur le patio** : ajoutée à Violette ; aucune pour Saphir, Dahlia, Grenat, Grenadine. En chinois, « 庭院 » (notre mot pour patio) désignait aussi le riad dans les textes du 3e étage : remplacé par « 里亚德 ». En coréen, « 리야드 » (Riyad, la ville) corrigé en « 리아드 » dans les mêmes phrases.
-- **Moulay Driss** : 40 m² confirmés dans les neuf langues (le site ne contenait plus 45 m² ; seule l'ancienne description anglaise de HotelRunner est à corriger).
+- **Moulay Driss** : « la plus spacieuse des suites » confirmé par le propriétaire (légèrement plus grande que Turquoise, les deux affichées à 40 m²) ; 40 m² confirmés dans les neuf langues (le site ne contenait plus 45 m² ; seule l'ancienne description anglaise de HotelRunner est à corriger).
 - `tests/test_site.py` contrôle chacune de ces règles sur les 126 fiches générées, JSON-LD compris.
 
 ## Décisions prises sans validation préalable

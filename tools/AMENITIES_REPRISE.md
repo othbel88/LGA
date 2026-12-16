@@ -22,7 +22,7 @@ Ces informations prévalent sur les anciennes données, les précédents rapport
 | Bouilloire, TV satellite avec télécommande, articles de toilette gratuits, linge de lit, détecteur de fumée, fenêtres ouvrables, ventilation individuelle | les 14 |
 | Espace petit-déjeuner, porte-bagages | les 11 suites (Violette comprise) ; pas Grenadine, Lotus, Lilas |
 | Fenêtre de salle de bains | toutes sauf Lilas |
-| Moustiquaires | Saphir, Dahlia, Grenat, Grenadine |
+| Moustiquaires aux fenêtres (pas autour des lits) | Saphir, Dahlia, Grenat, Grenadine |
 | Hauts plafonds | 6 m : Ambre, Émeraude, Rubis, Turquoise, Moulay Driss, Lalla Meriem, Diamant ; 4 m : Saphir, Dahlia, Grenat, Grenadine (2,50 m, donc non : Violette, Lilas, Lotus) |
 | Vue sur le patio | ajouter Violette ; retirer si présente : Saphir, Dahlia, Grenat, Grenadine |
 | À ne sélectionner nulle part | téléphone, canapé-lit, réveil, radio, minibar, espace séparé de stockage des bagages |

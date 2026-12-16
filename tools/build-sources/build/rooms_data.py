@@ -175,7 +175,7 @@ AMEN = {
  'toiletries': _t('Articles de toilette gratuits', 'Free toiletries', 'Artículos de aseo gratuitos', 'Articoli da toeletta gratuiti', 'Kostenlose Pflegeprodukte', 'مستلزمات استحمام مجانية', '免费洗浴用品', '무료 세면도구', 'Бесплатные туалетные принадлежности'),
  'linen':   _t('Linge de lit', 'Bed linen', 'Ropa de cama', 'Biancheria da letto', 'Bettwäsche', 'بياضات الأسرّة', '床上用品', '침구', 'Постельное бельё'),
  'windows': _t('Fenêtres ouvrables', 'Windows that open', 'Ventanas que se abren', 'Finestre apribili', 'Fenster zum Öffnen', 'نوافذ قابلة للفتح', '可开启的窗户', '개폐 가능한 창문', 'Открывающиеся окна'),
- 'mosquito': _t('Moustiquaires', 'Mosquito netting', 'Mosquiteras', 'Zanzariere', 'Mückenschutznetze', 'شباك واقية من البعوض', '防蚊网', '모기장', 'Москитные сетки'),
+ 'mosquito': _t('Moustiquaires aux fenêtres', 'Window mosquito screens', 'Mosquiteras en las ventanas', 'Zanzariere alle finestre', 'Mückenschutzgitter an den Fenstern', 'شبك واقٍ من البعوض على النوافذ', '防蚊纱窗', '창문 방충망', 'Москитные сетки на окнах'),
  'smoke':   _t('Détecteur de fumée', 'Smoke detector', 'Detector de humo', 'Rilevatore di fumo', 'Rauchmelder', 'كاشف دخان', '烟雾探测器', '연기 감지기', 'Датчик дыма'),
  'bathrobe': _t('Peignoirs mis gracieusement à disposition pendant le séjour', 'Complimentary bathrobes provided for use during your stay', 'Albornoces de cortesía a su disposición durante la estancia', 'Accappatoi messi gratuitamente a disposizione durante il soggiorno', 'Bademäntel stehen Ihnen während Ihres Aufenthalts kostenfrei zur Verfügung', 'أرواب استحمام متاحة للاستخدام مجانًا طوال مدة الإقامة', '住宿期间免费提供浴袍供您使用', '숙박 기간 중 가운 무료 이용', 'Банные халаты предоставляются бесплатно на время проживания'),
 }
