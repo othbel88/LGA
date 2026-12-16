@@ -170,7 +170,7 @@
  if(room){var rm=location.pathname.match(/suites-chambres-1\/(.+?)\/?$/);track('room_view',{room_id:rm?rm[1].replace(/\//g,'-'):null})}
  D.addEventListener('click',function(e){
   var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');
-  if(/hotelrunner\.com/.test(h))track('hotelrunner_click');
+  if(/hotelrunner\.com/.test(h)){if(!a.closest('#av-modal'))track('hotelrunner_click')}
   else if(/^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(h))track('whatsapp_click');
   else if(/^tel:/.test(h))track('phone_click');
   else if(/^mailto:/.test(h))track('email_click');
@@ -326,6 +326,19 @@
    gw.classList.toggle('multi',multi)}
   gw.appendChild(row(0,false));
   nr.addEventListener('change',rooms);
+  /* critères conservés pendant la navigation (sessionStorage : dates et voyageurs uniquement, aucune donnée personnelle) */
+  function state(){var g=[];qa('.av-room',gw).forEach(function(e,i){var ages=qa('[name^=age-'+i+'-]',e).map(function(s){return s.value});
+   g.push({a:q('[name=ad-'+i+']',e).value,c:q('[name=ch-'+i+']',e).value,g:ages})});return{i:inD.value,o:outD.value,r:nr.value,g:g}}
+  function save(){try{sessionStorage.setItem('lga_avail',JSON.stringify(state()))}catch(e){}}
+  function restore(){var st;try{st=JSON.parse(sessionStorage.getItem('lga_avail')||'null')}catch(e){}
+   if(!st||!st.g)return;
+   if(st.i&&st.i>=today){inD.value=st.i;outD.min=plus1(st.i);if(st.o&&st.o>st.i)outD.value=st.o}
+   var n=Math.min(+st.r||1,+box.getAttribute('data-max-rooms')||5);nr.value=n;rooms();
+   qa('.av-room',gw).forEach(function(e,i){var x=st.g[i];if(!x)return;
+    q('[name=ad-'+i+']',e).value=x.a;var ch=q('[name=ch-'+i+']',e);ch.value=x.c;ch.dispatchEvent(new Event('change'));
+    (x.g||[]).forEach(function(v,k){var s=q('[name=age-'+i+'-'+k+']',e);if(s)s.value=v})})}
+  f.addEventListener('change',save);
+  box.__av={restore:restore};restore();
   f.addEventListener('submit',function(e){
    e.preventDefault();
    var a=inD.value,b=outD.value;
@@ -342,7 +355,38 @@
    say('');
    var url=box.getAttribute('data-engine')+'?locale='+encodeURIComponent(box.getAttribute('data-locale'))+'&search='+encodeURIComponent(JSON.stringify(crit));
    track('availability_search',{page_type:box.getAttribute('data-ctx')||null,language:box.getAttribute('data-lang'),nights:crit.day_count,rooms:n,adults:ta,children:tc});
+   save();
    var l=D.createElement('a');l.href=url;l.target='_blank';l.rel='noopener';l.click();
+   if(box.closest&&box.closest('#av-modal'))closeModal();
   });
  });
+
+ /* --- fenêtre de réservation : tous les boutons « Réserver » d'hébergement ouvrent d'abord le formulaire du site ---
+    Le lien d'origine (moteur HotelRunner) reste dans le HTML comme solution de secours sans JavaScript. */
+ var modal=D.getElementById('av-modal'),lastFocus=null;
+ function openModal(t){
+  if(!modal)return;lastFocus=t||D.activeElement;modal.hidden=false;H.classList.add('av-lock');
+  var b=q('[data-avail]',modal);if(b&&b.__av)b.__av.restore();
+  var fi=q('[name=in]',modal);if(fi)fi.focus()}
+ function closeModal(){
+  if(!modal||modal.hidden)return;modal.hidden=true;H.classList.remove('av-lock');
+  if(lastFocus&&lastFocus.focus&&D.contains(lastFocus))lastFocus.focus();lastFocus=null}
+ if(modal){
+  q('.av-x',modal).addEventListener('click',closeModal);
+  modal.addEventListener('mousedown',function(e){if(e.target===modal)closeModal()});
+  D.addEventListener('keydown',function(e){
+   if(modal.hidden)return;
+   if(e.key==='Escape'||e.key==='Esc'){if(!q('.ck-banner:focus-within,.ck-manager.show')){e.preventDefault();closeModal()}return}
+   if(e.key==='Tab'&&modal.contains(D.activeElement)){
+    var fs=qa('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled])',modal).filter(function(x){return x.offsetParent!==null});
+    if(!fs.length)return;var a=fs[0],z=fs[fs.length-1];
+    if(e.shiftKey&&D.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&D.activeElement===z){e.preventDefault();a.focus()}}
+  });
+  D.addEventListener('click',function(e){
+   if(e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey)return;
+   var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.classList.contains('av-direct')||modal.contains(a))return;
+   if(!/^https:\/\/[^/]*hotelrunner\.com\/bv3\/search/.test(a.href))return;
+   e.preventDefault();openModal(a);
+  });
+ }
 })();
