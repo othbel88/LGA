@@ -525,6 +525,32 @@ for u, v in real.items():
                         probs.append(f'{u} : amenityFeature non confirmé « {a["name"]} »')
 check('services généraux : bloc Contact (7 rubriques × 9 langues), PMR non générale, hammam marocain, JSON-LD Hotel', probs)
 
+# ------------------------------------------------------------------ 10 ter. recherche de disponibilités (moteur HotelRunner BV3)
+probs = []
+import avail_data as _AV
+for l in LANGS:
+    base = os.path.join(OUT, '' if l == 'fr' else l)
+    loc = _AV.ENGINE_LOCALE[l]
+    pages = {'home': 'index.html', 'suites': 'suites-chambres-1/index.html', 'room': 'suites-chambres-1/suite-grenat/index.html',
+             'lotus': 'suites-chambres-1/chambre/lotus/index.html', 'lilas': 'suites-chambres-1/chambre/lilas/index.html'}
+    for k, rel in pages.items():
+        f = os.path.join(base, rel)
+        if not os.path.exists(f):
+            if k in ('lotus', 'lilas'): continue
+            probs.append(f'{l}/{k} : page absente'); continue
+        h = read(f)
+        n = h.count('data-avail')
+        if k in ('lotus', 'lilas'):
+            if n: probs.append(f'{l}/{k} : formulaire présent sur une chambre « sur demande »')
+            continue
+        if n != 1: probs.append(f'{l}/{k} : {n} formulaire(s) au lieu de 1')
+        if f'data-locale="{loc}"' not in h: probs.append(f'{l}/{k} : code de langue moteur incorrect')
+        if 'form action' in h.split('data-avail', 1)[-1][:3000].lower(): probs.append(f'{l}/{k} : action de formulaire inter-domaine')
+    h = read(os.path.join(base, 'index.html'))
+    for m in re.findall(r'href="(https://le-grand-alcazar-riad\.hotelrunner\.com/bv3/search[^"]*)"', h):
+        if f'?locale={loc}' not in m: probs.append(f'{l} : lien moteur sans locale ({m})')
+check('recherche de disponibilités : formulaire (accueil, Suites, fiches réservables, pas Lotus/Lilas), locale moteur sur les 9 langues', probs)
+
 # ------------------------------------------------------------------ 11. sitemap, robots, données serveur
 probs = []
 sm = os.path.join(OUT, 'sitemap.xml')

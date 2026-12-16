@@ -53,6 +53,8 @@ PREVIEW = os.environ.get('LGA_PREVIEW') == '1'
 # JAMAIS activer sans instruction explicite d'Othmane dans ce sens.
 DESERT_CIRCUIT_PUBLISHED = False
 HOT = C.BOOKING_ENGINE
+import avail_data as AV
+def avail_form(l, ctx): return AV.form_html(l, H.escape, HOT, ctx)
 WA = C.WHATSAPP
 LANGS = ['fr', 'en', 'es', 'it', 'de', 'ar', 'zh', 'ko', 'ru']
 NATIVE = {'fr': 'Français', 'en': 'English', 'es': 'Español', 'it': 'Italiano', 'de': 'Deutsch',
@@ -1300,7 +1302,8 @@ def home_main(l, d):
     hero = f'''<section class="hero" id="hero"><div class="hero-slides" data-slides="/js/slides.json" data-sizes="(orientation: portrait) 140vw, 100vw"><img src="{first}" class="on" alt="" fetchpriority="high" decoding="async"></div>
 <div class="hero-in"><span class="kicker">{H.escape(kick)}</span><h1>{H.escape(h_hero)}</h1><p class="hero-desc">{H.escape(h_desc)}</p>
 <div class="hero-cta"><a class="btn light" href="{U('notre-histoire')}">{H.escape(btn_discover)}</a><a class="btn hot" href="{HOT}" target="_blank" rel="noopener">{H.escape(btn_book)}</a></div></div>
-<div class="hero-meta"><span class="hero-dots"><i class="on"></i></span></div><span class="scrollcue" aria-hidden="true"></span></section>'''
+<div class="hero-meta"><span class="hero-dots"><i class="on"></i></span></div><span class="scrollcue" aria-hidden="true"></span></section>
+<div class="avail-band">{avail_form(l, 'home')}</div>'''
     # 2. Notre histoire
     paras = hist.select('.txt p')
     pics = [i['src'] for i in hist.select('.pics img')]
@@ -1976,6 +1979,7 @@ def build_page(l, slug):
             main = tune_main(source_main(l, slug))
         elif key == 'suites':
             main = (f'<section class="page suites"><h1>{H.escape(NAV[l][slug])}</h1>{N.suites_intro(l)}'
+                    f'<div class="avail-band in-page">{avail_form(l, "suites")}</div>'
                     f'<h2 class="sr-only">{H.escape(R.UI["rooms_heading"][l])}</h2>{rooms_grid(l)}'
                     f'{priv_catalog_banner_html(l, lambda s2: N.path(l, s2))}'
                     f'<a class="btn hot" href="{HOT}" target="_blank" rel="noopener">{H.escape(UI.SUITES_BUTTON[l])}</a></section>')
@@ -2294,7 +2298,7 @@ def build_room_page(l, slug):
                 combo_html = (f'<aside class="rcombo-box"><i class="orn"></i>{combo_img}'
                                f'<p class="rlink"><a href="{room_url(l, r["link_room"])}">{H.escape(link_txt)} →</a></p>'
                                f'<p class="rcombo">{H.escape(R.COMBO_GRENAT_GRENADINE[l])}</p></aside>')
-            body = (f'<div class="rtop">{gal}{card}</div><div class="rtxt"><p class="dc">{H.escape(r["desc"][l])}</p>{combo_html}</div>'
+            body = (f'<div class="rtop">{gal}{card}</div>' + ('' if r.get('on_request') else f'<div class="avail-band in-page">{avail_form(l, "room")}</div>') + f'<div class="rtxt"><p class="dc">{H.escape(r["desc"][l])}</p>{combo_html}</div>'
                     f'<div class="ramen"><h3>{H.escape(T("amen"))}</h3><ul>{am}</ul></div>')
             # SEO v7 §20 : schéma HotelRoom — uniquement sur les fiches complètes, à partir des
             # seuls faits déjà présents dans rooms_data.py (aucun prix inventé : les tarifs réels,
@@ -2526,6 +2530,7 @@ def finalize():
         y = href.sub(slash, x)
         first = os.path.relpath(f, OUT).split(os.sep)[0]
         y = place_names(y, first)
+        y = y.replace('href="' + HOT + '"', 'href="' + HOT + '?locale=' + AV.ENGINE_LOCALE.get(first, 'fr-FR') + '"')
         y = name_gallery_links(y, first if first in LANGS else 'fr')
         y = size_collage_photos(y)
         y = responsive_images(y)
