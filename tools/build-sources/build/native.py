@@ -4,6 +4,7 @@
 Remplacent les éléments hérités des pages Wix (menus, pied de page, formulaires, cartes de prestations, page de
 réservation). Les valeurs viennent de commercial.py, les textes de ui_data.py, les titres de seo_data.py.
 """
+import services_data as SD
 import html as H
 import json
 
@@ -215,7 +216,7 @@ def contact_main(l):
               f'<p>{esc(U.MAP_NOTE[l])}</p><button type="button" class="btn ghost map-load">{esc(U.MAP_BUTTON[l])}</button></div>'
               f'<a class="btn" href="{esc(C.MAP_LINK)}" target="_blank" rel="noopener">{esc(U.MAP_LINK[l])}</a></div>')
     return (f'<section class="page contact"><p>{U.C_LEAD[l]}</p><p>{esc(U.C_HOW[l])}</p>{coords}'
-            f'<p class="access">{U.C_ACCESS[l]}</p>{mapbox}{form}</section>')
+            f'<p class="access">{U.C_ACCESS[l]}</p>{SD.services_block(l, esc)}{mapbox}{form}</section>')
 
 
 # ------------------------------------------------------------------ page introuvable

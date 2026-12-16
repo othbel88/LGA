@@ -499,6 +499,32 @@ for l in LANGS:
     probs += [f'galerie {l} : catégorie inexistante « {t} »' for t, _ in captions[l] if 'Premium' in t]
 check('traductions résiduelles ciblées et marque', probs)
 
+# ------------------------------------------------------------------ 10 bis. services généraux (référentiel §4 V9)
+probs = []
+import json as _json
+for u, v in real.items():
+    l = lang_of(u)
+    if u.rstrip('/').endswith('/contact') or u in ('/contact/', '/contact'):
+        if len(v[2].select('section.cserv p')) != 7:
+            probs.append(f'{u} : bloc « services et informations pratiques » incomplet')
+        if re.search(r'mobilité réduite|reduced mobility|movilidad reducida|mobilità ridotta|eingeschränkter Mobilität|محدودي الحركة|行动不便|거동이 불편|ограниченной подвижностью', v[1]):
+            probs.append(f'{u} : accessibilité PMR présentée comme générale')
+    if l == 'zh' and '土耳其' in v[1]:
+        probs.append(f'{u} : hammam présenté comme turc')
+    for blk in v[2].find_all('script', type='application/ld+json'):
+        try:
+            d = _json.loads(blk.string or '')
+        except ValueError:
+            continue
+        for x in (d if isinstance(d, list) else [d]):
+            if x.get('@type') == 'Hotel':
+                if x.get('petsAllowed') is not False:
+                    probs.append(f'{u} : Hotel sans petsAllowed=false')
+                for a in x.get('amenityFeature', []):
+                    if re.search(r'24|piscine|swimming|parking|bar\\b|ascenseur|elevator', a['name'], re.I):
+                        probs.append(f'{u} : amenityFeature non confirmé « {a["name"]} »')
+check('services généraux : bloc Contact (7 rubriques × 9 langues), PMR non générale, hammam marocain, JSON-LD Hotel', probs)
+
 # ------------------------------------------------------------------ 11. sitemap, robots, données serveur
 probs = []
 sm = os.path.join(OUT, 'sitemap.xml')

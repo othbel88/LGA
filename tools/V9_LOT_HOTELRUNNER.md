@@ -68,7 +68,9 @@ Même lot que la suppression de l'acompte Flexible. Sources : `rooms_data.py` (`
 - Contact : « peut accueillir les personnes à mobilité réduite » remplacé (9 langues) par « accès sans marches depuis la rue ; espaces communs accessibles en fauteuil roulant » (aucune présentation comme intégralement PMR).
 - Chinois : le hammam n'est plus « turc » (土耳其浴) mais « 摩洛哥蒸汽浴 » (Accueil, Bien-être, Privilèges, formulaire).
 - Contrôle de contradictions (réception 24h/24, bar/alcool, transats, solarium, cheminée, ascenseur, voiturier, vélos, jet-ski, baby-sitting, extinction automatique, sécurité 24h/24) : aucune autre occurrence dans les pages hors fiches de chambres.
-- §5 (intégration éditoriale) : le texte reçu s'arrête à « Conc… » ; non appliqué au-delà. Aucun catalogue d'équipements ajouté, aucun nouveau tarif.
+- §5 : nouveau bloc « Services et informations pratiques » sur la page Contact (7 rubriques, 9 langues, source `build/services_data.py`), sans nouvelle page ni changement de navigation ni tarif. JSON-LD Hotel : amenityFeature complété (Wi-Fi gratuit, conciergerie, bagagerie gratuite, patio, bibliothèque) et `petsAllowed: false` ; aucune réception 24h/24, piscine, parking privé ou accessibilité intégrale déclarés.
+- §6 : cohérence vérifiée (Flexible sans acompte, Non remboursable non modifiable et paiement intégral, acomptes des prestations conservés). Taxe touristique 45 MAD : non modifiée, entrée en vigueur à confirmer avant publication.
+- Référentiel versionné : `tools/REFERENTIEL_EQUIPEMENTS_SERVICES.md` ; `AMENITIES_REPRISE.md` clôturé.
 
 ## Décisions prises sans validation préalable
 1. Descriptions : les affirmations non confirmées de l'ancien texte ont été retirées (cèdre, « TV satellite », accès PMR, « seule suite à fenêtres sur l'extérieur », pavement d'Al-Qarawiyyin pour Saphir, mobilier « sculpté à la main »…).

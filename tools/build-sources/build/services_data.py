@@ -1,0 +1,92 @@
+# -*- coding: utf-8 -*-
+"""Services et informations pratiques du riad (bloc de la page Contact) — référentiel §4 du lot V9 (16/12/2026).
+Uniquement des faits confirmés par la direction ; aucun tarif ni engagement commercial nouveau.
+Ne jamais annoncer : réception 24h/24 (le personnel est présent 24h/24, la réception est ouverte de 8h00 à 23h00), service de réveil,
+bar ou alcool, transats/solarium/cheminée, ascenseur, parking privé, voiturier, borne de recharge, vélos, jet-ski, garde d'enfants,
+aire de jeux, agents de sécurité 24h/24, extinction automatique, présence médicale permanente, accessibilité PMR intégrale.
+Traductions non relues par des locuteurs natifs."""
+from commercial import t as _t
+
+SERV_H = _t('Services et informations pratiques', 'Services and practical information', 'Servicios e información práctica',
+            'Servizi e informazioni pratiche', 'Services und praktische Informationen', 'الخدمات ومعلومات عملية',
+            '服务与实用信息', '서비스 및 이용 안내', 'Услуги и полезная информация')
+
+# chaque entrée : (lead, texte) ; _t(...) renvoie un dict par langue
+SERV = [
+ (_t('Accueil et conciergerie', 'Reception and concierge', 'Recepción y conserjería', 'Accoglienza e concierge', 'Empfang und Concierge',
+     'الاستقبال والكونسيرج', '接待与礼宾', '리셉션 및 컨시어지', 'Приём гостей и консьерж'),
+  _t("réception ouverte de 8h00 à 23h00, avec une présence sur place 24h/24 ; une arrivée après 23h00 est possible en prévenant le riad à l'avance. Arrivée à partir de 15h00, départ avant 12h00. Bagagerie gratuite, portier à l'entrée, porteur de bagages. Sur demande : enregistrement et départ express, change de devises, réservation de taxis, services postaux et de traduction.",
+     "reception is open from 8:00 am to 11:00 pm, with staff on site around the clock; arrival after 11:00 pm is possible if you let the riad know in advance. Check-in from 3:00 pm, check-out before 12:00 noon. Free luggage storage, a doorman at the entrance and a luggage porter. On request: express check-in and check-out, currency exchange, taxi booking, postal and translation services.",
+     "la recepción está abierta de 8:00 a 23:00, con personal presente en el riad las 24 horas; es posible llegar después de las 23:00 avisando previamente. Entrada a partir de las 15:00 y salida antes de las 12:00. Consigna de equipaje gratuita, portero en la entrada y servicio de maleteros. Bajo petición: registro y salida exprés, cambio de divisas, reserva de taxis, servicios postales y de traducción.",
+     "la reception è aperta dalle 8:00 alle 23:00, con personale presente in struttura 24 ore su 24; è possibile arrivare dopo le 23:00 avvisando in anticipo. Check-in dalle 15:00, check-out entro le 12:00. Deposito bagagli gratuito, portiere all'ingresso e servizio facchinaggio. Su richiesta: check-in e check-out rapidi, cambio valuta, prenotazione di taxi, servizi postali e di traduzione.",
+     "Die Rezeption ist von 8:00 bis 23:00 Uhr geöffnet; das Personal ist rund um die Uhr im Haus. Eine Ankunft nach 23:00 Uhr ist nach vorheriger Anmeldung möglich. Check-in ab 15:00 Uhr, Check-out bis 12:00 Uhr. Kostenlose Gepäckaufbewahrung, Portier am Eingang und Gepäckträgerservice. Auf Anfrage: Express-Check-in und -Check-out, Geldwechsel, Taxibuchung, Postdienste und Übersetzungsdienste.",
+     "الاستقبال مفتوح من الساعة 8:00 إلى 23:00، مع حضور الطاقم في الدار على مدار 24 ساعة؛ ويمكن الوصول بعد الساعة 23:00 بإبلاغ الرياض مسبقًا. تسجيل الوصول ابتداءً من 15:00 والمغادرة قبل 12:00. حفظ الأمتعة مجاني، وبواب عند المدخل، وخدمة حمل الأمتعة. عند الطلب: تسجيل الوصول والمغادرة السريعان، وصرف العملات، وحجز سيارات الأجرة، والخدمات البريدية وخدمات الترجمة.",
+     "前台开放时间为8:00至23:00，工作人员全天24小时在店；如需23:00后抵达，请提前告知。15:00起办理入住，12:00前退房。免费行李寄存，入口设有门童，并提供行李搬运服务。可按需提供：快速入住与退房、外币兑换、预订出租车、邮政及翻译服务。",
+     "리셉션은 8:00~23:00 운영되며, 직원은 24시간 상주합니다. 23:00 이후 도착은 사전에 알려 주시면 가능합니다. 체크인은 15:00부터, 체크아웃은 12:00 이전입니다. 무료 짐 보관, 입구 도어맨, 짐 운반 서비스를 제공합니다. 요청 시 간편 체크인·체크아웃, 환전, 택시 예약, 우편 및 통역 서비스를 이용하실 수 있습니다.",
+     "стойка регистрации работает с 8:00 до 23:00, персонал находится в доме круглосуточно; приезд после 23:00 возможен при предварительном уведомлении. Заезд с 15:00, выезд до 12:00. Бесплатное хранение багажа, швейцар у входа, услуги носильщика. По запросу: экспресс-регистрация и выезд, обмен валюты, заказ такси, почтовые услуги и услуги перевода.")),
+ (_t('Espaces à partager', 'Shared spaces', 'Espacios comunes', 'Spazi comuni', 'Gemeinschaftsbereiche', 'الأماكن المشتركة', '公共空间', '공용 공간', 'Общие пространства'),
+  _t("patio traditionnel, salon commun, terrasse panoramique avec mobilier d'extérieur et parasols, bibliothèque et espace de lecture, télévision et toilettes dans les espaces communs. Les chambres et les espaces intérieurs sont non-fumeurs, cigarettes électroniques comprises ; un espace fumeurs est aménagé sur la terrasse. Animaux non admis.",
+     "traditional patio, shared lounge, panoramic terrace with outdoor furniture and parasols, library and reading area, and a television and toilets in the common areas. Rooms and indoor spaces are non-smoking, e-cigarettes included; a smoking area is set aside on the terrace. Pets are not allowed.",
+     "patio tradicional, salón común, terraza panorámica con mobiliario de exterior y sombrillas, biblioteca y rincón de lectura, televisión y aseos en las zonas comunes. Las habitaciones y los espacios interiores son para no fumadores, también con cigarrillos electrónicos; hay una zona para fumadores en la terraza. No se admiten mascotas.",
+     "patio tradizionale, salotto comune, terrazza panoramica con arredi da esterno e ombrelloni, biblioteca e angolo lettura, televisione e servizi igienici negli spazi comuni. Camere e spazi interni sono non fumatori, sigarette elettroniche incluse; sulla terrazza è prevista un'area fumatori. Animali non ammessi.",
+     "traditioneller Patio, gemeinsamer Salon, Panoramaterrasse mit Außenmöbeln und Sonnenschirmen, Bibliothek mit Leseecke sowie Fernseher und Toiletten in den Gemeinschaftsbereichen. Zimmer und Innenräume sind Nichtraucherbereiche, E-Zigaretten eingeschlossen; auf der Terrasse gibt es einen Raucherbereich. Haustiere sind nicht erlaubt.",
+     "باحة تقليدية، وصالون مشترك، وسطح بانورامي بأثاث خارجي ومظلات، ومكتبة وركن للقراءة، وتلفاز ودورات مياه في الأماكن المشتركة. الغرف والمساحات الداخلية خالية من التدخين، بما في ذلك السجائر الإلكترونية، وتتوفر منطقة للمدخنين على السطح. الحيوانات الأليفة غير مسموح بها.",
+     "传统庭院、公共休息厅、配有户外家具和遮阳伞的全景露台、图书室与阅读区，公共区域设有电视和公共洗手间。客房及室内空间禁止吸烟（含电子烟），露台设有吸烟区。不接待宠物。",
+     "전통 파티오, 공용 라운지, 야외 가구와 파라솔이 있는 파노라마 테라스, 서재와 독서 공간이 있으며 공용 공간에는 TV와 화장실이 마련되어 있습니다. 객실과 실내 공간은 전자담배를 포함해 금연이며, 테라스에 흡연 구역이 있습니다. 반려동물은 입실할 수 없습니다.",
+     "традиционный патио, общая гостиная, панорамная терраса с уличной мебелью и зонтами, библиотека с зоной для чтения, телевизор и туалеты в общих зонах. В номерах и внутренних помещениях курение запрещено, включая электронные сигареты; на террасе есть зона для курения. Размещение с животными не допускается.")),
+ (_t('À table', 'Dining', 'En la mesa', 'A tavola', 'Kulinarik', 'المائدة', '餐饮', '식사', 'Кухня'),
+  _t("restaurant et table d'hôtes, service en chambre. Petit-déjeuner inclus dans les séjours, servi en chambre sur demande ; café du matin offert ; thé de bienvenue selon les conditions des Privilèges Alcazar. Menus végétariens et végétaliens ; menus enfants, sans gluten et régimes spécifiques sur demande ; café et thé sur demande ; chaises hautes au restaurant sur demande.",
+     "restaurant and table d'hôtes, with room service. Breakfast is included in stays and can be served in your room on request; complimentary morning coffee; welcome tea under the terms of the Alcazar Privileges. Vegetarian and vegan menus; children's, gluten-free and special-diet menus on request; coffee and tea on request; high chairs available at the restaurant on request.",
+     "restaurante y mesa de huéspedes, con servicio en la habitación. Desayuno incluido en la estancia, servido en la habitación bajo petición; café de la mañana de cortesía; té de bienvenida según las condiciones de los Privilegios Alcazar. Menús vegetarianos y veganos; menús infantiles, sin gluten y regímenes específicos bajo petición; café y té bajo petición; tronas en el restaurante bajo petición.",
+     "ristorante e tavola degli ospiti, con servizio in camera. Colazione inclusa nel soggiorno, servita in camera su richiesta; caffè del mattino offerto; tè di benvenuto secondo le condizioni dei Privilegi Alcazar. Menù vegetariani e vegani; menù per bambini, senza glutine e diete specifiche su richiesta; caffè e tè su richiesta; seggioloni al ristorante su richiesta.",
+     "Restaurant und Table d'hôtes, mit Zimmerservice. Das Frühstück ist im Aufenthalt inbegriffen und wird auf Wunsch im Zimmer serviert; Morgenkaffee als Aufmerksamkeit des Hauses; Willkommenstee gemäß den Bedingungen der Alcazar-Privilegien. Vegetarische und vegane Menüs; Kindermenüs, glutenfreie Menüs und besondere Ernährungsformen auf Anfrage; Kaffee und Tee auf Anfrage; Kinderhochstühle im Restaurant auf Anfrage.",
+     "مطعم ومائدة ضيوف، مع خدمة الغرف. الإفطار مشمول في الإقامة ويُقدَّم في الغرفة عند الطلب؛ قهوة الصباح مجانًا؛ وشاي الترحيب وفق شروط امتيازات الألكازار. قوائم نباتية وخالية من المنتجات الحيوانية؛ وقوائم للأطفال وخالية من الغلوتين وأنظمة غذائية خاصة عند الطلب؛ القهوة والشاي عند الطلب؛ كراسي عالية للأطفال في المطعم عند الطلب.",
+     "设有餐厅与主人家宴席，并提供送餐到房服务。住宿包含早餐，可按需送至客房；晨间咖啡免费；欢迎茶依据Alcazar专享礼遇的条件提供。提供素食与纯素菜单；儿童餐、无麸质餐及特殊饮食可按需安排；咖啡和茶可按需提供；餐厅可按需提供儿童高脚椅。",
+     "레스토랑과 테이블 도트(table d'hôtes)를 운영하며 룸서비스도 이용하실 수 있습니다. 숙박에 조식이 포함되며 요청 시 객실로 가져다 드립니다. 아침 커피는 무료이며, 웰컴 티는 Alcazar 프리빌리지 조건에 따라 제공됩니다. 채식·비건 메뉴가 있고, 어린이 메뉴, 글루텐 프리 및 특별 식단은 요청 시 준비해 드립니다. 커피와 차, 레스토랑 아기 의자도 요청 시 이용하실 수 있습니다.",
+     "ресторан и стол хозяев, обслуживание в номере. Завтрак включён в проживание и по запросу подаётся в номер; утренний кофе в подарок; приветственный чай — на условиях программы привилегий Alcazar. Вегетарианское и веганское меню; детское меню, меню без глютена и особые диеты по запросу; кофе и чай по запросу; детские стульчики в ресторане по запросу.")),
+ (_t('Au quotidien', 'Everyday comfort', 'Día a día', 'Comodità quotidiane', 'Im Alltag', 'في الحياة اليومية', '日常服务', '일상 서비스', 'Повседневные удобства'),
+  _t("ménage quotidien gratuit, serviettes fournies et changées ; blanchisserie et repassage payants, nettoyage à sec, fer et planche à repasser, prêt de parapluies, le tout sur demande ; impression et photocopie ; jeux de société ; lits bébé selon les conditions et tarifs en vigueur.",
+     "free daily housekeeping, with towels provided and changed; paid laundry and ironing, dry cleaning, an iron and ironing board and umbrella loan, all on request; printing and photocopying; board games; baby cots under the terms and rates in force.",
+     "limpieza diaria gratuita, con toallas facilitadas y cambiadas; lavandería y planchado de pago, limpieza en seco, plancha y tabla de planchar y préstamo de paraguas, todo bajo petición; impresión y fotocopias; juegos de mesa; cunas según las condiciones y tarifas vigentes.",
+     "pulizia quotidiana gratuita, con asciugamani forniti e cambiati; lavanderia e stiratura a pagamento, lavaggio a secco, ferro e asse da stiro e prestito di ombrelli, il tutto su richiesta; stampa e fotocopie; giochi da tavolo; culle secondo le condizioni e le tariffe in vigore.",
+     "tägliche Zimmerreinigung kostenlos, Handtücher werden bereitgestellt und gewechselt; kostenpflichtiger Wäsche- und Bügelservice, chemische Reinigung, Bügeleisen mit Bügelbrett und Regenschirmverleih, jeweils auf Anfrage; Druck- und Kopierservice; Gesellschaftsspiele; Babybetten gemäß den geltenden Bedingungen und Preisen.",
+     "خدمة تنظيف يومية مجانية، مع توفير المناشف وتبديلها؛ وخدمات الغسيل والكي المدفوعة والتنظيف الجاف ومكواة مع لوح كي وإعارة المظلات، كلها عند الطلب؛ والطباعة والتصوير؛ وألعاب الطاولة؛ وأسرّة الأطفال وفق الشروط والأسعار المعمول بها.",
+     "每日免费客房清洁，提供并更换毛巾；收费洗衣与熨烫、干洗、熨斗和熨衣板、雨伞借用均可按需提供；另有打印与复印服务、桌游，婴儿床按现行条件和价格提供。",
+     "객실 청소는 매일 무료이며 수건은 비치·교체해 드립니다. 유료 세탁·다림질, 드라이클리닝, 다리미와 다림판, 우산 대여는 요청 시 이용하실 수 있습니다. 인쇄·복사 서비스와 보드게임이 있으며, 유아용 침대는 현행 조건과 요금에 따릅니다.",
+     "ежедневная уборка бесплатно, полотенца предоставляются и меняются; платные стирка и глажка, химчистка, утюг с гладильной доской и зонты — по запросу; печать и копирование; настольные игры; детские кроватки на действующих условиях и по действующим тарифам.")),
+ (_t('Sécurité et assistance', 'Safety and assistance', 'Seguridad y asistencia', 'Sicurezza e assistenza', 'Sicherheit und Hilfe', 'الأمان والمساعدة', '安全与协助', '안전 및 지원', 'Безопасность и помощь'),
+  _t("vidéosurveillance des espaces communs, des entrées et de l'extérieur, extincteurs, alarme incendie, éclairage de secours, détecteurs de fumée dans les chambres. Trousse de premiers secours, médecin et assistance médicale sur demande.",
+     "video surveillance of the common areas, entrances and exterior, fire extinguishers, fire alarm, emergency lighting and smoke detectors in the rooms. First-aid kit, doctor and medical assistance on request.",
+     "videovigilancia de las zonas comunes, las entradas y el exterior, extintores, alarma de incendios, iluminación de emergencia y detectores de humo en las habitaciones. Botiquín de primeros auxilios, médico y asistencia médica bajo petición.",
+     "videosorveglianza degli spazi comuni, degli ingressi e dell'esterno, estintori, allarme antincendio, illuminazione di emergenza e rilevatori di fumo nelle camere. Kit di primo soccorso, medico e assistenza medica su richiesta.",
+     "Videoüberwachung der Gemeinschaftsbereiche, der Eingänge und des Außenbereichs, Feuerlöscher, Brandmeldeanlage, Notbeleuchtung und Rauchmelder in den Zimmern. Erste-Hilfe-Set, Arzt und medizinische Hilfe auf Anfrage.",
+     "مراقبة بالكاميرات للأماكن المشتركة والمداخل والمحيط الخارجي، ومطافئ، وجهاز إنذار من الحريق، وإضاءة طوارئ، وكواشف دخان في الغرف. حقيبة إسعافات أولية وطبيب ومساعدة طبية عند الطلب.",
+     "公共区域、出入口及外部均设有视频监控，配备灭火器、火灾报警系统和应急照明，客房内装有烟雾探测器。急救包、医生及医疗协助可按需提供。",
+     "공용 공간, 출입구 및 외부에 CCTV가 설치되어 있으며, 소화기, 화재 경보 시스템, 비상 조명이 있고 객실에는 연기 감지기가 있습니다. 구급 상자, 의사 및 의료 지원은 요청 시 이용하실 수 있습니다.",
+     "видеонаблюдение в общих зонах, у входов и снаружи, огнетушители, пожарная сигнализация, аварийное освещение, дымовые датчики в номерах. Аптечка первой помощи, врач и медицинская помощь — по запросу.")),
+ (_t('Accès et stationnement', 'Access and parking', 'Acceso y aparcamiento', 'Accesso e parcheggio', 'Anfahrt und Parken', 'الوصول وركن السيارات', '交通与停车', '오시는 길과 주차', 'Подъезд и парковка'),
+  _t("parking public payant à environ 100 mètres à pied ; assistance avec les bagages.",
+     "paid public car park about 100 metres away on foot; help with luggage.",
+     "aparcamiento público de pago a unos 100 metros a pie; ayuda con el equipaje.",
+     "parcheggio pubblico a pagamento a circa 100 metri a piedi; assistenza con i bagagli.",
+     "gebührenpflichtiger öffentlicher Parkplatz in etwa 100 Metern Entfernung zu Fuß; Hilfe mit dem Gepäck.",
+     "موقف عمومي مدفوع على بعد نحو 100 متر سيرًا على الأقدام؛ مع المساعدة في حمل الأمتعة.",
+     "步行约100米处有收费公共停车场；可协助搬运行李。",
+     "도보 약 100m 거리에 유료 공영 주차장이 있으며, 짐 운반을 도와드립니다.",
+     "платная общественная парковка в 100 м пешком; помощь с багажом.")),
+ (_t('Bien-être et sur demande', 'Wellbeing and on request', 'Bienestar y bajo petición', 'Benessere e su richiesta', 'Wellness und auf Anfrage', 'العناية والخدمات عند الطلب', '养生与按需服务', '웰빙 및 요청 서비스', 'Здоровье и услуги по запросу'),
+  _t("bassin de fraîcheur gratuit et non chauffé, réservé aux résidents, avec serviettes sur demande. Sur demande également : location de voitures, sorties à cheval, navette vers les salons professionnels, événements privés, anniversaires, mariages et privatisation du riad.",
+     "a free, unheated plunge pool reserved for guests staying at the riad, with towels on request. Also on request: car rental, horse riding outings, a shuttle to trade fairs, private events, birthdays, weddings and exclusive use of the riad.",
+     "pequeña piscina de relax gratuita y sin climatizar, reservada a los huéspedes, con toallas bajo petición. También bajo petición: alquiler de coches, paseos a caballo, traslado a ferias profesionales, eventos privados, cumpleaños, bodas y uso exclusivo del riad.",
+     "piccola piscina relax gratuita e non riscaldata, riservata agli ospiti, con asciugamani su richiesta. Su richiesta anche: noleggio auto, passeggiate a cavallo, navetta per le fiere professionali, eventi privati, compleanni, matrimoni e uso esclusivo del riad.",
+     "kleiner Erfrischungspool, kostenlos, unbeheizt und Hausgästen vorbehalten, Handtücher auf Anfrage. Ebenfalls auf Anfrage: Mietwagen, Ausritte, Shuttle zu Fachmessen, private Veranstaltungen, Geburtstage, Hochzeiten und exklusive Nutzung des gesamten Riads.",
+     "حوض صغير للاسترخاء والانتعاش، مجاني وغير مسخَّن ومخصص لنزلاء الدار، مع مناشف عند الطلب. وعند الطلب أيضًا: كراء السيارات، ونزهات على ظهر الخيل، وحافلة نقل إلى المعارض المهنية، والمناسبات الخاصة وأعياد الميلاد والأعراس، وحجز الرياض بأكمله.",
+     "免费且不加热的小型休闲泡池，仅限入住客人使用，毛巾可按需提供。也可按需安排：租车、骑马出游、前往专业展会的接送、私人活动、生日派对、婚礼以及整座里亚德包场。",
+     "무료이며 가온하지 않는 소형 휴식용 풀은 투숙객 전용이며 수건은 요청 시 제공됩니다. 렌터카, 승마 체험, 전문 박람회 셔틀, 프라이빗 행사·생일·결혼식, 리아드 전체 대관도 요청 시 준비해 드립니다.",
+     "бесплатный неотапливаемый небольшой бассейн для отдыха только для гостей дома, полотенца по запросу. Также по запросу: аренда автомобиля, конные прогулки, трансфер на профессиональные выставки, частные мероприятия, дни рождения, свадьбы и аренда всего риада.")),
+]
+
+def services_block(l, esc):
+    col = '&nbsp;:' if l == 'fr' else ('：' if l == 'zh' else ':')
+    items = ''.join(f'<p class="access"><b>{esc(lead[l])}{col}</b> {esc(txt[l])}</p>' for lead, txt in SERV)
+    return f'<section class="cserv"><h2>{esc(SERV_H[l])}</h2>{items}</section>'

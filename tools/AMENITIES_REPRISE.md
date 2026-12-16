@@ -1,4 +1,8 @@
-# Point de reprise — harmonisation exhaustive des Amenities (reporté)
+# Harmonisation des Amenities — CLÔTURÉ le 16/12/2026
+
+> Chantier terminé : les équipements des 14 chambres et de l'établissement sont validés, saisis dans HotelRunner (ancienne interface) et intégrés au site. Référence unique : `REFERENTIEL_EQUIPEMENTS_SERVICES.md`. Seuls restent les points de la section 4 (photographies) et ceux listés en section F du référentiel. Le contenu ci-dessous est conservé à titre d'historique.
+
+# Ancien point de reprise (historique)
 
 À traiter dans un prochain lot, **une fois le dysfonctionnement de sauvegarde des Amenities HotelRunner résolu** (cahier §7.3 et §9.7).
 HotelRunner n'a pas été modifié dans le lot V9 : tout ce qui suit est à reporter dans HotelRunner lors de la reprise du chantier.

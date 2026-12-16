@@ -877,12 +877,17 @@ RESTAURANT_ID = C.SITE + '/#restaurant'
 # équipements confirmés de la maison (présentation validée par la direction)
 WB_POOL_NAME = {'fr': 'Bassin de fraîcheur', 'en': 'Plunge pool', 'es': 'Pequeña piscina de relax', 'it': 'Piccola piscina relax',
                 'de': 'Kleiner Erfrischungspool', 'ar': 'حوض صغير للاسترخاء والانتعاش', 'zh': '小型休闲泡池', 'ko': '소형 휴식용 풀', 'ru': 'Небольшой бассейн для отдыха'}
-HOTEL_AMENITIES = ('restaurant', 'hammam', 'massage', 'terraces', 'pool')
+HOTEL_AMENITIES = ('restaurant', 'hammam', 'massage', 'terraces', 'pool', 'wifi', 'concierge', 'luggage', 'patio', 'library')
 AMENITY_NAMES = {
     'restaurant': {'fr': 'Restaurant', 'en': 'Restaurant', 'es': 'Restaurante', 'it': 'Ristorante', 'de': 'Restaurant', 'ar': 'مطعم', 'zh': '餐厅', 'ko': '레스토랑', 'ru': 'Ресторан'},
     'hammam': {'fr': 'Hammam', 'en': 'Hammam', 'es': 'Hammam', 'it': 'Hammam', 'de': 'Hammam', 'ar': 'الحمام المغربي', 'zh': '摩洛哥蒸汽浴', 'ko': '함맘', 'ru': 'Хаммам'},
     'massage': {'fr': 'Massages', 'en': 'Massages', 'es': 'Masajes', 'it': 'Massaggi', 'de': 'Massagen', 'ar': 'تدليك', 'zh': '按摩', 'ko': '마사지', 'ru': 'Массаж'},
     'terraces': {'fr': 'Terrasses', 'en': 'Terraces', 'es': 'Terrazas', 'it': 'Terrazze', 'de': 'Terrassen', 'ar': 'سطوح', 'zh': '露台', 'ko': '테라스', 'ru': 'Террасы'},
+    'wifi': {'fr': 'Wi-Fi gratuit', 'en': 'Free Wi-Fi', 'es': 'Wi-Fi gratuito', 'it': 'Wi-Fi gratuito', 'de': 'Kostenloses WLAN', 'ar': 'واي فاي مجاني', 'zh': '免费Wi-Fi', 'ko': '무료 Wi-Fi', 'ru': 'Бесплатный Wi-Fi'},
+    'concierge': {'fr': 'Conciergerie', 'en': 'Concierge service', 'es': 'Conserjería', 'it': 'Servizio concierge', 'de': 'Concierge-Service', 'ar': 'خدمة الكونسيرج', 'zh': '礼宾服务', 'ko': '컨시어지 서비스', 'ru': 'Консьерж-сервис'},
+    'luggage': {'fr': 'Bagagerie gratuite', 'en': 'Free luggage storage', 'es': 'Consigna de equipaje gratuita', 'it': 'Deposito bagagli gratuito', 'de': 'Kostenlose Gepäckaufbewahrung', 'ar': 'حفظ الأمتعة مجانًا', 'zh': '免费行李寄存', 'ko': '무료 짐 보관', 'ru': 'Бесплатное хранение багажа'},
+    'patio': {'fr': 'Patio traditionnel', 'en': 'Traditional patio', 'es': 'Patio tradicional', 'it': 'Patio tradizionale', 'de': 'Traditioneller Patio', 'ar': 'باحة تقليدية', 'zh': '传统庭院', 'ko': '전통 파티오', 'ru': 'Традиционный патио'},
+    'library': {'fr': 'Bibliothèque', 'en': 'Library', 'es': 'Biblioteca', 'it': 'Biblioteca', 'de': 'Bibliothek', 'ar': 'مكتبة', 'zh': '图书室', 'ko': '서재', 'ru': 'Библиотека'},
     'pool': WB_POOL_NAME,
 }
 
@@ -898,7 +903,7 @@ def hotel_ld(l):
     return {'@context': 'https://schema.org', '@type': 'Hotel', '@id': HOTEL_ID, 'name': C.BRAND, 'legalName': C.LEGAL_NAME,
             'url': C.SITE + N.path(l), 'image': C.SITE + '/assets/img/og.jpg', 'telephone': C.PHONE_E164, 'email': C.EMAIL,
             'address': postal_address(), 'geo': {'@type': 'GeoCoordinates', 'latitude': C.GEO[0], 'longitude': C.GEO[1]},
-            'sameAs': list(C.SOCIAL.values()), 'numberOfRooms': len(R.ORDER),
+            'sameAs': list(C.SOCIAL.values()), 'numberOfRooms': len(R.ORDER), 'petsAllowed': False,
             'checkinTime': f'{C.CHECKIN:02d}:00', 'checkoutTime': f'{C.CHECKOUT:02d}:00',
             'amenityFeature': [{'@type': 'LocationFeatureSpecification', 'name': AMENITY_NAMES[a][l], 'value': True} for a in HOTEL_AMENITIES],
             'containsPlace': [{'@type': 'HotelRoom', 'name': N.room_name(l, r), 'url': C.SITE + room_url(l, r)} for r in R.ORDER if room_photos(r)]
