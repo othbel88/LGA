@@ -1206,3 +1206,24 @@ body.l-ar .card .cq{letter-spacing:0}
 .rside .ronreq{margin:18px 0 0;font-size:14px;line-height:1.6;color:var(--muted);text-align:center;font-style:italic}
 .rside .ronreq+.btn{margin-top:12px}
 @media(max-width:560px){.card .cq{font-size:10px;letter-spacing:.1em}}
+
+/* recherche de disponibilités (formulaire compact, lien vers le moteur HotelRunner) */
+.avail-band{background:var(--sand);border-bottom:1px solid var(--line);padding:18px var(--pad)}
+.avail-band.in-page{background:transparent;border:0;padding:0;margin:22px 0}
+.avail{max-width:var(--w);margin:0 auto}
+.avail-band.in-page .avail{background:var(--sand);border-radius:var(--rad);padding:16px 18px}
+.avail-row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.af{display:flex;flex-direction:column;gap:4px;min-width:0}
+.af>label,.af>span,.av-room .af>span{font:600 .74rem/1.2 var(--fb);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.avail input,.avail select{font:400 1rem var(--fb);color:var(--ink);background:#fff;border:1px solid var(--sand-2);border-radius:var(--r);padding:10px 12px;min-height:44px;min-width:0}
+.avail input:focus-visible,.avail select:focus-visible,.avail .btn:focus-visible,.av-direct:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
+.avail .av-go{margin:0;min-height:44px;white-space:normal}
+.av-guests{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.av-room{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.av-rt{font:600 .9rem var(--fb);color:var(--night);min-width:84px;padding-bottom:12px}
+.av-ages{display:flex;flex-wrap:wrap;gap:8px}
+.av-hint,.av-note{font-size:.82rem;color:var(--muted);margin:8px 0 0}
+.av-err{color:#9b1c1c;font-weight:600;margin:10px 0 0}
+.av-direct{color:var(--cobalt);text-decoration:underline}
+@media(max-width:640px){.avail-row>.af{flex:1 1 44%}.avail-row .av-go{flex:1 1 100%}.av-room .af{flex:1 1 40%}}
+html[dir=rtl] .av-note,html[dir=rtl] .av-hint{text-align:right}

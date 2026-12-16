@@ -278,4 +278,71 @@
    });
   });
  }
+ /* --- recherche de disponibilités : critères transmis au moteur public HotelRunner BV3 ---
+    Paramètres vérifiés : ?locale=<code moteur> et ?search=<JSON> (dates, adultes, enfants + âges, chambres + répartition).
+    Aucune réservation ici : le moteur reste seul responsable des disponibilités, tarifs et conditions.
+    Pas de <form action> vers un autre domaine (CSP form-action 'self') : ouverture par lien. Aucune donnée personnelle. */
+ qa('[data-avail]').forEach(function(box){
+  var f=q('form',box),i18n={};try{i18n=JSON.parse(q('.av-i18n',box).textContent)}catch(e){}
+  var inD=q('[name=in]',f),outD=q('[name=out]',f),nr=q('[name=rooms]',f),gw=q('.av-guests',f),err=q('.av-err',f),
+      maxK=+box.getAttribute('data-max-children')||6,
+      tA=gw.getAttribute('data-tpl-adults'),tK=gw.getAttribute('data-tpl-kids'),
+      uid=(inD.id||'av').replace('av-in-','');
+  function pad(n){return (n<10?'0':'')+n}
+  function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+  function plus1(s){var p=s.split('-'),d=new Date(+p[0],+p[1]-1,+p[2]+1);return iso(d)}
+  function nights(a,b){var x=a.split('-'),y=b.split('-');return Math.round((Date.UTC(+y[0],+y[1]-1,+y[2])-Date.UTC(+x[0],+x[1]-1,+x[2]))/864e5)}
+  var today=iso(new Date());inD.min=today;outD.min=plus1(today);
+  function say(m){err.textContent=m||'';err.hidden=!m}
+  inD.addEventListener('change',function(){
+   if(inD.value){outD.min=plus1(inD.value);if(!outD.value||outD.value<=inD.value)outD.value=plus1(inD.value)}
+   say('')});
+  outD.addEventListener('change',function(){say('')});
+  function ageSel(r,k){
+   var s='<select name="age-'+r+'-'+k+'" aria-label="'+i18n.age+' ('+i18n.room+' '+(r+1)+', #'+(k+1)+')" required><option value="">'+i18n.agepick+'</option>';
+   for(var a=0;a<=11;a++)s+='<option value="'+a+'">'+a+'</option>';return s+'</select>'}
+  function row(r,multi){
+   var d=D.createElement('div');d.className='av-room';
+   d.innerHTML=(multi?'<b class="av-rt">'+i18n.room+' '+(r+1)+'</b>':'')+
+    '<label class="af"><span>'+i18n.adults+'</span><select name="ad-'+r+'">'+tA+'</select></label>'+
+    '<label class="af"><span>'+i18n.children+'</span><select name="ch-'+r+'">'+tK+'</select></label><span class="av-ages" hidden></span>';
+   var ch=q('[name=ch-'+r+']',d),ag=q('.av-ages',d);
+   ch.addEventListener('change',function(){
+    var n=+ch.value,h='';for(var k=0;k<n;k++)h+=ageSel(r,k);
+    ag.innerHTML=h;ag.hidden=!n;say('');
+    if(n&&!q('.av-hint',box)){var p=D.createElement('p');p.className='av-hint';p.textContent=i18n.agehint;gw.appendChild(p)}
+    if(!n&&!qa('[name^=ch-]',f).some(function(s){return +s.value>0})){var h2=q('.av-hint',box);if(h2)h2.parentNode.removeChild(h2)}
+   });
+   return d}
+  function rooms(){
+   var n=+nr.value,old=qa('.av-room',gw).length;
+   if(n===old)return;
+   var hint=q('.av-hint',gw);
+   if(n>old){for(var r=old;r<n;r++)gw.insertBefore(row(r,true),hint||null)}
+   else{qa('.av-room',gw).slice(n).forEach(function(e){e.parentNode.removeChild(e)})}
+   var multi=n>1;qa('.av-room',gw).forEach(function(e,idx){var t=q('.av-rt',e);
+    if(multi&&!t){var b=D.createElement('b');b.className='av-rt';b.textContent=i18n.room+' '+(idx+1);e.insertBefore(b,e.firstChild)}
+    if(!multi&&t)e.removeChild(t)});
+   gw.classList.toggle('multi',multi)}
+  gw.appendChild(row(0,false));
+  nr.addEventListener('change',rooms);
+  f.addEventListener('submit',function(e){
+   e.preventDefault();
+   var a=inD.value,b=outD.value;
+   if(!a||!b){say(i18n.e_dates);(a?outD:inD).focus();return}
+   if(a<today){say(i18n.e_past);inD.focus();return}
+   if(b<=a){say(i18n.e_order);outD.focus();return}
+   var n=+nr.value,list=[],ta=0,tc=0;
+   for(var r=0;r<n;r++){
+    var ad=+q('[name=ad-'+r+']',f).value,k=+q('[name=ch-'+r+']',f).value,ages=[];
+    for(var j=0;j<k;j++){var s=q('[name=age-'+r+'-'+j+']',f);if(!s||s.value===''){say(i18n.e_age);if(s)s.focus();return}ages.push(+s.value)}
+    list.push({adult_count:ad,guest_count:ad+k,child_count:k,child_ages:ages});ta+=ad;tc+=k}
+   var gr={};list.forEach(function(x,i){gr[i]=x});
+   var crit={checkin_date:a,checkout_date:b,day_count:nights(a,b),room_count:n,total_adult:ta,total_child:tc,rooms:list,guest_rooms:gr};
+   say('');
+   var url=box.getAttribute('data-engine')+'?locale='+encodeURIComponent(box.getAttribute('data-locale'))+'&search='+encodeURIComponent(JSON.stringify(crit));
+   track('availability_search',{page_type:box.getAttribute('data-ctx')||null,language:box.getAttribute('data-lang'),nights:crit.day_count,rooms:n,adults:ta,children:tc});
+   var l=D.createElement('a');l.href=url;l.target='_blank';l.rel='noopener';l.click();
+  });
+ });
 })();
