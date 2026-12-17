@@ -1,4 +1,4 @@
-# Plan messagerie OVH — MX Plan 100 (révision 4, 17/12/2026)
+# Plan messagerie OVH — MX Plan 100 — **VERSION DÉFINITIVE : révision 5** (17/12/2026, soir)
 
 Statut : **plan. Aucune adresse créée, aucun enregistrement DNS modifié, aucune redirection touchée, aucun mail envoyé.** La messagerie est **indépendante** de la préproduction et du changement de serveurs DNS : elle ne bloque ni l'un ni l'autre.
 Légende : [V] lu par l'assistant OVH sur le service (API, lecture seule) ou fourni par Othmane · [D] documentation officielle lue · [A] à vérifier · [?] inconnu.
@@ -7,7 +7,7 @@ Légende : [V] lu par l'assistant OVH sur le service (API, lecture seule) ou fou
 - Service **MX Plan 100 hosting**, statut ok, créé le 17/12/2026 ; diagnostics : `isMXValid = invalid`, `isSPFValid = none` ; quotas : 100 boîtes (jusqu'à 5 Go), 1000 alias, 1000 redirections, 1000 répondeurs, 100 listes. **Aucune boîte.** DKIM : `disabled`, deux sélecteurs « à définir ».
 - **Redirection existante : une seule**, `postmaster@legrandalcazar.com` → boîte Hotmail d'Omar, **simple** (sans copie locale). À conserver.
 - **MX publiés (zone Wix)** : 1 `mx4.mail.ovh.net` · 10 `mx3.mail.ovh.net` · 100 `redirect.ovh.net` ; aucun SPF ; `_dmarc` NXDOMAIN.
-- **MX attendus par le service (lus sur `/dnsMXRecords`)** : **1 `mx1.mail.ovh.net` · 5 `mx2.mail.ovh.net` · 100 `mx3.mail.ovh.net`**. C'est la **valeur de référence** ; la liste générique `mx0…mx4` de la documentation est une liste de serveurs possibles, non celle de ce service. **Discrépance levée** (elle figurait comme « bloquante » dans la révision 3).
+- **MX attendus par le service (lus sur `/dnsMXRecords`)** : **1 `mx1.mail.ovh.net` · 5 `mx2.mail.ovh.net` · 100 `mx3.mail.ovh.net`**. C'est la **valeur de référence** ; la liste générique `mx0…mx4` de la documentation est une liste de serveurs possibles, non celle de ce service. **Discrépance levée**.
 - `redirect.ovh.net` = ancien service gratuit *Redirect* : tant qu'il reste en MX, une partie du courrier va ailleurs que dans les boîtes MX Plan.
 - **Zone OVH inactive** (`dns113.ovh.net`) : déjà alignée sur ces trois MX, avec SPF `v=spf1 include:mx.ovh.com ~all` ; sans DKIM ni DMARC (voir `V9_PLAN_DNS_SEO.md` §1ter).
 - Adresses `@legrandalcazar.com` **citées dans le site** : `contact@`, `reservations@`, `restaurant@`, `conciergerie@`, `direction@`, `privacy@`, `newsletter@`, `no-reply@` ; adresse de réception réelle du formulaire aujourd'hui : `legrandalcazar@gmail.com`. **[?] Comment ces adresses sont acheminées aujourd'hui n'est pas établi** : l'ancien service *Redirect* peut contenir des redirections qui ne sont pas dans l'MX Plan. **Les remplacer sans inventaire ferait rebondir ces mails.**
@@ -52,7 +52,7 @@ Formulaire du site : `contact.php` écrit à `legrandalcazar@gmail.com` par déf
 Boîte de test uniquement ; adresses d'expédition de test d'Othmane ; vérifier l'absence de rebond sur `contact@`, `reservations@`… (selon routage décidé) ; formulaire de recette vers l'adresse de test ; critère de non-régression le jour du site : mail entrant/sortant dans l'heure.
 
 ## 6. Retour arrière messagerie
-Avant : export de la zone Wix, capture de la redirection `postmaster` et de l'écran MX/SPF/DKIM du service. Retour : remettre MX 1 `mx4` / 10 `mx3` / 100 `redirect.ovh.net.`, supprimer SPF, CNAME DKIM et `_dmarc` (TTL 3600 : ≤ 1 h). Ne supprimer aucune redirection historique avant 14 jours de réception confirmée sur le nouveau circuit.
+Avant : export de la zone Wix, capture de la redirection `postmaster` et de l'écran MX/SPF/DKIM du service. Retour : remettre MX 1 `mx4` / 10 `mx3` / 100 `redirect.ovh.net.`, supprimer SPF, CNAME DKIM et `_dmarc` (TTL 3600 non abaissable chez Wix ; propagation annoncée jusqu'à 48 h). Ne supprimer aucune redirection historique avant 14 jours de réception confirmée sur le nouveau circuit.
 
 ## 7. À obtenir
 Inventaire du routage actuel des adresses ; noms de boîtes et destinataires ; adresse de rapports DMARC ; expéditeurs tiers légitimes (Brevo, HotelRunner…) ; faisabilité Wix des enregistrements §2.

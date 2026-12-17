@@ -174,6 +174,43 @@ finally:
     if os.path.exists(CONFIG):
         os.remove(CONFIG)
 
+# 7bis. mode préproduction : un seul destinataire de test valide, sinon AUCUN envoi et AUCUN repli vers l'adresse de production
+def strict(test_address):
+    with open(CONFIG, 'w') as f:
+        f.write("<?php return ['strict_test_routing' => true, 'test_address' => %s, 'routing' => ['general' => '%s']];\n"
+                % ("null" if test_address is None else "'" + test_address + "'", DEFAULT))
+    os.chmod(CONFIG, 0o644)
+try:
+    strict('moi@example.test'); reset_limits()
+    code, j, new = send(message='préprod valide')
+    got = parse(new[0])[0].get('To') if new else None
+    check('préprod : envoi vers l\'adresse de test seulement', code == 200 and got == 'moi@example.test', f'({code} {got})')
+    for label, val in (('absente', None), ('invalide', 'pas une adresse'), ('adresse de production', DEFAULT),
+                       ('adresse de production en majuscules', DEFAULT.upper()), ('domaine du riad', 'x@legrandalcazar.com'),
+                       ('sous-domaine du riad', 'x@mail.legrandalcazar.com'), ('liste', 'a@example.test,b@example.test'), ('vide', '')):
+        strict(val); reset_limits()
+        before = len(mails())
+        code, j, new = send(message='préprod ' + label)
+        check(f'préprod : adresse {label} => bloqué', code == 503 and j.get('ok') is False and len(mails()) == before, f'({code} {j} {len(new)})')
+    # nom d'hôte « recette. » : bloqué même SANS aucun fichier de configuration (aucun repli possible)
+    if os.path.exists(CONFIG):
+        os.remove(CONFIG)
+    reset_limits()
+    before = len(mails())
+    req = urllib.request.Request(BASE + '/api/contact.php', data=urllib.parse.urlencode(form(message='hôte recette')).encode())
+    req.add_header('Host', 'recette.legrandalcazar.com'); req.add_header('Origin', 'https://recette.legrandalcazar.com')
+    try:
+        with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(req, timeout=20) as r:
+            rc = r.status
+    except urllib.error.HTTPError as e:
+        rc = e.code
+    check('préprod : hôte recette sans configuration => bloqué', rc == 503 and len(mails()) == before, str(rc))
+    strict('moi@example.test'); reset_limits()
+    check('préprod : champ invalide toujours 422', send(email='non')[0] == 422)
+finally:
+    if os.path.exists(CONFIG):
+        os.remove(CONFIG)
+
 # 8. newsletter : sans Brevo, rien n'est enregistré ni confirmé
 reset_limits()
 before = len(mails())

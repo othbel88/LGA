@@ -43,8 +43,24 @@ if ($date !== '' && $dateEnd !== '' && $dateEnd <= $date) $errors[] = 'date_fin'
 if ($errors) { http_response_code(422); echo json_encode(['ok' => false, 'fields' => $errors]); exit; }
 
 $config = lga_config();
-$to = $config['routing'][$cat] ?? $default;
-if (!filter_var($to, FILTER_VALIDATE_EMAIL)) $to = $default;
+$host = strtolower(preg_replace('/:\d+$/', '', $_SERVER['HTTP_HOST'] ?? ''));
+// Le mode strict s'active de trois façons indépendantes (config, variable d'environnement posée par le .htaccess préprod,
+// nom d'hôte « recette. ») : l'absence ou l'échec de l'une d'elles ne rouvre jamais le repli vers l'adresse de production.
+$strict = !empty($config['strict_test_routing']) || getenv('LGA_PREPROD') || !empty($_SERVER['LGA_PREPROD'])
+          || !empty($_SERVER['REDIRECT_LGA_PREPROD']) || strpos($host, 'recette.') === 0;
+if ($strict) {
+  // Mode PRÉPRODUCTION : un seul destinataire de test, valide, qui n'est ni l'adresse par défaut ni une adresse du domaine.
+  // Absente, invalide ou interdite => AUCUN envoi et AUCUN repli vers l'adresse de production.
+  $t = $config['test_address'] ?? '';
+  $ok = is_string($t) && strlen($t) <= 254 && filter_var($t, FILTER_VALIDATE_EMAIL)
+        && strtolower($t) !== strtolower($default) && !preg_match('/@([a-z0-9-]+\.)*legrandalcazar\.com$/i', $t)
+        && !preg_match('/[\r\n,;<>]/', $t);
+  if (!$ok) { error_log('LGA contact.php: mode préproduction sans adresse de test valide, envoi bloqué'); http_response_code(503); echo json_encode(['ok' => false, 'error' => 'preprod_not_configured']); exit; }
+  $to = $t;
+} else {
+  $to = $config['routing'][$cat] ?? $default;
+  if (!filter_var($to, FILTER_VALIDATE_EMAIL)) $to = $default;
+}
 $label = $categories[$cat];
 $subject = '[' . $label . '] Demande du site — ' . $name;
 $lines = ['Catégorie : ' . $label . ' (' . $cat . ')'];

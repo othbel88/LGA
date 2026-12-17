@@ -1,4 +1,4 @@
-# Checklist de mise en ligne (ordre réel) — révision 4, 17/12/2026
+# Checklist de mise en ligne (ordre réel) — **VERSION DÉFINITIVE : révision 5** (17/12/2026, soir)
 Rien n'est exécuté. Chaque étape sensible attend l'accord explicite d'Othmane. Durées : `V9_PLANNING_DEPLOIEMENT.md`. Retours arrière : `V9_PLAN_RETOUR_ARRIERE.md`. Trois pistes indépendantes : **P** préproduction, **M** messagerie, **S** site ; **D** (NS) reportée.
 ## Piste P — préproduction (aucune dépendance à M ni D)
 | # | Étape | Qui | Contrôle | Validation |
@@ -17,10 +17,9 @@ Inventaire du routage actuel → boîte de test → boîtes/redirections → MX/
 ## Piste S — site (scénario A) — après P6
 | # | Étape | Prérequis | Contrôle |
 |---|---|---|---|
-| S0 | Faisabilité Wix (A apex, CNAME `www`, CNAME de langue modifiables) ; fenêtre HTTPS acceptée ; domaine renouvelable (22/01/2027) | — | écrit |
-| S1 | J−2 : TTL 300 s | S0 | `dig` |
-| S2 | J−1 : noms de production déclarés au multisite ; sauvegardes | S1 | Console |
-| S3 | J nuit : A puis CNAME `www`, puis langues ; certificats ; contrôles | S2 | HTTPS, 301, 9 langues, formulaires (domaine rattaché), HotelRunner, mail ; sinon **R1** |
+| S0 | **Wix : A apex et CNAME `www` — confirmé par écrit** ; CNAME de langue modifiables ? (non bloquant) ; fenêtre HTTPS acceptée (§5.4) ; domaine renouvelable (22/01/2027) ; **aucune attente de 48 h (TTL non abaissable)** | — | réponse Wix archivée |
+| S2 | Noms de production déclarés au multisite (sans pointer) ; sauvegardes finales ; délai `D` du certificat connu | P6, S0 | Console |
+| S3 | Nuit (Maroc) : A puis CNAME `www`, puis langues ; `Tptr` ; certificats ; **phases 0–3 de `V9_PREPARATION_OVH.md` §5.4** | S2 | HTTPS, 301, 9 langues, formulaires (domaine rattaché), HotelRunner, mail ; sinon **R1** (lent : jusqu'à 48 h) |
 | S4 | Suivi J+2, +7, +14, +30, +60, +90 | S3 | Search Console, journaux |
 ## Piste D — serveurs DNS (optionnelle, plus tard)
 Zone OVH corrigée et recomparée → confirmation écrite Wix → NS ; jamais le même jour que S ni M.

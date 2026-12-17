@@ -1,4 +1,4 @@
-# Plan DNS et migration SEO — version du 17/12/2026 (soir, révision 4)
+# Plan DNS et migration SEO — **VERSION DÉFINITIVE : révision 5** (17/12/2026, soir)
 
 Statut : **plan soumis à validation. Aucun DNS, aucun site Wix, aucun HotelRunner, aucun OVH modifié.**
 Légende : [V] vérifié (export Wix fourni par Othmane, ou résolveur public dns.google) · [D] documentation officielle lue · [H] hypothèse / à vérifier · [?] inconnu.
@@ -30,6 +30,14 @@ Limites de l'export [H] : Wix peut ne pas exporter des enregistrements gérés p
 - **Domaine** [V, assistant OVH] : enregistré chez OVH, **expiration 22/01/2027**, renouvellement automatique ; zone OVH **inactive** (18 enregistrements, `dns113.ovh.net`/`ns113.ovh.net`) ; hébergement `mstmlap.cluster130` : 250 Go, 0 Mo, un seul site (`www`), 100 sites autorisés. **À vérifier : moyen de paiement du renouvellement avant le 22/01/2027** (hors migration, mais un domaine expiré couperait tout).
 - Wix : abonnement Business Plus payé le 02/05/2026, échéance 02/05/2028, renouvellement auto apparemment désactivé [V] ; **pas de confirmation écrite Wix** à ce jour.
 
+## 1quater. Confirmation écrite d'un conseiller Wix (17/12/2026, 19 h) [V — fournie par Othmane]
+1. **Modifier l'A apex et le CNAME `www` vers OVH est autorisé tout en conservant les serveurs DNS Wix.**
+2. **Retour aux anciennes valeurs possible**, sans perte de contenu, de traductions ni de paramètres du site Wix.
+3. **Propagation jusqu'à 48 h, y compris lors du retour arrière.**
+4. **Sous-domaines multilingues Wix non pris en charge en mode pointage.**
+5. **Impossible d'abaisser manuellement le TTL à 300 s.**
+**Conséquences** : le **scénario A est retenu** ; le **transfert définitif des serveurs DNS vers OVH (D) est reporté après stabilisation du nouveau site** ; **plus d'attente de 48 h** liée au TTL ; retour arrière à considérer comme **lent** (§8, `V9_PREPARATION_OVH.md` §5.4) ; les anciens sous-domaines de langue ne seront plus servis par Wix après S — leurs CNAME sont repointés vers OVH pour la redirection **si** Wix autorise leur modification (à vérifier, S0), sinon ils restent sans service (aucune URL de sous-domaine dans Search Console, impact SEO attendu faible, non bloquant). Le texte exact de la réponse Wix est à **archiver** par Othmane avec les sauvegardes.
+
 ## 1ter. Comparaison des zones : Wix (active, 22 enregistrements) / OVH (inactive, 18 enregistrements) [V]
 Zone OVH : 2 NS, 3 MX, 1 A, 1 TXT (SPF), 3 SRV, 8 CNAME (SOA non compté) = 18. **Rien n'a été modifié dans l'une ou l'autre.**
 | Élément | Zone Wix (active) | Zone OVH (inactive) | Écart / décision |
@@ -51,7 +59,7 @@ Une zone OVH **doit être complétée et recomparée** (`dig @ns113.ovh.net`) av
 ## 2. Constat structurant
 Domaine enregistré chez OVH, **délégué à Wix** (NS ns6/ns7.wixdns.net). Trois opérations **distinctes**, avec des risques et des retours arrière différents — le plan ne les mélange plus :
 - **M — Messagerie** : activer/configurer le nouveau service MX Plan (comptes, redirections, SPF/DKIM/DMARC). Peut se faire **sans** toucher au site ni aux NS si la zone reste chez Wix (enregistrements ajoutés dans la zone Wix).
-- **D — Délégation DNS** : changer les NS (Wix → OVH). Seule opération **lente** à annuler (NS à 86 400 s côté parent ; **TTL 300 s ne garantit pas** un retour rapide).
+- **D — Délégation DNS** : changer les NS (Wix → OVH). Seule opération **lente** à annuler (NS à 86 400 s côté parent ; un TTL bas ne garantirait pas un retour rapide ; chez Wix le TTL **n'est de toute façon pas abaissable**).
 - **S — Site** : faire pointer apex/`www` (et sous-domaines) vers l'hébergement OVH. Réversible en ≈ 15 min–1 h si A/CNAME seuls changent.
 Sortir de Wix = S ; D n'est **pas nécessaire** pour S.
 
@@ -62,23 +70,23 @@ Sortir de Wix = S ; D n'est **pas nécessaire** pour S.
 | Dépendance Wix à terme | oui (zone chez Wix, tant que D non fait) | non | non | non |
 | Sous-domaines de langue | restent des CNAME Wix, **modifiables** (zone chez Wix) → repointés vers OVH pour redirection 301 | à recréer ; risque Wix [?] | **risque [?]** : Wix ne documente pas leur sort hors NS Wix | fenêtre courte |
 | Site Wix en repli | oui, jusqu'au dernier moment | non (zone recréée) | oui, via pointage Wix (A 185.230.63.107 + CNAME `pointing.wixdns.net`, valeurs à faire confirmer) | partiel |
-| Retour arrière | 2–3 enregistrements, TTL 300 → ≈ 15 min–1 h | **NS : 24–48 h** possibles | étape D : 24–48 h ; étape S : 15 min–1 h | 24–48 h |
+| Retour arrière | 2–3 enregistrements ; TTL 3600 non abaissable ; **jusqu'à 48 h** annoncés par Wix (en pratique souvent ≈ 1 h) | **NS : 24–48 h** possibles | étape D : 24–48 h ; étape S : jusqu'à 48 h | 24–48 h |
 | Prérequis bloquant | A apex/CNAME `www` **modifiables** dans Wix [A] | zone OVH identique + confirmation Wix | **confirmation écrite Wix** | idem |
 | SSL OVH | seulement après pointage ; fenêtre HTTPS à gérer (§5.4 `V9_PREPARATION_OVH.md`) | idem | idem à l'étape S | idem |
 | Mail | M indépendant | recopie obligatoire | recopie obligatoire avant S | idem |
-**Réévaluation (révision 3).** La découverte que Wix utilise des **sous-répertoires** et non des sous-domaines pour ses 9 langues **réduit** l'enjeu des CNAME de langue (aucun trafic Google sur ces adresses dans les données disponibles) mais ne le supprime pas (liens externes anciens, lien HotelRunner « Accueil → en. » signalé). **Orientation retenue par Othmane (17/12) : scénario A, sous réserve de faisabilité dans Wix ; migration DNS vers OVH ultérieure ; messagerie séparée. La préproduction n'attend ni M ni D.** Recommandation de travail : **A pour S** (aucun changement de NS ; retour le plus court ; Wix reste le repli), **M séparément**, et **D (C) reporté** à une phase ultérieure, uniquement après confirmation écrite Wix — ce qui reste conforme à ta décision du 17/12 (« C sous confirmation écrite, sinon A »). **C-court** n'est retenu que si A est impossible (A/CNAME `www` non modifiables sans déconnecter le domaine du site Wix). **B** déconseillé (retour arrière le plus long).
+**Réévaluation (révision 3).** La découverte que Wix utilise des **sous-répertoires** et non des sous-domaines pour ses 9 langues **réduit** l'enjeu des CNAME de langue (aucun trafic Google sur ces adresses dans les données disponibles) mais ne le supprime pas (liens externes anciens, lien HotelRunner « Accueil → en. » signalé). **Scénario A RETENU (17/12) — faisabilité confirmée par écrit par Wix (§1quater) ; migration DNS vers OVH ultérieure ; messagerie séparée. La préproduction n'attend ni M ni D.** Recommandation de travail : **A pour S** (aucun changement de NS ; retour le plus court ; Wix reste le repli), **M séparément**, et **D (C) reporté** à une phase ultérieure, uniquement après confirmation écrite Wix — ce qui reste conforme à ta décision du 17/12 (« C sous confirmation écrite, sinon A »). **C-court** n'est retenu que si A est impossible (A/CNAME `www` non modifiables sans déconnecter le domaine du site Wix). **B** déconseillé (retour arrière le plus long).
 **Conditions de maintien de A [A, à vérifier dans le tableau de bord Wix, sans rien modifier]** : (1) l'enregistrement A apex et le CNAME `www` sont modifiables/supprimables tant que le domaine est connecté à un site Wix — sinon il faudrait déconnecter le domaine du site Wix (= couper Wix, hors décision) ; (2) les CNAME de langue sont modifiables ; (3) abonnement Wix actif jusqu'à la fin ; (4) la zone Wix accepte l'ajout de `recette` et, plus tard, de TXT/CNAME de messagerie (DKIM) — **à vérifier** (la zone Wix gérée est parfois restreinte [H]).
 Non vérifié : si, avec A, **Wix continue de répondre en HTTPS** pour les noms qu'il ne dessert plus (non pertinent après repointage : ils vont chez OVH).
 
 ## 4. Tableau des enregistrements — actuel / futur / retour arrière (rien n'est appliqué)
-**Scénario A — étape S (site)** ; TTL abaissé à 300 s **48 h avant** (TTL actuel 3600).
+**Scénario A — étape S (site)** ; **aucun abaissement de TTL** (impossible chez Wix, confirmé par un conseiller Wix le 17/12) : TTL 3600, propagation jusqu'à 48 h dans les deux sens.
 | Nom | Type | Actuel | Futur (S) | Retour arrière |
 |---|---|---|---|---|
 | `@` | A | 185.230.63.171 / .186 / .107 | **145.239.37.162** (supprimer les 3 A Wix) | remettre les 3 A (liste ci-contre) |
 | `@` | AAAA | absent | **non ajouté** (IPv6 OVH 2001:41d0:301::30 seulement si HTTPS IPv6 testé) | — |
 | `www` | CNAME | cdn3.wixdns.net. | `mstmlap.cluster130.hosting.ovh.net.` **ou** A 145.239.37.162 (hôte exact à relever dans le manager) | cdn3.wixdns.net. |
 | `fr`…`ru`, `he` | CNAME | cdn3.wixdns.net. | CNAME/A vers l'hébergement OVH (pour répondre en HTTPS et rediriger, §5) ; **`he`** : voir §5 | cdn3.wixdns.net. |
-| `recette` | A (+ AAAA, + TXT `ovhcontrol` si la Console le demande) | absent | 145.239.37.162 (+ 2001:41d0:301::30), TTL 300 (**autorisation A2 distincte, avant S, ne dépend pas de M ni de D**) | supprimer |
+| `recette` | A (+ AAAA, + TXT `ovhcontrol` si la Console le demande) | absent | 145.239.37.162 (+ 2001:41d0:301::30), TTL par défaut Wix (**autorisation A2 distincte, avant S, ne dépend pas de M ni de D**) | supprimer |
 | MX | — | 1 mx4 · 10 mx3 · 100 redirect.ovh.net. | **inchangés par S** (changés par M, séparément) | — |
 | `imap`, `mail`, `smtp` | CNAME | ssl0.ovh.net. | **inchangés** | — |
 **Messagerie (M)** — étape indépendante, valeurs exactes et séquence dans `V9_PLAN_MESSAGERIE_OVH.md` §2 (MX 1 mx1 / 5 mx2 / 100 mx3, SPF `v=spf1 include:mx.ovh.com ~all`, CNAME DKIM `ovhmo-selector-1/2._domainkey` vers les cibles fournies par le service, DMARC `p=none` avec une adresse de rapports à désigner) ; suppression de `mx4`, `mx3`/10 et `redirect.ovh.net.` ; **aucune modification avant inventaire du routage actuel** des adresses du site.
@@ -118,9 +126,9 @@ Liens HotelRunner (9 langues) : inchangés, **aucune modification HotelRunner** 
 `dig` : TXT apex, `_dmarc`, `*._domainkey` (sélecteurs fournis par OVH), CAA, AAAA, `@ns6.wixdns.net` ANY ; en-têtes HTTP/HTTPS des 10 sous-domaines (notamment `he.`) ; manager OVH : diagnostic du service MX Plan, redirection existante (1/2000). Ne rien déduire d'une absence unique.
 
 ## 8. Procédure et conditions d'annulation
-- **S (scénario A)** : 48 h avant, abaisser le TTL à 300 s ; vérifier préproduction validée, délai d'émission mesuré sur `recette.` (`V9_PREPARATION_OVH.md` §5.4), multisite déclaré ; fenêtre à faible trafic ; changer A/CNAME (un enregistrement à la fois, contrôle `dig`/`curl` entre chaque) ; contrôles de `V9_CHECKLIST_MISE_EN_LIGNE.md` ; surveillance 48 h. Annulation : critères §5.4 ; procédure `V9_PLAN_RETOUR_ARRIERE.md`.
+- **S (scénario A)** : **pas d'attente préparatoire** ; vérifier préproduction validée, délai d'émission mesuré sur `recette.` (`V9_PREPARATION_OVH.md` §5.4), multisite déclaré ; fenêtre à faible trafic ; changer A/CNAME (un enregistrement à la fois, contrôle `dig`/`curl` entre chaque) ; contrôles de `V9_CHECKLIST_MISE_EN_LIGNE.md` ; surveillance 48 h. Annulation : critères §5.4 ; procédure `V9_PLAN_RETOUR_ARRIERE.md`.
 - **D (plus tard)** : seulement après confirmation écrite Wix et zone OVH comparée ; **jamais** le même jour que S ni que M.
 
 ## 9. Décisions
 **Prises (17/12/2026)** : scénario A sous réserve de faisabilité Wix, migration DNS plus tard, messagerie séparée ; `he.` en 302 temporaire, hébreu non publié ; 410 maintenu pour `covid-19` ; Wix et son abonnement conservés comme secours ; préproduction **sans attendre** M ni D.
-**Restent à prendre / à vérifier** : (1) faisabilité Wix : A apex et CNAME `www` modifiables, TXT/CNAME acceptés [A] ; (2) autorisations A1–A4 de la préproduction (`V9_PREPARATION_OVH.md` §5.0) ; (3) acceptation de la fenêtre HTTPS au moment de S ; (4) message au support Wix (utile pour D/C seulement) ; (5) renouvellement du domaine (22/01/2027).
+**Restent à prendre / à vérifier** : (1) faisabilité Wix **confirmée pour l'A apex et le CNAME `www`** ; restent à vérifier dans l'interface : CNAME de langue modifiables, TXT/CNAME acceptés (M) ; (2) autorisations A1–A4 de la préproduction (`V9_PREPARATION_OVH.md` §5.0) ; (3) acceptation de la fenêtre HTTPS au moment de S ; (4) message au support Wix (utile pour D/C seulement) ; (5) renouvellement du domaine (22/01/2027).
