@@ -1,13 +1,16 @@
-# Checklist de mise en ligne (ordre réel)
+# Checklist de mise en ligne (ordre réel) — révisée 17/12/2026
+Rien n'est exécuté. Chaque étape sensible attend l'accord explicite d'Othmane.
 | # | Étape | Responsable | Prérequis | Contrôles | Condition de validation |
 |---|---|---|---|---|---|
-| 1 | Dernière recette iPhone V9 — **FAIT** | Othmane | prévisualisation à jour | checklist iPhone (9 points) | **validée le 17/12/2026 sur appareil réel, commit 8bbaa1a9** |
-| 2 | Vérifications techniques OVH + inventaire zone DNS Wix — **EN COURS** ; valider le plan technique | Othmane + Claude | rapports OVH/DNS | relecture | décisions §E prises |
-| 3 | Sauvegardes | Othmane (Claude guide) | accès Wix/OVH | export zone DNS, archive OVH, tag Git | fichiers conservés hors site |
-| 4 | Préproduction OVH | Claude prépare, Othmane exécute | accès SFTP | protection + noindex | accès protégé OK |
-| 5 | Recette technique OVH | Claude + Othmane | préprod en ligne | pages, 9 langues, formulaires, HotelRunner, en-têtes, redirections | 0 anomalie bloquante |
-| 6 | Validation finale | Othmane | recette 5 | — | accord explicite « go » |
-| 7 | Préparation DNS | Othmane | zone exportée, TTL 300 s depuis 48 h, certificat OVH prêt | — | tout prêt |
-| 8 | Bascule | Othmane | 1–7 validés | modification A/CNAME | site OVH servi en HTTPS |
-| 9 | Contrôles post-lancement | Claude + Othmane | bascule faite | accueil, 9 langues, formulaires, mail, HotelRunner, redirections, 404 | tout vert ; sinon retour arrière |
-| 10 | Suivi | Othmane | — | Search Console, réservations, mails, 14 jours | stable |
+| 1 | Recette iPhone V9 — **FAIT** | Othmane | prévisualisation | 9 points | validée sur appareil réel, commit `8bbaa1a9` |
+| 2a | Contrôles OVH SSH — **FAIT (CLI)** | Othmane | accès `lga-ovh` | PHP CLI 8.4.28, `www` vide + lien `index.html` | résultats dans `V9_PREPARATION_OVH.md` §1 |
+| 2b | Export zone DNS Wix — **FAIT** | Othmane | — | 22 enregistrements, CSV = BIND | `V9_PLAN_DNS_SEO.md` §1 |
+| 3 | Contrôles restants : PHP web, Apache, quota, logs, empreinte SSH, offre mail OVH, `dig` TXT/_dmarc/DKIM/CAA | Othmane (Claude guide) | manager OVH | voir rapports | tout renseigné |
+| 4 | Confirmation Wix (pointage, sous-domaines de langue) ; décision scénario C ou A ; stratégie `he.` (Search Console) | Othmane | support Wix | réponse écrite | décisions §9 du plan DNS |
+| 5 | Sauvegarde initiale OVH + Wix | Othmane | — | `backup-pre-v9`, captures | fichiers conservés hors serveur |
+| 6 | Accord pour créer `recette.…` (DNS) puis préprod protégée + répétition SSL | Othmane autorise, Claude prépare | 4–5 | HTTPS valide, auth, noindex | accès protégé, certificat actif |
+| 7 | Recette technique OVH (9 langues, formulaires, HotelRunner, redirections, en-têtes, perf) | Claude + Othmane | 6 | suites + `curl` | 0 anomalie bloquante |
+| 8 | Validation finale écrite | Othmane | 7 | — | « go » explicite |
+| 9 | Scénario C étape 1 : zone OVH comparée, TTL 300, NS → OVH, site Wix conservé | Othmane | 4, 8 | dig, site, mail, 9 sous-domaines | stabilité 48 h |
+| 10 | Étape 2 : déclarations multisite, A/CNAME → OVH, Let's Encrypt (SAN), redirections `fr.`…`he.` | Othmane | 9 | HTTPS actif, 301, formulaires, mail | sinon retour arrière |
+| 11 | Contrôles post-lancement + suivi Search Console 14 j, réservations, mails | Claude + Othmane | 10 | | stable |

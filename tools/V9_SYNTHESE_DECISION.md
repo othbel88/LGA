@@ -1,9 +1,11 @@
-# Synthèse pour décision (17/12/2026)
-**Fait et publié (dev + prévisualisation, `main` inchangé)** : corrections de la recette iPhone — plus de calendrier automatique, libellé d'âge par enfant, erreur d'âge effacée à la saisie, en-tête de fenêtre fixe, menu mobile en 3 zones, bannière cookies compacte. Tests : suites 20/20, 74/74, 93/93, 575/575, visuel 0 problème ; émulation mobile 531 contrôles, 0 échec.
-**Validé sur iPhone réel (17/12/2026, commit 8bbaa1a9)** : les 9 points de la checklist, dont la transmission des trois chambres à HotelRunner. **Reste** : recherche 17→18/02/2027 (3 chambres, 7 adultes, 2 enfants) sur la prévisualisation une fois le cache raw.githack renouvelé.
-**Non vérifié** : serveur OVH (pas d'accès SSH ici), zone DNS Wix complète, SPF/DKIM/DMARC, effet de `lang` sur le mois arabe iOS.
-**Risques bloquants** : zone DNS incomplète (courrier), certificat SSL non prêt, config mail `lga-config.php` absente.
-**Risques non bloquants** : mois arabe en français (limite iOS), limites HotelRunner, mélange de langues multi-onglets.
-**Décisions à prendre** : scénario DNS A (recommandé) ; mode de déploiement (SFTP manuel recommandé) ; mail expéditeur du formulaire.
-**Actions demandées** : export zone Wix ; contrôles SSH §1.
-**Prochaine étape recommandée** : contrôles OVH et export DNS ; aucun déploiement OVH ni changement DNS sans ton accord explicite.
+# Synthèse pour décision — révisée 17/12/2026
+**Fait** : V9 corrigée, **recette iPhone validée sur appareil réel** (commit `8bbaa1a9`) ; contrôles SSH OVH exécutés (CLI) ; zone DNS Wix exportée et analysée (22 enregistrements). `main` inchangé ; rien déployé ; aucun DNS touché.
+**Preuves clés** : domaine enregistré chez OVH mais **DNS chez Wix** ; MX OVH et `imap/mail/smtp → ssl0.ovh.net` à conserver ; aucun SPF/DKIM/DMARC/AAAA/CAA/SRV/TXT publié ; DNSSEC absent ; `www/` OVH vide avec `index.html` en **lien symbolique** (piège de transfert corrigé dans la procédure) ; PHP CLI 8.4.28.
+**Correction SSL** : Let's Encrypt OVH exige que le nom **pointe déjà** vers l'hébergement → impossible de pré-émettre pour la production ; plan révisé (répétition sur `recette.…`, déclaration anticipée, bascule en une fois à TTL 300 s, retour arrière si certificat non actif).
+**Recommandation** : scénario **C** (DNS chez OVH d'abord, site Wix conservé via pointage, puis site OVH), **sous réserve de confirmation Wix** ; sinon A. `he.` → 301 vers `/en/` (ou 410 si Search Console ne montre rien).
+**Non vérifié** : PHP web, modules Apache, quota, journaux, offre mail OVH exacte, comportement des sous-domaines Wix en pointage, historique de `he.`, éventuelle validation SSL alternative OVH, effet de `lang` sur le mois arabe iOS.
+**Risques bloquants** : sous-domaines de langue Wix possiblement interrompus par le changement de NS ; fenêtre HTTPS à la bascule ; courrier (SPF/DMARC absents) ; `lga-config.php` à créer.
+**Risques non bloquants** : limites HotelRunner connues ; mois arabe iOS.
+**Décisions à prendre** : scénario C/A ; stratégie `he.` ; préprod `recette.…` (modification DNS) ou adresse technique ; contenu de config mail préprod ; politique SPF/DKIM/DMARC après identification de l'offre mail.
+**Actions demandées à Othmane** : question au support Wix (pointage + sous-domaines de langue) ; relevé de l'offre mail OVH et PHP web dans le manager ; Search Console pour `he.` ; commandes `dig` du plan §7.
+**Étape suivante** : validation de ce plan révisé. Aucune exécution avant ton accord explicite.
