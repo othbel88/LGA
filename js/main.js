@@ -364,12 +364,16 @@
  /* --- fenêtre de réservation : tous les boutons « Réserver » d'hébergement ouvrent d'abord le formulaire du site ---
     Le lien d'origine (moteur HotelRunner) reste dans le HTML comme solution de secours sans JavaScript. */
  var modal=D.getElementById('av-modal'),lastFocus=null;
+ /* la bannière de consentement reste entière et utilisable : la fenêtre s'arrête au-dessus d'elle tant qu'elle est affichée */
+ var ckTimer=null;
+ function ckSync(){var b=q('.ck-banner.show'),h=b&&b.getClientRects().length&&getComputedStyle(b).visibility!=='hidden'?b.offsetHeight:0;
+  if(modal)modal.style.setProperty('--ckh',h+'px')}
  function openModal(t){
-  if(!modal)return;lastFocus=t||D.activeElement;modal.hidden=false;H.classList.add('av-lock');
+  if(!modal)return;lastFocus=t||D.activeElement;modal.hidden=false;H.classList.add('av-lock');ckSync();clearInterval(ckTimer);ckTimer=setInterval(ckSync,250);
   var b=q('[data-avail]',modal);if(b&&b.__av)b.__av.restore();
   var fi=q('[name=in]',modal);if(fi)fi.focus()}
  function closeModal(){
-  if(!modal||modal.hidden)return;modal.hidden=true;H.classList.remove('av-lock');
+  if(!modal||modal.hidden)return;modal.hidden=true;H.classList.remove('av-lock');clearInterval(ckTimer);
   if(lastFocus&&lastFocus.focus&&D.contains(lastFocus))lastFocus.focus();lastFocus=null}
  if(modal){
   q('.av-x',modal).addEventListener('click',closeModal);

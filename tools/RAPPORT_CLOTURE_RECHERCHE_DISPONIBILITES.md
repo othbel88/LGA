@@ -1,5 +1,15 @@
 # Rapport de clôture — Recherche de disponibilités et fenêtre de réservation (16/12/2026)
 
+## Recette indépendante (utilisateur + ChatGPT, commit `67e029b9`)
+Validés en conditions réelles : boutons de réservation sur ordinateur ; transmission des critères dans les 9 langues ; 3 chambres avec répartitions et âges ; conservation des critères entre pages et langues ; haute saison, basse saison et absence totale de disponibilités ; comparaison des 12 chambres tarifées avec une recherche manuelle HotelRunner (aucune différence) ; exceptions Lotus et Lilas. Ces points ne sont pas à retester ; ils remplacent les réserves du présent rapport sur la basse saison, l'absence de disponibilité, les 3 chambres en réel et la comparaison commerciale.
+
+## Lot 3 (17/12/2026) — corrections demandées après recette
+1. Bannière de cookies / fenêtre sur mobile : corrigé (fenêtre arrêtée au-dessus de la bannière, consentement et boutons intacts).
+2. Menu mobile et bouton fixe : vérifiés (ouvrent la fenêtre ; bouton fixe visible après défilement).
+3. Défilement, sélecteurs de dates, 3 chambres, fr/ar RTL/en/zh/ru × 320–768 px : 266 contrôles, 0 échec. Clavier virtuel réel non testé.
+4. Observations HotelRunner documentées (mélange de langues entre onglets ; bouton Accueil français → `en.legrandalcazar.com`, à vérifier lors de la migration OVH).
+5. Non-régression relancée : site 20/20, accessibilité 74/74, formulaires 93/93, redirections 575/575, visuel 440 affichages 0 problème, scénarios de la fenêtre 20/21 (l'unique écart est un sélecteur de mon script de test sur Lotus, deux boutons « Nous contacter » ; Lotus/Lilas vérifiés par test_site).
+
 ## Résumé
 Tous les boutons d'hébergement qui menaient directement à HotelRunner ouvrent désormais une fenêtre de réservation du site (`#av-modal`), qui réutilise exactement le formulaire déjà présent sur l'accueil, Suites et chambres et les fiches (un seul système, `build/avail_data.py` + bloc dédié de `main.js`). La recherche ouvre le moteur BV3 dans un nouvel onglet avec dates, chambres, répartition adultes/enfants, âges et langue. Les liens d'origine restent dans le HTML (repli sans JavaScript) et le lien « Accéder directement au moteur » est conservé. Détails techniques : `tools/RECHERCHE_DISPONIBILITES.md`.
 

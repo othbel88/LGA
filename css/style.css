@@ -1230,7 +1230,7 @@ html[dir=rtl] .av-note,html[dir=rtl] .av-hint{text-align:right}
 
 /* fenêtre de réservation (au-dessus de l'en-tête, sous la bannière de consentement : z-index 150 < 210) */
 html.av-lock{overflow:hidden}
-.av-modal{position:fixed;inset:0;z-index:150;background:rgba(19,27,59,.55);display:flex;align-items:flex-start;justify-content:center;padding:calc(var(--hh) * .6) 14px 14px;overflow:auto}
+.av-modal{position:fixed;inset:0 0 var(--ckh,0px) 0;z-index:150;overscroll-behavior:contain;background:rgba(19,27,59,.55);display:flex;align-items:flex-start;justify-content:center;padding:calc(var(--hh) * .6) 14px 14px;overflow:auto}
 .av-modal[hidden]{display:none}
 .av-mbox{position:relative;background:var(--ivory);border-radius:var(--rad);box-shadow:var(--shadow);width:min(760px,100%);padding:26px 24px 22px}
 .av-mbox h2{font:500 clamp(1.5rem,4vw,2rem) var(--fd);color:var(--night);margin:0 0 14px;padding-inline-end:44px}

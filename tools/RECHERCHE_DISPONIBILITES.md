@@ -41,6 +41,8 @@ Suivi préparé, sans outil installé : événement `availability_search` pouss�
 - En arabe, le libellé du nombre d'enfants apparaît brut (« child_count:? ») dans l'en-tête du moteur.
 - Le moteur plafonne à 10 adultes et 6 enfants par chambre et ne passe pas la langue via `lang` ; le sélecteur interne de langue recharge sans critères.
 - Non testés : réservation complète (volontairement), navigation clavier dans le moteur lui-même.
+- Observation (recette indépendante) : lorsque plusieurs onglets du moteur sont ouverts dans des langues différentes, les traductions peuvent se mélanger ponctuellement (le moteur partage la langue choisie entre onglets via le stockage du navigateur). Comportement propre à HotelRunner, non corrigé ; la langue est bien transmise à chaque ouverture (`?locale=`).
+- Observation (recette indépendante) : le bouton « Accueil » du moteur en français renvoie vers `en.legrandalcazar.com`. Réglage HotelRunner non modifié. **À faire lors de la migration vers OVH** : vérifier et faire corriger par le riad dans HotelRunner les liens de retour (Accueil, logo) pour chaque langue.
 - Aperçu GitHub (raw.githack) : fichiers JS parfois servis depuis un cache ancien après un push ; vérifier après quelques minutes.
 
 ## Lot 2 (16/12/2026) — fenêtre de réservation et harmonisation des boutons
@@ -51,3 +53,6 @@ Suivi préparé, sans outil installé : événement `availability_search` pouss�
 **Fenêtre** : croix et Échap ferment ; clic sur le fond ferme ; focus placé sur « Arrivée » puis rendu au bouton d'origine ; Tab piégé dans la fenêtre ; défilement de la page bloqué ; z-index 150, **sous** la bannière de consentement (210/220) qui reste utilisable ; critères conservés pendant la navigation (`sessionStorage`, dates et voyageurs uniquement, aucune donnée personnelle) et synchronisés entre formulaires intégrés et fenêtre. Bouton « Vérifier les disponibilités » placé après la répartition des voyageurs. Une recherche valide ferme la fenêtre.
 
 **Suivi** : `availability_search` (1 seul événement par recherche valide, pas à l'ouverture), `hotelrunner_click` conservé sur les boutons Réserver. Aucun outil activé.
+
+## Lot 3 (17/12/2026) — bannière de cookies et mobile
+La fenêtre s'arrête désormais au-dessus de la bannière de consentement tant qu'elle est affichée (`--ckh`, hauteur mesurée toutes les 250 ms, remise à 0 après le choix) : la bannière reste entière, ses boutons ne sont jamais recouverts, la fenêtre défile au-dessus. Contrôle automatisé : 5 langues (fr, ar, en, zh, ru) × 6 tailles (320×568, 360×640, 375×667, 390×844, 412×915, 768×1024) = 266 contrôles, 0 échec : menu mobile → fenêtre, fenêtre au-dessus de la bannière, boutons de bannière non recouverts, 3 chambres avec enfants sans débordement, bouton « Vérifier » atteignable en défilant, page derrière verrouillée, Échap, bouton fixe après défilement, fenêtre pleine hauteur après le choix de consentement. Non testé : clavier virtuel réel d'un téléphone (émulation seulement ; les sélecteurs sont des champs natifs).
