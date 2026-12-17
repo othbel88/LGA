@@ -24,3 +24,9 @@ Inventaire du routage actuel → boîte de test → boîtes/redirections → MX/
 ## Piste D — serveurs DNS (optionnelle, plus tard)
 Zone OVH corrigée et recomparée → confirmation écrite Wix → NS ; jamais le même jour que S ni M.
 Garde-fous : `V9_PREPARATION_OVH.md` §5 ; LGA Facturation/PILOT hors périmètre ; **Wix et son abonnement conservés comme secours** ; `main` inchangé.
+
+
+## Mise à jour du 17/12/2026 (soir, révision 6)
+- ✅ Fait par Othmane : A1–A4 de la préproduction (recette créée, DNS Wix recette, certificat Let's Encrypt, SSH, sauvegardes, `init`, `sync`, intégrité 0 écart, formulaires stricts, Brevo désactivé, HTTPS 401/200, noindex, 9 accueils, Mac + iPhone).
+- ⛔ Bloquant : HTTP → 401 (au lieu de 301) — correction prête, **à autoriser** (`V9_CORRECTION_HTTPS_PREPROD.md`).
+- ⏳ Ensuite : renouvellement du mot de passe → audit distant lecture seule (`V9_AUDIT_PREPRODUCTION.md`) → test d'un formulaire (**autorisation requise**) → P5–P6.

@@ -41,3 +41,7 @@ Compléter et corriger la zone OVH inactive (A, MX/SPF/DKIM/DMARC, langues, rece
 | S (bascule, certificats, contrôles) | 4–5 h | **une nuit** (typiquement 4–8 h) | J−2 TTL + 48 h d'attente + une nuit |
 | **Total A1 → site en ligne** | **≈ 11–15 h** | **≈ 2 jours ouvrés** (le « go » technique le jour 2, bascule la nuit suivante) | ≈ 4 jours ouvrés |
 Tolérance : propagation DNS jusqu'à 48 h **après** la bascule (les deux sites sont alors servis en parallèle, sauf retour). Hors chemin critique : M (≈ 2–3 jours + 14 jours d'observation, ≥ 48 h avant ou après S pour ne pas mélanger deux propagations), D (reporté après stabilisation du nouveau site), Search Console TXT. Date sensible hors migration : **expiration du domaine 22/01/2027** (renouvellement automatique à contrôler).
+
+
+## Mise à jour du 17/12/2026 (soir, révision 6)
+Préproduction réelle déployée (commit `95fde451`). Reste, en heures de travail effectif : correction HTTPS ~0,5 h (script + contrôles) ; renouvellement du mot de passe ~0,25 h ; audit distant ~0,5–1 h (dont saisie du mot de passe) ; test formulaire ~0,25 h (autorisation) ; ensuite P5–P6 inchangés. Aucun délai d'attente DNS ajouté.

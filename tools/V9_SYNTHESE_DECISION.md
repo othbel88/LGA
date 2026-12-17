@@ -24,3 +24,7 @@ Anciens sous-domaines `fr.`…`he.` (non servis par Wix après S ; repointés ve
 Adresse e-mail de test (pour A4) ; archivage du message Wix ; CNAME de langue modifiables ? ; inventaire du routage mail ; adresse de rapports DMARC.
 ## Garanties
 `main` = `facd3218` ; aucun déploiement ; aucun DNS/Wix/OVH/HotelRunner modifié ; aucun service souscrit ; PILOT/Facturation non touchés.
+
+
+## Mise à jour du 17/12/2026 (soir, révision 6)
+Préproduction réelle en ligne (déclarée par Othmane) ; une anomalie bloquante pour la suite (HTTP en 401) a une correction testée localement (79/79), non appliquée. Voir `V9_RAPPORT_PREPRODUCTION_17-12.md`. Les décisions de la révision 5 (scénario A, Wix conservé, `he.` en 302, 410 covid, SSL Let's Encrypt après pointage) restent inchangées.

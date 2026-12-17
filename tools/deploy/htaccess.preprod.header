@@ -1,14 +1,37 @@
 # ===== PRÉPRODUCTION recette.legrandalcazar.com — généré par deploy-preprod.sh, ne pas éditer à la main =====
-# Protection placée AVANT le .htaccess du site. Fichier jamais synchronisé par rsync.
-AuthType Basic
-AuthName "Préproduction Le Grand Alcazar"
-AuthUserFile /home/mstmlap/.htpasswd-lga
-Require valid-user
+# Placé AVANT le .htaccess du site. Jamais synchronisé par rsync.
+#
+# ORDRE D'EXÉCUTION APACHE (cause de l'anomalie du 17/12/2026) : l'authentification (phase « accès ») s'exécute AVANT
+# les règles de réécriture d'un .htaccess (phase « fixup »). Avec une authentification globale, une requête HTTP
+# recevait donc un 401 au lieu de la redirection. Correctif : l'authentification n'est exigée QUE pour les requêtes
+# HTTPS ; toute requête non HTTPS reçoit uniquement une redirection 301 vers l'adresse HTTPS codée en dur.
+RewriteEngine On
+# 1) Non HTTPS (ni HTTPS=on, ni X-Forwarded-Proto=https posé par le répartiteur de charge OVH) => 301 vers HTTPS, adresse FIXE
+#    (jamais construite depuis l'en-tête Host : pas de redirection ouverte). Aucun contenu n'est servi.
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^(.*)$ https://recette.legrandalcazar.com/$1 [R=301,L]
+# 2) HTTPS => authentification obligatoire. Un en-tête falsifié « X-Forwarded-Proto: https » ne contourne rien :
+#    il mène seulement à la branche protégée (401). L'inverse (« http ») ne donne qu'une redirection.
+<If "%{HTTPS} == 'on' || req('X-Forwarded-Proto') == 'https'">
+  AuthType Basic
+  AuthName "Préproduction Le Grand Alcazar"
+  AuthUserFile /home/mstmlap/.htpasswd-lga
+  Require valid-user
+</If>
+<Else>
+  Require all granted
+</Else>
+# 3) Fichiers cachés (.htaccess, .deploy-marker…) : refus explicite, même authentifié. Nécessaire : une section <If> qui
+#    contient « Require » remplace la protection par défaut des fichiers .ht* (fusion des sections Apache). Doit rester APRÈS le bloc 2.
+<If "(%{HTTPS} == 'on' || req('X-Forwarded-Proto') == 'https') && %{REQUEST_URI} =~ m#/\.#">
+  Require all denied
+</If>
 Header always set X-Robots-Tag "noindex, nofollow, noarchive"
 # Configuration formulaires de la préproduction (fichier hors dossier public, créé par Othmane, sans clé Brevo)
 SetEnv LGA_CONFIG_FILE /home/mstmlap/lga-config-preprod.php
 # Mode préproduction du formulaire : envoi uniquement vers l'adresse de test, JAMAIS de repli vers l'adresse de production
 SetEnv LGA_PREPROD 1
-# Redirections de production : les règles du site sont conditionnées au nom d'hôte www/apex ;
-# sur recette.* LGA_BASE n'est pas défini, les redirections restent donc DANS la préproduction.
+# Les redirections de production du site sont conditionnées au nom d'hôte www/apex ; sur recette.* elles restent
+# donc DANS la préproduction.
 # =====

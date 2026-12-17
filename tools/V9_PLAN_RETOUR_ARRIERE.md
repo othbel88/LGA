@@ -42,3 +42,7 @@ Pas de retour « technique » : en cas d'incident, appliquer R1 ; les redirectio
 | Boucle de redirections | R1 puis correction du `.htaccess` |
 | Lien HotelRunner en erreur | R1 ; **aucun changement HotelRunner** |
 | Résolution incohérente après NS | R2 |
+
+
+## Retour arrière R6 — correction HTTP→HTTPS de la préproduction (révision 6)
+Portée : `.htaccess` de `www-preprod` uniquement. Sauvegarde automatique `~/backup-preprod/htaccess.before-<horodatage>` ; le script restaure seul si un contrôle échoue. Manuel : `ssh lga-ovh 'cp -p ~/backup-preprod/htaccess.before-<horodatage> ~/www-preprod/.htaccess'`. Mot de passe : `~/backup-preprod/htpasswd.prev` (le script `passwd` restaure seul si le 200 échoue). Aucun effet sur la production, Wix, DNS. Détail : `V9_CORRECTION_HTTPS_PREPROD.md`.
