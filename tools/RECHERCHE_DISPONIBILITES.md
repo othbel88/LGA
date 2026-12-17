@@ -75,9 +75,9 @@ Constats sur iPhone Safari (6 captures) : calendrier natif ouvert automatiquemen
 - Automatisés (build) : test_site 20/20 · accessibilité 74/74 · formulaires 93/93 · redirections 575/575 · visuel 440 affichages / 99 pages, 0 problème.
 - Émulation mobile (Chrome, 9 langues × 320×568, 375×667, 390×844, 667×375) : 531 contrôles, 0 échec — menu avant consentement, Réserver atteignable, bannière non recouverte, focus sur le titre (aucun champ date), 3 chambres avec plusieurs enfants, libellés d'âge distincts, effacement automatique de l'erreur, en-tête fixe, pas de débordement horizontal, critères conservés après fermeture/réouverture.
 - Scénarios haute/basse saison, aucune disponibilité, 12 chambres tarifées identiques : validés par la recette indépendante (commit 67e029b9), non rejoués.
-- Appareil réel : à refaire par le propriétaire (liste ci-dessous).
+- Appareil réel (iPhone, Safari) : recette fonctionnelle validée par le propriétaire le 17/12/2026 sur la prévisualisation du commit `8bbaa1a9`, les 9 points ci-dessous testés et validés (bannière compacte ; Réserver accessible avant choix cookies ; menu sans superposition texte/logo ; calendrier fermé à l'ouverture ; calendrier ouvert uniquement au toucher d'un champ date ; titre et croix accessibles au défilement ; âges identifiés ; erreur effacée après correction ; trois chambres correctement transmises à HotelRunner).
 
-### Checklist finale iPhone
+### Checklist finale iPhone — RÉSULTAT : validée sur appareil réel (17/12/2026, commit 8bbaa1a9)
 1. Ouvrir Réserver (menu et page) : le calendrier ne s'ouvre pas tout seul ; le toucher d'un champ date l'ouvre.
 2. 3 chambres, enfants dans plusieurs chambres : un libellé « Âge de l'enfant N » par enfant ; erreur effacée à la saisie.
 3. Défiler la fenêtre : titre et croix restent visibles, y compris sous le bandeau de prévisualisation.

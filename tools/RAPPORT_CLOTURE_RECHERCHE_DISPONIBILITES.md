@@ -59,3 +59,5 @@ https://raw.githack.com/othbel88/LGA/67e029b99bff/index.html?v=2 (lié au commit
 
 ## Lot 4 — Finalisation V9 après recette iPhone (17/12/2026)
 Voir `tools/RECHERCHE_DISPONIBILITES.md`, section « Lot 4 » : constats, causes, corrections, tests distingués (automatisés / émulation / recette indépendante / appareil réel) et checklist finale iPhone. Anomalie restante connue : mois du champ date en arabe affiché selon la langue du système (limite des contrôles natifs).
+
+**Recette iPhone (appareil réel, Safari) : validée le 17/12/2026 sur le commit `8bbaa1a9`** — 9 points sur 9 (bannière compacte, Réserver avant cookies, menu sans superposition, calendrier fermé à l'ouverture et ouvert au toucher volontaire, titre/croix accessibles, âges identifiés, erreur effacée, transmission des trois chambres à HotelRunner). Aucune modification supplémentaire du parcours de réservation demandée.

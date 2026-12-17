@@ -1,8 +1,8 @@
 # Checklist de mise en ligne (ordre réel)
 | # | Étape | Responsable | Prérequis | Contrôles | Condition de validation |
 |---|---|---|---|---|---|
-| 1 | Dernière recette iPhone V9 | Othmane | prévisualisation à jour | checklist iPhone (`RECHERCHE_DISPONIBILITES.md`, lot 4) | feu vert écrit |
-| 2 | Valider le plan technique | Othmane + Claude | rapports OVH/DNS | relecture | décisions §E prises |
+| 1 | Dernière recette iPhone V9 — **FAIT** | Othmane | prévisualisation à jour | checklist iPhone (9 points) | **validée le 17/12/2026 sur appareil réel, commit 8bbaa1a9** |
+| 2 | Vérifications techniques OVH + inventaire zone DNS Wix — **EN COURS** ; valider le plan technique | Othmane + Claude | rapports OVH/DNS | relecture | décisions §E prises |
 | 3 | Sauvegardes | Othmane (Claude guide) | accès Wix/OVH | export zone DNS, archive OVH, tag Git | fichiers conservés hors site |
 | 4 | Préproduction OVH | Claude prépare, Othmane exécute | accès SFTP | protection + noindex | accès protégé OK |
 | 5 | Recette technique OVH | Claude + Othmane | préprod en ligne | pages, 9 langues, formulaires, HotelRunner, en-têtes, redirections | 0 anomalie bloquante |
