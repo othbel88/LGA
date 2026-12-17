@@ -2544,12 +2544,24 @@ def finalize():
     if fixed:
         print('adresses complétées par une barre finale :', sum(fixed.values()), '-', ', '.join(sorted(fixed)[:12]))
 
+GSC_VERIFICATION = 'nbRdItTZgnjWTwBGKNGD9m5YFGeI7tsych3Xix6BufE'  # jeton public de la balise Search Console du site Wix actuel (propriété https://www.legrandalcazar.com/)
+
+def add_search_console_tag():
+    """Conserve la validation Search Console (méthode « balise HTML ») après la sortie de Wix : même balise sur l'accueil français."""
+    p = os.path.join(OUT, 'index.html')
+    h = open(p, encoding='utf-8').read()
+    tag = '<meta name="google-site-verification" content="%s">' % GSC_VERIFICATION
+    if tag not in h:
+        h = h.replace('<meta name="theme-color"', tag + '\n<meta name="theme-color"', 1)
+        assert tag in h
+        open(p, 'w', encoding='utf-8').write(h)
+
 def write_htaccess():
     """Insère dans .htaccess les règles générées depuis redirects.py (anciennes adresses et pages d'erreur)."""
     ht = os.path.join(OUT, '.htaccess')
     c = open(ht, encoding='utf-8').read()
     assert '# @@LEGACY@@' in c and '# @@ERRORS@@' in c
-    c = c.replace('# @@LEGACY@@', RDR.apache_rules()).replace('# @@ERRORS@@', RDR.error_documents())
+    c = c.replace('# @@LEGACY@@', RDR.subdomain_rules() + '\n' + RDR.apache_rules()).replace('# @@ERRORS@@', RDR.error_documents())
     open(ht, 'w', encoding='utf-8').write(c)
 
 def harden_csp():
@@ -2672,6 +2684,7 @@ def main():
     # générées pendant build_page()/build_extra_page()/etc. ci-dessus, mises en cache sous
     # build/_bandcache/ entre deux builds — copiées vers la sortie une fois toutes générées.
     write_htaccess()
+    add_search_console_tag()
     write_slides()
     finalize()
     resp_out = os.path.join(OUT, 'assets', 'media', '_resp')

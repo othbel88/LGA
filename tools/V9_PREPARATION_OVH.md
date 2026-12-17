@@ -24,6 +24,7 @@ Site statique 9 langues ; PHP limité à `/api` (`contact.php` via `mail()`, `su
 **Point d'attention `.htaccess` :** il force `www.legrandalcazar.com` et HTTPS ; sur toute autre adresse (technique ou préprod) il **renverrait vers la production (Wix)** → à neutraliser en préprod (§6).
 
 ## 4. SSL — correction du plan
+> **Révision 3 (17/12 soir)** : le scénario de travail est **A pour la bascule du site** (voir `V9_PLAN_DNS_SEO.md` §3) ; les mentions « scénario C / zone déjà chez OVH » de ce paragraphe sont des variantes conservées pour mémoire. Les délais et critères d'annulation de référence sont au **§9.2**.
 **Contrainte officielle [D]** : un certificat Let's Encrypt gratuit se demande depuis Web Cloud → Hébergements → SSL ; chaque (sous-)domaine doit **pointer vers l'IP de l'hébergement**, être **déclaré** sur un site de l'hébergement, et ne pas avoir déjà de certificat ; délai « plusieurs heures » (statut « En création » puis « Actif ») ; activé par défaut pour les nouveaux domaines depuis le 06/08/2025. Le plan initial (« certificat actif avant bascule ») est donc **irréaliste pour les noms de production** : le certificat ne peut être émis qu'une fois le DNS pointé.
 **Ce que je n'ai pas pu établir** : si OVH propose une validation alternative (DNS-01) ou une émission anticipée pour un domaine encore pointé ailleurs — **non documenté dans la page lue** ; à demander au support OVH (demande gratuite, hors ticket `CS17397053` réservé à LGA PILOT). Aucun achat de certificat n'est prévu ni nécessaire.
 **Procédure réaliste, réduisant la coupure HTTPS :**
@@ -31,7 +32,7 @@ Site statique 9 langues ; PHP limité à `/api` (`contact.php` via `mail()`, `su
 2. Déclarer **à l'avance** dans le multisite tous les noms de production (apex, `www`, `fr`…`ru`, `he`) vers le même dossier racine, **sans appliquer** la reconfiguration DNS automatique (choisir la configuration manuelle) ; vérifier dans le manager que la déclaration est acceptée avant pointage [A].
 3. Zone DNS déjà chez OVH (scénario C) et TTL à 300 s depuis 48 h → à la bascule, un seul geste (A/CNAME) fait pointer **tous** les noms.
 4. Immédiatement après, activer Let's Encrypt pour tous les noms (SAN) en une demande ; fenêtre à faible trafic (nuit, Maroc) ; surveiller « En création → Actif ».
-5. Tant que le certificat n'est pas actif : le site doit rester joignable ; en cas d'attente > 2 h ou d'erreur → **retour arrière** (remettre A/CNAME de l'étape 1) plutôt que d'exposer des visiteurs à une alerte de sécurité.
+5. Tant que le certificat n'est pas actif : le site doit rester joignable. **Délai unique de décision** (remplace les anciennes valeurs « 30 min » / « 2 h ») : voir §9.2 — import anticipé : contrôle à +15 min ; Let's Encrypt OVH : délai mesuré sur `recette.` × 1,5, plafond 2 h ; au-delà → **retour arrière** (A/CNAME précédents) plutôt que d'exposer des visiteurs à une alerte de sécurité.
 6. HSTS n'est émis par `.htaccess` que lorsque la requête est en HTTPS : pas de verrouillage prématuré. Les anciens sous-domaines sont dans le même certificat (SAN) et redirigent en 301 (`V9_PLAN_DNS_SEO.md` §5).
 Risque résiduel assumé : une fenêtre d'avertissement HTTPS possible entre le pointage et l'émission du certificat. Elle ne peut pas être supprimée, seulement réduite et rendue réversible.
 
@@ -39,7 +40,7 @@ Risque résiduel assumé : une fenêtre d'avertissement HTTPS possible entre le 
 **Résultat de la recherche** [D] : OVH propose 4 solutions : Let's Encrypt (gratuit), Sectigo DV et EV (payants : DV ≈ 54,99 € HT/an affiché par OVH — **non souscrit, non nécessaire**), et **installation d'un certificat personnalisé**. Les guides de gestion et d'activation indiquent, pour les solutions OVH, que le nom doit **pointer vers l'IP de l'hébergement**. Une émission anticipée par OVH pour un nom encore servi ailleurs n'est **pas documentée** [silence].
 **Piste d'installation anticipée sans achat** [H, à valider] : obtenir un certificat Let's Encrypt **hors OVH**, sur ton Mac, par validation **DNS-01** (enregistrement TXT `_acme-challenge` temporaire), puis l'**importer** dans OVH (« certificat SSL personnalisé »), avant la bascule. Avantages : HTTPS valide dès le pointage, y compris pour les sous-domaines de langue (un seul certificat multi-noms). Contraintes : (1) l'ajout du TXT est une **modification DNS** (zone Wix aujourd'hui) → **autorisation explicite requise** ; (2) la clé privée est générée et conservée **sur ton Mac**, jamais transmise à Claude ni commitée ; (3) renouvellement manuel tous les 90 jours tant qu'OVH n'a pas pris le relais (passer ensuite au Let's Encrypt OVH, la doc OVH précisant que la désactivation d'un certificat ne doit pas rendre les sites inaccessibles) ; (4) **non confirmé** : OVH accepte-t-il l'import et son association à des noms qui ne pointent pas encore vers lui ? À tester d'abord sur `recette.legrandalcazar.com`, puis à demander au support OVH. Aucun essai n'a été fait.
 **Ordre de préférence** : (1) import anticipé si le test sur `recette.` réussit ; (2) Let's Encrypt OVH après pointage avec critères d'annulation stricts ; (3) jamais Sectigo (payant).
-**Critères stricts d'annulation à la bascule** (retour immédiat aux enregistrements précédents, TTL 300 s, si l'un est vrai) : (a) certificat non « Actif » 30 min après le pointage (si import anticipé : le certificat n'est pas présenté sur `www` ou l'apex) ; (b) un seul nom (`www`, apex, ou sous-domaine de langue) en erreur de certificat ; (c) un code 5xx sur l'accueil ou une page de langue ; (d) formulaires de contact en échec ; (e) mail entrant ou sortant perturbé ; (f) boucle ou chaîne de redirections sur les tests de référence ; (g) HotelRunner : lien de réservation d'une des 9 langues en erreur. Fenêtre de bascule choisie à faible trafic, avec toutes les sauvegardes faites et quelqu'un disponible pour revenir en arrière ; pas de bascule un vendredi soir ou veille de week-end.
+**Critères stricts d'annulation à la bascule** : version unique et définitive au §9.2 (remplace ce paragraphe).
 
 ## 5. Préproduction — procédure détaillée (non exécutée)
 **Adresse HTTPS valide : décision d'Othmane (17/12/2026) = `recette.legrandalcazar.com`**, pointé vers 145.239.37.162, certificat Let's Encrypt OVH (répétition du §4) — ajoute un enregistrement DNS (A, TTL 300) dans la zone Wix actuelle : **autorisation distincte à demander le moment venu**, non accordée à ce jour. Option écartée : adresse technique `mstmlap.cluster130.hosting.ovh.net` : si son HTTPS est valide (`curl -sI https://mstmlap.cluster130.hosting.ovh.net/` sans erreur de certificat) [A], aucun DNS n'est touché ; sinon retenir (a).
@@ -56,15 +57,7 @@ scp -r lga-ovh:backup-pre-v9 ~/Desktop/lga-backup-ovh-$(date +%F)
 6. **PHP en environnement web** : déposer temporairement `~/www-preprod/_info.php` (`<?php phpversion(); extension_loaded('mbstring')…`) protégé par l'authentification, lire, **supprimer** ; confirmer aussi dans le manager (version PHP, `.ovhconfig`).
 7. **Formulaires et e-mails sans exposer de secrets** : fichier `~/lga-config-preprod.php` créé **par toi** (modèle : `<?php return ['routing'=>[], 'brevo'=>[]];` — vide au départ ; aucune clé Brevo en préprod), pointé par `SetEnv LGA_CONFIG_FILE /home/mstmlap/lga-config-preprod.php` dans le `.htaccess` préprod ; envoi de test vers **ton** adresse uniquement ; ne jamais commiter ce fichier. Vérifier réception, en-têtes (`From` du domaine), classement spam ; `subscribe.php` reste « bientôt disponible ».
 8. **Recette technique** : 9 langues + arabe RTL ; recherche HotelRunner (liens, 3 chambres, locale) ; redirections SEO (suite `test_redirects.py` pointée sur l'URL préprod) ; 404 par langue ; en-têtes `curl -sI` (CSP, HSTS, nosniff, cache) ; compression ; mesures de performance (Lighthouse/PageSpeed sur URL protégée ou via Mac) ; absence de contenu mixte ; sitemap/robots/canonical (attendus : domaine de production, ne pas les « corriger » en préprod).
-9. **Déploiement manuel reproductible** depuis GitHub, via ton Mac :
-```
-git clone --branch <étiquette-validée> https://github.com/othbel88/LGA.git /tmp/lga-deploy && cd /tmp/lga-deploy && git rev-parse HEAD   # noter le commit
-rsync -rltvn --checksum --delete --exclude='.git' --exclude='.rl' --exclude='lga-config*.php' ./ lga-ovh:www-preprod/   # -n = essai à blanc
-# relire la liste, puis relancer sans -n seulement après accord
-ssh lga-ovh 'cd ~/www-preprod && find . -type f | sort | xargs sha256sum' > /tmp/remote.sha  # comparer à l'arborescence locale
-ssh lga-ovh 'mkdir -p ~/www-preprod/api/.rl && chmod 700 ~/www-preprod/api/.rl'
-```
-   Garde-fous : jamais `--delete` sans essai à blanc ; cible préprod ≠ `www/` (variable explicite) ; étiquette Git `v9-prod-AAAAMMJJ` ; clé de déploiement dédiée **non créée** à ce stade ; GitHub Actions non activé.
+9. **Déploiement manuel reproductible** depuis GitHub, via ton Mac : script unique **`tools/deploy/deploy-preprod.sh`** (modes `init`, `sync <ref>`, `restore`), consolidé au §9.3 ; il remplace les commandes `rsync` isolées de versions précédentes (qui contredisaient les garde-fous du §5bis). Non exécuté.
 
 ### 5bis. Garde-fous : `rsync --delete` ne doit jamais détruire les protections de préproduction
 Risque : le dépôt contient son propre `.htaccess` (redirections de production) ; un `rsync --delete` ou un simple envoi le remplacerait, supprimant l'authentification et le `noindex`. Règles :
@@ -90,3 +83,35 @@ Non concerné, non modifié. Ticket `CS17397053` conservé pour LGA PILOT ; Pyth
 
 ## 8. Décisions et étapes restantes
 Décisions : préproduction = `recette.legrandalcazar.com` (validé) ; **autorisation de créer l'enregistrement DNS correspondant (à donner séparément)** ; contenu `lga-config-preprod.php` ; destinataire des mails de test. Étapes : contrôles PHP web/Apache/quota/logs → sauvegarde initiale → préprod → recette → validation → SSL/DNS (plan DNS).
+
+## 9. Mise à jour du 17/12/2026 (soir) — version de référence (prévaut sur les §4–§6 en cas d'écart)
+
+### 9.1 Faits ajoutés par Othmane [V] et conséquences
+| Fait | Conséquence |
+|---|---|
+| `.ovhconfig` : PHP 8.4, `http.firewall=none`, `environment=production`, `container.image=stable64` ; CLI 8.4.28 | PHP **web** à confirmer (version du manager + `_info.php` temporaire protégé, supprimé aussitôt) |
+| `www/` : seul `index.html` = lien symbolique vers `/home/ovh/shared/__ovh/fr/welcome.html` | traité **dans le script** : suppression du lien (jamais de sa cible) avant tout envoi |
+| Adresse technique `mstmlap.cluster130.hosting.ovh.net` : `curl: (60)` | **attendu** (certificat ne couvrant pas ce nom) : ne pas contourner avec `-k` pour valider ; la recette se fait sur `recette.legrandalcazar.com` |
+| Pas de `~/logs` ; quota non concluant (`du` à zéro non exploitable) | logs : manager OVH → Statistiques et logs ; quota réel : manager (**[A] reste à lire**) |
+| Offre mail **MX Plan 100** activée pour `legrandalcazar.com` (voir `V9_PLAN_MESSAGERIE_OVH.md`) | aucune adresse créée, aucun MX/SPF/DKIM modifié |
+
+Restent **non vérifiés** (aucun contrôle n'a pu les établir depuis ici) : PHP web, modules Apache réels (`mod_rewrite`/`mod_headers`/`mod_deflate` — les règles `.htaccess` ont été testées sur Apache local seulement), quota réel, emplacement des logs, empreinte SSH comparée à une source OVH officielle, configuration multisite/SSL du manager.
+
+### 9.2 SSL : décision unique, délais et critères d'annulation unifiés
+Ordre de préférence : (1) **import anticipé** d'un certificat Let's Encrypt obtenu hors OVH (DNS-01, TXT `_acme-challenge` temporaire) puis installé comme « certificat personnalisé » — **seulement si** (a) la page officielle OVH « certificat SSL personnalisé » confirme que l'import est possible pour un nom pas encore pointé et (b) un test réussit sur `recette.` ; (2) Let's Encrypt OVH après pointage ; (3) jamais Sectigo (payant, exclu). Rien n'est confirmé ni testé à ce jour : l'import reste une **piste**, pas une étape du plan de base.
+**Délais (une seule règle)** :
+- Chemin (1) : le certificat est déjà installé → contrôle de la chaîne à **T+15 min** après pointage ; échec = retour arrière.
+- Chemin (2) : on **mesure** d'abord le délai réel d'émission sur `recette.` (répétition) ; en production, plafond = **1,5 × délai mesuré, jamais plus de 2 h** ; la bascule n'est autorisée qu'en dehors des heures de forte fréquentation et seulement si Othmane accepte explicitement une éventuelle fenêtre d'avertissement HTTPS.
+**Annulation immédiate si l'un est vrai** : certificat non valide/actif au délai ci-dessus ; **un seul** nom (`www`, apex, sous-domaine de langue) en erreur de certificat ; 5xx sur accueil ou une page clé ; formulaire de contact ou d'inscription en échec ; **mail entrant ou sortant perturbé** ; boucle de redirections ; lien HotelRunner d'une langue en erreur ; Search Console/ownership non rétabli n'est **pas** un critère d'annulation.
+Rappel : TTL 300 s ne garantit pas un retour instantané (caches de résolveurs non conformes, navigateurs) ; compter jusqu'à 1 h de bascule résiduelle pour A/CNAME, **24–48 h** pour un changement de NS.
+
+### 9.3 Préproduction : procédure unique à installer (aucune étape exécutée)
+Prérequis **à autoriser séparément** : (i) ajout de l'enregistrement `recette` (A 145.239.37.162, TTL 300) dans la zone Wix actuelle ; (ii) déclaration de `recette.legrandalcazar.com` en multisite OVH, dossier racine `www-preprod` ; (iii) certificat Let's Encrypt OVH pour ce nom (délai à mesurer).
+1. **Mac d'Othmane** : `git clone` du dépôt, `git checkout redesign-grand-alcazar-v2` à jour ; relever `git rev-parse HEAD`.
+2. **Sauvegarde de l'état initial** (lecture seule + copie) : commande du §5 point 1 ; captures du manager.
+3. **Sur le serveur, par Othmane** : créer `~/.htpasswd-lga` (`htpasswd -c ~/.htpasswd-lga recette`, mot de passe saisi par lui seul) et `~/lga-config-preprod.php` (`<?php return ['routing'=>[], 'brevo'=>[]];` — aucune clé Brevo, aucun mail réel).
+4. `tools/deploy/deploy-preprod.sh init` : crée `~/www-preprod` (cible **codée en dur**, jamais `www/`), supprime le lien `index.html`, installe le `.htaccess` préprod (authentification + `X-Robots-Tag: noindex, nofollow, noarchive` + `LGA_CONFIG_FILE`) **avant tout contenu**, pose `.deploy-marker`, vérifie 401 + noindex.
+5. `tools/deploy/deploy-preprod.sh sync redesign-grand-alcazar-v2` : refuse si le marqueur manque ; exclut **et protège** `.htaccess`, `.deploy-marker`, `.htpasswd*`, `api/.rl/`, `lga-config*.php` (règles `--exclude` + `--filter P`, jamais `--delete-excluded`) ; `--max-delete=50` ; **essai à blanc obligatoire** puis confirmation `OUI` ; réinstalle le `.htaccess` préprod par une commande distincte ; **contrôle automatique** 401 + noindex, restauration immédiate depuis `~/backup-preprod/htaccess.last` sinon ; second essai à blanc = intégrité (0 écart) ; contrôle que `index.html` n'est plus un lien.
+6. `deploy-preprod.sh restore` : remet la protection sauvegardée.
+**Vérifié localement (Apache 2.4 sur ce poste, pas OVH)** : avec le `.htaccess` préprod devant celui du site : sans identifiants → **401** + `X-Robots-Tag: noindex, nofollow, noarchive` ; avec identifiants → 200 ; une redirection `/services` reste **dans** l'hôte préprod (ne renvoie pas vers la production) ; `Host: recette.legrandalcazar.com` ne déclenche ni redirection vers `www` ni règle de sous-domaine ; 404 normal. La syntaxe du script est contrôlée (`bash -n`) ; **le script n'a jamais été exécuté contre OVH**.
+Points à confirmer sur OVH réel [A] : `AuthUserFile`/`SetEnv`/`Header` autorisés dans ce `.htaccess` (`mod_headers`), `AllowOverride`, chemin absolu `/home/mstmlap` (confirmé par la CLI), droits `.htpasswd` (600).

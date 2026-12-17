@@ -1,0 +1,12 @@
+# ===== PRÉPRODUCTION recette.legrandalcazar.com — généré par deploy-preprod.sh, ne pas éditer à la main =====
+# Protection placée AVANT le .htaccess du site. Fichier jamais synchronisé par rsync.
+AuthType Basic
+AuthName "Préproduction Le Grand Alcazar"
+AuthUserFile /home/mstmlap/.htpasswd-lga
+Require valid-user
+Header always set X-Robots-Tag "noindex, nofollow, noarchive"
+# Configuration formulaires de la préproduction (fichier hors dossier public, créé par Othmane, sans clé Brevo)
+SetEnv LGA_CONFIG_FILE /home/mstmlap/lga-config-preprod.php
+# Redirections de production : les règles du site sont conditionnées au nom d'hôte www/apex ;
+# sur recette.* LGA_BASE n'est pas défini, les redirections restent donc DANS la préproduction.
+# =====

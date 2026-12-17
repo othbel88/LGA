@@ -1,6 +1,19 @@
-# Prochaine série de vérifications — lecture seule, dans l'ordre (reprise du 18/12/2026)
+# Vérifications en lecture seule — état au 17/12/2026 (soir, révision 3)
 
 Aucune commande ci-dessous ne modifie OVH, Wix, un DNS, HotelRunner ou le dépôt. Colle les résultats (sans mot de passe, clé ni jeton).
+
+## État : ce qui est DÉJÀ vérifié et documenté (ne pas refaire)
+| Contrôle | Résultat | Source |
+|---|---|---|
+| SSH `lga-ovh`, `.ovhconfig` (PHP 8.4, `http.firewall=none`, production, stable64), PHP CLI 8.4.28, `www/` + lien `index.html`, `/homez.1566` → `/home` | fait | Othmane |
+| Adresse technique en HTTPS | échec `curl 60` (attendu) | Othmane |
+| Zone DNS Wix (22 enregistrements) ; NS, A, MX, `_dmarc` NXDOMAIN, CAA, DS | fait | export + dns.google |
+| Offre mail : MX Plan 100 (Roundcube, 0/100 comptes, 1 redirection, DKIM rouge), MX du manager | fait | captures d'Othmane |
+| Wix : langues, hébreu masqué (1 075/3 146 mots), URL en sous-répertoires, abonnement | fait | captures |
+| Search Console : propriété unique `www` (préfixe), 12 exports exploités, 149 URL, 155 liens externes | fait | exports |
+| Redirections : 302 lignes testées localement ; suites de tests | fait | `V9_MAPPING_REDIRECTIONS_SEO.csv` |
+## Série **restante** (les étapes 1 à 5 ci-dessous sont à lire en ne traitant que ce qui n'est pas dans le tableau)
+Priorité haute : (a) manager OVH → MX Plan → **diagnostic / zone DNS** (valeurs MX, SPF, DKIM exactes) et **contenu de la redirection existante** ; (b) PHP web (version dans le manager), modules Apache, quota réel, logs ; (c) Wix : A apex et CNAME `www` **modifiables ?**, CNAME de langue modifiables ?, zone Wix accepte-t-elle des TXT/CNAME (DKIM) ? ; (d) Search Console → Paramètres → Validation de la propriété (méthode actuelle ; attendu : balise HTML) ; (e) comportement actuel de `he.` et des autres sous-domaines : `curl -sIL https://he.legrandalcazar.com/ | head` (lecture seule) ; (f) empreinte SSH vs source OVH officielle.
 
 ## Étape 1 — Manager OVH (navigateur, rien à valider)
 1. Web Cloud → Emails (ou Email Pro / Exchange) : **nom exact de l'offre mail** de `legrandalcazar.com`, nombre de comptes, page « DNS / DKIM » si présente (capture, sans saisir quoi que ce soit).

@@ -1,23 +1,24 @@
-# Rapport de synthèse pour la reprise — 17/12/2026 (nuit)
+# Synthèse de décision — 17/12/2026 (soir, révision 3)
 
-## Décisions validées par Othmane (aucune exécution autorisée)
-1. Scénario **C** privilégié à terme, **seulement** sous confirmation écrite Wix sur la continuité des sous-domaines multilingues ; sinon **A**, après vérification de ses conditions de maintien.
-2. Préproduction : **`recette.legrandalcazar.com`** (l'ajout de son enregistrement DNS reste à autoriser séparément).
-3. **`he.legrandalcazar.com`** : décision reportée jusqu'à l'analyse Search Console + configuration multilingue Wix.
-
-## Nouveaux faits (sources)
-- **Wix** : pas de sous-domaines multilingues en pointage ; ils exigent les serveurs de noms Wix ; leurs CNAME ne doivent pas être modifiés ; la page est **muette** sur le sort des sous-domaines existants si on quitte les NS Wix → on ne peut pas garantir qu'ils continuent. Impact : C sans confirmation = risque de coupure des 10 sous-domaines ; variante C-court (étapes 1 et 2 enchaînées) ou A en repli.
-- **DNS public** (17/12) : `_dmarc` inexistant (NXDOMAIN), CAA aucun, TXT apex aucun, DNSSEC absent. DKIM non interrogeable avant identification de l'offre mail. Aucune valeur de messagerie déduite.
-- **SSL** : les solutions OVH (Let's Encrypt, Sectigo) exigent un nom qui pointe vers l'hébergement ; émission anticipée par OVH **non documentée**. Piste gratuite : certificat Let's Encrypt obtenu **sur ton Mac** (DNS-01) puis **importé** chez OVH (certificat personnalisé) avant bascule — à tester sur `recette.`, non confirmé ; TXT temporaire = modification DNS à autoriser. Sectigo (payant) exclu.
-- **Garde-fous rsync** : protections de préproduction hors du jeu synchronisé, exclusions + règles `P` (protect), jamais `--delete-excluded`, marqueur de cible, `--max-delete`, essai à blanc, contrôle automatique 401 + `X-Robots-Tag` après envoi.
-- **Critères d'annulation stricts** à la bascule : certificat non actif à +30 min, un nom en erreur de certificat, 5xx, formulaires KO, mail perturbé, boucle de redirections, lien HotelRunner en erreur.
-- **LGA Facturation/PILOT** : totalement indépendant ; aucun enregistrement DNS lié dans la zone.
-
-## État
-Fait : V9 corrigée et recette iPhone validée ; OVH (CLI) contrôlé ; zone Wix inventoriée ; plan DNS/SSL/préprod/SEO révisé. `main` inchangé ; rien déployé ; aucun DNS/Wix/OVH/HotelRunner modifié ; aucun service souscrit.
-Non vérifié : offre mail OVH, PHP web, modules Apache, quota, journaux, empreinte SSH, comportement réel des sous-domaines après sortie des NS Wix, modifiabilité de l'A apex/CNAME www dans Wix, accueil de l'import SSL par OVH, historique et indexation de `he.`, URL anciennes réellement indexées.
-Risques bloquants : sous-domaines multilingues (Wix), fenêtre HTTPS à la bascule, mail sans SPF/DMARC, `lga-config.php` à créer.
-Non bloquants : limites HotelRunner connues, mois arabe iOS.
-
-## Pour demain
-Exécuter `V9_VERIFICATIONS_LECTURE_SEULE.md` dans l'ordre (manager OVH → SSH → dig → Wix → Search Console) ; m'envoyer les résultats ; je produis alors : offre mail + DKIM/SPF/DMARC documentés, tableau d'URL SEO, proposition `he.`, décision C/A finale à valider. Aucune exécution avant ton accord explicite.
+## Ce qui est réellement vérifié
+- **Code** : 4 suites sur le build de production (Apache local, pas OVH) : test_site 20/20 (261 pages), test_redirects 714/714 (233 anciennes adresses), test_a11y 74/74, test_forms 93/93. Recette iPhone V9 validée sur appareil réel (`8bbaa1a9`).
+- **SEO** : 149 URL Search Console + 168 URL historiques + sitemap Wix + 10 sous-domaines rapprochés dans `V9_MAPPING_REDIRECTIONS_SEO.csv` (302 lignes) : 302/302 conformes en local.
+- **Faits OVH/Wix/mail/DNS** fournis par Othmane (CLI, zone 22 enregistrements, MX Plan 100, Wix en sous-répertoires, hébreu masqué, Search Console `www`).
+- **Préproduction** : `.htaccess` préprod testé en local (401, noindex, pas de redirection vers la production). **Script jamais exécuté contre OVH.**
+## Corrections faites ce soir (code et documents)
+- 12 URL `booking-calendar/*` (404) → 301 ; `/en-gb`, `/es-es` → 301 ; règles de redirection des 10 anciens sous-domaines (`he.` en 302 → `/en/`, réversible) ; balise Search Console conservée dans le build ; script `tools/deploy/deploy-preprod.sh` unique (remplace des commandes `rsync` contradictoires) ; délais d'annulation SSL unifiés (30 min/2 h) ; scénarios réévalués (A/B/C/C-court) en séparant **mail / DNS / site**.
+## Risques réellement bloquants (avant mise en production)
+1. **HTTPS à la bascule** : certificat OVH non émis avant pointage ; import anticipé = piste non confirmée ni testée.
+2. **A apex / CNAME `www` modifiables dans Wix ?** — inconnu ; sinon A impossible sans déconnecter Wix.
+3. **Messagerie** : MX incohérents entre zone Wix, manager et documentation ; redirection existante non inspectée → aucun changement MX tant que non levé.
+4. `lga-config.php` de production à créer par Othmane ; modules Apache/PHP web OVH non vérifiés.
+## Risques non bloquants
+Comportement actuel de `he.` et des sous-domaines (liens externes anciens, lien HotelRunner « Accueil → en. ») ; `covid-19` en 410 ; fluctuations SEO normales après migration ; limites HotelRunner connues ; mois arabe iOS ; liens externes non ventilés par page.
+## Informations encore à obtenir
+Diagnostic MX Plan et cible de la redirection existante ; réponse écrite Wix (utile surtout pour C) ; PHP web/quota/logs/empreinte SSH ; méthode d'ownership confirmée dans Search Console ; DMARC (adresse de rapport).
+## Décisions à prendre par Othmane
+(1) A pour S, M séparé, D reporté ; (2) `he.` : 302 → `/en/` ; (3) `covid-19` ; (4) noms d'adresses mail et architecture (`V9_PLAN_MESSAGERIE_OVH.md`) ; (5) autorisations listées dans le rapport final.
+## Estimation avant mise en ligne
+≈ 11–15 h de travail actif, **≥ 2 jours ouvrés calendaires** jusqu'au « go » (attentes : certificat `recette`, réponse Wix) puis TTL 48 h avant S ; détail : `V9_PLANNING_DEPLOIEMENT.md`.
+## Garanties
+`main` = `facd3218` (non modifié) ; aucun déploiement ; aucun DNS/Wix/OVH/HotelRunner/Booking/Expedia modifié ; aucun service souscrit ; PILOT/Facturation non touchés.

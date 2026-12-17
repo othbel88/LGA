@@ -29,6 +29,14 @@ LEGACY = [
     ('service-page/visite-guidée-de-la-médina', 'experiences', 'fiche prestation Wix', 'Visite de la médina'),
     ('service-page/visite-des-remparts-de-la-médina', 'experiences', 'fiche prestation Wix', 'Remparts'),
     ('service-page/cours-de-cuisine-by-le-grand-alcazar', 'experiences', 'fiche prestation Wix', 'Atelier cuisine'),
+    # pages de réservation Wix « booking-calendar » (noindex chez Google) : même destination que la fiche prestation
+    ('booking-calendar/massage-1-h', 'bien-etre', 'réservation Wix (noindex)', 'Massage 60 min'),
+    ('booking-calendar/massage-30-min', 'bien-etre', 'réservation Wix (noindex)', 'Massage 30 min'),
+    ('booking-calendar/table-d-hôtes-de-spécialités-maison', 'restaurant', 'réservation Wix (noindex)', "Table d'hôtes"),
+    ('booking-calendar/visite-guidée-médina-demi-journée', 'experiences', 'réservation Wix (noindex)', 'Médina, demi-journée'),
+    ('booking-calendar/visite-guidée-médina-journée-complète', 'experiences', 'réservation Wix (noindex)', 'Médina, journée'),
+    ('booking-calendar/visite-des-remparts-de-la-médina', 'experiences', 'réservation Wix (noindex)', 'Remparts'),
+    ('booking-calendar/cours-de-cuisine-by-le-grand-alcazar', 'experiences', 'réservation Wix (noindex)', 'Atelier cuisine'),
     ('accueil', '', 'alias de l’accueil', 'Accueil de la même langue'),
     ('covid-19', None, 'contenu obsolète', 'Supprimé sans équivalent (410)'),
     ('post/covid-19', None, 'contenu obsolète', 'Supprimé sans équivalent (410)'),
@@ -39,6 +47,8 @@ SINGLE = [
     ('zh-cn/suites/rubis-suite-honeymoon-suite', '/zh/suites-chambres-1/suite-rubis/', 'ancienne fiche chambre', 'Suite Rubis, chinois'),
     ('pages-sitemap.xml', '/sitemap.xml', 'plan de site Wix', 'Nouveau plan de site'),
     ('booking-services-sitemap.xml', '/sitemap.xml', 'plan de site Wix', 'Nouveau plan de site'),
+    ('en-gb', '/en/', 'variante régionale', '404 chez Google : anglais'),
+    ('es-es', '/es/', 'variante régionale', '404 chez Google : espagnol'),
     ('llms.txt', None, 'fichier généré par Wix', 'Non recréé (410)'),
 ]
 
@@ -79,7 +89,7 @@ def mapping():
         for l in LANGS:
             rows.append((f'{prefix(l)}/{old}', destination(l, target), l, kind, note))
     for old, new, kind, note in SINGLE:
-        rows.append((f'/{old}', new, old.split('/')[0] if old.startswith('zh-cn') else 'fr', kind, note))
+        rows.append((f'/{old}', new, old.split('/')[0] if old.startswith('zh-cn') else (old[:2] if old in ('en-gb', 'es-es') else 'fr'), kind, note))
     rows.append(('/fr', '/', 'fr', 'préfixe linguistique', 'Le français est à la racine'))
     rows.append(('/zh-cn', '/zh/', 'zh', 'préfixe linguistique', 'Ancien préfixe chinois'))
     return rows
@@ -118,6 +128,34 @@ def apache_rules():
         out += [f'RewriteRule ^{a}/?$ {base}/{l}/ [R=301,L]',
                 f'RewriteCond %{{DOCUMENT_ROOT}}/{l}/$1/index.html -f',
                 f'RewriteRule ^{a}/(.+?)/?$ {base}/{l}/$1/ [R=301,L]']
+    return '\n'.join(out)
+
+
+SUBDOMAINS = ['fr'] + PREFIXES + ['he']  # sous-domaines de langue observés dans la zone DNS Wix (he = langue masquée)
+WWW = 'https://www.legrandalcazar.com'
+
+
+def subdomain_rules():
+    """Anciens sous-domaines de langue (fr., en., …, he.) : redirection directe vers le même contenu sous www.
+    he. : 302 temporaire vers l'accueil anglais (langue masquée, retour possible) ; à passer en 301 vers /he/ si elle est publiée.
+    Aucun contenu hébreu n'est créé. Une seule règle par ancienne adresse : pas de chaîne."""
+    out = ['# --- Anciens sous-domaines de langue Wix (host-dépendant ; inactif tant que ces noms ne pointent pas ici) ---']
+    for sub in SUBDOMAINS:
+        host = f'RewriteCond %{{HTTP_HOST}} ^{sub}\\.legrandalcazar\\.com\\.?(:\\d+)?$ [NC]'
+        code = 'R=302' if sub == 'he' else 'R=301'
+        lang = 'en' if sub == 'he' else sub
+        pre = '' if lang == 'fr' else f'/{lang}'
+        for old, target, _k, _n in LEGACY:
+            pat = _re(old)
+            if target is None:
+                out += [host, f'RewriteRule ^{pat}/?$ - [NC,G,L]']
+            else:
+                tail = f'/{target}/' if target else '/'
+                out += [host, f'RewriteRule ^{pat}/?$ {WWW}{pre}{tail} [NC,{code},L]']
+        out += [host, f'RewriteRule ^/?$ {WWW}{pre or ""}/ [{code},L]',
+                host, f'RewriteCond %{{DOCUMENT_ROOT}}{pre}/$1/index.html -f',
+                f'RewriteRule ^(.+?)/?$ {WWW}{pre}/$1/ [{code},L]',
+                host, f'RewriteRule ^ {WWW}{pre}/ [{code},L]']
     return '\n'.join(out)
 
 

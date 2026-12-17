@@ -234,3 +234,7 @@ Testé sur un Apache local ; **rien n’est actif sur le site Wix**. À complét
 | `/ru/commentaires-et-distinctions` | 301 vers `/ru/commentaires-et-distinctions/` | réussi |
 | `/ru/contact` | 301 vers `/ru/contact/` | réussi |
 | `/ru/restaurant` | 301 vers `/ru/restaurant/` | réussi |
+
+
+## Mise à jour 17/12/2026 (soir)
+Ajouts : 12 URL `booking-calendar/*` (301), `/en-gb` et `/es-es` (301), règles des 10 anciens sous-domaines de langue (`he.` en 302 vers `/en/`, réversible). Table exhaustive et résultats de test : `V9_MAPPING_REDIRECTIONS_SEO.csv`.
