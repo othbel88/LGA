@@ -1,6 +1,6 @@
 # Index des versions — dossier V9 (17/12/2026, soir)
 
-**Versions définitives : révision 7** (17/12/2026, nuit) (commit indiqué dans le rapport de livraison). Toute révision antérieure est **obsolète**.
+**Versions définitives : révision 7** (17/12/2026, nuit) (commit 11337759). Toute révision antérieure est **obsolète**.
 | Document | Rôle | Statut |
 |---|---|---|
 | `V9_SYNTHESE_DECISION.md` | décisions, vérifications, risques, estimation | **définitive (rév. 7)** |

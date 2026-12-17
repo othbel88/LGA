@@ -35,7 +35,7 @@ Autorisation d'Othmane → (1) correction `.htaccess` (script, retour automatiqu
 
 Principe suivi : ne pas refaire l'existant ; prouver, corriger le manquant, signaler ce qui dépend d'Othmane. Détail Google : `V9_GSC_ANALYTICS_CONVERSIONS.md`. Détail HTTPS : `V9_CORRECTION_HTTPS_PREPROD.md` (§8). Mode d'emploi audit : `V9_AUDIT_PREPRODUCTION.md`.
 
-## Tests réellement exécutés — 17/12/2026 vers 22 h 55, sur le build de développement construit depuis la base `74719d80` + modifications de cette révision (build `prod35`, servi par l'Apache local ; commit final indiqué dans le message de livraison)
+## Tests réellement exécutés — 17/12/2026 vers 22 h 55, sur le build de développement construit depuis la base `74719d80` + modifications de cette révision (build `prod35`, servi par l'Apache local ; commit **11337759**)
 | Suite | Résultat |
 |---|---|
 | `test_site` | 20/20 — 261 pages |
