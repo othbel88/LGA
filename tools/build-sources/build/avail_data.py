@@ -18,6 +18,7 @@ S = {
  'adults': _t('Adultes', 'Adults', 'Adultos', 'Adulti', 'Erwachsene', 'البالغون', '成人', '성인', 'Взрослые'),
  'children': _t('Enfants', 'Children', 'Niños', 'Bambini', 'Kinder', 'الأطفال', '儿童', '어린이', 'Дети'),
  'age': _t("Âge de l'enfant", 'Age of child', 'Edad del niño', 'Età del bambino', 'Alter des Kindes', 'عمر الطفل', '儿童年龄', '어린이 나이', 'Возраст ребёнка'),
+ 'ageof': _t("Âge de l'enfant {n}", 'Age of child {n}', 'Edad del niño {n}', 'Età del bambino {n}', 'Alter von Kind {n}', 'عمر الطفل {n}', '儿童{n}年龄', '어린이 {n} 나이', 'Возраст ребёнка {n}'),
  'agepick': _t('Âge', 'Age', 'Edad', 'Età', 'Alter', 'العمر', '年龄', '나이', 'Возраст'),
  'agehint': _t('Enfants de 0 à 11 ans ; à partir de 12 ans, indiquez un adulte.', 'Children aged 0 to 11; from age 12, please count an adult.',
                'Niños de 0 a 11 años; a partir de 12 años, indique un adulto.', 'Bambini da 0 a 11 anni; dai 12 anni, indicare un adulto.',
@@ -66,8 +67,8 @@ def form_html(l, esc, engine, ctx=''):
     return (f'<section class="avail" aria-label="{g("label")}" data-avail data-engine="{esc(engine)}" data-locale="{loc}" data-ctx="{esc(ctx)}" '
             f'data-max-rooms="{MAX_ROOMS}" data-max-children="{MAX_CHILDREN}" data-lang="{l}">'
             f'<form class="avail-f" novalidate>'
-            f'<div class="avail-row"><div class="af"><label for="av-in-{ctx or "x"}">{g("in")}</label><input type="date" id="av-in-{ctx or "x"}" name="in" required></div>'
-            f'<div class="af"><label for="av-out-{ctx or "x"}">{g("out")}</label><input type="date" id="av-out-{ctx or "x"}" name="out" required></div>'
+            f'<div class="avail-row"><div class="af"><label for="av-in-{ctx or "x"}">{g("in")}</label><input type="date" id="av-in-{ctx or "x"}" name="in" lang="{l}" required></div>'
+            f'<div class="af"><label for="av-out-{ctx or "x"}">{g("out")}</label><input type="date" id="av-out-{ctx or "x"}" name="out" lang="{l}" required></div>'
             f'<div class="af af-r"><label for="av-rooms-{ctx or "x"}">{g("rooms")}</label><select id="av-rooms-{ctx or "x"}" name="rooms">{rooms}</select></div>'
             f'</div>'
             f'<div class="av-guests" data-tpl-adults="{esc(adults)}" data-tpl-kids="{esc(kids)}"></div>'
@@ -75,12 +76,14 @@ def form_html(l, esc, engine, ctx=''):
             f'<p class="av-err" role="alert" hidden></p>'
             f'<p class="av-note">{g("note")} <a class="av-direct" href="{esc(engine)}?locale={loc}" target="_blank" rel="noopener">{g("direct")}</a></p>'
             f'</form><script type="application/json" class="av-i18n">'
-            + __import__('json').dumps({k: S[k][l] for k in ('room', 'adults', 'children', 'age', 'agepick', 'agehint', 'e_dates', 'e_past', 'e_order', 'e_age')}, ensure_ascii=False)
+            + __import__('json').dumps({k: S[k][l] for k in ('room', 'adults', 'children', 'age', 'ageof', 'agepick', 'agehint', 'e_dates', 'e_past', 'e_order', 'e_age')}, ensure_ascii=False)
             + '</script></section>')
 
 
 def modal_html(l, esc, engine):
-    """Fenêtre de réservation : même formulaire que les formulaires intégrés (un seul système), affichée par main.js."""
+    """Fenêtre de réservation : même formulaire que les formulaires intégrés (un seul système), affichée par main.js.
+    En-tête (titre + croix) fixe pendant le défilement."""
     return (f'<div class="av-modal" id="av-modal" role="dialog" aria-modal="true" aria-labelledby="av-mt" hidden>'
-            f'<div class="av-mbox"><button type="button" class="av-x" aria-label="{esc(S["close"][l])}"><span aria-hidden="true">&times;</span></button>'
-            f'<h2 id="av-mt">{esc(S["label"][l])}</h2>{form_html(l, esc, engine, "modal")}</div></div>')
+            f'<div class="av-mbox"><div class="av-mhead"><h2 id="av-mt" tabindex="-1">{esc(S["label"][l])}</h2>'
+            f'<button type="button" class="av-x" aria-label="{esc(S["close"][l])}"><span aria-hidden="true">&times;</span></button></div>'
+            f'{form_html(l, esc, engine, "modal")}</div></div>')

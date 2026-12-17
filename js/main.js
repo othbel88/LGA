@@ -78,7 +78,11 @@
 
  /* --- menu mobile --- */
  var b=q('.burger');
- function menu(open){H.classList.toggle('menu-open',open);if(b){b.setAttribute('aria-expanded',open)}onScroll()}
+ /* hauteur de la bannière de consentement : menu et fenêtre de réservation s'arrêtent au-dessus d'elle tant qu'elle est affichée */
+ var ckT=null,modal=null;
+ function ckSync(){var k=q('.ck-banner.show'),h=k&&k.getClientRects().length&&getComputedStyle(k).visibility!=='hidden'?k.offsetHeight:0;H.style.setProperty('--ckh',h+'px')}
+ function ckUpdate(){if(H.classList.contains('menu-open')||(modal&&!modal.hidden)){ckSync();if(!ckT)ckT=setInterval(ckSync,250)}else{clearInterval(ckT);ckT=null;H.style.setProperty('--ckh','0px')}}
+ function menu(open){H.classList.toggle('menu-open',open);if(b){b.setAttribute('aria-expanded',open)}onScroll();ckUpdate()}
  if(b)b.addEventListener('click',function(){menu(!H.classList.contains('menu-open'))});
  qa('.mnav a').forEach(function(a){a.addEventListener('click',function(){menu(false)})});
 
@@ -299,8 +303,8 @@
    say('')});
   outD.addEventListener('change',function(){say('')});
   function ageSel(r,k){
-   var s='<select name="age-'+r+'-'+k+'" aria-label="'+i18n.age+' ('+i18n.room+' '+(r+1)+', #'+(k+1)+')" required><option value="">'+i18n.agepick+'</option>';
-   for(var a=0;a<=11;a++)s+='<option value="'+a+'">'+a+'</option>';return s+'</select>'}
+   var lab=i18n.ageof.replace('{n}',k+1),s='<label class="af av-age"><span>'+lab+'</span><select name="age-'+r+'-'+k+'" aria-label="'+lab+(gw.classList.contains('multi')?' ('+i18n.room+' '+(r+1)+')':'')+'" required><option value="">'+i18n.agepick+'</option>';
+   for(var a=0;a<=11;a++)s+='<option value="'+a+'">'+a+'</option>';return s+'</select></label>'}
   function row(r,multi){
    var d=D.createElement('div');d.className='av-room';
    d.innerHTML=(multi?'<b class="av-rt">'+i18n.room+' '+(r+1)+'</b>':'')+
@@ -339,20 +343,25 @@
     (x.g||[]).forEach(function(v,k){var s=q('[name=age-'+i+'-'+k+']',e);if(s)s.value=v})})}
   f.addEventListener('change',save);
   box.__av={restore:restore};restore();
-  f.addEventListener('submit',function(e){
-   e.preventDefault();
+  function validate(){
    var a=inD.value,b=outD.value;
-   if(!a||!b){say(i18n.e_dates);(a?outD:inD).focus();return}
-   if(a<today){say(i18n.e_past);inD.focus();return}
-   if(b<=a){say(i18n.e_order);outD.focus();return}
+   if(!a||!b)return{m:i18n.e_dates,f:a?outD:inD};
+   if(a<today)return{m:i18n.e_past,f:inD};
+   if(b<=a)return{m:i18n.e_order,f:outD};
    var n=+nr.value,list=[],ta=0,tc=0;
    for(var r=0;r<n;r++){
     var ad=+q('[name=ad-'+r+']',f).value,k=+q('[name=ch-'+r+']',f).value,ages=[];
-    for(var j=0;j<k;j++){var s=q('[name=age-'+r+'-'+j+']',f);if(!s||s.value===''){say(i18n.e_age);if(s)s.focus();return}ages.push(+s.value)}
+    for(var j=0;j<k;j++){var s=q('[name=age-'+r+'-'+j+']',f);if(!s||s.value==='')return{m:i18n.e_age,f:s};ages.push(+s.value)}
     list.push({adult_count:ad,guest_count:ad+k,child_count:k,child_ages:ages});ta+=ad;tc+=k}
    var gr={};list.forEach(function(x,i){gr[i]=x});
-   var crit={checkin_date:a,checkout_date:b,day_count:nights(a,b),room_count:n,total_adult:ta,total_child:tc,rooms:list,guest_rooms:gr};
-   say('');
+   return{crit:{checkin_date:a,checkout_date:b,day_count:nights(a,b),room_count:n,total_adult:ta,total_child:tc,rooms:list,guest_rooms:gr},n:n,ta:ta,tc:tc}}
+  /* le message d'erreur suit l'état du formulaire : il disparaît dès que les critères concernés sont valides */
+  function live(){if(err.hidden)return;var v=validate();say(v.m||'')}
+  f.addEventListener('change',live);f.addEventListener('input',live);
+  f.addEventListener('submit',function(e){
+   e.preventDefault();
+   var v=validate();if(v.m){say(v.m);if(v.f)v.f.focus();return}
+   var crit=v.crit,n=v.n,ta=v.ta,tc=v.tc;say('');
    var url=box.getAttribute('data-engine')+'?locale='+encodeURIComponent(box.getAttribute('data-locale'))+'&search='+encodeURIComponent(JSON.stringify(crit));
    track('availability_search',{page_type:box.getAttribute('data-ctx')||null,language:box.getAttribute('data-lang'),nights:crit.day_count,rooms:n,adults:ta,children:tc});
    save();
@@ -363,17 +372,13 @@
 
  /* --- fenêtre de réservation : tous les boutons « Réserver » d'hébergement ouvrent d'abord le formulaire du site ---
     Le lien d'origine (moteur HotelRunner) reste dans le HTML comme solution de secours sans JavaScript. */
- var modal=D.getElementById('av-modal'),lastFocus=null;
- /* la bannière de consentement reste entière et utilisable : la fenêtre s'arrête au-dessus d'elle tant qu'elle est affichée */
- var ckTimer=null;
- function ckSync(){var b=q('.ck-banner.show'),h=b&&b.getClientRects().length&&getComputedStyle(b).visibility!=='hidden'?b.offsetHeight:0;
-  if(modal)modal.style.setProperty('--ckh',h+'px')}
+ modal=D.getElementById('av-modal');var lastFocus=null;
  function openModal(t){
-  if(!modal)return;lastFocus=t||D.activeElement;modal.hidden=false;H.classList.add('av-lock');ckSync();clearInterval(ckTimer);ckTimer=setInterval(ckSync,250);
+  if(!modal)return;lastFocus=t||D.activeElement;modal.hidden=false;H.classList.add('av-lock');ckUpdate();
   var b=q('[data-avail]',modal);if(b&&b.__av)b.__av.restore();
-  var fi=q('[name=in]',modal);if(fi)fi.focus()}
+  var t=q('#av-mt',modal);if(t)t.focus()}
  function closeModal(){
-  if(!modal||modal.hidden)return;modal.hidden=true;H.classList.remove('av-lock');clearInterval(ckTimer);
+  if(!modal||modal.hidden)return;modal.hidden=true;H.classList.remove('av-lock');ckUpdate();
   if(lastFocus&&lastFocus.focus&&D.contains(lastFocus))lastFocus.focus();lastFocus=null}
  if(modal){
   q('.av-x',modal).addEventListener('click',closeModal);

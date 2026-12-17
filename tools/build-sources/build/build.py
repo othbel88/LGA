@@ -694,7 +694,7 @@ def header(d, solid, active_href):
 </div>
 <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </div></header>
-<div class="mnav" id="mnav">{''.join(f'<a href="{h}"{" class=active" if h == active_href else ""}>{H.escape(t)}</a>' for h, t in core).replace('class=active', 'class="active"')}<a class="btn hot" href="{HOT}" target="_blank" rel="noopener">{d['book']}</a><div class="mlang">{chips}</div></div>'''
+<div class="mnav" id="mnav"><div class="mscroll">{''.join(f'<a href="{h}"{" class=active" if h == active_href else ""}>{H.escape(t)}</a>' for h, t in core).replace('class=active', 'class="active"')}</div><div class="mfoot"><a class="btn hot" href="{HOT}" target="_blank" rel="noopener">{d['book']}</a><div class="mlang">{chips}</div></div></div>'''
 
 # v8 §17 (audit externe) : le footer ne comportait aucun lien de navigation (mandatory).
 # On ajoute 2 colonnes de liens réels vers les pages existantes (en-têtes traduits, 9

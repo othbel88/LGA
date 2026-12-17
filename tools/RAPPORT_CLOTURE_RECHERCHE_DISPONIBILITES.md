@@ -56,3 +56,6 @@ Dev : `93d2cf91` (formulaires), `183b2297` (doc), `f4b18ac3` (fenêtre). Preview
 
 ## Liens vérifiés
 https://raw.githack.com/othbel88/LGA/67e029b99bff/index.html?v=2 (lié au commit, vérifié) · https://raw.githack.com/othbel88/LGA/preview-recette-v9/index.html (branche, cache possible).
+
+## Lot 4 — Finalisation V9 après recette iPhone (17/12/2026)
+Voir `tools/RECHERCHE_DISPONIBILITES.md`, section « Lot 4 » : constats, causes, corrections, tests distingués (automatisés / émulation / recette indépendante / appareil réel) et checklist finale iPhone. Anomalie restante connue : mois du champ date en arabe affiché selon la langue du système (limite des contrôles natifs).

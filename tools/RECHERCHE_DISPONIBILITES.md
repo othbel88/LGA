@@ -56,3 +56,31 @@ Suivi préparé, sans outil installé : événement `availability_search` pouss�
 
 ## Lot 3 (17/12/2026) — bannière de cookies et mobile
 La fenêtre s'arrête désormais au-dessus de la bannière de consentement tant qu'elle est affichée (`--ckh`, hauteur mesurée toutes les 250 ms, remise à 0 après le choix) : la bannière reste entière, ses boutons ne sont jamais recouverts, la fenêtre défile au-dessus. Contrôle automatisé : 5 langues (fr, ar, en, zh, ru) × 6 tailles (320×568, 360×640, 375×667, 390×844, 412×915, 768×1024) = 266 contrôles, 0 échec : menu mobile → fenêtre, fenêtre au-dessus de la bannière, boutons de bannière non recouverts, 3 chambres avec enfants sans débordement, bouton « Vérifier » atteignable en défilant, page derrière verrouillée, Échap, bouton fixe après défilement, fenêtre pleine hauteur après le choix de consentement. Non testé : clavier virtuel réel d'un téléphone (émulation seulement ; les sélecteurs sont des champs natifs).
+
+## Lot 4 — Recette iPhone : corrections (17/12/2026)
+
+Constats sur iPhone Safari (6 captures) : calendrier natif ouvert automatiquement à l'ouverture de la fenêtre ; liste d'âge d'enfant sans libellé ; titre de la fenêtre masqué sous le bandeau de prévisualisation ; mois affiché en français dans le formulaire arabe.
+
+| Constat | Cause | Correction |
+|---|---|---|
+| Calendrier natif auto-ouvert | focus programmatique du champ « arrivée » (iOS ouvre le sélecteur au focus) | focus initial sur le titre de la fenêtre (`#av-mt`, tabindex −1) ; piège de focus, Échap et retour du focus conservés ; le calendrier natif s'ouvre au toucher volontaire |
+| Âge sans libellé | simple `select` | libellé visible « Âge de l'enfant N » (9 langues, RTL), âges 0–11 conservés |
+| Message « Indiquez l'âge de chaque enfant » persistant | message jamais réévalué | `validate()` + `live()` : le message disparaît dès que tous les âges sont renseignés |
+| Titre sous le bandeau preview | en-tête non fixe | en-tête (titre + croix) fixe en haut de la fenêtre, décalé de 28 px en prévisualisation, marges de zone sûre |
+| Bannière cookies trop haute sur mobile | mise en page desktop | bannière compactée (≤ 55 % de la hauteur), mêmes 3 choix, mode paysage en une ligne |
+| Menu mobile : liens sous le logo | liste unique défilante | 3 zones : haut fixe (logo + croix), liens défilants, bas fixe (Réserver + langues sur une ligne défilante) ; la zone s'adapte à la hauteur de la bannière (`--ckh`) |
+| Mois en français dans le formulaire arabe | le champ natif `type=date` est affiché selon la langue du système/Safari, pas selon le code du site | NON corrigeable sans remplacer les contrôles natifs. Atténuation tentée : attribut `lang` sur les champs (effet non vérifiable sans appareil). Limite documentée. |
+
+### Tests (distingués)
+- Automatisés (build) : test_site 20/20 · accessibilité 74/74 · formulaires 93/93 · redirections 575/575 · visuel 440 affichages / 99 pages, 0 problème.
+- Émulation mobile (Chrome, 9 langues × 320×568, 375×667, 390×844, 667×375) : 531 contrôles, 0 échec — menu avant consentement, Réserver atteignable, bannière non recouverte, focus sur le titre (aucun champ date), 3 chambres avec plusieurs enfants, libellés d'âge distincts, effacement automatique de l'erreur, en-tête fixe, pas de débordement horizontal, critères conservés après fermeture/réouverture.
+- Scénarios haute/basse saison, aucune disponibilité, 12 chambres tarifées identiques : validés par la recette indépendante (commit 67e029b9), non rejoués.
+- Appareil réel : à refaire par le propriétaire (liste ci-dessous).
+
+### Checklist finale iPhone
+1. Ouvrir Réserver (menu et page) : le calendrier ne s'ouvre pas tout seul ; le toucher d'un champ date l'ouvre.
+2. 3 chambres, enfants dans plusieurs chambres : un libellé « Âge de l'enfant N » par enfant ; erreur effacée à la saisie.
+3. Défiler la fenêtre : titre et croix restent visibles, y compris sous le bandeau de prévisualisation.
+4. Menu avant tout choix cookies : Réserver et langues accessibles.
+5. Portrait/paysage ; fermer/rouvrir : critères conservés.
+6. Formulaire arabe : mois possiblement en français (limite système).
