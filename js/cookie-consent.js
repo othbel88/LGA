@@ -36,6 +36,26 @@ gtag('consent', 'default', {
   'wait_for_update': 500
 });
 
+/* --- Google Analytics 4 : chargement conditionnel (aucun identifiant inventé) ---
+   Le repère de remplacement ci-dessous est remplacé au build par l'identifiant de mesure (variable LGA_GA4_ID) ; vide = aucun outil, aucune requête.
+   Le script Google n'est jamais chargé avant le consentement « statistiques », jamais sur un autre hôte que le site officiel
+   (la préproduction ne mesure donc rien, même si le visiteur accepte), et la collecte est coupée au retrait du consentement. */
+var GA4_ID = '';
+var PROD_HOSTS = ['www.legrandalcazar.com', 'legrandalcazar.com'];
+function ga4Allowed(){ return /^G-[A-Z0-9]{6,14}$/.test(GA4_ID) && PROD_HOSTS.indexOf(location.hostname) > -1; }
+window.LGA_ga4 = { enabled: ga4Allowed(), loaded: false };
+function loadGA4(){
+  if (!ga4Allowed() || window.LGA_ga4.loaded) return;
+  window.LGA_ga4.loaded = true;
+  window['ga-disable-' + GA4_ID] = false;
+  var s = D.createElement('script'); s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA4_ID);
+  D.head.appendChild(s);
+  gtag('js', new Date());
+  gtag('config', GA4_ID, { allow_google_signals: false, allow_ad_personalization_signals: false, language_site: lang });
+}
+function stopGA4(){ if (/^G-[A-Z0-9]{6,14}$/.test(GA4_ID)) window['ga-disable-' + GA4_ID] = true; }
+
 function readConsent(){
   try{
     var raw = localStorage.getItem(STORE_KEY);
@@ -57,6 +77,7 @@ function applyConsent(cats){
     'ad_user_data': cats.advertising ? 'granted' : 'denied',
     'ad_personalization': cats.advertising ? 'granted' : 'denied'
   });
+  if (cats.statistics) loadGA4(); else stopGA4();
   /* mécanisme générique de déblocage : <script type="text/plain"
      data-consent-category="statistics" data-src="..."> n'est activé que si la catégorie
      correspondante est accordée. Préparé pour une future intégration GA4/Google Ads/Meta

@@ -7,6 +7,7 @@
 #         deploy-preprod.sh sync <ref-git>  # essai à blanc obligatoire puis envoi (branche, étiquette ou commit)
 #         deploy-preprod.sh htaccess        # réinstalle SEULEMENT le .htaccess préprod (sauvegarde, contrôles, retour auto)
 #         deploy-preprod.sh verify          # contrôles distants avec saisie sécurisée du mot de passe (lecture seule)
+#         deploy-preprod.sh rollback        # annule la dernière commande `htaccess` (même si `verify` échoue ensuite)
 #         deploy-preprod.sh passwd          # renouvelle le mot de passe de la recette (saisie sécurisée, atomique)
 #         deploy-preprod.sh restore         # remet la protection sauvegardée
 set -euo pipefail
@@ -28,7 +29,7 @@ remote(){ ssh -o BatchMode=yes "$SSH_ALIAS" "$@"; }
 [ "$REMOTE_DIR" = "www-preprod" ] || die "cible inattendue"
 
 build_htaccess(){   # protection AVANT le .htaccess du dépôt (jamais synchronisé par rsync)
-  cat "$HERE/htaccess.preprod.header" "$1" > "$WORK/htaccess.preprod"
+  cat "$HERE/htaccess.preprod.header" "$1" "$HERE/htaccess.preprod.footer" > "$WORK/htaccess.preprod"
 }
 check_protection(){   # HTTPS sans identifiants : 401 + noindex (critique)
   local code hdr
@@ -121,13 +122,35 @@ htaccess)
   fi
   echo "OK : HTTP -> 301 HTTPS sans authentification ; HTTPS sans identifiants -> 401 + noindex. Sauvegarde : ~/$BACKUP_DIR/htaccess.before-$stamp" ;;
 verify)
+  FAIL=0
+  echo "--- Essais SANS le vrai mot de passe (identifiants fictifs uniquement) ---"
+  A=$(curl -sI --max-time 20 -u fictif:fictif "http://recette.legrandalcazar.com/" | tr -d '\r' | head -1 | awk '{print $2}')
+  echo "HTTP + identifiants fictifs : $A (attendu 301 ; jamais 200)"; [ "$A" = "301" ] || FAIL=1
+  F=$(curl -sI --max-time 20 -H 'X-Forwarded-Proto: https' "http://recette.legrandalcazar.com/" | tr -d '\r' | head -1 | awk '{print $2}')
+  echo "HTTP + X-Forwarded-Proto: https forgé, sans identifiants : $F"
+  case "$F" in 301) echo "  -> le répartiteur remplace/ignore l'en-tête fourni par le client (cas idéal)";;
+    401) echo "  -> l'en-tête client est transmis : la requête est traitée comme HTTPS mais reste PROTÉGÉE (401). Pas de contournement ; ne jamais saisir d'identifiants en HTTP.";;
+    *) echo "  -> RÉPONSE INATTENDUE ($F) : ÉCHEC"; FAIL=1;; esac
+  G=$(curl -sI --max-time 20 -u fictif:fictif -H 'X-Forwarded-Proto: https' "http://recette.legrandalcazar.com/" | tr -d '\r' | head -1 | awk '{print $2}')
+  echo "HTTP + en-tête forgé + identifiants fictifs : $G (attendu 301 ou 401 ; jamais 200)"; { [ "$G" = "301" ] || [ "$G" = "401" ]; } || FAIL=1
   read -rs -p "Mot de passe de la recette (non affiché, non enregistré) : " PW; echo
   trap 'unset PW; rm -rf "$WORK"' EXIT
   echo "HTTP sans identifiants :"; curl -sI --max-time 20 "http://recette.legrandalcazar.com/" | tr -d '\r' | grep -iE '^(HTTP|location|www-authenticate)'
   echo "HTTPS sans identifiants :"; curl -sI --max-time 20 "$SITE_URL/" | tr -d '\r' | grep -iE '^(HTTP|www-authenticate|x-robots-tag)'
   echo "HTTPS avec identifiants :"; secret_curl -o /dev/null -w 'code=%{http_code} tls=%{ssl_verify_result} version=%{http_version}\n' "$SITE_URL/"
   for l in en es it de ar zh ko ru; do secret_curl -o /dev/null -w "%{http_code} $SITE_URL/$l/\n" "$SITE_URL/$l/"; done
-  for f in .htaccess .deploy-marker .htpasswd-lga lga-config-preprod.php api/.rl/ tools/ .git/config; do secret_curl -o /dev/null -w "%{http_code} $SITE_URL/$f (attendu 403/404)\n" "$SITE_URL/$f"; done ;;
+  HS=$(secret_curl -sI "$SITE_URL/" | tr -d '\r' | grep -i '^strict-transport-security' || true); echo "HSTS recette : ${HS:-absent} (attendu max-age=300)"
+  case "$HS" in *max-age=300*) ;; *) FAIL=1;; esac
+  C=$(secret_curl -o /dev/null -w '%{http_code}' "$SITE_URL/"); [ "$C" = "200" ] || FAIL=1
+  for f in .htaccess .deploy-marker .htpasswd-lga lga-config-preprod.php api/.rl/ tools/ .git/config; do c=$(secret_curl -o /dev/null -w '%{http_code}' "$SITE_URL/$f"); echo "$c $SITE_URL/$f (attendu 403/404)"; case "$c" in 403|404) ;; *) FAIL=1;; esac; done
+  if [ "$FAIL" = 0 ]; then echo "VERIFY : tout est conforme."; else echo "VERIFY : ÉCHEC — pour revenir à l'ancien .htaccess : deploy-preprod.sh rollback" >&2; exit 1; fi ;;
+rollback)
+  # Retour au .htaccess précédent la DERNIÈRE correction `htaccess` (même si `verify` échoue ensuite)
+  last=$(ssh -o BatchMode=yes "$SSH_ALIAS" 'ls -1t ~/'"$BACKUP_DIR"'/htaccess.before-* 2>/dev/null | head -1') || true
+  [ -n "$last" ] || die "aucune sauvegarde htaccess.before-* trouvée"
+  echo "Restauration depuis : $last"
+  remote "cp -p $last ~/$REMOTE_DIR/.htaccess"
+  check_protection && echo "OK : ancien .htaccess rétabli (HTTPS : 401 + noindex)" || die "protection absente après retour : fermer l'accès (support OVH / manager)" ;;
 passwd)
   # Renouvelle le mot de passe : saisie masquée ×2, ≥ 20 caractères, envoi par stdin SSH (jamais en argument), écriture atomique.
   read -rs -p "Nouveau mot de passe (≥ 20 caractères, non affiché) : " PW; echo
@@ -144,5 +167,5 @@ passwd)
 restore)
   remote "test -f ~/$BACKUP_DIR/htaccess.last" || die "aucune sauvegarde de protection"
   remote "cp -p ~/$BACKUP_DIR/htaccess.last ~/$REMOTE_DIR/.htaccess"; check_protection && echo "protection restaurée" || die "protection toujours absente" ;;
-*) die "usage : init | sync <ref> | htaccess [ref] | verify | passwd | restore" ;;
+*) die "usage : init | sync <ref> | htaccess [ref] | verify | rollback | passwd | restore" ;;
 esac

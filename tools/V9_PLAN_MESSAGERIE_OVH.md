@@ -56,3 +56,6 @@ Avant : export de la zone Wix, capture de la redirection `postmaster` et de l'é
 
 ## 7. À obtenir
 Inventaire du routage actuel des adresses ; noms de boîtes et destinataires ; adresse de rapports DMARC ; expéditeurs tiers légitimes (Brevo, HotelRunner…) ; faisabilité Wix des enregistrements §2.
+
+## Mise à jour révision 7 (17/12/2026, nuit) — constats OVH relayés
+Relevés en lecture seule par ChatGPT (non revérifiés par Claude) : domaine actif, renouvellement automatique, **expiration le 22/01/2027**, carte valide jusqu'à 09/2031, verrouillage de transfert actif ; DNS `ns6.wixdns.net` / `ns7.wixdns.net` (zone OVH présente mais non autoritaire) ; offre `MXPLAN 100` avec 0 boîte, 1 redirection (`postmaster@` → compte personnel), 0 liste, 0 répondeur ; DKIM désactivé ; diagnostic MX : les MX actifs ne pointent pas vers l'offre OVH. Attendus selon la Console : MX `mx1.mail.ovh.net` (1), `mx2.mail.ovh.net` (5), `mx3.mail.ovh.net` (100) ; CNAME `ovhmo-selector-1._domainkey` → `…5272257.qm.dkim.mail.ovh.net`, `ovhmo-selector-2._domainkey` → `…5272258.qm.dkim.mail.ovh.net`. **La délivrabilité n'est pas considérée comme vérifiée.** Aucune modification des MX, SPF, DKIM, DMARC : la migration de messagerie reste un chantier indépendant, après la stabilisation du site.

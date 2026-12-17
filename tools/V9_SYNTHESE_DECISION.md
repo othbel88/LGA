@@ -28,3 +28,6 @@ Adresse e-mail de test (pour A4) ; archivage du message Wix ; CNAME de langue mo
 
 ## Mise à jour du 17/12/2026 (soir, révision 6)
 Préproduction réelle en ligne (déclarée par Othmane) ; une anomalie bloquante pour la suite (HTTP en 401) a une correction testée localement (79/79), non appliquée. Voir `V9_RAPPORT_PREPRODUCTION_17-12.md`. Les décisions de la révision 5 (scénario A, Wix conservé, `he.` en 302, 410 covid, SSL Let's Encrypt après pointage) restent inchangées.
+
+## Mise à jour révision 7 (17/12/2026, nuit)
+Rapprochement avec les vérifications Google/OVH : rien à refaire sur la balise Search Console, le mapping des URL prioritaires et les 301 `/en-gb`, `/es-es` (prouvés) ; GA4 préparé de façon **configurable et inactive**, GTM jugé inutile ; HSTS de recette réduit (production inchangée) ; l'assainissement de `X-Forwarded-Proto` par OVH n'est **pas prouvé** mais la conception reste sûre. Tout est dans `V9_RAPPORT_PREPRODUCTION_17-12.md` (révision 7, synthèse par catégorie).

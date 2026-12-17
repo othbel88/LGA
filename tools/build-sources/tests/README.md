@@ -12,3 +12,10 @@
 
 Code de sortie 0 = tout passe. Les valeurs attendues viennent de `build/commercial.py` et `build/rooms_data.py` :
 un changement de tarif se fait uniquement là. Ces contrôles ne remplacent pas une relecture linguistique par des locuteurs natifs.
+
+Ajouts (révisions 6 et 7) :
+
+| Commande | Ce qui est vérifié | Prérequis |
+| --- | --- | --- |
+| `python3 tests/test_preprod_htaccess.py <build> tools/deploy/htaccess.preprod.header` | `.htaccess` de recette sur un hôte virtuel temporaire : 301 HTTP→HTTPS avant toute authentification, 401/200, en-têtes `X-Forwarded-Proto` falsifiés, pas de boucle ni de redirection ouverte, fichiers cachés refusés, HSTS 300 s | Apache local (root), `php` |
+| `python3 tests/test_analytics.py <build sans identifiant> <build avec LGA_GA4_ID=G-TEST123456>` | aucune requête Google avant consentement, après refus ou sur l'hôte de recette ; chargement GA4 après acceptation ; événements sans donnée personnelle (requêtes Google interceptées) | `playwright`, Chrome |

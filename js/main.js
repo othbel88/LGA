@@ -170,8 +170,10 @@
     Identification par destination du lien ou identifiant stable, jamais par le texte traduit.
     Aucune donnée personnelle. Un clic vers le moteur de réservation n'est pas une réservation ;
     les événements *_request ne sont émis qu'après une réponse réussie du serveur. */
- function track(name,params){window.dataLayer=window.dataLayer||[];window.dataLayer.push(Object.assign({event:name},params||{}))}
+ function track(name,params){window.dataLayer=window.dataLayer||[];window.dataLayer.push(Object.assign({event:name},params||{}));if(window.LGA_ga4&&window.LGA_ga4.enabled&&window.gtag)window.gtag('event',name,params||{})}
  if(room){var rm=location.pathname.match(/suites-chambres-1\/(.+?)\/?$/);track('room_view',{room_id:rm?rm[1].replace(/\//g,'-'):null})}
+ var CT={'p-offres':'offers_privileges','p-restaurant':'restaurant','p-bienetre':'wellbeing','p-experiences':'experiences','p-contact':'contact'};
+ for(var k in CT){if(D.body.classList.contains(k)){track('content_view',{content_type:CT[k]});break}}
  D.addEventListener('click',function(e){
   var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');
   if(/hotelrunner\.com/.test(h)){if(!a.closest('#av-modal'))track('hotelrunner_click')}

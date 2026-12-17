@@ -1,0 +1,6 @@
+
+# ===== Préproduction uniquement (ajouté APRÈS le .htaccess du dépôt, qui définit le HSTS de production) =====
+# HSTS court (300 s) tant que la recette se stabilise ; propre à cet hôte (aucun includeSubDomains, aucun preload).
+# Un navigateur qui a déjà reçu max-age=31536000 pour recette. remplace cette valeur au prochain accès HTTPS (la valeur reçue en dernier prévaut).
+# Le .htaccess de production (dépôt) n'est pas modifié : son HSTS reste inchangé.
+Header always set Strict-Transport-Security "max-age=300"

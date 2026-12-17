@@ -14,7 +14,8 @@ from html.parser import HTMLParser
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--base', default='https://recette.legrandalcazar.com')
-ap.add_argument('--site-dir', required=True, help='dossier du site construit (liste des 261 pages)')
+ap.add_argument('--site-dir', help='dossier du site construit (liste des pages)')
+ap.add_argument('--pages-file', help='liste des pages attendues (une URL par ligne) — évite de reconstruire le site')
 ap.add_argument('--csv', required=True)
 ap.add_argument('--report', default='AUDIT_PREPROD.md')
 ap.add_argument('--user', default='recette')
@@ -42,13 +43,19 @@ results = []          # (section, nom, ok, détail)
 anomalies = []        # (gravité, texte)
 
 
-def rec(section, name, ok, detail=''):
-    results.append((section, name, bool(ok), str(detail)[:300]))
-    if not ok:
+def rec(section, name, ok, detail='', na=None, skip=None):
+    """statut : OK / ÉCHEC / NON APPLICABLE (na=raison) / IGNORÉ (skip=raison). Un contrôle non applicable n'est JAMAIS compté comme réussi."""
+    if na: st = 'NON APPLICABLE'; detail = na
+    elif skip: st = 'IGNORÉ'; detail = skip
+    else: st = 'OK' if ok else 'ÉCHEC'
+    results.append((section, name, st, str(detail)[:300]))
+    if st == 'ÉCHEC':
         anomalies.append((section, f'{name} — {detail}'))
 
 
 def fetch(path, method='GET', auth=True, extra=None, timeout=25):
+    assert path.startswith('/') and not path.startswith('//'), 'chemin refusé'
+    # les identifiants ne partent QUE vers l'hôte audité, en HTTPS (ou 127.0.0.1 en essai) ; aucune redirection n'est suivie
     h = {'User-Agent': 'LGA-audit-lecture-seule/1', 'Accept-Encoding': 'gzip', 'Host': a.host_header or B.netloc}
     if a.emulate_lb: h['X-Forwarded-Proto'] = 'https'
     if auth and AUTH: h['Authorization'] = AUTH
@@ -71,7 +78,7 @@ def fetch(path, method='GET', auth=True, extra=None, timeout=25):
 class P(HTMLParser):
     def __init__(s):
         super().__init__(); s.canon = None; s.hrefl = []; s.title = ''; s.desc = None; s.h1 = 0; s.links = []; s.assets = []
-        s.robots = None; s.og = set(); s.jsonld = 0; s._t = False; s._ld = False; s.imgs_noalt = 0; s.lang = None; s.dir = None
+        s.robots = None; s.og = {}; s.jsonld = []; s._ldbuf = None; s._t = False; s._ld = False; s.imgs_noalt = 0; s.lang = None; s.dir = None
     def handle_starttag(s, t, at):
         d = dict(at)
         if t == 'html': s.lang, s.dir = d.get('lang'), d.get('dir')
@@ -84,22 +91,28 @@ class P(HTMLParser):
             n = (d.get('name') or '').lower(); p = d.get('property') or ''
             if n == 'description': s.desc = d.get('content')
             if n == 'robots': s.robots = d.get('content')
-            if p.startswith('og:'): s.og.add(p)
+            if p.startswith('og:'): s.og[p] = d.get('content')
         if t == 'script':
-            if d.get('type') == 'application/ld+json': s.jsonld += 1
+            if d.get('type') == 'application/ld+json': s._ldbuf = []
             if d.get('src'): s.assets.append(d['src'])
         if t == 'a' and d.get('href'): s.links.append(d['href'])
         if t in ('img', 'source', 'video') and d.get('src'): s.assets.append(d['src'])
         if t == 'img' and d.get('alt') is None: s.imgs_noalt += 1
     def handle_endtag(s, t):
         if t == 'title': s._t = False
+        if t == 'script' and s._ldbuf is not None: s.jsonld.append(''.join(s._ldbuf)); s._ldbuf = None
     def handle_data(s, x):
         if s._t: s.title += x
+        if s._ldbuf is not None: s._ldbuf.append(x)
 
 
 # ---- 0. pages attendues (liste du build) ----
 pages = []
-for root, _d, files in os.walk(a.site_dir):
+if a.pages_file:
+    pages = [l.strip() for l in open(a.pages_file, encoding='utf-8') if l.strip() and not l.startswith('#')]
+elif not a.site_dir:
+    sys.exit('--site-dir ou --pages-file requis')
+for root, _d, files in (os.walk(a.site_dir) if a.site_dir and not a.pages_file else []):
     if 'index.html' in files:
         rel = os.path.relpath(root, a.site_dir)
         pages.append('/' if rel == '.' else '/' + rel.replace(os.sep, '/') + '/')
@@ -132,15 +145,21 @@ if B.scheme == 'https':
     if AUTH:
         st, h, _b, _t = fetch('/', extra={'Authorization': 'Basic ' + base64.b64encode(b'recette:mauvais-mot-de-passe-test').decode()})
         rec(S, 'HTTPS avec un mauvais mot de passe → 401', st == 401, st)
+else:
+    rec(S, 'Certificat, HTTP→HTTPS, 401 sans identifiants', True, na='essai local en HTTP sur 127.0.0.1 : ces contrôles ne s\'appliquent qu\'à l\'hôte HTTPS réel')
 st, h, body, t = fetch('/')
 rec(S, 'Accueil avec identifiants → 200', st == 200, st)
+IS_RECETTE = B.hostname.startswith('recette.')
 for k, want in (('x-content-type-options', 'nosniff'), ('x-robots-tag', 'noindex'), ('content-security-policy', ''), ('strict-transport-security', ''), ('referrer-policy', ''), ('permissions-policy', '')):
+    if k == 'x-robots-tag' and not IS_RECETTE:
+        rec(S, 'En-tête x-robots-tag (noindex)', True, na='essai local hors recette : l\'en-tête n\'existe que sur l\'hôte de recette'); continue
     rec(S, f'En-tête {k}', k in h and want in h[k], h.get(k, 'absent')[:120])
-if 'strict-transport-security' in h:
-    m = re.search(r'max-age=(\d+)', h['strict-transport-security'])
-    if m and int(m.group(1)) > 86400:
-        anomalies.append(('non bloquante', f'HSTS max-age={m.group(1)} envoyé sur la recette (hôte de test) : envisager une valeur courte en préproduction'))
-rec(S, 'Compression gzip active', 'gzip' in h.get('content-encoding', '') or a.emulate_lb, h.get('content-encoding', 'aucune'))
+if IS_RECETTE and 'strict-transport-security' in h:
+    rec(S, 'HSTS recette court (max-age=300)', 'max-age=300' in h['strict-transport-security'], h['strict-transport-security'])
+if a.emulate_lb:
+    rec(S, 'Compression gzip active', True, na='essai local (Apache de test, hors OVH)')
+else:
+    rec(S, 'Compression gzip active', 'gzip' in h.get('content-encoding', ''), h.get('content-encoding', 'aucune'))
 
 # ---- 2. chemins sensibles ----
 S = 'Sécurité : chemins sensibles'
@@ -219,6 +238,54 @@ rec(S, 'Aucun lien interne ne passe par une redirection', not redir, f'{len(redi
 noalt = sum(p.imgs_noalt for p in info.values())
 rec(S, 'Images sans attribut alt', noalt == 0, noalt)
 
+
+# ---- 4 bis. SEO : hreflang réciproques, Open Graph, données structurées ----
+S = 'SEO : hreflang réciproques, Open Graph, données structurées'
+recip_bad = []
+for path, p_ in info.items():
+    for code, href in p_.hrefl:
+        if code == 'x-default' or not href: continue
+        tp = urllib.parse.urlsplit(href).path
+        q_ = info.get(tp)
+        if q_ is None: recip_bad.append(f'{path}→{tp} (absent)'); continue
+        back = [h2 for c2, h2 in q_.hrefl if h2 and urllib.parse.urlsplit(h2).path == path]
+        if not back: recip_bad.append(f'{tp} ne renvoie pas vers {path}')
+rec(S, 'hreflang réciproques (chaque alternative renvoie vers la page d\'origine)', not recip_bad, f'{len(recip_bad)} : {recip_bad[:3]}')
+og_bad = [p_ for p_, x in info.items() if not all(k in x.og and x.og[k] for k in ('og:title', 'og:description', 'og:image', 'og:url', 'og:type'))]
+rec(S, 'Open Graph complet (title, description, image, url, type)', not og_bad, f'{len(og_bad)} : {og_bad[:3]}')
+imgs = sorted({x.og['og:image'] for x in info.values() if x.og.get('og:image')})
+og_img_bad = []
+for u_ in imgs:
+    up = urllib.parse.urlsplit(u_)
+    if up.netloc not in ('www.legrandalcazar.com', B.netloc): og_img_bad.append(u_); continue
+    st_, h_, _b, _t = fetch(up.path, method='HEAD')
+    if st_ != 200 or not h_.get('content-type', '').startswith('image/'): og_img_bad.append(f'{up.path}:{st_}')
+rec(S, f'{len(imgs)} images d\'aperçu (og:image) accessibles, type image/*', not og_img_bad, og_img_bad[:3])
+ld_bad, types = [], {}
+for path, p_ in info.items():
+    for blob in p_.jsonld:
+        try:
+            j = json.loads(blob)
+        except Exception:
+            ld_bad.append(path); continue
+        for node in (j if isinstance(j, list) else j.get('@graph', [j])):
+            t = node.get('@type')
+            for t1 in (t if isinstance(t, list) else [t]):
+                types.setdefault(t1, set()).add(path)
+            if 'aggregateRating' in node or 'review' in node or 'Review' in str(t):
+                anomalies.append(('à valider', f'{path} : données structurées avec avis/notes ({t}) — vérifier qu\'elles correspondent à des avis réellement affichés'))
+rec(S, 'JSON-LD : tous les blocs sont du JSON valide', not ld_bad, ld_bad[:3])
+rec(S, 'JSON-LD : Hotel sur l\'accueil FR, BreadcrumbList sur les pages internes', '/' in types.get('Hotel', set()) | types.get('LodgingBusiness', set()) and len(types.get('BreadcrumbList', ())) > 20, {k: len(v) for k, v in types.items()})
+rooms_ld = {p_ for p_ in types.get('HotelRoom', set()) | types.get('Room', set())}
+rec(S, 'JSON-LD : HotelRoom/Room présent sur les fiches chambres', len(rooms_ld) >= 14, f'{len(rooms_ld)} pages')
+# pages 404 multilingues
+S = 'Pages 404 multilingues'
+for lg in ('', 'en', 'es', 'it', 'de', 'ar', 'zh', 'ko', 'ru'):
+    pth = f'/{lg + "/" if lg else ""}page-inexistante-audit-404/'
+    st_, h_, body_, _t = fetch(pth)
+    lang_ok = (f'lang="{lg}"' in body_.decode('utf-8', 'replace')[:300]) if lg else True
+    rec(S, f'404 {lg or "fr"} : statut 404 et page localisée', st_ == 404 and lang_ok, f'{st_} lang_ok={lang_ok}')
+
 # ---- 5. sitemap / robots ----
 S = 'Sitemap et robots'
 st, h, body, _t = fetch('/sitemap.xml')
@@ -271,16 +338,18 @@ for path, p in info.items():
 rec(S, 'Liens de réservation : uniquement vers le domaine HotelRunner attendu', all(h_.endswith('hotelrunner.com') for h_ in hr), {k: len(v) for k, v in hr.items()})
 
 # ---- rapport ----
-ok_n = sum(1 for r in results if r[2])
+cnt = {k: sum(1 for r in results if r[2] == k) for k in ('OK', 'ÉCHEC', 'IGNORÉ', 'NON APPLICABLE')}
+ok_n = cnt['OK']
 out = [f'# Audit de préproduction (lecture seule) — {time.strftime("%d/%m/%Y %H:%M")}', '',
-       f'Cible : `{a.base}` — {len(pages)} pages, {len(targets)} cibles internes, {len(cases)} cas de redirection. **{ok_n}/{len(results)} contrôles réussis.**',
+       f'Cible : `{a.base}` — {len(pages)} pages, {len(targets)} cibles internes, {len(cases)} cas de redirection. **Réussis : {cnt["OK"]} · Échoués : {cnt["ÉCHEC"]} · Ignorés : {cnt["IGNORÉ"]} · Non applicables : {cnt["NON APPLICABLE"]}** (les non applicables ne comptent pas comme réussis).',
        'Aucun identifiant n\'est enregistré dans ce rapport. Méthode : GET/HEAD uniquement ; aucun formulaire, e-mail, réservation ni appel HotelRunner.', '']
+ICON = {'OK': '✅', 'ÉCHEC': '❌', 'IGNORÉ': '⏭', 'NON APPLICABLE': '➖'}
 cur = None
 for s_, n, ok, d in results:
     if s_ != cur: out += ['', f'## {s_}', '', '| Contrôle | Résultat | Détail |', '|---|---|---|']; cur = s_
-    out.append(f'| {n} | {"✅" if ok else "❌"} | {d.replace("|", "/")} |')
+    out.append(f'| {n} | {ICON[ok]} | {d.replace("|", "/")} |')
 out += ['', '## Anomalies et observations', '']
 out += [f'- **{g}** — {t}' for g, t in anomalies] or ['- aucune']
 open(a.report, 'w', encoding='utf-8').write('\n'.join(out) + '\n')
-print(f'{ok_n}/{len(results)} contrôles réussis ; rapport : {a.report}')
-sys.exit(0 if ok_n == len(results) else 1)
+print(f"OK {cnt['OK']} · ÉCHEC {cnt['ÉCHEC']} · IGNORÉ {cnt['IGNORÉ']} · NON APPLICABLE {cnt['NON APPLICABLE']} ; rapport : {a.report}")
+sys.exit(1 if cnt['ÉCHEC'] else 0)

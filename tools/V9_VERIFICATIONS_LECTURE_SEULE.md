@@ -63,3 +63,6 @@ DKIM : **ne pas deviner le sélecteur** ; après l'étape 1, interroger uniqueme
 Résultat : je rapproche ces exports de `REDIRECTIONS.md` (168 anciennes adresses) et produis le tableau « URL ancienne → destination → statut » + la décision proposée pour `he.`.
 
 ## Étape 6 — Rien à faire côté HotelRunner, Booking.com, Expedia, LGA PILOT.
+
+## Mise à jour révision 7 (17/12/2026, nuit)
+Vérifications faites par Claude en lecture/local : balise Search Console dans le fichier généré ; absence de script Google dans le build ; `.htaccess` de production sans authentification ni noindex ; suites de tests (détail dans le rapport rév. 7) ; documentation OVH Load Balancer sur `X-Forwarded-*` consultée. Faites par ChatGPT (relayées) : Search Console, Analytics, Tag Manager, Console OVH, source du site Wix. **À faire** : audit distant, `verify` sur OVH, essais appareils.

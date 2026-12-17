@@ -30,3 +30,6 @@ Garde-fous : `V9_PREPARATION_OVH.md` §5 ; LGA Facturation/PILOT hors périmètr
 - ✅ Fait par Othmane : A1–A4 de la préproduction (recette créée, DNS Wix recette, certificat Let's Encrypt, SSH, sauvegardes, `init`, `sync`, intégrité 0 écart, formulaires stricts, Brevo désactivé, HTTPS 401/200, noindex, 9 accueils, Mac + iPhone).
 - ⛔ Bloquant : HTTP → 401 (au lieu de 301) — correction prête, **à autoriser** (`V9_CORRECTION_HTTPS_PREPROD.md`).
 - ⏳ Ensuite : renouvellement du mot de passe → audit distant lecture seule (`V9_AUDIT_PREPRODUCTION.md`) → test d'un formulaire (**autorisation requise**) → P5–P6.
+
+## Mise à jour révision 7 (17/12/2026, nuit)
+Ajouts : [ ] correction HTTPS appliquée par Othmane (`htaccess`, `verify`, `rollback` si échec) ; [ ] mot de passe renouvelé (`passwd`) ; [ ] audit distant sans échec ; [ ] envoi de test d'un formulaire par catégorie (autorisation) ; [ ] identifiant GA4 réel fourni, build, recette sans mesure, production avec mesure après consentement ; [ ] Search Console : sitemap soumis après bascule, pas de changement d'adresse ; [ ] expiration du domaine (22/01/2027) : renouvellement automatique contrôlé avant la bascule.

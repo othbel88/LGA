@@ -6,6 +6,7 @@ Usage (root, apache2 installé) : python3 test_preprod_htaccess.py <dossier du s
 import os, sys, shutil, subprocess, http.client, base64
 
 SITE, HEADER = sys.argv[1], sys.argv[2]
+FOOTER = HEADER.replace('.header', '.footer')
 DOC, PWF, CONF, PORT = '/tmp/pre3', '/tmp/htp3', '/etc/apache2/sites-available/pre3.conf', 8091
 USER, PW = 'recette', 'mot-de-passe-de-test-local-uniquement'
 HOST = 'recette.legrandalcazar.com'
@@ -30,7 +31,7 @@ def setup():
     # .htaccess préprod = en-tête + .htaccess du site ; le chemin du fichier de mots de passe est remplacé (test local)
     head = open(HEADER, encoding='utf-8').read().replace('/home/mstmlap/.htpasswd-lga', PWF)
     head = '\n'.join(l for l in head.split('\n') if not l.startswith('SetEnv LGA_CONFIG_FILE'))
-    open(os.path.join(DOC, '.htaccess'), 'w', encoding='utf-8').write(head + open(os.path.join(SITE, '.htaccess'), encoding='utf-8').read())
+    open(os.path.join(DOC, '.htaccess'), 'w', encoding='utf-8').write(head + open(os.path.join(SITE, '.htaccess'), encoding='utf-8').read() + open(FOOTER, encoding='utf-8').read())
     open(os.path.join(DOC, '.deploy-marker'), 'w').close()
     h = subprocess.run(['php', '-r', '$p=rtrim(fgets(STDIN),"\n"); echo "recette:".password_hash($p,PASSWORD_BCRYPT)."\n";'],
                        input=PW, capture_output=True, text=True, check=True).stdout
@@ -85,6 +86,7 @@ try:
     check('HTTPS mauvais identifiant => 401', s == 401, s)
     s, h, d = req('GET', '/', headers=HTTPS, auth=A)
     check('HTTPS identifiants valides => 200 + contenu', s == 200 and len(d) > 1000, (s, len(d)))
+    check('HTTPS 200 => HSTS court (300 s) en préproduction', h.get('strict-transport-security') == 'max-age=300', h.get('strict-transport-security'))
     check('HTTPS 200 => noindex', 'noindex, nofollow, noarchive' in h.get('x-robots-tag', ''))
     for path in ('/en/', '/ar/', '/zh/', '/ru/', '/sitemap.xml', '/robots.txt'):
         s, h, d = req('GET', path, headers=HTTPS, auth=A)

@@ -126,3 +126,6 @@ Contexte confirmé par Wix (17/12) : on garde les serveurs de noms Wix et on mod
 **Critères immédiats (en phase 0, 1 ou 2), indépendants du certificat** : 5xx sur l'accueil ou une page clé ; formulaire de contact en échec après correction de configuration ; **mail entrant ou sortant perturbé** ; boucle de redirections ; lien HotelRunner d'une langue en erreur → retour R1 sans attendre.
 **Noms secondaires** : une erreur de certificat sur un ancien sous-domaine **n'entraîne pas** de retour R1 ; on laisse ce nom sans service ou on le repointe, sans toucher aux noms principaux.
 Une baisse temporaire de classement ou des fluctuations Search Console **ne sont pas** des critères d'annulation.
+
+## Mise à jour révision 7 (17/12/2026, nuit)
+Le script `deploy-preprod.sh` gère maintenant `init`, `sync`, `htaccess`, `verify`, `rollback`, `passwd`, `restore`. Le `.htaccess` de recette = en-tête (HTTP→HTTPS puis authentification HTTPS) + `.htaccess` du dépôt + pied (`HSTS max-age=300`). Mot de passe : 604, ≥ 20 caractères. Voir `V9_CORRECTION_HTTPS_PREPROD.md` §6 et §8.

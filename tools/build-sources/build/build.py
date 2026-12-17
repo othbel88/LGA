@@ -1866,7 +1866,10 @@ def build_cookie_consent_js():
             'save': CKD.MANAGER_SAVE[l], 'close': CKD.MANAGER_CLOSE[l], 'policyLink': CKD.MANAGER_POLICY_LINK[l],
         }
     tmpl = open(os.path.join(BUILD, 'cookie_consent.js.tmpl'), encoding='utf8').read()
-    out = tmpl.replace('__LGA_COOKIE_I18N__', json.dumps(i18n, ensure_ascii=False))
+    ga4 = os.environ.get('LGA_GA4_ID', '').strip()
+    if ga4 and not re.fullmatch(r'G-[A-Z0-9]{6,14}', ga4):
+        raise SystemExit('LGA_GA4_ID invalide (attendu : G-XXXXXXXXXX)')
+    out = tmpl.replace('__LGA_COOKIE_I18N__', json.dumps(i18n, ensure_ascii=False)).replace('__LGA_GA4_ID__', ga4)
     dest = os.path.join(OUT, 'js', 'cookie-consent.js')
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     open(dest, 'w', encoding='utf8').write(out)
@@ -2593,6 +2596,20 @@ def harden_csp():
         open(ht, 'w', encoding='utf-8').write(c2)
         print('CSP durcie :', len(hashes), 'empreintes de scripts intégrés')
 
+def ga4_csp():
+    """Si (et seulement si) LGA_GA4_ID est défini : ajoute à la CSP les seules origines nécessaires à GA4, sans 'unsafe-inline'
+    ni caractère générique global. Sans identifiant, la CSP reste strictement inchangée."""
+    if not os.environ.get('LGA_GA4_ID', '').strip():
+        return
+    ht = os.path.join(OUT, '.htaccess')
+    c = open(ht, encoding='utf-8').read()
+    c2 = c.replace("script-src 'self' ", "script-src 'self' https://www.googletagmanager.com ", 1)
+    c2 = c2.replace("img-src 'self' data:", "img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com", 1)
+    c2 = c2.replace("connect-src 'self'", "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com", 1)
+    assert c2 != c
+    open(ht, 'w', encoding='utf-8').write(c2)
+    print('CSP : origines GA4 ajoutées (identifiant configuré)')
+
 def generate_sitemap():
     """Regénère sitemap.xml à partir des pages réellement construites (plus fiable que l'ancien
     fichier statique, qui datait du site Wix et ne listait ni les fiches chambres, ni les
@@ -2693,6 +2710,7 @@ def main():
         shutil.copy2(os.path.join(respimg.BAND_CACHE_DIR, name), resp_out)
     prune_unpublished()
     harden_csp()
+    ga4_csp()
     if not PREVIEW:
         generate_sitemap()
     print('pages générées :', n)

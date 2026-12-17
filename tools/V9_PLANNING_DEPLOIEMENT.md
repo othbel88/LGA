@@ -45,3 +45,6 @@ Tolérance : propagation DNS jusqu'à 48 h **après** la bascule (les deux sites
 
 ## Mise à jour du 17/12/2026 (soir, révision 6)
 Préproduction réelle déployée (commit `95fde451`). Reste, en heures de travail effectif : correction HTTPS ~0,5 h (script + contrôles) ; renouvellement du mot de passe ~0,25 h ; audit distant ~0,5–1 h (dont saisie du mot de passe) ; test formulaire ~0,25 h (autorisation) ; ensuite P5–P6 inchangés. Aucun délai d'attente DNS ajouté.
+
+## Mise à jour révision 7 (17/12/2026, nuit)
+Estimation restante avant « préproduction prête » : ≈ 5,5 h de travail effectif (détail dans le rapport rév. 7). Aucune attente DNS ajoutée. Le domaine expire le 22/01/2027 : la bascule doit avoir lieu avec un renouvellement vérifié.

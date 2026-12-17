@@ -46,3 +46,6 @@ Pas de retour « technique » : en cas d'incident, appliquer R1 ; les redirectio
 
 ## Retour arrière R6 — correction HTTP→HTTPS de la préproduction (révision 6)
 Portée : `.htaccess` de `www-preprod` uniquement. Sauvegarde automatique `~/backup-preprod/htaccess.before-<horodatage>` ; le script restaure seul si un contrôle échoue. Manuel : `ssh lga-ovh 'cp -p ~/backup-preprod/htaccess.before-<horodatage> ~/www-preprod/.htaccess'`. Mot de passe : `~/backup-preprod/htpasswd.prev` (le script `passwd` restaure seul si le 200 échoue). Aucun effet sur la production, Wix, DNS. Détail : `V9_CORRECTION_HTTPS_PREPROD.md`.
+
+## Mise à jour révision 7 (17/12/2026, nuit)
+R6 complété : si `htaccess` réussit mais que `verify` échoue → `deploy-preprod.sh rollback` (dernière sauvegarde `htaccess.before-*`). Le HSTS de la recette (300 s) n'existe que dans le `.htaccess` de préproduction : revenir en arrière ne le propage jamais à la production. GA4 : l'activation se retire en reconstruisant sans `LGA_GA4_ID` (la CSP revient alors à l'état strict).
