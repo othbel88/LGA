@@ -1,18 +1,27 @@
-# Checklist de mise en ligne (ordre réel) — révision 3, 17/12/2026 (soir)
-Rien n'est exécuté. Chaque étape sensible attend l'accord explicite d'Othmane. Durées : `V9_PLANNING_DEPLOIEMENT.md`. Retours arrière : `V9_PLAN_RETOUR_ARRIERE.md`.
-| # | Étape | Responsable | Prérequis | Contrôles | Condition de validation |
-|---|---|---|---|---|---|
-| 1 | Recette iPhone V9 — **FAIT** | Othmane | prévisualisation | 9 points | validée, commit `8bbaa1a9` |
-| 2 | Contrôles OVH CLI, zone Wix, exports Search Console, offre mail — **FAIT** | Othmane/Claude | — | voir `V9_VERIFICATIONS_LECTURE_SEULE.md` (tableau « déjà vérifié ») | documenté |
-| 3 | Lectures restantes (diagnostic MX Plan + redirection existante ; PHP web/Apache/quota/logs ; Wix : A/CNAME modifiables ; méthode d'ownership GSC ; `he.`/sous-domaines en HTTP ; empreinte SSH) | Othmane | manager/Wix/GSC | résultats collés | tout renseigné |
-| 4 | Décisions : A pour S / M séparé / D reporté ; `he.` 302 ; `covid-19` ; message Wix envoyé | Othmane | 2–3 | — | validation écrite |
-| 5 | Sauvegardes (OVH, Wix, Git tag) | Othmane | — | fichiers conservés hors serveur | OK |
-| 6 | **Autorisation distincte** : A `recette` + multisite + Let's Encrypt `recette` ; **mesure du délai** | Othmane autorise | 4–5 | HTTPS valide | délai mesuré |
-| 7 | Préproduction : `deploy-preprod.sh init` puis `sync` (essai à blanc, 401 + noindex) | Othmane (Claude guide) | 6 | contrôles automatiques | 0 écart d'intégrité |
-| 8 | Recette : 9 langues, RTL, desktop/iPhone/Android, 14 chambres/suites, liens HotelRunner par langue, Privilèges Alcazar, formulaires (adresse de test), Brevo selon état réel, 404, redirections SEO (suite sur URL préprod), sitemap/robots/hreflang/canonical, JSON-LD, Open Graph/WhatsApp, performance/Core Web Vitals, certificats, sécurité des formulaires/config, **mail** | Claude + Othmane | 7 | suites + `curl` | 0 anomalie bloquante |
-| 9 | Messagerie M (si décidé) : comptes, redirections, SPF/DKIM/DMARC `p=none`, tests | Othmane | `V9_PLAN_MESSAGERIE_OVH.md` | en-têtes pass | ≥ 48 h avant S |
-| 10 | Validation finale écrite « go » | Othmane | 8 | — | explicite |
-| 11 | S (A) : TTL 300 s 48 h avant ; certificat prêt ; fenêtre de nuit ; A puis CNAME ; contrôles | Othmane | 10 | `dig`, HTTPS, 9 langues, 301, formulaires, mail, HotelRunner | sinon R1 |
-| 12 | Suivi : J+2, +7, +14, +30, +60, +90 (Search Console, journaux, réservations, mails) | Claude + Othmane | 11 | | stable |
-| 13 | D/C (optionnel, ≥ 1 semaine après S) | Othmane | confirmation écrite Wix | | — |
-Garde-fous : `V9_PREPARATION_OVH.md` §9 ; LGA Facturation/PILOT hors périmètre ; Wix **non résilié** ; `main` inchangé.
+# Checklist de mise en ligne (ordre réel) — révision 4, 17/12/2026
+Rien n'est exécuté. Chaque étape sensible attend l'accord explicite d'Othmane. Durées : `V9_PLANNING_DEPLOIEMENT.md`. Retours arrière : `V9_PLAN_RETOUR_ARRIERE.md`. Trois pistes indépendantes : **P** préproduction, **M** messagerie, **S** site ; **D** (NS) reportée.
+## Piste P — préproduction (aucune dépendance à M ni D)
+| # | Étape | Qui | Contrôle | Validation |
+|---|---|---|---|---|
+| P0 | Recette iPhone V9 — **FAIT** (`8bbaa1a9`) ; contrôles OVH CLI, zone Wix, zone OVH, exports GSC, offre mail — **FAIT** | Othmane | — | documenté |
+| P1 | Sauvegardes, contrôles `dig` préalables | Othmane | `recette` sans réponse | fichiers conservés |
+| P2 | **A1+A2** site `recette` + TXT/A/AAAA (Wix) | Othmane autorise | `dig` ; site « actif » | résolution OK |
+| P3 | **A3** Let's Encrypt `recette` | Othmane autorise | statut Actif ; **délai noté** | HTTPS valide |
+| P4 | **A4** `.htpasswd`, config de test, `deploy-preprod.sh init` puis `sync` | Othmane | 401 + noindex ; 0 écart d'intégrité | protégé |
+| P5 | Recette §8 ci-dessous | Claude + Othmane | suites + manuel | 0 anomalie bloquante |
+| P6 | « Go technique » écrit | Othmane | — | explicite |
+## Recette (P5) — contenu
+9 langues, arabe RTL ; desktop, iPhone, Android ; 14 chambres/suites ; liens HotelRunner par langue ; Privilèges Alcazar ; formulaires **vers adresse de test uniquement** (le routage vide enverrait à `legrandalcazar@gmail.com`) ; Brevo selon état réel (vide en préprod → échec attendu) ; 404 ; redirections SEO (suite sur URL préprod) ; sitemap, robots, hreflang, canonical ; JSON-LD ; Open Graph/WhatsApp ; performance/Core Web Vitals ; certificats ; sécurité des formulaires et de la config (`.htpasswd`, `api/`) ; mail (hors préprod : piste M).
+## Piste M — messagerie (indépendante)
+Inventaire du routage actuel → boîte de test → boîtes/redirections → MX/SPF/CNAME DKIM dans Wix → DKIM → DMARC `p=none` → tests ; **≥ 48 h avant ou après S**. Détail : `V9_PLAN_MESSAGERIE_OVH.md`.
+## Piste S — site (scénario A) — après P6
+| # | Étape | Prérequis | Contrôle |
+|---|---|---|---|
+| S0 | Faisabilité Wix (A apex, CNAME `www`, CNAME de langue modifiables) ; fenêtre HTTPS acceptée ; domaine renouvelable (22/01/2027) | — | écrit |
+| S1 | J−2 : TTL 300 s | S0 | `dig` |
+| S2 | J−1 : noms de production déclarés au multisite ; sauvegardes | S1 | Console |
+| S3 | J nuit : A puis CNAME `www`, puis langues ; certificats ; contrôles | S2 | HTTPS, 301, 9 langues, formulaires (domaine rattaché), HotelRunner, mail ; sinon **R1** |
+| S4 | Suivi J+2, +7, +14, +30, +60, +90 | S3 | Search Console, journaux |
+## Piste D — serveurs DNS (optionnelle, plus tard)
+Zone OVH corrigée et recomparée → confirmation écrite Wix → NS ; jamais le même jour que S ni M.
+Garde-fous : `V9_PREPARATION_OVH.md` §5 ; LGA Facturation/PILOT hors périmètre ; **Wix et son abonnement conservés comme secours** ; `main` inchangé.

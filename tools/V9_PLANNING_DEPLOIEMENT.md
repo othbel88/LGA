@@ -1,39 +1,36 @@
-# Planning de déploiement — en heures (17/12/2026)
+# Planning de déploiement — en heures (révision 4, 17/12/2026)
 
-Estimations de **durée de travail** et d'**attente** ; elles ne sont pas des engagements. Chaque jalon sensible attend l'autorisation explicite d'Othmane. Légende : T = travail actif · W = attente incompressible · ∥ = parallélisable.
+Estimations de **durée de travail (T)** et d'**attente (W)** ; ce ne sont pas des engagements. Chaque jalon sensible attend l'autorisation explicite d'Othmane. **Trois pistes indépendantes** : la préproduction (P) n'attend ni la messagerie (M) ni la migration des serveurs DNS (D).
 
-## 1. Chemin critique pour une préproduction fonctionnelle (A pour S)
-| # | Tâche | Qui | T | W | Dépend de | ∥ |
-|---|---|---|---|---|---|---|
-| 1 | Contrôles lecture seule restants (manager OVH : diagnostic mail, redirection, quota, logs, PHP ; Search Console : méthode d'ownership ; Wix : modifiabilité A/CNAME, rôle des sous-domaines) | Othmane | 1,5–2 h | — | — | ∥ 2 |
-| 2 | Message au support Wix (confirmation écrite) | Othmane | 0,25 h | **24–72 h** (réponse non garantie) | — | ∥ tout |
-| 3 | Revue de ce dossier et décisions §9 de `V9_PLAN_DNS_SEO.md` | Othmane | 1 h | — | — | |
-| 4 | **Autorisation** : A `recette` (Wix) + multisite OVH `recette` | Othmane | 0,5 h | propagation ≤ 1 h (TTL 3600) | 3 | |
-| 5 | Certificat Let's Encrypt OVH pour `recette` (mesure du délai) | Othmane | 0,25 h | **« plusieurs heures » [D] ≈ 2–6 h** (à mesurer) | 4 | ∥ 6 |
-| 6 | Préparation serveur : `.htpasswd`, `lga-config-preprod.php`, sauvegarde `backup-pre-v9` | Othmane | 0,75 h | — | 3 | ∥ 5 |
-| 7 | `deploy-preprod.sh init` puis `sync` (essai à blanc, relecture) | Othmane (Claude guide) | 1 h | — | 5, 6 | |
-| 8 | Recette automatique distante (9 langues, redirections, en-têtes, 404, sitemap, JSON-LD, perf) | Claude | 2–3 h | — | 7 | ∥ 9 |
-| 9 | Recette manuelle : iPhone + Android, 14 chambres/suites, liens HotelRunner par langue, Privilèges Alcazar, formulaires (adresse de test) | Othmane | 1,5–2 h | — | 7 | ∥ 8 |
-| 10 | Corrections éventuelles + redéploiement + revalidation | Claude/Othmane | 1–3 h | — | 8, 9 | |
-| 11 | Décision « go » écrite | Othmane | 0,25 h | — | 10 | |
-**Total actif ≈ 11–15 h ; durée calendaire minimale ≈ 2 jours ouvrés (≈ 16–24 h écoulées)** si Wix répond dans le délai et si l'émission du certificat est de quelques heures. Sans réponse Wix, A reste possible (la réponse n'est exigée que pour C).
+## Piste P — préproduction `recette.legrandalcazar.com` (peut démarrer dès les autorisations A1–A4)
+| # | Tâche | Qui | T | W | Dépend de |
+|---|---|---|---|---|---|
+| P1 | Sauvegardes + contrôles préalables (§5.2 étapes 1–3) | Othmane | 0,5 h | — | — |
+| P2 | **A1 + A2** : site `recette` (OVH) puis TXT/A/AAAA dans Wix, enchaînés | Othmane | 0,5 h | ajout ≤ 1 h ; DNS minutes–48 h (TTL 300) | P1 |
+| P3 | **A3** : Let's Encrypt `recette` ; **mesure du délai** | Othmane | 0,25 h | « plusieurs heures » [D] ≈ 2–6 h | P2 |
+| P4 | Serveur : `.htpasswd`, config de test (étape 8) | Othmane | 0,25 h | — | ∥ P3 |
+| P5 | `init` puis `sync` (essai à blanc relu) | Othmane (Claude guide) | 0,75 h | — | P3, P4 |
+| P6 | Recette automatique (9 langues, redirections, en-têtes, 404, sitemap, JSON-LD, perf) | Claude | 2–3 h | — | P5 |
+| P7 | Recette manuelle : iPhone + Android, 14 chambres/suites, HotelRunner par langue, Privilèges Alcazar, formulaires (adresse de test) | Othmane | 1,5–2 h | — | P5 (∥ P6) |
+| P8 | Corrections + redéploiement + revalidation | Claude/Othmane | 1–3 h | — | P6, P7 |
+| P9 | « Go technique » écrit | Othmane | 0,25 h | — | P8 |
+**Actif ≈ 7–10 h ; calendrier ≈ 1 jour ouvré** (dominé par l'attente du certificat). Aucune dépendance à Wix support, MX Plan ou NS.
 
-## 2. Messagerie (M) — parallèle, jamais le même jour que S
-Lecture du diagnostic (0,5 h) ; plan sans perte validé (1 h) ; création des comptes/redirections (1–1,5 h) ; SPF/DKIM/DMARC (1 h + propagation ≤ 1 h) ; tests (1 h) ; **observation 14 jours** de la redirection historique. À placer **avant** ou **≥ 48 h après** S.
+## Piste M — messagerie (indépendante ; jamais le même jour que S ni D)
+Inventaire du routage actuel (0,5 h) → boîte de test + webmail/IMAP/SMTP (1 h) → boîtes et redirections avec copie locale (1–1,5 h) → première action DNS dans Wix : MX/SPF/CNAME DKIM (0,5 h + propagation ≤ 24 h) → activation DKIM (30 min–24 h) → DMARC `p=none` → tests (1 h) → observation 14 jours. Actif ≈ 5–6 h, **calendrier ≈ 2–3 jours + 14 jours d'observation**.
 
-## 3. Bascule du site (S, scénario A)
+## Piste S — bascule du site (scénario A, après P9 ; M non requis)
 | Quand | Action | Durée |
 |---|---|---|
-| **J−2 (48 h avant)** | abaisser le TTL de `@`, `www`, sous-domaines à 300 s | 0,25 h T + **48 h W** |
-| J−1 | contrôle final préproduction, certificat prêt (import ou LE), multisite complet | 1 h |
-| **J (fenêtre nuit, Maroc)** | changer A puis CNAME `www`, puis CNAME de langue ; contrôles entre chaque | 0,75 h T |
-| J + 0–2 h | certificat (délai §9.2), 9 langues, formulaires, HotelRunner, mail | 1–2 h |
-| J + 24–48 h | surveillance, sitemap soumis, première lecture Search Console | 1 h |
-| **Suivi** | J+7, +14, +30, +60, +90 | 0,5–1 h chacun |
-Contrainte : S et D ne sont pas combinés ; **aucun plan n'assure la propagation immédiate** (TTL 300 s ≠ instantané).
+| Avant | vérifier faisabilité Wix (A apex, CNAME `www`, CNAME de langue modifiables) ; décision sur la fenêtre HTTPS | 0,5 h |
+| **J−2** | abaisser le TTL de `@`, `www`, sous-domaines à 300 s | 0,25 h + **48 h W** |
+| J−1 | déclarer tous les noms de production au multisite (sans pointer) ; sauvegardes finales | 1 h |
+| **J (nuit, Maroc)** | changer A puis CNAME `www`, puis CNAME de langue, un à un avec contrôles ; certificats Let's Encrypt (plafond §5.4 de `V9_PREPARATION_OVH.md`) | 1 h T + ≤ 2 h W |
+| J + 0–2 h | 9 langues, formulaires (domaine rattaché), HotelRunner, mail | 1–2 h |
+| J+2, +7, +14, +30, +60, +90 | suivi Search Console, journaux, réservations | 0,5–1 h chacun |
 
-## 4. Scénario C / D (plus tard, optionnel)
-Préparation zone OVH + comparaison `dig` (3 h), NS (0,25 h T, **24–48 h W**), surveillance 48 h ; seulement après confirmation écrite Wix et ≥ 1 semaine de stabilité de S.
+## Piste D — serveurs DNS vers OVH (reportée, optionnelle)
+Compléter et corriger la zone OVH inactive (A, MX/SPF/DKIM/DMARC, langues, recette), la recomparer avec `dig @ns113.ovh.net` (3 h) ; confirmation écrite Wix ; NS (0,25 h T + **24–48 h W**) ; surveillance 48 h. Pas avant ≥ 1 semaine de stabilité de S.
 
-## 5. Ce qui peut avancer sans autorisation (Claude)
-Corrections de code/documentation, tests locaux, scripts, mapping SEO, rapports — **fait** pour ce dossier.
+## Chemin critique résumé
+P (≈ 1 jour) → [P9 « go technique »] → S (J−2 TTL, J nuit) ≈ **3 jours ouvrés après P9**, soit **≈ 4 jours ouvrés depuis l'autorisation A1**. Hors critique : M, D, réponse Wix, Search Console TXT. Date sensible hors migration : **expiration du domaine 22/01/2027** (renouvellement automatique à contrôler).

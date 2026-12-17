@@ -1,4 +1,4 @@
-# Vérifications en lecture seule — état au 17/12/2026 (soir, révision 3)
+# Vérifications en lecture seule — état au 17/12/2026 (soir, révision 4)
 
 Aucune commande ci-dessous ne modifie OVH, Wix, un DNS, HotelRunner ou le dépôt. Colle les résultats (sans mot de passe, clé ni jeton).
 
@@ -8,12 +8,16 @@ Aucune commande ci-dessous ne modifie OVH, Wix, un DNS, HotelRunner ou le dépô
 | SSH `lga-ovh`, `.ovhconfig` (PHP 8.4, `http.firewall=none`, production, stable64), PHP CLI 8.4.28, `www/` + lien `index.html`, `/homez.1566` → `/home` | fait | Othmane |
 | Adresse technique en HTTPS | échec `curl 60` (attendu) | Othmane |
 | Zone DNS Wix (22 enregistrements) ; NS, A, MX, `_dmarc` NXDOMAIN, CAA, DS | fait | export + dns.google |
-| Offre mail : MX Plan 100 (Roundcube, 0/100 comptes, 1 redirection, DKIM rouge), MX du manager | fait | captures d'Othmane |
+| Offre mail : MX Plan 100, MX attendus (mx1/mx2/mx3), SPF, deux CNAME DKIM, redirection `postmaster`, quotas | fait | assistant OVH (API, lecture seule) + captures |
+| Zone OVH inactive (18 enregistrements) comparée à la zone Wix (22) | fait | `V9_PLAN_DNS_SEO.md` §1ter |
+| Hébergement : 250 Go/0 Mo, Apache 2.4, PHP 8.4/8.5 pris en charge, logs, un seul site `www`, expiration domaine 22/01/2027 | fait (lecture API) | assistant OVH |
+| Certificat : import externe exige aussi un pointage préalable | fait | doc OVH `ssl-custom` + assistant |
+| Gmail : « Send as » maintenu ; POP web et Gmailify arrêtés en janvier 2027 | fait | page Google du 16/12/2026 |
 | Wix : langues, hébreu masqué (1 075/3 146 mots), URL en sous-répertoires, abonnement | fait | captures |
 | Search Console : propriété unique `www` (préfixe), 12 exports exploités, 149 URL, 155 liens externes | fait | exports |
 | Redirections : 302 lignes testées localement ; suites de tests | fait | `V9_MAPPING_REDIRECTIONS_SEO.csv` |
 ## Série **restante** (les étapes 1 à 5 ci-dessous sont à lire en ne traitant que ce qui n'est pas dans le tableau)
-Priorité haute : (a) manager OVH → MX Plan → **diagnostic / zone DNS** (valeurs MX, SPF, DKIM exactes) et **contenu de la redirection existante** ; (b) PHP web (version dans le manager), modules Apache, quota réel, logs ; (c) Wix : A apex et CNAME `www` **modifiables ?**, CNAME de langue modifiables ?, zone Wix accepte-t-elle des TXT/CNAME (DKIM) ? ; (d) Search Console → Paramètres → Validation de la propriété (méthode actuelle ; attendu : balise HTML) ; (e) comportement actuel de `he.` et des autres sous-domaines : `curl -sIL https://he.legrandalcazar.com/ | head` (lecture seule) ; (f) empreinte SSH vs source OVH officielle.
+Priorité haute : (a) **Wix** : A apex et CNAME `www` modifiables ? CNAME de langue modifiables ? la zone accepte-t-elle TXT, CNAME `_domainkey`, `_dmarc`, `ovhcontrol` ? (sans rien enregistrer) ; (b) **inventaire du routage actuel** des adresses `@legrandalcazar.com` (ancien service *Redirect*) avant tout changement de MX ; (c) Search Console → Paramètres → Validation de la propriété (attendu : balise HTML) ; (d) comportement actuel de `he.` et des autres sous-domaines : `curl -sIL https://he.legrandalcazar.com/ | head` ; (e) ligne « Global PHP version » du manager ; (f) empreinte SSH vs source OVH officielle ; (g) moyen de paiement du renouvellement du domaine (22/01/2027). **Aucune de ces lectures ne bloque la préproduction**, qui ne dépend que de A1–A4.
 
 ## Étape 1 — Manager OVH (navigateur, rien à valider)
 1. Web Cloud → Emails (ou Email Pro / Exchange) : **nom exact de l'offre mail** de `legrandalcazar.com`, nombre de comptes, page « DNS / DKIM » si présente (capture, sans saisir quoi que ce soit).

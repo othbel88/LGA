@@ -60,7 +60,7 @@ sync)
   guard_or_restore
   git clone --quiet "$REPO_URL" "$WORK/src" && git -C "$WORK/src" checkout --quiet "$ref"
   echo "Commit déployé : $(git -C "$WORK/src" rev-parse HEAD)"
-  [ "$(git -C "$WORK/src" rev-parse --abbrev-ref HEAD)" != "main" ] || die "main n'est pas déployé en préproduction par ce script"
+  [ "$(git -C "$WORK/src" rev-parse HEAD)" != "$(git -C "$WORK/src" rev-parse origin/main)" ] || die "le commit de main n'est pas déployé en préproduction par ce script"
   build_htaccess "$WORK/src/.htaccess"
   remote "[ ! -L ~/$REMOTE_DIR/index.html ] || rm ~/$REMOTE_DIR/index.html"
   remote "cp -p ~/$REMOTE_DIR/.htaccess ~/$BACKUP_DIR/htaccess.last"

@@ -1,4 +1,4 @@
-# Plan DNS et migration SEO — version du 17/12/2026 (soir, révision 3)
+# Plan DNS et migration SEO — version du 17/12/2026 (soir, révision 4)
 
 Statut : **plan soumis à validation. Aucun DNS, aucun site Wix, aucun HotelRunner, aucun OVH modifié.**
 Légende : [V] vérifié (export Wix fourni par Othmane, ou résolveur public dns.google) · [D] documentation officielle lue · [H] hypothèse / à vérifier · [?] inconnu.
@@ -16,7 +16,7 @@ Légende : [V] vérifié (export Wix fourni par Othmane, ou résolveur public dn
 | 19 | **he** | CNAME | cdn3.wixdns.net. | 3600 | sous-domaine hébreu — **langue absente de la V9** | [V] |
 | 20-22 | imap, mail, smtp | CNAME | ssl0.ovh.net. | 3600 | accès messagerie OVH — **à conserver** | [V] |
 
-Absents de l'export **et** de la zone publique : SPF, DKIM, DMARC, AAAA, CAA, SRV, TXT de vérification. Requêtes publiques [V, 17/12/2026] : `TXT` à l'apex → aucune réponse ; `_dmarc.legrandalcazar.com` → NXDOMAIN ; `CAA` → aucune réponse. DKIM : le sélecteur dépend de l'offre mail, non interrogé. DNSSEC : aucun DNSKEY, aucun DS chez `.com` → domaine **non signé** [V]. Le fichier BIND n'a pas de SOA ni de TXT : il **ne doit pas être importé tel quel**.
+Absents de l'export **et** de la zone publique : SPF, DKIM, DMARC, AAAA, CAA, SRV, TXT de vérification. Requêtes publiques [V, 17/12/2026] : `TXT` à l'apex → aucune réponse ; `_dmarc.legrandalcazar.com` → NXDOMAIN ; `CAA` → aucune réponse. DKIM : sélecteurs `ovhmo-selector-1/2` (fournis par le service MX Plan), **NXDOMAIN** à ce jour ; valeurs : `V9_PLAN_MESSAGERIE_OVH.md`. DNSSEC : aucun DNSKEY, aucun DS chez `.com` → domaine **non signé** [V]. Le fichier BIND n'a pas de SOA ni de TXT : il **ne doit pas être importé tel quel**.
 Limites de l'export [H] : Wix peut ne pas exporter des enregistrements gérés par Wix lui-même (validations de certificat, éventuels TXT de service). Une absence de TXT dans la zone **publique** confirme toutefois que rien de tel n'est publié aujourd'hui, au moins à l'apex ; les noms `_dmarc`, `*._domainkey`, `_acme-challenge` n'ont pas été interrogés individuellement (à faire : voir §7).
 **Messagerie : ne rien déduire.** L'offre mail OVH exacte (MX Plan, Email Pro, Exchange…) n'est pas connue ; les valeurs SPF/DKIM/DMARC à publier dépendent d'elle et ne sont **pas proposées ici**. À lire dans le manager OVH (Web Cloud → Emails → Zone DNS / « Diagnostic »).
 
@@ -25,9 +25,28 @@ Limites de l'export [H] : Wix peut ne pas exporter des enregistrements gérés p
 - **Structure d'URL Wix par sous-répertoires** [V] : `www.legrandalcazar.com/en`, `/es/...` (Wix : « structure d'URL : sous-répertoires ») ; Search Console ne contient **aucune** URL de sous-domaine de langue. Les 10 CNAME `fr.`…`he.` sont donc très probablement **hérités** de l'ancienne configuration multilingue [H] — leur rôle HTTP actuel (répondent-ils ? redirigent-ils ?) **n'est pas vérifié** (fetch refusé).
 - **Hébreu** [V] : langue **masquée** dans Wix (1 075 / 3 146 mots traduits) ; décision d'Othmane : ne pas publier maintenant, pouvoir le réintroduire (§5).
 - **Search Console** [V] : une seule propriété, **préfixe d'URL `https://www.legrandalcazar.com/`** — l'absence de données `he.` ne prouve rien. Ownership actuel : balise HTML (§6.3).
-- **Messagerie** [V] : offre **MX Plan 100** activée aujourd'hui pour le domaine ; **MX affichés par le manager ≠ MX de la zone Wix** (§4, `V9_PLAN_MESSAGERIE_OVH.md`).
+- **Messagerie** [V] : offre **MX Plan 100** activée ; MX attendus 1 mx1 / 5 mx2 / 100 mx3 (zone Wix actuelle : mx4 / mx3 / `redirect.ovh.net`) ; SPF, 2 CNAME DKIM et redirection `postmaster` lus — `V9_PLAN_MESSAGERIE_OVH.md`.
 - **Adresse technique OVH** : HTTPS invalide (`curl 60`) → pas de recette sur cette adresse.
+- **Domaine** [V, assistant OVH] : enregistré chez OVH, **expiration 22/01/2027**, renouvellement automatique ; zone OVH **inactive** (18 enregistrements, `dns113.ovh.net`/`ns113.ovh.net`) ; hébergement `mstmlap.cluster130` : 250 Go, 0 Mo, un seul site (`www`), 100 sites autorisés. **À vérifier : moyen de paiement du renouvellement avant le 22/01/2027** (hors migration, mais un domaine expiré couperait tout).
 - Wix : abonnement Business Plus payé le 02/05/2026, échéance 02/05/2028, renouvellement auto apparemment désactivé [V] ; **pas de confirmation écrite Wix** à ce jour.
+
+## 1ter. Comparaison des zones : Wix (active, 22 enregistrements) / OVH (inactive, 18 enregistrements) [V]
+Zone OVH : 2 NS, 3 MX, 1 A, 1 TXT (SPF), 3 SRV, 8 CNAME (SOA non compté) = 18. **Rien n'a été modifié dans l'une ou l'autre.**
+| Élément | Zone Wix (active) | Zone OVH (inactive) | Écart / décision |
+|---|---|---|---|
+| A apex | 185.230.63.171 / .186 / .107 | **184.72.58.6** (valeur par défaut d'OVH, **pas** l'hébergement) | à **corriger** en 145.239.37.162 avant tout usage de cette zone |
+| `www` | CNAME `cdn3.wixdns.net.` | CNAME `legrandalcazar.com.` (suit l'apex) | cohérent seulement une fois l'apex corrigé |
+| `fr`…`ru`, `he` (10) | CNAME `cdn3.wixdns.net.` | **absents** | à créer (redirections §5) |
+| MX | 1 `mx4` · 10 `mx3` · 100 `redirect.ovh.net.` | **1 `mx1` · 5 `mx2` · 100 `mx3`** (= valeurs attendues par le service) | Wix à aligner (étape M) |
+| SPF | absent | `v=spf1 include:mx.ovh.com ~all` (TTL 600) | à publier dans Wix (M) |
+| DKIM ×2, DMARC | absents | **absents** | à créer (M) |
+| `imap`, `mail`, `smtp` | CNAME `ssl0.ovh.net.` | idem | identiques |
+| `pop3` | absent | CNAME `ssl0.ovh.net.` | POP côté Gmail web s'arrête en janvier 2027 ; inoffensif, facultatif |
+| `autoconfig`, `autodiscover`, SRV ×3 (`_autodiscover`, `_imaps`, `_submission`) | absents | présents (`mailconfig.ovh.net.`, `ssl0.ovh.net.`) | utiles aux clients mail ; facultatifs côté Wix |
+| `ftp` | absent | CNAME vers l'apex | non nécessaire ; à ne pas recopier par défaut |
+| `recette`, `ovhcontrol` | absents | absents | à créer dans la zone **active** (Wix) pour la préproduction |
+| NS | ns6/ns7.wixdns.net | dns113/ns113.ovh.net | changement de NS = étape D, **reportée** |
+Une zone OVH **doit être complétée et recomparée** (`dig @ns113.ovh.net`) avant tout changement de NS : la bascule ne réplique pas l'ancienne zone [D, assistant OVH]. Elle est modifiable dès maintenant sans effet, mais **toute modification reste soumise à autorisation**.
 
 ## 2. Constat structurant
 Domaine enregistré chez OVH, **délégué à Wix** (NS ns6/ns7.wixdns.net). Trois opérations **distinctes**, avec des risques et des retours arrière différents — le plan ne les mélange plus :
@@ -45,9 +64,9 @@ Sortir de Wix = S ; D n'est **pas nécessaire** pour S.
 | Site Wix en repli | oui, jusqu'au dernier moment | non (zone recréée) | oui, via pointage Wix (A 185.230.63.107 + CNAME `pointing.wixdns.net`, valeurs à faire confirmer) | partiel |
 | Retour arrière | 2–3 enregistrements, TTL 300 → ≈ 15 min–1 h | **NS : 24–48 h** possibles | étape D : 24–48 h ; étape S : 15 min–1 h | 24–48 h |
 | Prérequis bloquant | A apex/CNAME `www` **modifiables** dans Wix [A] | zone OVH identique + confirmation Wix | **confirmation écrite Wix** | idem |
-| SSL OVH | seulement après pointage ; fenêtre HTTPS à gérer (§9.2 `V9_PREPARATION_OVH.md`) | idem | idem à l'étape S | idem |
+| SSL OVH | seulement après pointage ; fenêtre HTTPS à gérer (§5.4 `V9_PREPARATION_OVH.md`) | idem | idem à l'étape S | idem |
 | Mail | M indépendant | recopie obligatoire | recopie obligatoire avant S | idem |
-**Réévaluation (révision 3).** La découverte que Wix utilise des **sous-répertoires** et non des sous-domaines pour ses 9 langues **réduit** l'enjeu des CNAME de langue (aucun trafic Google sur ces adresses dans les données disponibles) mais ne le supprime pas (liens externes anciens, lien HotelRunner « Accueil → en. » signalé). **Recommandation de travail : A pour S** (aucun changement de NS ; retour le plus court ; Wix reste le repli), **M séparément**, et **D (C) reporté** à une phase ultérieure, uniquement après confirmation écrite Wix — ce qui reste conforme à ta décision du 17/12 (« C sous confirmation écrite, sinon A »). **C-court** n'est retenu que si A est impossible (A/CNAME `www` non modifiables sans déconnecter le domaine du site Wix). **B** déconseillé (retour arrière le plus long).
+**Réévaluation (révision 3).** La découverte que Wix utilise des **sous-répertoires** et non des sous-domaines pour ses 9 langues **réduit** l'enjeu des CNAME de langue (aucun trafic Google sur ces adresses dans les données disponibles) mais ne le supprime pas (liens externes anciens, lien HotelRunner « Accueil → en. » signalé). **Orientation retenue par Othmane (17/12) : scénario A, sous réserve de faisabilité dans Wix ; migration DNS vers OVH ultérieure ; messagerie séparée. La préproduction n'attend ni M ni D.** Recommandation de travail : **A pour S** (aucun changement de NS ; retour le plus court ; Wix reste le repli), **M séparément**, et **D (C) reporté** à une phase ultérieure, uniquement après confirmation écrite Wix — ce qui reste conforme à ta décision du 17/12 (« C sous confirmation écrite, sinon A »). **C-court** n'est retenu que si A est impossible (A/CNAME `www` non modifiables sans déconnecter le domaine du site Wix). **B** déconseillé (retour arrière le plus long).
 **Conditions de maintien de A [A, à vérifier dans le tableau de bord Wix, sans rien modifier]** : (1) l'enregistrement A apex et le CNAME `www` sont modifiables/supprimables tant que le domaine est connecté à un site Wix — sinon il faudrait déconnecter le domaine du site Wix (= couper Wix, hors décision) ; (2) les CNAME de langue sont modifiables ; (3) abonnement Wix actif jusqu'à la fin ; (4) la zone Wix accepte l'ajout de `recette` et, plus tard, de TXT/CNAME de messagerie (DKIM) — **à vérifier** (la zone Wix gérée est parfois restreinte [H]).
 Non vérifié : si, avec A, **Wix continue de répondre en HTTPS** pour les noms qu'il ne dessert plus (non pertinent après repointage : ils vont chez OVH).
 
@@ -59,16 +78,10 @@ Non vérifié : si, avec A, **Wix continue de répondre en HTTPS** pour les noms
 | `@` | AAAA | absent | **non ajouté** (IPv6 OVH 2001:41d0:301::30 seulement si HTTPS IPv6 testé) | — |
 | `www` | CNAME | cdn3.wixdns.net. | `mstmlap.cluster130.hosting.ovh.net.` **ou** A 145.239.37.162 (hôte exact à relever dans le manager) | cdn3.wixdns.net. |
 | `fr`…`ru`, `he` | CNAME | cdn3.wixdns.net. | CNAME/A vers l'hébergement OVH (pour répondre en HTTPS et rediriger, §5) ; **`he`** : voir §5 | cdn3.wixdns.net. |
-| `recette` | A | absent | 145.239.37.162, TTL 300 (**autorisation distincte, avant S**) | supprimer |
-| MX | — | 1 mx4.mail.ovh.net. · 10 mx3.mail.ovh.net. · 100 redirect.ovh.net. | **inchangés** | — |
+| `recette` | A (+ AAAA, + TXT `ovhcontrol` si la Console le demande) | absent | 145.239.37.162 (+ 2001:41d0:301::30), TTL 300 (**autorisation A2 distincte, avant S, ne dépend pas de M ni de D**) | supprimer |
+| MX | — | 1 mx4 · 10 mx3 · 100 redirect.ovh.net. | **inchangés par S** (changés par M, séparément) | — |
 | `imap`, `mail`, `smtp` | CNAME | ssl0.ovh.net. | **inchangés** | — |
-**Messagerie (M)** — à n'appliquer qu'après l'identification officielle du service et un plan sans perte (`V9_PLAN_MESSAGERIE_OVH.md`) :
-| Nom | Type | Actuel (zone Wix) | MX Plan, source | Futur | Retour |
-|---|---|---|---|---|---|
-| `@` | MX | 1 mx4 · 10 mx3 · 100 redirect.ovh.net. | **manager** : 1 mx1 · 5 mx2 · 100 mx3 ; **doc OVH** : mx0(1) mx1(5) mx2(50) mx3(100) mx4(200) | **non décidé** — ne rien changer avant la page « Zone DNS / Diagnostic » du service | valeurs actuelles |
-| `@` | TXT SPF | absent | doc OVH : `v=spf1 include:mx.ovh.com ~all` | à valider avec le diagnostic | supprimer |
-| `<sélecteur>._domainkey` ×2 | CNAME | absents | fournis par le manager/API (**jamais devinés**) | à créer dans la zone **Wix** (DNS externe) | supprimer |
-| `_dmarc` | TXT | NXDOMAIN | doc DMARC OVH **non lue** | proposition prudente `v=DMARC1; p=none; rua=mailto:<adresse à désigner>` — à valider | supprimer |
+**Messagerie (M)** — étape indépendante, valeurs exactes et séquence dans `V9_PLAN_MESSAGERIE_OVH.md` §2 (MX 1 mx1 / 5 mx2 / 100 mx3, SPF `v=spf1 include:mx.ovh.com ~all`, CNAME DKIM `ovhmo-selector-1/2._domainkey` vers les cibles fournies par le service, DMARC `p=none` avec une adresse de rapports à désigner) ; suppression de `mx4`, `mx3`/10 et `redirect.ovh.net.` ; **aucune modification avant inventaire du routage actuel** des adresses du site.
 **Scénario C (plus tard)** : zone OVH préparée et comparée `dig @ns-OVH` enregistrement par enregistrement ; NS → OVH ; retour = NS ns6/ns7.wixdns.net (24–48 h).
 
 ## 5. Anciens sous-domaines de langue et hébreu
@@ -77,13 +90,13 @@ Non vérifié : si, avec A, **Wix continue de répondre en HTTPS** pour les noms
 | Option | Effet | Réversibilité | Verdict |
 |---|---|---|---|
 | 301 `he.` → `/en/` | transfère les signaux vers `/en/` | **faible** : à annuler plus tard, caches de navigateurs/Google | à éviter si l'hébreu peut revenir |
-| **302 `he.` → `/en/` (retenu)** | n'attribue **pas** la canonique à `/en/` ; aucun contenu hébreu faux ; préserve la possibilité de remettre `he.` | **forte** (remplacer la règle) | **proposition** |
+| **302 `he.` → `/en/` (retenu par Othmane, 17/12)** | n'attribue **pas** la canonique à `/en/` ; aucun contenu hébreu faux ; préserve la possibilité de remettre `he.` | **forte** (remplacer la règle) | **proposition** |
 | 410 | supprime l'adresse et ses signaux | irréversible en pratique | **exclu** (aucune décision de suppression) |
 | ne rien servir (NXDOMAIN/erreur) | perd les liens | — | exclu |
 | page `he.` indexable sans contenu | contenu vide/faux | — | **interdit** |
 Limite honnête : un 302 durable finit par être traité par Google comme permanent [H, non établi par la page lue] ; il ne transfère pas explicitement les signaux. Compromis assumé : conserver la liberté de relancer l'hébreu (`/he/` + `he.`, hreflang `he` ajoutés **seulement** quand des pages réelles existent). Si l'hébreu est relancé : `he.` → 301 vers `/he/` (règle prête à inverser). **Conservés** : CNAME `he`, traductions Wix (1 075 mots), possibilité d'ajouter `/he/`. **Aucune** page hébraïque, aucun hreflang vers une page inexistante.
 Pour savoir si `he.` a des URLs indexées/liens : créer une propriété **Domaine** (TXT DNS = modification à autoriser séparément) ou une propriété `https://he.legrandalcazar.com/` ; **[?] à faire**.
-**HTTPS des sous-domaines** : un certificat couvrant ces noms est nécessaire avant tout repointage (sinon alerte navigateur sur les vieux liens) ; ils sont dans le SAN (§9.2 `V9_PREPARATION_OVH.md`).
+**HTTPS des sous-domaines** : un certificat couvrant ces noms est nécessaire avant tout repointage (sinon alerte navigateur sur les vieux liens) ; chacun a sa propre ligne de certificat Let's Encrypt, à activer **après** pointage (`V9_PREPARATION_OVH.md` §4 : même l'import d'un certificat externe exige un pointage préalable) ; la fenêtre HTTPS correspondante est donc à accepter explicitement.
 
 ## 6. SEO — migration
 ### 6.1 Rapprochement exhaustif (fait)
@@ -92,7 +105,7 @@ Pour savoir si `he.` a des URLs indexées/liens : créer une propriété **Domai
 - 12 URL `/…/booking-calendar/*` (noindex) répondaient 404 → 301 vers l'équivalent (bien-être / expériences / restaurant).
 - `/en-gb` et `/es-es` (404 dans GSC) → 301 vers `/en/` et `/es/`.
 - Variantes avec slash final, `/?sa=X&ved=…` : servies en 200 sur l'accueil/page de langue (canonical propre).
-- **`covid-19` reste en 410** (y compris `/en|ru|ar/covid-19`, quelques impressions et 1 clic) : décision antérieure **à reconfirmer par Othmane** (alternative : 301 vers l'accueil).
+- **`covid-19` : 410 maintenu** (y compris `/en|ru|ar/covid-19`, quelques impressions et 1 clic) — **décision d'Othmane (17/12)**.
 ### 6.3 Validation de propriété Search Console indépendante de Wix
 Méthode actuelle [V, lecture de la page publique] : **balise `google-site-verification`** sur l'accueil (contenu `nbRdItTZgnjWTwBGKNGD9m5YFGeI7tsych3Xix6BufE`) ; aucun GA/GTM. **Confirmer** dans Search Console → Paramètres → Validation de la propriété. La **même balise** est maintenant générée par le build sur `/` (accueil FR), donc la propriété `https://www.legrandalcazar.com/` reste validée après bascule sans changement DNS. Complément recommandé (à autoriser séparément) : TXT DNS de vérification (propriété Domaine, utile pour `he.` et tous les sous-domaines) — modification de zone, **non faite**. Google [D] : l'ajout d'un second moyen de vérification est possible dans les paramètres ; un TXT DNS ne dépend pas de l'hébergeur. Un « changement d'adresse » Search Console n'est **pas** nécessaire (même domaine, mêmes chemins) [D].
 ### 6.4 Contrôles techniques
@@ -105,12 +118,9 @@ Liens HotelRunner (9 langues) : inchangés, **aucune modification HotelRunner** 
 `dig` : TXT apex, `_dmarc`, `*._domainkey` (sélecteurs fournis par OVH), CAA, AAAA, `@ns6.wixdns.net` ANY ; en-têtes HTTP/HTTPS des 10 sous-domaines (notamment `he.`) ; manager OVH : diagnostic du service MX Plan, redirection existante (1/2000). Ne rien déduire d'une absence unique.
 
 ## 8. Procédure et conditions d'annulation
-- **S (scénario A)** : 48 h avant, abaisser le TTL à 300 s ; vérifier préproduction validée, certificat prêt (`V9_PREPARATION_OVH.md` §9.2), multisite déclaré ; fenêtre à faible trafic ; changer A/CNAME (un enregistrement à la fois, contrôle `dig`/`curl` entre chaque) ; contrôles de `V9_CHECKLIST_MISE_EN_LIGNE.md` ; surveillance 48 h. Annulation : critères §9.2 ; procédure `V9_PLAN_RETOUR_ARRIERE.md`.
+- **S (scénario A)** : 48 h avant, abaisser le TTL à 300 s ; vérifier préproduction validée, délai d'émission mesuré sur `recette.` (`V9_PREPARATION_OVH.md` §5.4), multisite déclaré ; fenêtre à faible trafic ; changer A/CNAME (un enregistrement à la fois, contrôle `dig`/`curl` entre chaque) ; contrôles de `V9_CHECKLIST_MISE_EN_LIGNE.md` ; surveillance 48 h. Annulation : critères §5.4 ; procédure `V9_PLAN_RETOUR_ARRIERE.md`.
 - **D (plus tard)** : seulement après confirmation écrite Wix et zone OVH comparée ; **jamais** le même jour que S ni que M.
 
-## 9. Décisions à prendre
-1. Valider « **A pour S**, M séparé, D reporté (C sous confirmation Wix) ».
-2. `he.` : valider **302 → `/en/`**, réversible, sans 410 (ou autre).
-3. `covid-19` : maintenir 410 ou 301 vers l'accueil.
-4. Autoriser (séparément, plus tard) : A `recette` ; TXT Search Console ; enregistrements de messagerie.
-5. Envoyer le message au support Wix (modèle dans `V9_VERIFICATIONS_LECTURE_SEULE.md`).
+## 9. Décisions
+**Prises (17/12/2026)** : scénario A sous réserve de faisabilité Wix, migration DNS plus tard, messagerie séparée ; `he.` en 302 temporaire, hébreu non publié ; 410 maintenu pour `covid-19` ; Wix et son abonnement conservés comme secours ; préproduction **sans attendre** M ni D.
+**Restent à prendre / à vérifier** : (1) faisabilité Wix : A apex et CNAME `www` modifiables, TXT/CNAME acceptés [A] ; (2) autorisations A1–A4 de la préproduction (`V9_PREPARATION_OVH.md` §5.0) ; (3) acceptation de la fenêtre HTTPS au moment de S ; (4) message au support Wix (utile pour D/C seulement) ; (5) renouvellement du domaine (22/01/2027).
