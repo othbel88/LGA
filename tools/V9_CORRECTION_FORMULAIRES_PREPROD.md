@@ -1,5 +1,8 @@
 # V9 — Formulaires de la préproduction : diagnostic et correction (révision 8, 18/12/2026)
 
+> **Mise à jour révision 9 (18/12/2026)** — mesuré sur OVH par `diag` : `LGA_PREPROD` et `LGA_CONFIG_FILE` posées par `SetEnv` **n'atteignent pas PHP** (absentes de `getenv`, `$_SERVER`, `REDIRECT_*`, `$_ENV`). La correction fonctionne par le **repli déterministe** (dossier parent de la racine web) et la détection par **nom d'hôte** `recette.`. Les passages ci-dessous qui évoquent `SetEnv` comme voie possible sont donc caractérisés : cette voie est **inopérante** sur cet hébergement. Voir `V9_RAPPORT_DEPLOIEMENT_13CDF84D.md` (analyse, risque d'isolation §4.3, protocole du premier essai §7 — qui remplace le §7 ci-dessous pour l'essai n° 1).
+
+
 **Statut : correction prête et testée en local. NON déployée sur OVH — en attente de l'autorisation d'Othmane.** Aucun e-mail n'a été envoyé par Claude.
 
 ## 1. Constat [déclaré par Othmane, non reconstaté par Claude]

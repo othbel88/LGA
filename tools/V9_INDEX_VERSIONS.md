@@ -1,6 +1,6 @@
 # Index des versions — dossier V9 (17/12/2026, soir)
 
-**Versions définitives : révision 8** (18/12/2026) — révision 7 pour les documents non listés ci-dessous (commit 11337759). Toute révision antérieure est **obsolète**.
+**Versions définitives : révision 9** (18/12/2026, documentation seulement ; code inchangé depuis rév. 8, commit `13cdf84d` déployé sur recette) — révision 7 pour les documents non listés ci-dessous (commit 11337759). Toute révision antérieure est **obsolète**.
 | Document | Rôle | Statut |
 |---|---|---|
 | `V9_SYNTHESE_DECISION.md` | décisions, vérifications, risques, estimation | **définitive (rév. 7)** |
@@ -18,5 +18,6 @@
 | `V9_RAPPORT_PREPRODUCTION_17-12.md` | état réel, anomalies bloquantes/non bloquantes, tests faits / à faire | **définitive (rév. 7)** — nouveau |
 | `V9_GSC_ANALYTICS_CONVERSIONS.md` | Search Console, indexation, URL prioritaires, GA4, événements, GTM, consentement | **définitive (rév. 7)** — nouveau |
 | `V9_CORRECTION_FORMULAIRES_PREPROD.md` | formulaires recette : cause du 503, diagnostic `diag`, correction, expéditeur OVH, protocole des 10 essais | **définitive (rév. 8)** — nouveau |
+| `V9_RAPPORT_DEPLOIEMENT_13CDF84D.md` | déploiement réel de `13cdf84d` sur recette : analyse `verify`/`diag`/audit, `SetEnv` inopérant sur OVH, isolation production/préproduction, risques résiduels, protocole du premier essai réel | **définitive (rév. 9)** — nouveau |
 | `V9_LOT_HOTELRUNNER.md` | lot HotelRunner (hors périmètre de ces révisions) | inchangé |
 Code : `tools/audit/audit_preprod.py` (+ `pages_expected.txt`), `tools/build-sources/tests/test_analytics.py` (13), `tools/deploy/htaccess.preprod.footer`, `tools/build-sources/tests/test_preprod_htaccess.py` (80 contrôles), `tools/deploy/deploy-preprod.sh`, `tools/deploy/htaccess.preprod.header`, `api/contact.php` (mode strict préproduction), `tools/build-sources/tests/test_forms.py` (104 contrôles).

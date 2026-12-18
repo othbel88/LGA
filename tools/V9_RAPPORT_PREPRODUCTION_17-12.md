@@ -92,3 +92,13 @@ Temps de travail restant estimé (effectif, hors attentes) : correction + vérif
 ---
 # Révision 8 (18/12/2026) — formulaires de la recette
 Anomalie **bloquante** : POST authentifié → 503 `preprod_not_configured`. Cause : configuration de préproduction non retrouvée par PHP (chemin par défaut inexistant, `SetEnv` éventuellement non transmis). Corrigé dans le code (chemin déterministe, isolation production/recette, newsletter bloquée en recette, lien de secours retiré en recette) ; non déployé. Détail, diagnostic, protocole des 10 essais : `V9_CORRECTION_FORMULAIRES_PREPROD.md`. Étiquette de l'audit « 400 attendu sur GET de `contact.php` » corrigée : c'est la garde d'accès (méthode ≠ POST), pas un fichier de configuration.
+
+---
+# Révision 9 (18/12/2026) — déploiement réel de `13cdf84d` sur recette
+État **déclaré par Othmane** (sauvegarde, `sync`, `verify`, `diag`) et **lu par Claude** (audit) : voir `V9_RAPPORT_DEPLOIEMENT_13CDF84D.md`.
+- Commit déployé sur recette : `13cdf84d` ; `main` = `facd3218` (inchangé) ; production et Wix non touchés.
+- `verify` conforme ; HTTP → 301 avant authentification ; HSTS 300 s ; noindex actif.
+- `diag` : configuration de préproduction chargée, mode strict, adresse de test valide ; `SetEnv` non transmis à PHP (hôte `recette.` seul signal actif). Anomalie « formulaire 503 » : **corrigée** (cause établie).
+- Audit : 270 pages, 68 réussis, 0 échec ; 286 cas de redirection testés (+ 9 règles de sous-domaines non testables sur recette).
+- **Non prouvé** : acheminement réel d'un e-mail (aucun envoi fait, en attente d'autorisation) ; réputation de l'expéditeur ; `REMOTE_ADDR` derrière le répartiteur (limite de débit).
+- Risque d'isolation (préproduction détectée par l'hôte seul) : correction **proposée, non appliquée**, en attente de décision.

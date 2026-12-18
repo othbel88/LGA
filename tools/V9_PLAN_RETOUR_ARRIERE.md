@@ -49,3 +49,6 @@ Portée : `.htaccess` de `www-preprod` uniquement. Sauvegarde automatique `~/bac
 
 ## Mise à jour révision 7 (17/12/2026, nuit)
 R6 complété : si `htaccess` réussit mais que `verify` échoue → `deploy-preprod.sh rollback` (dernière sauvegarde `htaccess.before-*`). Le HSTS de la recette (300 s) n'existe que dans le `.htaccess` de préproduction : revenir en arrière ne le propage jamais à la production. GA4 : l'activation se retire en reconstruisant sans `LGA_GA4_ID` (la CSP revient alors à l'état strict).
+
+## Mise à jour révision 9 (18/12/2026)
+État déployé sur recette : code `13cdf84d`. Sauvegardes disponibles (créées par Othmane avant le `sync`) : archive de `www-preprod`, copies de `lga-config-preprod.php` et de `.htpasswd-lga`, plus `htaccess.last` / `htaccess.before-*` du script. Retours arrière : `.htaccess` seul → `deploy-preprod.sh rollback` ; code → `deploy-preprod.sh sync 75352ebe` (le code antérieur ne sait pas charger la configuration sans `SetEnv` : les formulaires y répondraient de nouveau 503, **ce qui reste sans danger** — fermé par défaut) ; restauration complète → archive. Aucune action de retour arrière n'est recommandée à ce stade.

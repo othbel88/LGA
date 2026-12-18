@@ -36,3 +36,11 @@ Ajouts : [ ] correction HTTPS appliquée par Othmane (`htaccess`, `verify`, `rol
 
 ## Mise à jour révision 8 (18/12/2026)
 [ ] `sync` du commit de la rév. 8 + `verify` + `diag` (autorisation) ; [ ] essai n° 1 du formulaire contrôlé (SPF/DKIM, compteurs OVH) ; [ ] dix essais en deux lots (deux IP) ; [ ] décision sur l'expéditeur (`mail_from`) selon le résultat.
+
+## Mise à jour révision 9 (18/12/2026)
+- [x] Piste P : `13cdf84d` déployé sur recette ; `verify` conforme ; `diag` conforme ; audit 68/68 (déclaré/lu).
+- [ ] Décision : marqueur de préproduction dans `lga_is_preprod()` (risque d'isolation, rapport §4.3).
+- [ ] Vérifier en lecture seule : `ls -l ~/lga-config*.php` (aucun `lga-config.php` avant la phase production).
+- [ ] Autorisation de l'essai n° 1 du formulaire (protocole : rapport §7) ; puis lots A et B ; mesure R3 (`REMOTE_ADDR`).
+- [ ] Avant la bascule : diagnostic de production en lecture seule (à préparer avec accord) ; relecture de `lga-config.php` (`routing`, pas de `strict_test_routing`).
+- [ ] `passwd` (renouvellement du mot de passe de recette).
