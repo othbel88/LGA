@@ -108,6 +108,18 @@ async def main():
             return await page.evaluate("()=>JSON.stringify(window.dataLayer.filter(x=>x.event))")
         dl = await scenario(p, 8093, 'www.legrandalcazar.com', f2, 'F2')
         check('F. fiche chambre : room_view avec identifiant de chambre', 'room_view' in dl and 'suite-emeraude' in dl, dl)
+        # G. lien de secours « Envoyer par e-mail » : jamais vers la vraie boîte depuis la recette (échec forcé du serveur)
+        async def g(page, google):
+            await page.goto(f'http://{page.url.split("/")[2]}/contact/', wait_until='load'); await page.wait_for_timeout(300)
+            await page.route('**/api/contact.php', lambda r: r.fulfill(status=503, content_type='application/json', body='{"ok":false}'))
+            await page.select_option('#f-categorie', 'general'); await page.fill('#f-prenom', 'Essai'); await page.fill('#f-email', 'essai@example.test'); await page.fill('#f-message', 'Essai')
+            await page.click('#contact-form button[type=submit]'); await page.wait_for_timeout(800)
+            return await page.evaluate("()=>{var f=document.querySelector('#contact-form .mailto-fb');return f?{hidden:f.hidden,href:f.getAttribute('href')||'',inDom:true}:{hidden:true,href:'',inDom:false}}")
+        r = await scenario(p, 8093, 'recette.legrandalcazar.com', g, 'G1')
+        check('G. recette : lien de secours masqué et sans adresse professionnelle', r['hidden'] is True and 'gmail' not in r['href'] and not r.get('inDom'), r)
+        r = await scenario(p, 8093, 'www.legrandalcazar.com', g, 'G2')
+        check('G. production : lien de secours affiché en cas d\'échec', r['hidden'] is False and r['href'].startswith('mailto:'), r)
+
 asyncio.run(main())
 print(f'{ok}/{ok+bad} contrôles réussis' if not bad else f'{bad} ÉCHEC(S) sur {ok+bad}')
 sys.exit(1 if bad else 0)

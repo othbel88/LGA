@@ -33,3 +33,6 @@ Garde-fous : `V9_PREPARATION_OVH.md` §5 ; LGA Facturation/PILOT hors périmètr
 
 ## Mise à jour révision 7 (17/12/2026, nuit)
 Ajouts : [ ] correction HTTPS appliquée par Othmane (`htaccess`, `verify`, `rollback` si échec) ; [ ] mot de passe renouvelé (`passwd`) ; [ ] audit distant sans échec ; [ ] envoi de test d'un formulaire par catégorie (autorisation) ; [ ] identifiant GA4 réel fourni, build, recette sans mesure, production avec mesure après consentement ; [ ] Search Console : sitemap soumis après bascule, pas de changement d'adresse ; [ ] expiration du domaine (22/01/2027) : renouvellement automatique contrôlé avant la bascule.
+
+## Mise à jour révision 8 (18/12/2026)
+[ ] `sync` du commit de la rév. 8 + `verify` + `diag` (autorisation) ; [ ] essai n° 1 du formulaire contrôlé (SPF/DKIM, compteurs OVH) ; [ ] dix essais en deux lots (deux IP) ; [ ] décision sur l'expéditeur (`mail_from`) selon le résultat.

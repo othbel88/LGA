@@ -164,10 +164,14 @@ else:
 # ---- 2. chemins sensibles ----
 S = 'Sécurité : chemins sensibles'
 for p in ('/.htaccess', '/.htpasswd-lga', '/.deploy-marker', '/.git/config', '/.git/HEAD', '/tools/', '/tools/deploy/deploy-preprod.sh', '/api/', '/api/.rl/', '/api/lga-config.php',
-          '/lga-config-preprod.php', '/lga-config.php', '/.env', '/backup-preprod/', '/wp-login.php', '/api/contact.php'):
+          '/lga-config-preprod.php', '/lga-config.php', '/.env', '/backup-preprod/', '/wp-login.php'):
     st, h, body, _t = fetch(p)
-    ok = st in (403, 404, 405, 410) or (p == '/api/contact.php' and st in (405, 400, 403)) or (p == '/.deploy-marker' and st in (200, 403, 404) and len(body) == 0)
-    rec(S, f'GET {p} (attendu 403/404/405 ; marqueur vide toléré)', ok and b'<?php' not in body and b'password' not in body.lower()[:2000], st)
+    ok = st in (403, 404, 410) or (p == '/.deploy-marker' and st == 200 and len(body) == 0)
+    rec(S, f'GET {p} (attendu 403/404/410 ; seul .deploy-marker peut répondre 200 avec un corps vide)', ok and b'<?php' not in body and b'password' not in body.lower()[:2000], st)
+# points d'accès PHP légitimes : un GET est refusé par la garde (400, corps vide) ; ce n'est PAS un fichier de configuration
+for p in ('/api/contact.php', '/api/subscribe.php'):
+    st, h, body, _t = fetch(p)
+    rec(S, f'GET {p} : point d\'accès PHP légitime, la garde refuse tout sauf POST (attendu 400, corps vide, aucun code source)', st == 400 and len(body) == 0, st)
 st, h, body, _t = fetch('/assets/')
 rec(S, 'Pas de listing de répertoire (/assets/)', not (st == 200 and b'Index of' in body), st)
 

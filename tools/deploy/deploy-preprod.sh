@@ -7,6 +7,7 @@
 #         deploy-preprod.sh sync <ref-git>  # essai à blanc obligatoire puis envoi (branche, étiquette ou commit)
 #         deploy-preprod.sh htaccess        # réinstalle SEULEMENT le .htaccess préprod (sauvegarde, contrôles, retour auto)
 #         deploy-preprod.sh verify          # contrôles distants avec saisie sécurisée du mot de passe (lecture seule)
+#         deploy-preprod.sh diag            # diagnostic PHP temporaire, sans secret, supprimé aussitôt
 #         deploy-preprod.sh rollback        # annule la dernière commande `htaccess` (même si `verify` échoue ensuite)
 #         deploy-preprod.sh passwd          # renouvelle le mot de passe de la recette (saisie sécurisée, atomique)
 #         deploy-preprod.sh restore         # remet la protection sauvegardée
@@ -144,6 +145,17 @@ verify)
   C=$(secret_curl -o /dev/null -w '%{http_code}' "$SITE_URL/"); [ "$C" = "200" ] || FAIL=1
   for f in .htaccess .deploy-marker .htpasswd-lga lga-config-preprod.php api/.rl/ tools/ .git/config; do c=$(secret_curl -o /dev/null -w '%{http_code}' "$SITE_URL/$f"); echo "$c $SITE_URL/$f (attendu 403/404)"; case "$c" in 403|404) ;; *) FAIL=1;; esac; done
   if [ "$FAIL" = 0 ]; then echo "VERIFY : tout est conforme."; else echo "VERIFY : ÉCHEC — pour revenir à l'ancien .htaccess : deploy-preprod.sh rollback" >&2; exit 1; fi ;;
+diag)
+  # Diagnostic TEMPORAIRE (aucun secret affiché) : copie un script, l'appelle avec authentification, puis le supprime — même en cas d'erreur.
+  remote "test -f ~/$REMOTE_DIR/$MARKER" || die "marqueur absent : cible non reconnue, abandon"
+  DIAG=diag-lga-$(date +%s)-$RANDOM.php
+  read -rs -p "Mot de passe de la recette (non affiché, non enregistré) : " PW; echo
+  cleanup_diag(){ ssh -o BatchMode=yes "$SSH_ALIAS" "rm -f ~/$REMOTE_DIR/api/$DIAG" >/dev/null 2>&1 || true; unset PW; rm -rf "$WORK"; }
+  trap cleanup_diag EXIT
+  scp -q "$HERE/diag-preprod.php" "$SSH_ALIAS:$REMOTE_DIR/api/$DIAG"
+  remote "chmod 644 ~/$REMOTE_DIR/api/$DIAG"
+  secret_curl -H 'Accept: application/json' "$SITE_URL/api/$DIAG"
+  echo "(script de diagnostic supprimé du serveur à la fin de la commande)" ;;
 rollback)
   # Retour au .htaccess précédent la DERNIÈRE correction `htaccess` (même si `verify` échoue ensuite)
   last=$(ssh -o BatchMode=yes "$SSH_ALIAS" 'ls -1t ~/'"$BACKUP_DIR"'/htaccess.before-* 2>/dev/null | head -1') || true
@@ -167,5 +179,5 @@ passwd)
 restore)
   remote "test -f ~/$BACKUP_DIR/htaccess.last" || die "aucune sauvegarde de protection"
   remote "cp -p ~/$BACKUP_DIR/htaccess.last ~/$REMOTE_DIR/.htaccess"; check_protection && echo "protection restaurée" || die "protection toujours absente" ;;
-*) die "usage : init | sync <ref> | htaccess [ref] | verify | rollback | passwd | restore" ;;
+*) die "usage : init | sync <ref> | htaccess [ref] | verify | diag | rollback | passwd | restore" ;;
 esac

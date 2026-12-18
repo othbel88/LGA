@@ -194,7 +194,7 @@
  var EMAIL='legrandalcazar@gmail.com',MAILRE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
  var cf=q('form.cform');
  if(cf){
-  var busy=false,cat=cf.elements.categorie,st=q('.form-status',cf),btn=q('button[type=submit]',cf),fb=q('.mailto-fb',cf),label=btn.textContent;
+  var busy=false,cat=cf.elements.categorie,st=q('.form-status',cf),btn=q('button[type=submit]',cf),fb=q('.mailto-fb',cf),label=btn.textContent;if(/^recette\./i.test(location.hostname)&&fb){fb.remove();fb=document.createElement('a');fb.hidden=true}
   var DATED=['reservation','restaurant','bien-etre','experiences','transfert','offre','tarif'];
   var STAY=['reservation','offre','tarif'],dIn=cf.elements.date,dOut=cf.elements.date_fin,dLabel=q('label[for="f-date"]',cf);
   var extra=['date','people'].map(function(n){return cf.elements[n].closest('.fld')}),outBox=dOut.closest('.fld');
@@ -234,7 +234,7 @@
    }).catch(function(){
     st.textContent=cf.dataset.err;st.className='form-status full err';
     var lines=[];data.forEach(function(v,k){if(v&&k!=='website'&&k!=='lang')lines.push((q('label[for="f-'+k+'"]',cf)||{textContent:k}).textContent.replace('*','').trim()+' : '+(k==='categorie'?cat.options[cat.selectedIndex].text:v))});
-    fb.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('['+cat.value+'] Le Grand Alcazar')+'&body='+encodeURIComponent(lines.join('\n'));fb.hidden=false;
+    if(!/^recette\./i.test(location.hostname)){fb.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('['+cat.value+'] Le Grand Alcazar')+'&body='+encodeURIComponent(lines.join('\n'));fb.hidden=false;}/* préproduction : aucun lien vers la vraie boîte de l'établissement */
    }).then(function(){busy=false;btn.disabled=false;btn.textContent=label});
   });
  }

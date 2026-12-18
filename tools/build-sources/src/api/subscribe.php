@@ -12,6 +12,8 @@ function answer($code, $status) { http_response_code($code); echo json_encode(['
 $email = filter_var($_POST['email'] ?? '', FILTER_VALIDATE_EMAIL);
 if (!$email || strlen($email) > 254) answer(422, 'invalid_email');
 
+// Préproduction : la lettre d'information reste désactivée quoi que contienne la configuration (aucun contact réel ne doit être créé chez Brevo).
+if (lga_is_preprod()) answer(503, 'not_configured');
 $b = lga_config()['brevo'] ?? [];
 if (empty($b['api_key']) || empty($b['list_id']) || empty($b['template_id']) || empty($b['redirect_url']) || !function_exists('curl_init')) {
   answer(503, 'not_configured');

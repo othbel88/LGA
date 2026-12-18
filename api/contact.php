@@ -3,7 +3,7 @@
 require __DIR__ . '/guard.php';
 require __DIR__ . '/config.php';
 header('Content-Type: application/json; charset=UTF-8');
-guard('contact', 5, 3600);
+guard('contact', 5, 3600); // limite : 5 envois par heure et par adresse IP (les essais refusés comptent aussi)
 
 // Identifiants stables (identiques dans les neuf langues) => libellé dans le message reçu par l'équipe.
 $categories = [
@@ -43,11 +43,9 @@ if ($date !== '' && $dateEnd !== '' && $dateEnd <= $date) $errors[] = 'date_fin'
 if ($errors) { http_response_code(422); echo json_encode(['ok' => false, 'fields' => $errors]); exit; }
 
 $config = lga_config();
-$host = strtolower(preg_replace('/:\d+$/', '', $_SERVER['HTTP_HOST'] ?? ''));
-// Le mode strict s'active de trois façons indépendantes (config, variable d'environnement posée par le .htaccess préprod,
-// nom d'hôte « recette. ») : l'absence ou l'échec de l'une d'elles ne rouvre jamais le repli vers l'adresse de production.
-$strict = !empty($config['strict_test_routing']) || getenv('LGA_PREPROD') || !empty($_SERVER['LGA_PREPROD'])
-          || !empty($_SERVER['REDIRECT_LGA_PREPROD']) || strpos($host, 'recette.') === 0;
+// Mode strict de préproduction (hôte « recette. », variable LGA_PREPROD ou clé de configuration) : l'absence ou l'échec d'un signal
+// ne rouvre jamais le repli vers l'adresse de production.
+$strict = !empty($config['strict_test_routing']) || lga_is_preprod();
 if ($strict) {
   // Mode PRÉPRODUCTION : un seul destinataire de test, valide, qui n'est ni l'adresse par défaut ni une adresse du domaine.
   // Absente, invalide ou interdite => AUCUN envoi et AUCUN repli vers l'adresse de production.
@@ -74,7 +72,9 @@ if ($people) $lines[] = 'Nombre de personnes : ' . $people;
 if ($lang !== '') $lines[] = 'Langue du site : ' . $lang;
 $lines[] = '';
 $lines[] = $message;
-$headers = "From: Site Le Grand Alcazar <no-reply@legrandalcazar.com>\r\nReply-To: $email\r\nMIME-Version: 1.0\r\n"
+$from = 'no-reply@legrandalcazar.com';
+if ($strict && is_string($config['mail_from'] ?? null) && filter_var($config['mail_from'], FILTER_VALIDATE_EMAIL) && !preg_match('/[\r\n,;<>]/', $config['mail_from'])) $from = $config['mail_from'];
+$headers = "From: Site Le Grand Alcazar <$from>\r\nReply-To: $email\r\nMIME-Version: 1.0\r\n"
          . "Content-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit\r\nX-LGA-Category: $cat";
 // Envoi répété à l'identique (double clic, retour arrière) : confirmé au visiteur, mais non renvoyé pendant 10 minutes.
 $seen = __DIR__ . '/.rl/dup_' . hash('sha256', implode("\x1f", [$cat, $item, $name, $email, $phone, $date, $dateEnd, $time, $people, $message]));

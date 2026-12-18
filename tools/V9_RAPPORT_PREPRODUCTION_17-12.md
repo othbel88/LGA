@@ -88,3 +88,7 @@ Search Console, Analytics (propriété `258005984`, aucun flux), absence de Tag 
 6. Identifiant GA4 réel → build → recette → validation.
 7. Seulement ensuite : P5–P6 du planning (bascule), Search Console après bascule.
 Temps de travail restant estimé (effectif, hors attentes) : correction + vérifications ≈ 0,75 h ; audit distant et lecture ≈ 1 h ; formulaires ≈ 0,5 h ; appareils/Lighthouse/HotelRunner ≈ 2 h ; mise en service GA4 ≈ 0,75 h ; documents de clôture ≈ 0,5 h → **≈ 5,5 h** avant que la préproduction soit déclarée prête.
+
+---
+# Révision 8 (18/12/2026) — formulaires de la recette
+Anomalie **bloquante** : POST authentifié → 503 `preprod_not_configured`. Cause : configuration de préproduction non retrouvée par PHP (chemin par défaut inexistant, `SetEnv` éventuellement non transmis). Corrigé dans le code (chemin déterministe, isolation production/recette, newsletter bloquée en recette, lien de secours retiré en recette) ; non déployé. Détail, diagnostic, protocole des 10 essais : `V9_CORRECTION_FORMULAIRES_PREPROD.md`. Étiquette de l'audit « 400 attendu sur GET de `contact.php` » corrigée : c'est la garde d'accès (méthode ≠ POST), pas un fichier de configuration.

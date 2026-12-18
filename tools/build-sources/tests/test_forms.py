@@ -211,6 +211,66 @@ finally:
     if os.path.exists(CONFIG):
         os.remove(CONFIG)
 
+# 7ter. chargement de la configuration de préproduction SANS variable d'environnement (cas constaté chez OVH : SetEnv non transmis à PHP)
+PRE = os.path.join(os.path.dirname(os.path.abspath(ROOT)), 'lga-config-preprod.php')
+if os.path.exists(PRE):
+    sys.exit(f'{PRE} existe déjà : contrôle abandonné pour ne rien écraser.')
+def send_as(host, path='/api/contact.php', **kw):
+    data = form(**kw)
+    req = urllib.request.Request(BASE + path, data=urllib.parse.urlencode(data).encode())
+    req.add_header('Host', host); req.add_header('Origin', 'https://' + host); req.add_header('X-Forwarded-Proto', 'https')
+    before = len(mails())
+    try:
+        with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(req, timeout=20) as r:
+            rc, body = r.status, r.read()
+    except urllib.error.HTTPError as e:
+        rc, body = e.code, e.read()
+    return rc, body.decode('utf-8', 'replace'), mails()[before:]
+def write(path, php):
+    with open(path, 'w') as f: f.write(php)
+    os.chmod(path, 0o644)
+try:
+    write(PRE, "<?php return ['strict_test_routing' => true, 'test_address' => 'moi@example.test', 'mail_from' => 'test-site@example.test'];\n")
+    reset_limits()
+    rc, body, new = send_as('recette.legrandalcazar.com', message='repli déterministe')
+    got = parse(new[0])[0] if new else {}
+    check('préprod : fichier lga-config-preprod.php trouvé sans variable (repli déterministe)', rc == 200 and got.get('To') == 'moi@example.test', f'({rc} {got.get("To")})')
+    check('préprod : expéditeur configurable', 'test-site@example.test' in str(got.get('From')), str(got.get('From')))
+    # aucune fuite vers l'adresse de production, même en cas d'erreur
+    check('préprod : un seul message, destinataire de test', len(new) == 1 and DEFAULT not in new[0])
+    # production : le fichier de préproduction est ignoré (routage par défaut inchangé)
+    reset_limits()
+    rc, body, new = send_as('www.legrandalcazar.com', message='production inchangée')
+    got = parse(new[0])[0].get('To') if new else None
+    check('production : le fichier de préproduction est ignoré', rc == 200 and got == DEFAULT, f'({rc} {got})')
+    # expéditeur invalide => repli sur l'expéditeur du site, jamais d'injection d'en-tête
+    write(PRE, "<?php return ['strict_test_routing' => true, 'test_address' => 'moi@example.test', 'mail_from' => \"x@example.test\\r\\nBcc: autre@example.test\"];\n")
+    reset_limits()
+    rc, body, new = send_as('recette.legrandalcazar.com', message='expéditeur invalide')
+    check('préprod : expéditeur invalide ignoré, pas d\'injection', rc == 200 and new and 'Bcc' not in new[0] and 'no-reply@legrandalcazar.com' in new[0], f'({rc})')
+    # fichier de préproduction absent mais fichier de PRODUCTION présent : jamais chargé depuis la recette => 503
+    os.remove(PRE)
+    write(CONFIG, "<?php return ['routing' => ['general' => 'prod-routage@example.test'], 'brevo' => ['api_key' => 'x', 'list_id' => 1, 'template_id' => 1, 'redirect_url' => 'https://example.test/']];\n")
+    reset_limits()
+    rc, body, new = send_as('recette.legrandalcazar.com', message='prod présent, préprod absent')
+    check('préprod : configuration de production jamais utilisée depuis la recette', rc == 503 and not new, f'({rc} {len(new)})')
+    # newsletter en recette : refusée même si Brevo est configuré (fichier de préproduction avec clés Brevo)
+    write(PRE, "<?php return ['strict_test_routing' => true, 'test_address' => 'moi@example.test', 'brevo' => ['api_key' => 'x', 'list_id' => 1, 'template_id' => 1, 'redirect_url' => 'https://example.test/']];\n")
+    reset_limits()
+    req = urllib.request.Request(BASE + '/api/subscribe.php', data=urllib.parse.urlencode({'email': 'essai@example.test'}).encode())
+    req.add_header('Host', 'recette.legrandalcazar.com'); req.add_header('Origin', 'https://recette.legrandalcazar.com')
+    try:
+        with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(req, timeout=20) as r: rc = r.status
+    except urllib.error.HTTPError as e: rc = e.code
+    check('préprod : newsletter toujours désactivée même avec Brevo configuré', rc == 503, str(rc))
+    # GET sur le point d'accès : 400 (méthode refusée), aucun contenu
+    reset_limits()
+    rc, _b = request('/api/contact.php', origin=None)[:2]
+    check('GET /api/contact.php => 400', rc == 400, str(rc))
+finally:
+    for f in (PRE, CONFIG):
+        if os.path.exists(f): os.remove(f)
+
 # 8. newsletter : sans Brevo, rien n'est enregistré ni confirmé
 reset_limits()
 before = len(mails())
