@@ -403,6 +403,9 @@ body.l-ar .intro-txt p:first-of-type:first-letter,body.l-ar .resto-h .rv p:first
 .gal-sec{margin-top:clamp(40px,6vw,80px)}
 .collage{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px}
 .collage:after{content:"";flex-grow:9999}
+.p-histoire .gal-sec:not(.pt-sec)>.collage::after{content:none}
+.p-histoire .gal-sec:not(.pt-sec)>.collage>a.gi:last-child{flex-grow:0;margin-inline:auto}
+.p-histoire .gal-sec+.btn{display:flex;width:fit-content;max-width:100%;margin-inline:auto;text-align:center}
 .collage a.gi{flex:var(--r) 1 calc(var(--r)*200px);aspect-ratio:var(--r);border-radius:14px}
 /* v8 addendum §1 (01/12/2026) : section additive "Patios, galeries & terrasses" — grille propre
    et indépendante (n'hérite pas de --r, posé par le balisage hérité existant ailleurs) */
