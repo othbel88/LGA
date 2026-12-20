@@ -228,7 +228,7 @@ def _wa_href(l, wa_msg):
     import urllib.parse
     return f'{WA}?text={urllib.parse.quote(wa_msg.get(l, wa_msg["fr"]))}'
 
-def _exp_activity_card_html(l, title, sig, desc, price_line, dur_line, extra_html='', img=None, img_alt=''):
+def _exp_activity_card_html(l, title, sig, desc, price_line, dur_line, extra_html='', img=None, img_alt='', img_attrs='width="400" height="260"'):
     """Carte d'activité Expériences §4 — même composition visuelle que .wb-card, avec une
     ligne tarif + une ligne durée toujours sur la même ligne chacune (pas de prix inventé).
     v8 addendum §1 (01/12/2026) : photo optionnelle en tête de carte — référence statique locale
@@ -237,7 +237,7 @@ def _exp_activity_card_html(l, title, sig, desc, price_line, dur_line, extra_htm
     n'affiche une photo d'un lieu qu'elle ne représente pas réellement (ex. pas de photo Volubilis
     sur la carte Chefchaouen)."""
     sig_html = f'<p class="sig">{H.escape(sig)}</p>' if sig else ''
-    img_html = (f'<div class="exp-card-img"><img src="{img}" alt="{H.escape(img_alt)}" loading="lazy" width="400" height="260"></div>'
+    img_html = (f'<div class="exp-card-img"><img src="{img}" alt="{H.escape(img_alt)}" loading="lazy" {img_attrs}></div>'
                 if img else '')
     return (f'<div class="wb-card exp-card rv">{img_html}<h3>{H.escape(title)}</h3>{sig_html}'
             f'<p class="exp-desc">{H.escape(desc)}</p>'
@@ -287,10 +287,8 @@ def experiences_full_html(l, U):
     u2 = (f'<div class="wb-sec exp-sec rv"><h2>{H.escape(ED.U2_TITLE[l])}</h2>'
           f'<div class="exp-grid">{cook}{zell}</div></div>')
 
-    # Univers 3 — Explorer les horizons. v8 addendum §1 : Volubilis dispose de photos réelles du
-    # site (volubilis-arc.webp) ; l'Atlas est illustré par un paysage hivernal réel de la région
-    # (aucune photo de Chefchaouen n'étant disponible dans le lot fourni, sa carte reste sans
-    # photo plutôt que d'en emprunter une à un autre lieu — aucun fait visuel inventé).
+    # Chefchaouen — D Jonez, Unsplash (https://unsplash.com/license)
+    # https://unsplash.com/photos/bdyk62bM8vU
     e1 = _exp_activity_card_html(l, ED.U3_VOLUBILIS_TITLE[l], '', ED.U3_VOLUBILIS_DESC[l],
                                   ED.U_PRICE_MINIVAN[l].format(p=V('exp.volubilis')), '',
                                   img='/assets/media/lga-exp-volubilis-arc.jpg', img_alt=ED.U3_VOLUBILIS_TITLE[l])
@@ -298,7 +296,9 @@ def experiences_full_html(l, U):
                                   ED.U_PRICE_MINIVAN[l].format(p=V('exp.atlas')), '',
                                   img='/assets/media/lga-exp-paysage-hiver.jpg', img_alt=ED.U3_ATLAS_TITLE[l])
     e3 = _exp_activity_card_html(l, ED.U3_CHEFCHAOUEN_TITLE[l], '', ED.U3_CHEFCHAOUEN_DESC[l],
-                                  ED.U_PRICE_MINIVAN[l].format(p=V('exp.chefchaouen')), '')
+                                  ED.U_PRICE_MINIVAN[l].format(p=V('exp.chefchaouen')), '',
+                                  img='/assets/media/lga-exp-chefchaouen.webp', img_alt=ED.U3_CHEFCHAOUEN_ALT[l],
+                                  img_attrs='width="900" height="576" srcset="/assets/media/lga-exp-chefchaouen-450.webp 450w, /assets/media/lga-exp-chefchaouen.webp 900w" sizes="(max-width: 760px) 90vw, 400px"')
     u3 = (f'<div class="wb-sec exp-sec rv"><h2>{H.escape(ED.U3_TITLE[l])}</h2>'
           f'<div class="exp-grid">{e1}{e2}{e3}</div>'
           f'<p class="exp-note exp-note-center">{H.escape(ED.U3_CONDITIONS[l])}</p></div>')

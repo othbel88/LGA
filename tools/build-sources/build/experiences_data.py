@@ -305,6 +305,15 @@ U3_CHEFCHAOUEN_TITLE = _t('Chefchaouen, la perle du Rif', 'Chefchaouen, the pear
                            'Chefchaouen, la perla del Rif', 'Chefchaouen, la perla del Rif',
                            'Chefchaouen, die Perle des Rif', 'شفشاون، لؤلؤة الريف',
                            '舍夫沙万，里夫山脉的明珠', '쉐프샤우엔, 리프의 진주', 'Шефшауэн, жемчужина Рифа')
+U3_CHEFCHAOUEN_ALT = _t('Escalier bleu et pots colorés dans la médina de Chefchaouen',
+                         'Blue steps and colourful pots in the medina of Chefchaouen',
+                         'Escalera azul y macetas de colores en la medina de Chefchaouen',
+                         'Scalinata blu e vasi colorati nella medina di Chefchaouen',
+                         'Blaue Treppe und bunte Blumentöpfe in der Medina von Chefchaouen',
+                         'درج أزرق وأصص ملونة في المدينة العتيقة بشفشاون',
+                         '舍夫沙万老城的蓝色台阶和彩色花盆',
+                         '셰프샤우엔 구시가지의 푸른 계단과 알록달록한 화분',
+                         'Синяя лестница и разноцветные горшки в медине Шефшауена')
 U3_CHEFCHAOUEN_DESC = _t('Médina bleue, montagnes du Rif.',
                           'The blue medina, the mountains of the Rif.',
                           'Medina azul, montañas del Rif.',
