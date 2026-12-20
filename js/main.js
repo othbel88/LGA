@@ -108,9 +108,10 @@
   var stopped=calm,pb=D.createElement('button'),meta=q('.hero-meta');
   pb.type='button';pb.className='hero-pause';
   function paint(){pb.setAttribute('aria-label',stopped?LB.play:LB.pause);pb.textContent=stopped?'▶':'❚❚'}
-  function run(){clearInterval(timer);if(!stopped&&urls.length>1)timer=setInterval(function(){go(k+1)},5500)}
+  function run(){clearInterval(timer);if(!stopped&&urls.length>1)timer=setInterval(function(){go(slideIndex+1)},5500)}
   pb.onclick=function(){stopped=!stopped;paint();run()};paint();
-  var dots=q('.hero-dots'),cur=qa('img',s)[0],urls=[],k=0,timer;
+  var dots=q('.hero-dots'),cur=qa('img',s)[0],urls=[],timer;
+  let slideIndex=0;
   fetch(s.dataset.slides).then(function(r){return r.json()}).then(function(l){
    if(!l||!l.length)return;
    urls=l;
@@ -121,7 +122,7 @@
   function go(n){
    if(!urls.length||!cur)return;
    var next=(n+urls.length)%urls.length;
-   if(next===k)return;
+   if(next===slideIndex)return;
    var im=new Image();im.alt='';im.decoding='async';
    im.onload=function(){
     s.appendChild(im);
@@ -130,8 +131,8 @@
     var old=cur;
     old.classList.remove('on');
     setTimeout(function(){if(old.parentNode)old.parentNode.removeChild(old)},1900);
-    cur=im;k=next;
-    if(dots){var d=qa('i',dots);d.forEach(function(x){x.classList.remove('on')});void dots.offsetWidth;if(d[k])d[k].classList.add('on')}
+    cur=im;slideIndex=next;
+    if(dots){var d=qa('i',dots);d.forEach(function(x){x.classList.remove('on')});void dots.offsetWidth;if(d[slideIndex])d[slideIndex].classList.add('on')}
    };
    var it=urls[next],o=typeof it==='string'?{s:it}:it;
    if(o.ss){im.sizes=s.getAttribute('data-sizes')||'100vw';im.srcset=o.ss}
@@ -173,7 +174,7 @@
  function track(name,params){window.dataLayer=window.dataLayer||[];window.dataLayer.push(Object.assign({event:name},params||{}));if(window.LGA_ga4&&window.LGA_ga4.enabled&&window.gtag)window.gtag('event',name,params||{})}
  if(room){var rm=location.pathname.match(/suites-chambres-1\/(.+?)\/?$/);track('room_view',{room_id:rm?rm[1].replace(/\//g,'-'):null})}
  var CT={'p-offres':'offers_privileges','p-restaurant':'restaurant','p-bienetre':'wellbeing','p-experiences':'experiences','p-contact':'contact'};
- for(var k in CT){if(D.body.classList.contains(k)){track('content_view',{content_type:CT[k]});break}}
+ for(let pageClass in CT){if(D.body.classList.contains(pageClass)){track('content_view',{content_type:CT[pageClass]});break}}
  D.addEventListener('click',function(e){
   var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');
   if(/hotelrunner\.com/.test(h)){if(!a.closest('#av-modal'))track('hotelrunner_click')}
