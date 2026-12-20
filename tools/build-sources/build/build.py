@@ -2030,7 +2030,7 @@ def build_page(l, slug):
             # v8 addendum §1 (01/12/2026) : section "Patios, galeries & terrasses" ajoutée ici,
             # APRÈS gal_link — purement additive, aucune lecture/modification de .gal-sec existant.
             pt_section = patios_terrasses_section_html(l)
-            # cahier §2.4 : 3 étapes manquantes insérées dans la frise <ul class="chrono">
+            # cahier §2.4 : 2 étapes manquantes insérées dans la frise <ul class="chrono">
             # existante (1943-1944/2006/2018/2022 déjà présents par langue), au même balisage
             # <li><b>année</b>texte</li> — jamais de doublon des 4 étapes déjà présentes.
             _tl_by_anchor = {}

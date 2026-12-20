@@ -370,7 +370,7 @@ FOUNDERS_WORD_ROLE = _t('Fondateurs du Grand Alcazar', 'Founders of Le Grand Alc
 # ---------------------------------------------------------------------------
 # Frise chronologique (§2.4) — étapes ajoutées à la frise existante (<ul class="chrono">
 # déjà présente par langue sur la page Histoire, avec 1943-1944/2006/2018/2022 : seules les
-# 3 étapes manquantes sont ajoutées ici, au format (année en gras, texte) identique au
+# 2 étapes manquantes sont ajoutées ici, au format (année en gras, texte) identique au
 # balisage existant <li><b>année</b>texte</li>, insérées à la bonne place chronologique par
 # build.py). Ne pas dupliquer les 4 étapes déjà présentes.
 TIMELINE_NEW = [
@@ -380,16 +380,6 @@ TIMELINE_NEW = [
      _t('Ouverture du Grand Alcazar.', 'Opening of Le Grand Alcazar.', 'Apertura de Le Grand Alcazar.',
         'Apertura di Le Grand Alcazar.', 'Eröffnung von Le Grand Alcazar.', 'افتتاح Le Grand Alcazar.',
         'Le Grand Alcazar正式开业。', 'Le Grand Alcazar 개관.', 'Открытие Le Grand Alcazar.')),
-    ('2018', _t('2020', '2020', '2020', '2020', '2020', '2020', '2020年', '2020년', '2020'),
-     _t('Crise sanitaire et fermeture des frontières marocaines.',
-        'Health crisis and closure of Moroccan borders.',
-        'Crisis sanitaria y cierre de las fronteras marroquíes.',
-        'Crisi sanitaria e chiusura delle frontiere marocchine.',
-        'Gesundheitskrise und Schließung der marokkanischen Grenzen.',
-        'الأزمة الصحية وإغلاق الحدود المغربية.',
-        '公共卫生危机与摩洛哥边境关闭。',
-        '보건 위기와 모로코 국경 폐쇄.',
-        'Санитарный кризис и закрытие марокканских границ.')),
     ('2022', _t('2026', '2026', '2026', '2026', '2026', '2026', '2026年', '2026년', '2026'),
      _t('Quatorze chambres et suites, plus de 800 avis cumulés et trois distinctions récentes.',
         'Fourteen rooms and suites, more than 800 cumulative reviews and three recent awards.',
