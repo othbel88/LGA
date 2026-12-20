@@ -437,3 +437,23 @@ WA_MESSAGE_EXPERIENCE = _t(
  "您好，我想预订Le Grand Alcazar的一项体验活动，请问能否确认是否有空位？请提供所选体验项目、日期及参加人数：",
  "안녕하세요, Le Grand Alcazar와 함께 체험 프로그램을 예약하고 싶습니다. 예약 가능 여부를 확인해 주시겠어요? 원하시는 체험, 날짜, 참가 인원 수: ",
  "Здравствуйте, я хотел(а) бы забронировать впечатление с Le Grand Alcazar. Не могли бы вы подтвердить наличие? Выбранное впечатление, дата и количество участников: ")
+
+U1_MEDINA_HALF_ALT = _t(
+    'Arcades et fontaine dans une cour de la médina de Fès',
+    'Arches and a fountain in a courtyard in the Fez medina',
+    'Arcos y fuente en un patio de la medina de Fez',
+    'Archi e fontana in un cortile della medina di Fès',
+    'Bögen und Brunnen in einem Innenhof der Medina von Fès',
+    'أقواس ونافورة في فناء بالمدينة القديمة لفاس',
+    '非斯老城庭院中的拱廊与喷泉', '페스 메디나 안뜰의 아치와 분수',
+    'Арки и фонтан во внутреннем дворе медины Феса')
+
+U1_MEDINA_FULL_ALT = _t(
+    'Cuves des tanneries de Chouara à Fès',
+    'Dye vats at the Chouara tanneries in Fez',
+    'Cubas de las curtidurías de Chouara en Fez',
+    'Vasche delle concerie di Chouara a Fès',
+    'Färbebecken der Gerbereien von Chouara in Fès',
+    'أحواض دباغة الجلود في دار الدباغ شوارة بفاس',
+    '非斯舒阿拉皮革染坊的染缸', '페스 슈아라 가죽 공방의 염색 통',
+    'Красильные чаны кожевен Шуара в Фесе')
