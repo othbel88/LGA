@@ -1897,12 +1897,7 @@ _PT_PHOTOS = [
 ]
 
 def founders_press_html(l):
-    """Cahier §2 — enrichissement éditorial de la page Histoire : portrait + texte des
-    fondateurs (photo/texte côte à côte desktop, empilés mobile — réutilise .wb-terrasse-grid,
-    déjà responsive), pensée des fondateurs (§2.3, formulations figées), frise chronologique
-    (ajout additif, cf. appel ci-dessous) et section discrète presse « Ils parlent de nous »
-    (§2.5). Purement additive, ajoutée après la section fondateurs/presse existante de la page,
-    sans toucher au mécanisme de scraping existant (soup()/.gal-sec)."""
+    """Portrait centré au-dessus du récit, suivi de la citation et de la presse."""
     secs_html = ''.join(
         f'<h3>{H.escape(h[l])}</h3>' + ''.join(f'<p>{H.escape(p[l])}</p>' for p in paras)
         for h, paras in FD.FOUNDERS_SECTIONS)
@@ -1918,10 +1913,10 @@ def founders_press_html(l):
                   f'<p>{H.escape(FD.PRESS_SUMMARY[l])}</p></div>')
     return (f'<div class="gal-sec fd-sec rv"><p class="eyebrow">{H.escape(FD.FOUNDERS_SURTITLE[l])}</p>'
             f'<h2>{H.escape(FD.FOUNDERS_TITLE[l])}</h2><p class="sig">{H.escape(FD.FOUNDERS_SIGNATURE[l])}</p>'
-            f'<div class="wb-terrasse-grid fd-grid"><div class="wb-terrasse-txt fd-txt">{secs_html}</div>'
-            f'<div class="wb-terrasse-img"><div class="ph-photo"><img src="{FD.FOUNDERS_PHOTO}" '
-            f'alt="{H.escape(FD.FOUNDERS_CAPTION[l])}" loading="lazy" width="1400" height="1027"></div>'
-            f'<p class="fd-caption">{H.escape(FD.FOUNDERS_CAPTION[l])}</p></div></div>'
+            f'<figure class="fd-portrait"><img src="{FD.FOUNDERS_PHOTO}" '
+            f'alt="{H.escape(FD.FOUNDERS_CAPTION[l])}" loading="lazy" width="1400" height="1027">'
+            f'<figcaption class="fd-caption">{H.escape(FD.FOUNDERS_CAPTION[l])}</figcaption></figure>'
+            f'<div class="fd-txt">{secs_html}</div>'
             f'{word_html}{press_html}</div>')
 
 def maison_gallery_html(first, extra):
