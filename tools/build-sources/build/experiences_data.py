@@ -364,6 +364,17 @@ U4_CTA = _t('Découvrir le circuit désert', 'Discover the desert circuit', 'Des
 
 # --- Univers 5 — Voyager en toute sérénité (contenu complet §6) ---------------
 
+U5_TRANSFER_ALT = _t(
+    'Minivan noir avec porte latérale ouverte, illustration des transferts privés',
+    'Black minivan with its side door open, illustrating private transfers',
+    'Miniván negro con la puerta lateral abierta para ilustrar los traslados privados',
+    'Minivan nero con porta laterale aperta, immagine illustrativa dei trasferimenti privati',
+    'Schwarzer Minivan mit offener Seitentür als Beispiel für private Transfers',
+    'صورة توضيحية لخدمة النقل الخاص بحافلة صغيرة سوداء وبابها الجانبي مفتوح',
+    '私人接送服务示意图：侧门打开的黑色商务车',
+    '전용 픽업 서비스 예시 이미지로, 옆문이 열린 검은색 미니밴',
+    'Иллюстрация частного трансфера — чёрный минивэн с открытой боковой дверью')
+
 U5_INTRO = _t(
  "Pour tous vos déplacements à Fès, voyagez l'esprit tranquille grâce à nos transferts privés.",
  "For all your journeys in Fès, travel with peace of mind thanks to our private transfers.",

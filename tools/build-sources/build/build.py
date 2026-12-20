@@ -320,9 +320,11 @@ def experiences_full_html(l, U):
               f'<a class="btn hot" href="{U("circuit-desert")}">{H.escape(ED.U4_CTA[l])}</a></div>')
 
     # Univers 5 — Voyager en toute sérénité (contenu complet §6, transferts privés)
+    # AI illustration adapted from Yusuf Çelik, https://www.pexels.com/photo/17455633/ (Pexels License)
     wa_transfer = _wa_href(l, ED.WA_MESSAGE_TRANSFER)
     u5 = (f'<div class="wb-sec exp-sec rv"><h2>{H.escape(ED.U5_TITLE[l])}</h2>'
           f'<p class="exp-desc">{H.escape(ED.U5_INTRO[l])}</p>'
+          f'<img src="/assets/media/lga-exp-transfert-768.jpg" srcset="/assets/media/lga-exp-transfert-384.jpg 384w, /assets/media/lga-exp-transfert-768.jpg 768w" sizes="(max-width: 402px) 90vw, 360px" width="768" height="512" loading="lazy" decoding="async" alt="{H.escape(ED.U5_TRANSFER_ALT[l])}" style="display:block;width:100%;max-width:360px;height:auto;aspect-ratio:2/1;object-fit:cover;border-radius:var(--rad);margin:18px auto">'
           f'<div class="exp-transfer-cards">'
           f'<div class="exp-transfer-card"><p class="exp-transfer-label">{H.escape(ED.U5_AIRPORT_LABEL[l])}</p>'
           f'<p class="exp-price">{H.escape(ED.U5_AIRPORT_PRICE[l])}</p></div>'
