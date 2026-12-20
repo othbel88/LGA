@@ -1901,7 +1901,8 @@ def founders_press_html(l):
     secs_html = ''.join(
         f'<h3>{H.escape(h[l])}</h3>' + ''.join(f'<p>{H.escape(p[l])}</p>' for p in paras)
         for h, paras in FD.FOUNDERS_SECTIONS)
-    word_html = (f'<div class="fd-word rv"><blockquote>{H.escape(FD.FOUNDERS_QUOTE[l])}</blockquote>'
+    word_html = (f'<div class="fd-word rv"><h3 class="eyebrow">{H.escape(FD.FOUNDERS_WORD_HEADING[l])}</h3>'
+                 f'<blockquote>{H.escape(FD.FOUNDERS_QUOTE[l])}</blockquote>'
                  + ''.join(f'<p>{H.escape(p[l])}</p>' for p in FD.FOUNDERS_WORD_PARAGRAPHS)
                  + f'<p class="fd-signoff">{H.escape(FD.FOUNDERS_WORD_SIGNOFF[l])}<br>'
                  f'<span class="fd-role">{H.escape(FD.FOUNDERS_WORD_ROLE[l])}</span></p>'

@@ -293,9 +293,9 @@ FOUNDERS_SECTIONS = [
 ]
 
 # ---------------------------------------------------------------------------
-# « Un mot des fondateurs » — pensée (§2.3, formulations validées, ne pas modifier) + message
+# « Le mot des fondateurs » — pensée (§2.3, formulations validées, ne pas modifier) + message
 # ---------------------------------------------------------------------------
-FOUNDERS_WORD_HEADING = _t('Un mot des fondateurs', 'A word from the founders', 'Unas palabras de los fundadores',
+FOUNDERS_WORD_HEADING = _t('Le mot des fondateurs', 'A word from the founders', 'Unas palabras de los fundadores',
                             'Una parola dai fondatori', 'Ein Wort der Gründer', 'كلمة من المؤسسَين',
                             '创始人寄语', '창립자의 메시지', 'Слово от основателей')
 
