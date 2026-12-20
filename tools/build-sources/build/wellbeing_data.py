@@ -199,3 +199,69 @@ CONTACT_CATEGORY_LABEL = {  # doit correspondre à l'option "Bien-être (massage
  'de': 'Wellness (Massage)', 'ar': 'استرخاء وعناية (تدليك)', 'zh': '养生理疗（按摩）', 'ko': '웰니스(마사지)',
  'ru': 'Велнес (массаж)',
 }
+
+RITUAL_NAME = _t(
+    'Le Rituel Alcazar',
+    'The Alcazar Ritual',
+    'El Ritual Alcazar',
+    'Il Rituale Alcazar',
+    'Das Alcazar-Ritual',
+    'طقوس ألكازار',
+    'Alcazar 尊享仪式',
+    '알카사르 리추얼',
+    'Ритуал «Алькасар»')
+
+RITUAL_BADGE = _t(
+    'Notre rituel signature',
+    'Our signature ritual',
+    'Nuestro ritual exclusivo',
+    'Il nostro rituale esclusivo',
+    'Unser Signature-Ritual',
+    'طقوسنا المميزة',
+    '招牌护理',
+    '시그니처 리추얼',
+    'Фирменный ритуал')
+
+RITUAL_DESC = _t(
+    'Hammam privatif 45 min, massage relaxant 60 min et thé à la menthe.',
+    'Private hammam for 45 min, a 60-minute relaxing massage and mint tea.',
+    'Hammam privado de 45 min, masaje relajante de 60 min y té a la menta.',
+    'Hammam privato di 45 min, massaggio rilassante di 60 min e tè alla menta.',
+    '45 Min. privates Hamam, 60 Min. Entspannungsmassage und Minztee.',
+    'حمام مغربي خاص لمدة 45 دقيقة، ثم تدليك للاسترخاء لمدة 60 دقيقة وشاي بالنعناع.',
+    '45分钟私人摩洛哥蒸汽浴、60分钟放松按摩及薄荷茶。',
+    '프라이빗 하맘 45분, 릴랙싱 마사지 60분, 민트차 제공.',
+    'Индивидуальный хаммам 45 минут, расслабляющий массаж 60 минут и мятный чай.')
+
+RITUAL_DURATION = _t(
+    '1 h 45 de soins · Prévoir 2 h',
+    '1 h 45 of treatments · Allow 2 h',
+    '1 h 45 de tratamientos · Prevea 2 h',
+    '1 h 45 di trattamenti · Prevedere 2 ore',
+    '1 Std. 45 Min. Behandlungen · 2 Std. einplanen',
+    'ساعة و45 دقيقة للعناية · يرجى تخصيص ساعتين',
+    '护理共105分钟，建议预留2小时',
+    '관리 1시간 45분 · 총 2시간 소요 예정',
+    'Процедуры 1 ч 45 мин · Отведите 2 ч')
+
+RITUAL_DIRECT = _t(
+    'Séjour réservé en direct',
+    'Stay booked directly',
+    'Estancia reservada directamente',
+    'Soggiorno prenotato direttamente',
+    'Direkt gebuchter Aufenthalt',
+    'عند حجز الإقامة مباشرة',
+    '直接预订住宿',
+    '숙박 직접 예약 시',
+    'При прямом бронировании проживания')
+
+TREATMENTS_TITLE = _t(
+    'Massages et Rituel Alcazar',
+    'Massages and the Alcazar Ritual',
+    'Masajes y Ritual Alcazar',
+    'Massaggi e Rituale Alcazar',
+    'Massagen und Alcazar-Ritual',
+    'التدليك وطقوس ألكازار',
+    '按摩与 Alcazar 尊享仪式',
+    '마사지와 알카사르 리추얼',
+    'Массаж и ритуал «Алькасар»')

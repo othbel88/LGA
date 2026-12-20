@@ -204,7 +204,8 @@ def priv_wellness_block_html(l, U):
                 f'<p class="pv-rate-priv">{priv_lbl} : <span class="cur">{priv}</span></p></div>')
     cards = (card(PV.MASSAGE_LABEL[l] + ' · ' + PV.DUR_30[l], C.money(l, 'well.m30'), C.money(l, 'well.m30_direct'))
              + card(PV.MASSAGE_LABEL[l] + ' · ' + PV.DUR_60[l], C.money(l, 'well.m60'), C.money(l, 'well.m60_direct'))
-             + card(PV.HAMMAM_LABEL[l] + ' · ' + WB.HAMMAM_PRICE_DUR[l], C.money(l, 'well.hammam'), C.money(l, 'well.hammam_direct')))
+             + card(PV.HAMMAM_LABEL[l] + ' · ' + WB.HAMMAM_PRICE_DUR[l], C.money(l, 'well.hammam'), C.money(l, 'well.hammam_direct'))
+             + card(WB.RITUAL_NAME[l], C.money(l, 'well.ritual'), C.money(l, 'well.ritual_direct')))
     mention = H.escape(PV.WELLNESS_MENTION[l])
     return (f'<div class="pv-wellness rv"><p class="eyebrow">{surtitle}</p><h3>{title}</h3>'
             f'<p class="pv-wellness-badge">{display}</p><p class="pv-wellness-text">{text}</p>'
@@ -1338,7 +1339,7 @@ def home_main(l, d):
     # 6/7. Bien-être et Expériences : cartes natives alimentées par les données commerciales (P1-01)
     wb_items, xp_items = N.services(l)
     wb_title, wb_tag, wb_desc = WELLBEING[l]
-    wb = f'''<section class="sec sand" id="bien-etre"><div class="in"><div class="sec-head c rv"><i class="orn c"></i><h2><a href="{U('bien-etre')}">{H.escape(wb_title)}</a></h2><p class="eyebrow">{H.escape(wb_tag)}</p><p>{H.escape(wb_desc)}</p></div><div class="pgrid">{N.service_cards(l, wb_items)}</div>
+    wb = f'''<section class="sec sand" id="bien-etre"><div class="in"><div class="sec-head c rv"><i class="orn c"></i><h2><a href="{U('bien-etre')}">{H.escape(wb_title)}</a></h2><p class="eyebrow">{H.escape(wb_tag)}</p><p>{H.escape(wb_desc)}</p></div><div class="pgrid wellness-four">{N.service_cards(l, wb_items)}</div>
 <div style="text-align:center" class="rv"><a class="btn ghost" href="{U('bien-etre')}">{H.escape(UI.DISCOVER_WELLNESS[l])}</a></div></div></section>'''
     xp_title, xp_tag, xp_desc = EXPERIENCES[l]
     xp = f'''<section class="sec" id="experiences"><div class="in"><div class="sec-head c rv"><i class="orn c"></i><h2><a href="{U('experiences')}">{H.escape(xp_title)}</a></h2><p class="eyebrow">{H.escape(xp_tag)}</p><p>{H.escape(xp_desc)}</p></div><div class="pgrid">{N.service_cards(l, xp_items)}</div>
@@ -1392,7 +1393,7 @@ def build_extra_page(l, kind):
     band = (f'<header class="pagehead ph-b{rcls}"><div class="ph-grid">'
             f'<div class="ph-txt"><i class="orn c"></i><p class="kicker">{H.escape(title)}</p><h1>{H.escape(tag)}</h1></div>{photo_html}</div></header>')
     if kind == 'bien-etre':
-        cards = N.service_cards(l, N.services(l)[0][1:])  # les deux massages
+        cards = N.service_cards(l, N.services(l)[0][1:])  # massages et rituel
         # v8 §10 : 3 sections éditoriales réelles (hammam / massage / terrasse-bassin) —
         # aucune photo ni texte inventés. Le bassin dispose d'une photo professionnelle dédiée
         # (lot final, sans réserve de confirmation dans le manifeste), qui remplace l'ancienne
@@ -1422,7 +1423,7 @@ def build_extra_page(l, kind):
         main = f'''<main id="main">{band}<section class="page suites wb-page"><div class="in" style="max-width:1120px;margin:0 auto">
 <div class="wb-intro rv">{intro_html}</div>
 <div class="wb-sec wb-hammam">{hammam_card}</div>
-<div class="wb-sec wb-massage rv"><p class="eyebrow">{H.escape(WB.MASSAGE_SURTITLE[l])}</p><h2>{H.escape(WB.MASSAGE_TITLE[l])}</h2><p class="sig">{H.escape(WB.MASSAGE_SIGNATURE[l])}</p><div class="pgrid">{cards}</div>{priv_wb}<p class="wb-note">{H.escape(WB.MASSAGE_NOTE[l])}</p></div>
+<div class="wb-sec wb-massage rv"><p class="eyebrow">{H.escape(WB.MASSAGE_SURTITLE[l])}</p><h2>{H.escape(WB.TREATMENTS_TITLE[l])}</h2><p class="sig">{H.escape(WB.MASSAGE_SIGNATURE[l])}</p><div class="pgrid">{cards}</div>{priv_wb}<p class="wb-note">{H.escape(WB.MASSAGE_NOTE[l])}</p></div>
 <div class="wb-sec wb-terrasse rv"><div class="wb-terrasse-grid"><div class="wb-terrasse-txt"><p class="eyebrow">{H.escape(WB.BASSIN_SURTITLE[l])}</p><h2>{H.escape(WB.BASSIN_NAME.get(l, WB.BASSIN_NAME['fr']))}</h2><p class="sig">{H.escape(WB.BASSIN_SIGNATURE[l])}</p>{''.join(f'<p class="pm">{H.escape(p)}</p>' for p in WB.BASSIN_TEXT[l].split(chr(10)+chr(10)))}</div><div class="wb-terrasse-img">{bassin_photo}</div></div></div>
 <div class="wb-sec wb-beauty">{brushing_card}</div>
 </div></section></main>'''

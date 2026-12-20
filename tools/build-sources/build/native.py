@@ -141,11 +141,16 @@ def services(l):
     person = U.PER_PERSON[l]
     wb = [
         dict(id='hammam', cat='bien-etre', name=WB.HAMMAM_TITLE[l], price=person.format(p=money('well.hammam')),
-             meta=[C.minutes(l, 'well.hammam'), U.RESIDENTS[l]], img='/assets/media/lga-hammam-principal.jpg', slots='day'),
+             meta=[C.minutes(l, 'well.hammam'), U.RESIDENTS[l]], img='/assets/media/lga-hammam-complement.jpg', slots='day'),
         dict(id='massage-30', cat='bien-etre', name=U.SERVICE_MASSAGE['well.m30'][l], price=person.format(p=money('well.m30')),
-             meta=[C.minutes(l, 'well.m30'), U.RESIDENTS[l]], img='/assets/media/bo-massage.jpg', slots='day'),
+             meta=[C.minutes(l, 'well.m30'), U.RESIDENTS[l]], img='/assets/media/lga-massage-30.jpg', slots='day'),
         dict(id='massage-60', cat='bien-etre', name=U.SERVICE_MASSAGE['well.m60'][l], price=person.format(p=money('well.m60')),
              meta=[C.minutes(l, 'well.m60'), U.RESIDENTS[l]], img='/assets/media/bo-massage.jpg', slots='day'),
+        dict(id='rituel-alcazar', cat='bien-etre', name=WB.RITUAL_NAME[l],
+             price=person.format(p=money('well.ritual')),
+             meta=[WB.RITUAL_DURATION[l], U.RESIDENTS[l]], img='/assets/media/lga-rituel.jpg', slots='day',
+             badge=WB.RITUAL_BADGE[l], detail=WB.RITUAL_DESC[l],
+             direct=WB.RITUAL_DIRECT[l]+' · '+money('well.ritual_direct')),
     ]
     xp = [
         dict(id='medina-demi-journee', cat='experiences', name=ED.U1_MEDINA_HALF_TITLE[l], price=group.replace('{p}', money('exp.medina_half')),
@@ -168,11 +173,15 @@ def service_cards(l, items, heading='h3'):
     out = ''
     for s in items:
         meta = ' · '.join(s['meta'])
+        badge = f'<span class="ritual-tag">{esc(s["badge"])}</span>' if s.get('badge') else ''
+        detail = f'<p class="ritual-detail">{esc(s["detail"])}</p>' if s.get('detail') else ''
+        direct = f'<p class="ritual-direct">{esc(s["direct"])}</p>' if s.get('direct') else ''
+        request_meta = meta + (' · '+s['direct'] if direct else '')
         out += (f'<article class="pcard svc rv" data-service="{s["id"]}"><div class="pimg"><img src="{s["img"]}" alt="" loading="lazy" '
-                f'width="800" height="600"></div><div class="pb"><{heading}>{esc(s["name"])}</{heading}>'
-                f'<p class="pp">{esc(s["price"])}</p><p class="pm">{esc(meta)}</p>'
+                f'width="800" height="600">{badge}</div><div class="pb"><{heading}>{esc(s["name"])}</{heading}>'
+                f'{detail}<p class="pp">{esc(s["price"])}</p>{direct}<p class="pm">{esc(meta)}</p>'
                 f'<button type="button" class="btn hot bk" data-id="{s["id"]}" data-cat="{s["cat"]}" data-slots="{s["slots"]}" '
-                f'data-s="{esc(s["name"])}" data-p="{esc(s["price"])}" data-d="{esc(meta)}">{esc(U.REQUEST[l])}</button></div></article>')
+                f'data-s="{esc(s["name"])}" data-p="{esc(s["price"])}" data-d="{esc(request_meta)}">{esc(U.REQUEST[l])}</button></div></article>')
     return out
 
 

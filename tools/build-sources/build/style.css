@@ -1294,3 +1294,11 @@ body.preview .mnav{padding-top:88px}
  .ck-actions{display:flex;gap:8px;flex-wrap:nowrap}
  .ck-actions .btn{min-height:34px;padding:4px 10px;font-size:12.5px}
 }
+
+/* Soins et Rituel Alcazar */
+@media(min-width:561px){.pgrid.wellness-four .pcard{flex-basis:calc((100% - 22px)/2);min-width:0}}
+@media(min-width:1100px){.pgrid.wellness-four .pcard{flex-basis:calc((100% - 66px)/4)}}
+.ritual-tag{position:absolute;inset-inline-start:12px;bottom:12px;max-width:calc(100% - 24px);padding:6px 12px;border-radius:4px;background:#ead5a5;color:var(--ink);font-size:13px;font-weight:700}
+.pcard.svc .ritual-detail,.pcard.svc .ritual-direct{margin:0;font-size:14px;line-height:1.5}
+.pcard.svc .ritual-direct{color:var(--gold-d);font-weight:600}
+.wb-massage .pv-rate-card .pv-rate-std{white-space:normal}

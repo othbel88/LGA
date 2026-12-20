@@ -397,8 +397,8 @@ digits = lambda s: re.sub(r'(\d)[ .,  ](?=\d{3}(?!\d))', r'\1', s)
 EXPECT = {
     'restaurant': ['resto.discovery', 'resto.table'],
     'experiences': ['exp.medina_half', 'exp.medina_full', 'exp.ramparts', 'exp.cooking', 'exp.zellige', 'exp.volubilis', 'exp.atlas', 'exp.chefchaouen'],
-    'bien-etre': ['well.hammam', 'well.m30', 'well.m60', 'well.m30_direct', 'well.m60_direct', 'well.brushing'],
-    '': ['well.hammam', 'well.m30', 'well.m60', 'exp.medina_half', 'exp.medina_full', 'exp.ramparts', 'exp.cooking', 'exp.zellige', 'resto.table'],
+    'bien-etre': ['well.ritual', 'well.ritual_direct', 'well.hammam', 'well.m30', 'well.m60', 'well.m30_direct', 'well.m60_direct', 'well.hammam_direct', 'well.brushing'],
+    '': ['well.ritual', 'well.ritual_direct', 'well.hammam', 'well.m30', 'well.m60', 'exp.medina_half', 'exp.medina_full', 'exp.ramparts', 'exp.cooking', 'exp.zellige', 'resto.table'],
 }
 for l in LANGS:
     for slug, keys in EXPECT.items():

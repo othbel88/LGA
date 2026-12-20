@@ -26,6 +26,7 @@ VALUES = {
     'exp.volubilis': 1490,       # excursions, par véhicule privé
     'exp.atlas': 1490,
     'exp.chefchaouen': 2590,
+    'well.ritual': 700, 'well.ritual_direct': 630,
     'well.hammam': 300,
     'well.hammam_direct': 270,
     'well.m30': 350,
@@ -51,7 +52,7 @@ FREE_TRANSFER_MIN_NIGHTS = 3
 # durées en heures (min, max) ou en minutes ; capacités maximales
 HOURS = {'exp.medina_half': (2, 3), 'exp.medina_full': (4, 6), 'exp.ramparts': (2, 3),
          'exp.cooking': (3, 4), 'exp.zellige': (2, 2)}
-MINUTES = {'well.hammam': 45, 'well.m30': 30, 'well.m60': 60}
+MINUTES = {'well.ritual': 105, 'well.hammam': 45, 'well.m30': 30, 'well.m60': 60}
 GROUP = (1, 9)                   # visites guidées de la médina
 VEHICLE_MAX = 6                  # remparts, excursions
 ZELLIGE_AT_RIAD_MIN = 10
@@ -157,9 +158,11 @@ CGV_VERSIONS = {
         'desert.pax2': 5990, 'desert.pax3': 4990, 'desert.pax4': 4490,
     },
 }
-CGV_VERSION = '2026-12-20'
-CGV_VERSIONS[CGV_VERSION] = {**CGV_VERSIONS['2026-12-01'], 'well.hammam_direct': 270}
+CGV_VERSIONS['2026-12-20'] = {**CGV_VERSIONS['2026-12-01'], 'well.hammam_direct': 270}
 
+
+CGV_VERSION = '2026-12-20-r2'
+CGV_VERSIONS[CGV_VERSION] = {**CGV_VERSIONS['2026-12-20'], 'well.ritual': 700, 'well.ritual_direct': 630}
 
 def cgv_t(*v):
     """Comme t(), mais avec l'instantané contractuel de la version de CGV publiée."""

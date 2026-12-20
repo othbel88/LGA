@@ -100,7 +100,7 @@ Introduction :
 
 ## Hammam traditionnel marocain (NOUVEAU)
 - Surtitre : Un rituel ancestral. Signature : La chaleur des traditions marocaines.
-- 300 MAD/personne, 45 minutes.
+- 300 MAD/personne, 45 minutes. Tarif direct de 270 MAD.
 - Inclus : savon noir, gommage traditionnel, ghassoul. Hammam privatisé pour chaque réservation.
 - Sur rendez-vous, résidents uniquement.
 - CTA : Réserver mon hammam.
@@ -110,10 +110,15 @@ Signature : Retrouver l'équilibre, retrouver la sérénité.
 - Tarifs standards : 30 min = 350 MAD / 60 min = 500 MAD.
 - Tarifs Privilèges Alcazar (-10 %, clients directs) : 30 min = 315 MAD / 60 min = 450 MAD.
 - Cumulable avec les autres privilèges, PAS avec une autre promotion massage.
-- Ne s'applique NI au hammam NI au brushing.
+- La remise couvre les massages, le hammam et le Rituel Alcazar. Le brushing est exclu.
 - Sur rendez-vous, résidents uniquement. CTA : Réserver mon massage (vérifier qu'il ne pointe pas
   vers HotelRunner).
 - Montant + devise MAD : toujours sur une même ligne (ne jamais wrapper).
+
+## Le Rituel Alcazar
+- Hammam privatif de 45 min avec savon noir, gommage et ghassoul, massage relaxant de 60 min puis thé à la menthe.
+- Prévoir 2 h pour 1 h 45 de soins. Sur rendez-vous, résidents uniquement.
+- 700 MAD par personne ou 630 MAD pour un hébergement réservé en direct. La réduction de 10 % est déjà incluse dans les 630 MAD.
 
 ## Bassin de fraîcheur (renomme « piscine » partout où l'équipement est décrit)
 IMPORTANT : ce n'est PAS une piscine de natation — petit bassin pour se rafraîchir/se détendre.
