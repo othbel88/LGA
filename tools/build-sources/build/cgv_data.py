@@ -28,10 +28,17 @@ CGV_TAG = _t("Hébergement et prestations complémentaires du Riad Le Grand Alca
              'Проживание и дополнительные услуги в риаде Le Grand Alcazar.')
 CGV_VERSION_LABEL = _t('Version en vigueur', 'Current version', 'Versión vigente', 'Versione in vigore',
                         'Gültige Fassung', 'النسخة السارية', '现行版本', '현행 버전', 'Действующая версия')
-CGV_VERSION_DATE = '1 décembre 2026'
-CGV_VERSION_DATE_DISPLAY = _t('1 décembre 2026', 'December 1, 2026', '1 de diciembre de 2026',
-                               '1° dicembre 2026', '1. Dezember 2026', '1 ديسمبر 2026',
-                               '2026年12月1日', '2026년 12월 1일', '1 декабря 2026 г.')
+CGV_VERSION_DATE = '20 décembre 2026'
+CGV_VERSION_DATE_DISPLAY = _t(
+    '20 décembre 2026',
+    'December 20, 2026',
+    '20 de diciembre de 2026',
+    '20 dicembre 2026',
+    '20. Dezember 2026',
+    '20 ديسمبر 2026',
+    '2026年12月20日',
+    '2026년 12월 20일',
+    '20 декабря 2026 г.')
 CGV_INTRO = _t(
     "Les présentes conditions générales de vente régissent les réservations directes auprès du "
     "Riad Le Grand Alcazar — hébergement (Partie 1) et prestations complémentaires (Partie 2).",
@@ -1453,28 +1460,16 @@ _b(32, _t('Bien-être et coiffure', 'Wellness and hairstyling', 'Bienestar y pel
            "30分钟按摩：⟦well.m30⟧迪拉姆。60分钟按摩：⟦well.m60⟧迪拉姆。",
            "30분 마사지: ⟦well.m30⟧디르함. 60분 마사지: ⟦well.m60⟧디르함.",
            "Массаж 30 минут: ⟦well.m30⟧ MAD. Массаж 60 минут: ⟦well.m60⟧ MAD."),
-        _t("Réservation directe : réduction de 10 % sur les massages, soit ⟦well.m30_direct⟧ MAD et ⟦well.m60_direct⟧ MAD "
-           "respectivement — sans réduction sur le hammam ou le brushing, et sans cumul avec une "
-           "autre promotion massage.",
-           "Direct booking: 10% off massages, i.e. ⟦well.m30_direct⟧ MAD and ⟦well.m60_direct⟧ MAD respectively — no discount "
-           "on the hammam or blow-dry, and not combinable with any other massage promotion.",
-           "Reserva directa: descuento del 10 % en los masajes, es decir, ⟦well.m30_direct⟧ MAD y ⟦well.m60_direct⟧ MAD "
-           "respectivamente — sin descuento en el hammam o el secado, y sin acumulación con otra "
-           "promoción de masaje.",
-           "Prenotazione diretta: sconto del 10% sui massaggi, ovvero ⟦well.m30_direct⟧ MAD e ⟦well.m60_direct⟧ MAD "
-           "rispettivamente — nessuno sconto su hammam o piega, e non cumulabile con un'altra "
-           "promozione massaggio.",
-           "Direktbuchung: 10 % Rabatt auf Massagen, also ⟦well.m30_direct⟧ MAD bzw. ⟦well.m60_direct⟧ MAD — kein Rabatt auf "
-           "Hammam oder Föhnen, nicht kombinierbar mit einer weiteren Massage-Aktion.",
-           "الحجز المباشر: تخفيض بنسبة 10% على التدليك، أي ⟦well.m30_direct⟧ درهمًا و⟦well.m60_direct⟧ درهمًا على التوالي — دون "
-           "تخفيض على الحمام أو تصفيف الشعر، ودون الجمع مع أي عرض ترويجي آخر للتدليك.",
-           "直接预订：按摩项目享9折优惠，即分别为⟦well.m30_direct⟧迪拉姆及⟦well.m60_direct⟧迪拉姆——汉马姆浴及吹风造型不享受折扣，且"
-           "不可与其他按摩促销活动同时使用。",
-           "직접 예약 시 마사지 10% 할인(각각 ⟦well.m30_direct⟧디르함, ⟦well.m60_direct⟧디르함) — 하맘 및 드라이 스타일링은 할인 "
-           "대상이 아니며, 다른 마사지 프로모션과 중복 적용되지 않습니다.",
-           "Прямое бронирование: скидка 10 % на массаж, то есть ⟦well.m30_direct⟧ MAD и ⟦well.m60_direct⟧ MAD соответственно "
-           "— без скидки на хаммам или укладку феном, и без суммирования с другими акциями на "
-           "массаж."),
+        _t(
+    'En réservation directe, profitez de 10\xa0% de réduction sur le hammam privatif (⟦well.hammam_direct⟧ MAD pour 45 minutes) et les massages (⟦well.m30_direct⟧ MAD pour 30 minutes ou ⟦well.m60_direct⟧ MAD pour une heure). Brushing exclu. Non cumulable avec une autre promotion sur le même soin.',
+    'Direct booking — 10% off massages and hammam. Private hammam (45 minutes) ⟦well.hammam_direct⟧ MAD, Massage (30 minutes) ⟦well.m30_direct⟧ MAD, Massage (1 hour) ⟦well.m60_direct⟧ MAD. Blow-dries excluded. Cannot be combined with another offer on the same treatment.',
+    'Reserva directa — 10\xa0% de descuento en masajes y hammam. Hammam privado (45 minutos) ⟦well.hammam_direct⟧ MAD, Masaje (30 minutos) ⟦well.m30_direct⟧ MAD, Masaje (1 hora) ⟦well.m60_direct⟧ MAD. Se excluye el peinado. No acumulable con otras promociones para el mismo tratamiento.',
+    'Prenotazione diretta — 10% di sconto su massaggi e hammam. Hammam privato (45 minuti) ⟦well.hammam_direct⟧ MAD, Massaggio (30 minuti) ⟦well.m30_direct⟧ MAD, Massaggio (1 ora) ⟦well.m60_direct⟧ MAD. Piega esclusa. Non cumulabile con altre promozioni sullo stesso trattamento.',
+    'Direktbuchung — 10\xa0% Rabatt auf Massagen und Hamam. Privates Hamam (45 Minuten) ⟦well.hammam_direct⟧ MAD, Massage (30 Minuten) ⟦well.m30_direct⟧ MAD, Massage (1 Stunde) ⟦well.m60_direct⟧ MAD. Föhnen ausgenommen. Nicht mit anderen Angeboten für dieselbe Behandlung kombinierbar.',
+    'الحجز المباشر — خصم 10% على التدليك والحمام المغربي. حمام مغربي خاص (45 دقيقة) ⟦well.hammam_direct⟧ درهم, تدليك (30 دقيقة) ⟦well.m30_direct⟧ درهم, تدليك (ساعة واحدة) ⟦well.m60_direct⟧ درهم. لا يشمل الخصم تصفيف الشعر ولا يُجمع مع عرض آخر على الخدمة نفسها.',
+    '直接预订 — 按摩及摩洛哥蒸汽浴享9折优惠. 私人摩洛哥蒸汽浴 (45分钟) ⟦well.hammam_direct⟧迪拉姆, 按摩 (30分钟) ⟦well.m30_direct⟧迪拉姆, 按摩 (1小时) ⟦well.m60_direct⟧迪拉姆. 吹风造型除外。不可与同一项目的其他优惠叠加使用。',
+    '직접 예약 — 마사지 및 하맘 10% 할인. 프라이빗 하맘 (45분) ⟦well.hammam_direct⟧디르함, 마사지 (30분) ⟦well.m30_direct⟧디르함, 마사지 (1시간) ⟦well.m60_direct⟧디르함. 헤어 드라이는 제외되며 동일 서비스의 다른 할인과 중복 적용되지 않습니다.',
+    'Прямое бронирование — Скидка 10% на массаж и хаммам. Индивидуальный хаммам (45 минут) ⟦well.hammam_direct⟧ MAD, Массаж (30 минут) ⟦well.m30_direct⟧ MAD, Массаж (1 час) ⟦well.m60_direct⟧ MAD. Укладка феном исключена. Скидка не суммируется с другими акциями на ту же процедуру.'),
         _t("Brushing en chambre ou en suite : ⟦well.brushing⟧ MAD.",
            "Blow-dry in room or suite: ⟦well.brushing⟧ MAD.",
            "Secado y peinado en la habitación o suite: ⟦well.brushing⟧ MAD.",

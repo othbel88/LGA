@@ -193,7 +193,7 @@ def priv_offers_block_html(l, U):
             f'</div></section>')
 
 def priv_wellness_block_html(l, U):
-    """Avantage massage -10 % en réservation directe (page Bien-être). Tarifs : commercial.py."""
+    """Avantage massages et hammam -10 % en réservation directe (page Bien-être). Tarifs : commercial.py."""
     surtitle = H.escape(PV.WELLNESS_SURTITLE[l]); title = H.escape(PV.WELLNESS_TITLE[l])
     display = H.escape(PV.WELLNESS_DISPLAY[l]); text = H.escape(PV.WELLNESS_TEXT[l])
     std_lbl, priv_lbl = H.escape(PV.RATE_STANDARD_LABEL[l]), H.escape(PV.RATE_PRIVILEGE_LABEL[l])
@@ -202,8 +202,9 @@ def priv_wellness_block_html(l, U):
         return (f'<div class="pv-rate-card"><p class="pv-rate-dur">{H.escape(dur)}</p>'
                 f'<p class="pv-rate-std">{std_lbl} : <span class="cur">{std}</span></p>'
                 f'<p class="pv-rate-priv">{priv_lbl} : <span class="cur">{priv}</span></p></div>')
-    cards = (card(PV.DUR_30[l], C.money(l, 'well.m30'), C.money(l, 'well.m30_direct'))
-             + card(PV.DUR_60[l], C.money(l, 'well.m60'), C.money(l, 'well.m60_direct')))
+    cards = (card(PV.MASSAGE_LABEL[l] + ' · ' + PV.DUR_30[l], C.money(l, 'well.m30'), C.money(l, 'well.m30_direct'))
+             + card(PV.MASSAGE_LABEL[l] + ' · ' + PV.DUR_60[l], C.money(l, 'well.m60'), C.money(l, 'well.m60_direct'))
+             + card(PV.HAMMAM_LABEL[l] + ' · ' + WB.HAMMAM_PRICE_DUR[l], C.money(l, 'well.hammam'), C.money(l, 'well.hammam_direct')))
     mention = H.escape(PV.WELLNESS_MENTION[l])
     return (f'<div class="pv-wellness rv"><p class="eyebrow">{surtitle}</p><h3>{title}</h3>'
             f'<p class="pv-wellness-badge">{display}</p><p class="pv-wellness-text">{text}</p>'
@@ -1405,7 +1406,7 @@ def build_extra_page(l, kind):
         bassin_img = '/assets/media/lga-bassin-couverture.jpg'
         bassin_photo, bassin_pre = _band_photo_html(bassin_img, WB.BASSIN_NAME.get(l, WB.BASSIN_NAME['fr']))
         d['links'] += bassin_pre
-        priv_wb = priv_wellness_block_html(l, U)  # cahier §14/§8 — avantage massage -10 %, MAD non cassable
+        priv_wb = priv_wellness_block_html(l, U)  # cahier §14/§8 — avantage massages et hammam -10 %, MAD non cassable
         intro_html = ''.join(f'<p>{H.escape(p)}</p>' for p in WB.PAGE_INTRO[l].split('\n\n'))
         hammam_title_txt = WB.HAMMAM_TITLE[l]
         hammam_top_html = (

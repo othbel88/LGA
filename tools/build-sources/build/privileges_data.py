@@ -183,29 +183,36 @@ BENEFITS = [
      "객실 상황에 따라 일반 체크아웃보다 늦게 퇴실하실 수 있습니다.",
      "Сохраните номер дольше обычного времени выезда, по наличию.")),
  dict(key='massage_discount', icon='pv_massage',
-   title=_t('10 % de réduction sur les massages', '10% Off Massages', '10 % de descuento en masajes',
-             '10% di sconto sui massaggi', '10 % Rabatt auf Massagen', 'خصم 10% على المساج',
-             '按摩享9折优惠', '마사지 10% 할인', 'Скидка 10% на массаж'),
+   title=_t(
+    '10\xa0% de réduction sur les massages et le hammam',
+    '10% off massages and hammam',
+    '10\xa0% de descuento en masajes y hammam',
+    '10% di sconto su massaggi e hammam',
+    '10\xa0% Rabatt auf Massagen und Hamam',
+    'خصم 10% على التدليك والحمام المغربي',
+    '按摩及摩洛哥蒸汽浴享9折优惠',
+    '마사지 및 하맘 10% 할인',
+    'Скидка 10% на массаж и хаммам'),
    desc=_t(
-     "Accordez-vous une parenthèse de sérénité et bénéficiez d’une remise exclusive de 10 % sur nos prestations de massage.",
-     "Treat yourself to a moment of serenity and enjoy an exclusive 10% discount on our massage treatments.",
-     "Regálese una pausa de serenidad y disfrute de un descuento exclusivo del 10 % en nuestros tratamientos de masaje.",
-     "Concedetevi una parentesi di serenità e beneficiate di uno sconto esclusivo del 10% sui nostri trattamenti di massaggio.",
-     "Gönnen Sie sich eine Auszeit der Gelassenheit und genießen Sie einen exklusiven Rabatt von 10 % auf unsere Massagebehandlungen.",
-     "امنحوا أنفسكم لحظة من الصفاء واستفيدوا من خصم حصري بنسبة 10% على جلسات المساج لدينا.",
-     "为自己安排一段静谧时光，尊享我们按摩理疗服务9折的专属优惠。",
-     "여유로운 휴식을 즐기며 마사지 트리트먼트에 대한 10% 특별 할인 혜택을 누려보세요.",
-     "Подарите себе момент безмятежности и воспользуйтесь эксклюзивной скидкой 10% на наши массажные процедуры."),
+    'En réservant votre séjour directement auprès du Grand Alcazar, profitez de 10\xa0% de réduction sur les massages et le hammam privatif.',
+    'Book your stay directly with Le Grand Alcazar and enjoy 10% off massages and the private hammam.',
+    'Reserve su estancia directamente con Le Grand Alcazar y disfrute de un 10\xa0% de descuento en masajes y en el hammam privado.',
+    'Prenotate il soggiorno direttamente presso Le Grand Alcazar per ottenere il 10% di sconto sui massaggi e sull’hammam privato.',
+    'Bei Direktbuchung Ihres Aufenthalts im Le Grand Alcazar erhalten Sie 10\xa0% Rabatt auf Massagen und das private Hamam.',
+    'عند حجز إقامتكم مباشرة لدى لو غراند ألكازار، تستفيدون من خصم 10% على التدليك والحمام المغربي الخاص.',
+    '直接向 Le Grand Alcazar 预订住宿，按摩与私人摩洛哥蒸汽浴均可享受9折优惠。',
+    'Le Grand Alcazar에 숙박을 직접 예약하시면 마사지와 프라이빗 하맘을 10% 할인해 드립니다.',
+    'При прямом бронировании проживания в Le Grand Alcazar вы получаете скидку 10% на массаж и индивидуальный хаммам.'),
    desc_short=_t(
-     "Bénéficiez d'une remise exclusive de 10 % sur nos massages.",
-     "Enjoy an exclusive 10% discount on our massage treatments.",
-     "Disfrute de un descuento exclusivo del 10 % en nuestros masajes.",
-     "Beneficiate di uno sconto esclusivo del 10% sui nostri massaggi.",
-     "Genießen Sie einen exklusiven Rabatt von 10 % auf unsere Massagen.",
-     "استفيدوا من خصم حصري بنسبة 10% على جلسات المساج.",
-     "尊享按摩理疗服务9折专属优惠。",
-     "마사지 트리트먼트에 10% 특별 할인 혜택을 누려보세요.",
-     "Эксклюзивная скидка 10% на наши массажные процедуры.")),
+    'Profitez de ce tarif privilégié en réservant votre séjour en direct.',
+    'Book your stay directly to enjoy this special rate.',
+    'Reserve su estancia directamente para disfrutar de esta tarifa especial.',
+    'Prenotate direttamente il soggiorno per usufruire di questa tariffa speciale.',
+    'Buchen Sie Ihren Aufenthalt direkt und genießen Sie diesen Vorzugspreis.',
+    'احجزوا إقامتكم مباشرة للاستفادة من هذا السعر الخاص.',
+    '直接预订住宿，即可享受专属优惠。',
+    '숙박을 직접 예약하시면 특별 요금이 적용됩니다.',
+    'Забронируйте проживание напрямую, чтобы воспользоваться специальным тарифом.')),
  dict(key='exclusive_offers', icon='pv_star',
    title=_t('Offres exclusives', 'Exclusive Offers', 'Ofertas exclusivas', 'Offerte esclusive', 'Exklusive Angebote',
              'عروض حصرية', '专属优惠', '독점 혜택', 'Эксклюзивные предложения'),
@@ -447,9 +454,16 @@ BANNER_ITEMS = [
       'Früher Check-in und später Check-out je nach Verfügbarkeit.',
       'تسجيل وصول مبكر ومغادرة متأخرة حسب التوفر.', '视情况提前入住及延迟退房。',
       '객실 상황에 따른 얼리 체크인 및 레이트 체크아웃.', 'Ранний заезд и поздний выезд при наличии номеров.')),
- dict(icon='pv_massage', text=_t('10 % de réduction sur les massages.', '10% off massages.',
-      '10 % de descuento en masajes.', '10% di sconto sui massaggi.', '10 % Rabatt auf Massagen.',
-      'خصم 10% على المساج.', '按摩享9折优惠。', '마사지 10% 할인.', 'Скидка 10% на массаж.')),
+ dict(icon='pv_massage', text=_t(
+    '10\xa0% de réduction sur les massages et le hammam.',
+    '10% off massages and hammam.',
+    '10\xa0% de descuento en masajes y hammam.',
+    '10% di sconto su massaggi e hammam.',
+    '10\xa0% Rabatt auf Massagen und Hamam.',
+    'خصم 10% على التدليك والحمام المغربي.',
+    '按摩及摩洛哥蒸汽浴享9折优惠。',
+    '마사지 및 하맘 10% 할인.',
+    'Скидка 10% на массаж и хаммам.')),
 ]
 
 LINK_DISCOVER_ALL = _t('Découvrir tous nos privilèges', 'Discover all our privileges',
@@ -508,15 +522,15 @@ OFFERS_TITLE = _t('Votre séjour, autrement.', 'Your stay, reimagined.', 'Su est
                    'Ваше пребывание, по-новому.')
 
 OFFERS_TEXT = _t(
- "Chaque voyage est unique. Au Grand Alcazar, nous croyons qu’un séjour se compose au gré de vos envies, entre découvertes culturelles, plaisirs gastronomiques et instants de bien-être.\n\nEn réservant directement auprès de notre maison, vous bénéficiez des Privilèges Alcazar : un ensemble d’avantages exclusifs, pensés pour rendre votre expérience encore plus personnelle.\n\nProfitez de notre garantie d’alignement tarifaire, d’un accueil autour d’un thé marocain, de 10 % de réduction sur nos massages et d’attentions privilégiées tout au long de votre séjour.\n\nSelon les disponibilités, nous serons également heureux de vous proposer un surclassement, une arrivée anticipée ou un départ tardif.\n\nNotre équipe reste à votre disposition pour imaginer avec vous une escapade à deux, un séjour en famille ou une immersion dans les traditions fassies.",
- "Every journey is unique. At Le Grand Alcazar, we believe a stay should be composed to your own desires — cultural discoveries, culinary pleasures and moments of wellness.\n\nBy booking directly with our house, you enjoy the Alcazar Privileges: a set of exclusive benefits designed to make your experience even more personal.\n\nEnjoy our Price Match Guarantee, a welcome with Moroccan tea, 10% off our massages, and privileged attention throughout your stay.\n\nSubject to availability, we will also be delighted to offer you an upgrade, an early check-in or a late check-out.\n\nOur team remains at your disposal to imagine, together with you, a romantic escape, a family stay or an immersion in Fassi traditions.",
- "Cada viaje es único. En Le Grand Alcazar, creemos que una estancia debe componerse según sus deseos, entre descubrimientos culturales, placeres gastronómicos e instantes de bienestar.\n\nAl reservar directamente con nuestra casa, disfruta de los Privilegios Alcazar: un conjunto de ventajas exclusivas pensadas para hacer su experiencia aún más personal.\n\nDisfrute de nuestra garantía de alineación tarifaria, de una bienvenida con té marroquí, de un 10 % de descuento en nuestros masajes y de atenciones privilegiadas durante toda su estancia.\n\nSegún disponibilidad, también tendremos el placer de ofrecerle una mejora de categoría, una entrada anticipada o una salida tardía.\n\nNuestro equipo permanece a su disposición para imaginar junto a usted una escapada en pareja, una estancia en familia o una inmersión en las tradiciones fasíes.",
- "Ogni viaggio è unico. A Le Grand Alcazar crediamo che un soggiorno debba comporsi secondo i vostri desideri, tra scoperte culturali, piaceri gastronomici e momenti di benessere.\n\nPrenotando direttamente con la nostra maison, beneficiate dei Privilegi Alcazar: un insieme di vantaggi esclusivi pensati per rendere la vostra esperienza ancora più personale.\n\nApprofittate della nostra garanzia di allineamento tariffario, di un’accoglienza con tè marocchino, del 10% di sconto sui nostri massaggi e di attenzioni privilegiate per tutto il soggiorno.\n\nIn base alla disponibilità, saremo inoltre lieti di proporvi un upgrade, un check-in anticipato o un check-out posticipato.\n\nIl nostro team resta a vostra disposizione per immaginare insieme una fuga romantica, un soggiorno in famiglia o un’immersione nelle tradizioni fassi.",
- "Jede Reise ist einzigartig. Im Le Grand Alcazar glauben wir, dass sich ein Aufenthalt nach Ihren eigenen Wünschen gestalten sollte – zwischen kulturellen Entdeckungen, kulinarischen Genüssen und Momenten des Wohlbefindens.\n\nIndem Sie direkt bei unserem Haus buchen, genießen Sie die Alcazar-Privilegien: eine Reihe exklusiver Vorteile, die Ihr Erlebnis noch persönlicher machen sollen.\n\nGenießen Sie unsere Preisanpassungsgarantie, einen Empfang mit marokkanischem Tee, 10 % Rabatt auf unsere Massagen und bevorzugte Aufmerksamkeit während Ihres gesamten Aufenthalts.\n\nJe nach Verfügbarkeit bieten wir Ihnen gerne auch ein Upgrade, einen frühen Check-in oder einen späten Check-out an.\n\nUnser Team steht Ihnen gerne zur Verfügung, um gemeinsam mit Ihnen einen romantischen Kurzurlaub, einen Familienaufenthalt oder ein Eintauchen in die fassischen Traditionen zu gestalten.",
- "كل رحلة فريدة من نوعها. في Le Grand Alcazar، نؤمن بأن الإقامة ينبغي أن تُصاغ وفق رغباتكم، بين الاكتشافات الثقافية والمتع الفنية في الطهي ولحظات الاسترخاء.\n\nبالحجز المباشر لدى دارنا، تستفيدون من امتيازات Alcazar: مجموعة من المزايا الحصرية المصممة لجعل تجربتكم أكثر خصوصية.\n\nاستفيدوا من ضمان مطابقة السعر لدينا، واستقبال بشاي مغربي، وخصم 10% على جلسات المساج، واهتمام مميز طوال إقامتكم.\n\nحسب التوفر، يسعدنا أيضًا أن نقترح عليكم ترقية، أو تسجيل وصول مبكر، أو مغادرة متأخرة.\n\nيبقى فريقنا في خدمتكم لتصميم إقامة رومانسية ثنائية، أو إقامة عائلية، أو غمرة في التقاليد الفاسية.",
- "每一次旅程都独一无二。在Le Grand Alcazar，我们相信旅居生活应依您的心意而定——文化探索、美食乐趣与养生时光交相辉映。\n\n直接向我们预订，您即可尊享Alcazar礼遇：一系列专属礼遇，让您的体验更添私人韵味。\n\n尽享我们的价格匹配保证、摩洛哥茶式迎宾礼、按摩9折优惠，以及贯穿整个旅程的尊贵关怀。\n\n视客房情况而定，我们也乐于为您提供升级、提前入住或延迟退房的安排。\n\n我们的团队随时为您悉心策划浪漫双人之旅、家庭假期，或深入非斯传统文化的沉浸体验。",
- "모든 여정은 특별합니다. Le Grand Alcazar는 문화적 발견, 미식의 즐거움, 그리고 웰니스의 순간들 속에서 당신만의 바람대로 체류가 구성되어야 한다고 믿습니다.\n\n저희 리아드에 다이렉트로 예약하시면 Alcazar 특전을 누리실 수 있습니다. 보다 특별한 경험을 선사하기 위해 마련된 독점 혜택들입니다.\n\n가격 매칭 보장, 모로코식 차로 맞이하는 환영, 마사지 10% 할인, 그리고 체류 내내 이어지는 세심한 배려를 누려보세요.\n\n객실 상황에 따라 업그레이드, 얼리 체크인 또는 레이트 체크아웃도 기꺼이 제안해 드립니다.\n\n저희 팀은 로맨틱한 둘만의 여행, 가족 여행, 또는 페스 전통 속으로의 몰입을 함께 그려드리기 위해 항상 준비되어 있습니다.",
- "Каждое путешествие уникально. В Le Grand Alcazar мы считаем, что отдых должен складываться по вашему собственному желанию — из культурных открытий, гастрономических удовольствий и моментов умиротворения.\n\nБронируя напрямую у нас, вы пользуетесь привилегиями Alcazar: набором эксклюзивных преимуществ, призванных сделать ваш опыт еще более личным.\n\nВоспользуйтесь нашей гарантией соответствия цены, встречей с марокканским чаем, скидкой 10% на массаж и особым вниманием на протяжении всего пребывания.\n\nВ зависимости от наличия номеров мы будем также рады предложить вам повышение категории, ранний заезд или поздний выезд.\n\nНаша команда всегда готова помочь вам спланировать романтическое путешествие вдвоем, семейный отдых или погружение в фесские традиции.")
+    'Chaque voyage est unique. Au Grand Alcazar, nous croyons qu’un séjour se compose au gré de vos envies, entre découvertes culturelles, plaisirs gastronomiques et instants de bien-être.\n\nEn réservant directement auprès de notre maison, vous bénéficiez des Privilèges Alcazar\xa0: un ensemble d’avantages exclusifs, pensés pour rendre votre expérience encore plus personnelle.\n\nProfitez de notre garantie d’alignement tarifaire, d’un accueil autour d’un thé marocain, de 10\xa0% de réduction sur nos massages et le hammam et d’attentions privilégiées tout au long de votre séjour.\n\nSelon les disponibilités, nous serons également heureux de vous proposer un surclassement, une arrivée anticipée ou un départ tardif.\n\nNotre équipe reste à votre disposition pour imaginer avec vous une escapade à deux, un séjour en famille ou une immersion dans les traditions fassies.',
+    'Every journey is unique. At Le Grand Alcazar, we believe a stay should be composed to your own desires — cultural discoveries, culinary pleasures and moments of wellness.\n\nBy booking directly with our house, you enjoy the Alcazar Privileges: a set of exclusive benefits designed to make your experience even more personal.\n\nEnjoy our Price Match Guarantee, a welcome with Moroccan tea, 10% off our massages and hammam, and privileged attention throughout your stay.\n\nSubject to availability, we will also be delighted to offer you an upgrade, an early check-in or a late check-out.\n\nOur team remains at your disposal to imagine, together with you, a romantic escape, a family stay or an immersion in Fassi traditions.',
+    'Cada viaje es único. En Le Grand Alcazar, creemos que una estancia debe componerse según sus deseos, entre descubrimientos culturales, placeres gastronómicos e instantes de bienestar.\n\nAl reservar directamente con nuestra casa, disfruta de los Privilegios Alcazar: un conjunto de ventajas exclusivas pensadas para hacer su experiencia aún más personal.\n\nDisfrute de nuestra garantía de alineación tarifaria, de una bienvenida con té marroquí, de un 10\xa0% de descuento en nuestros masajes y en el hammam y de atenciones privilegiadas durante toda su estancia.\n\nSegún disponibilidad, también tendremos el placer de ofrecerle una mejora de categoría, una entrada anticipada o una salida tardía.\n\nNuestro equipo permanece a su disposición para imaginar junto a usted una escapada en pareja, una estancia en familia o una inmersión en las tradiciones fasíes.',
+    'Ogni viaggio è unico. A Le Grand Alcazar crediamo che un soggiorno debba comporsi secondo i vostri desideri, tra scoperte culturali, piaceri gastronomici e momenti di benessere.\n\nPrenotando direttamente con la nostra maison, beneficiate dei Privilegi Alcazar: un insieme di vantaggi esclusivi pensati per rendere la vostra esperienza ancora più personale.\n\nApprofittate della nostra garanzia di allineamento tariffario, di un’accoglienza con tè marocchino, del 10% di sconto sui nostri massaggi e sull’hammam e di attenzioni privilegiate per tutto il soggiorno.\n\nIn base alla disponibilità, saremo inoltre lieti di proporvi un upgrade, un check-in anticipato o un check-out posticipato.\n\nIl nostro team resta a vostra disposizione per immaginare insieme una fuga romantica, un soggiorno in famiglia o un’immersione nelle tradizioni fassi.',
+    'Jede Reise ist einzigartig. Im Le Grand Alcazar glauben wir, dass sich ein Aufenthalt nach Ihren eigenen Wünschen gestalten sollte – zwischen kulturellen Entdeckungen, kulinarischen Genüssen und Momenten des Wohlbefindens.\n\nIndem Sie direkt bei unserem Haus buchen, genießen Sie die Alcazar-Privilegien: eine Reihe exklusiver Vorteile, die Ihr Erlebnis noch persönlicher machen sollen.\n\nGenießen Sie unsere Preisanpassungsgarantie, einen Empfang mit marokkanischem Tee, 10\xa0% Rabatt auf unsere Massagen und das Hamam und bevorzugte Aufmerksamkeit während Ihres gesamten Aufenthalts.\n\nJe nach Verfügbarkeit bieten wir Ihnen gerne auch ein Upgrade, einen frühen Check-in oder einen späten Check-out an.\n\nUnser Team steht Ihnen gerne zur Verfügung, um gemeinsam mit Ihnen einen romantischen Kurzurlaub, einen Familienaufenthalt oder ein Eintauchen in die fassischen Traditionen zu gestalten.',
+    'كل رحلة فريدة من نوعها. في Le Grand Alcazar، نؤمن بأن الإقامة ينبغي أن تُصاغ وفق رغباتكم، بين الاكتشافات الثقافية والمتع الفنية في الطهي ولحظات الاسترخاء.\n\nبالحجز المباشر لدى دارنا، تستفيدون من امتيازات Alcazar: مجموعة من المزايا الحصرية المصممة لجعل تجربتكم أكثر خصوصية.\n\nاستفيدوا من ضمان مطابقة السعر لدينا، واستقبال بشاي مغربي، وخصم 10% على جلسات المساج والحمام المغربي، واهتمام مميز طوال إقامتكم.\n\nحسب التوفر، يسعدنا أيضًا أن نقترح عليكم ترقية، أو تسجيل وصول مبكر، أو مغادرة متأخرة.\n\nيبقى فريقنا في خدمتكم لتصميم إقامة رومانسية ثنائية، أو إقامة عائلية، أو غمرة في التقاليد الفاسية.',
+    '每一次旅程都独一无二。在Le Grand Alcazar，我们相信旅居生活应依您的心意而定——文化探索、美食乐趣与养生时光交相辉映。\n\n直接向我们预订，您即可尊享Alcazar礼遇：一系列专属礼遇，让您的体验更添私人韵味。\n\n尽享我们的价格匹配保证、摩洛哥茶式迎宾礼、按摩及摩洛哥蒸汽浴9折优惠，以及贯穿整个旅程的尊贵关怀。\n\n视客房情况而定，我们也乐于为您提供升级、提前入住或延迟退房的安排。\n\n我们的团队随时为您悉心策划浪漫双人之旅、家庭假期，或深入非斯传统文化的沉浸体验。',
+    '모든 여정은 특별합니다. Le Grand Alcazar는 문화적 발견, 미식의 즐거움, 그리고 웰니스의 순간들 속에서 당신만의 바람대로 체류가 구성되어야 한다고 믿습니다.\n\n저희 리아드에 다이렉트로 예약하시면 Alcazar 특전을 누리실 수 있습니다. 보다 특별한 경험을 선사하기 위해 마련된 독점 혜택들입니다.\n\n가격 매칭 보장, 모로코식 차로 맞이하는 환영, 마사지 및 하맘 10% 할인, 그리고 체류 내내 이어지는 세심한 배려를 누려보세요.\n\n객실 상황에 따라 업그레이드, 얼리 체크인 또는 레이트 체크아웃도 기꺼이 제안해 드립니다.\n\n저희 팀은 로맨틱한 둘만의 여행, 가족 여행, 또는 페스 전통 속으로의 몰입을 함께 그려드리기 위해 항상 준비되어 있습니다.',
+    'Каждое путешествие уникально. В Le Grand Alcazar мы считаем, что отдых должен складываться по вашему собственному желанию — из культурных открытий, гастрономических удовольствий и моментов умиротворения.\n\nБронируя напрямую у нас, вы пользуетесь привилегиями Alcazar: набором эксклюзивных преимуществ, призванных сделать ваш опыт еще более личным.\n\nВоспользуйтесь нашей гарантией соответствия цены, встречей с марокканским чаем, скидкой 10% на массаж и хаммам и особым вниманием на протяжении всего пребывания.\n\nВ зависимости от наличия номеров мы будем также рады предложить вам повышение категории, ранний заезд или поздний выезд.\n\nНаша команда всегда готова помочь вам спланировать романтическое путешествие вдвоем, семейный отдых или погружение в фесские традиции.')
 
 OFFERS_CTA1 = _t('Composer mon séjour.', 'Compose My Stay.', 'Componer mi estancia.', 'Comporre il mio soggiorno.',
                   'Meinen Aufenthalt gestalten.', 'تصميم إقامتي.', '定制我的行程。', '내 체류 구성하기.',
@@ -526,7 +540,7 @@ OFFERS_CTA2 = _t('Réserver en direct.', 'Book Direct.', 'Reservar en directo.',
                   'الحجز المباشر.', '直接预订。', '다이렉트 예약.', 'Забронировать напрямую.')
 
 # ---------------------------------------------------------------------------
-# Page Bien-être — avantage massage -10 % (cahier §14)
+# Page Bien-être — avantage massages et hammam -10 % (cahier §14)
 # ---------------------------------------------------------------------------
 
 WELLNESS_SURTITLE = _t('PRIVILÈGE RÉSERVATION DIRECTE', 'DIRECT BOOKING PRIVILEGE', 'PRIVILEGIO DE RESERVA DIRECTA',
@@ -538,20 +552,27 @@ WELLNESS_TITLE = _t('Le privilège de prendre soin de soi.', 'The privilege of t
                      'Das Privileg, sich um sich selbst zu kümmern.', 'امتياز الاعتناء بالذات.',
                      '悉心呵护自己的尊享礼遇。', '스스로를 돌보는 특별한 시간.', 'Привилегия заботы о себе.')
 
-WELLNESS_DISPLAY = _t('−10 % sur nos massages.', '−10% on our massages.', '−10 % en nuestros masajes.',
-                       '−10% sui nostri massaggi.', '−10 % auf unsere Massagen.', 'خصم 10% على جلسات المساج لدينا.',
-                       '按摩服务享−10%优惠。', '마사지 −10% 할인.', '−10% на наш массаж.')
+WELLNESS_DISPLAY = _t(
+    '10\xa0% de réduction sur les massages et le hammam',
+    '10% off massages and hammam',
+    '10\xa0% de descuento en masajes y hammam',
+    '10% di sconto su massaggi e hammam',
+    '10\xa0% Rabatt auf Massagen und Hamam',
+    'خصم 10% على التدليك والحمام المغربي',
+    '按摩及摩洛哥蒸汽浴享9折优惠',
+    '마사지 및 하맘 10% 할인',
+    'Скидка 10% на массаж и хаммам')
 
 WELLNESS_TEXT = _t(
- "Prolongez votre expérience au Grand Alcazar par une parenthèse de bien-être. En réservant directement auprès de notre maison, bénéficiez de 10 % de réduction sur nos prestations de massage.",
- "Extend your experience at Le Grand Alcazar with a wellness interlude. By booking directly with our house, enjoy a 10% discount on our massage treatments.",
- "Prolongue su experiencia en Le Grand Alcazar con una pausa de bienestar. Al reservar directamente con nuestra casa, disfrute de un 10 % de descuento en nuestros tratamientos de masaje.",
- "Prolungate la vostra esperienza a Le Grand Alcazar con una parentesi di benessere. Prenotando direttamente con la nostra maison, beneficiate di uno sconto del 10% sui nostri trattamenti di massaggio.",
- "Verlängern Sie Ihr Erlebnis im Le Grand Alcazar mit einer Wohlfühlauszeit. Durch die Direktbuchung bei unserem Haus erhalten Sie 10 % Rabatt auf unsere Massagebehandlungen.",
- "أطيلوا تجربتكم في Le Grand Alcazar بلحظة استرخاء. بالحجز المباشر لدى دارنا، استفيدوا من خصم 10% على جلسات المساج لدينا.",
- "在Le Grand Alcazar延续您的美好体验，享受一段养生时光。直接向我们预订，即可享受按摩理疗9折优惠。",
- "Le Grand Alcazar에서의 경험을 웰니스의 순간으로 이어가 보세요. 저희 리아드에 다이렉트로 예약하시면 마사지 트리트먼트에 10% 할인 혜택을 받으실 수 있습니다.",
- "Продлите впечатления от Le Grand Alcazar моментом заботы о себе. Бронируя напрямую у нас, получите скидку 10% на наши массажные процедуры.")
+    'En réservant votre séjour directement auprès du Grand Alcazar, profitez de 10\xa0% de réduction sur les massages et le hammam privatif.',
+    'Book your stay directly with Le Grand Alcazar and enjoy 10% off massages and the private hammam.',
+    'Reserve su estancia directamente con Le Grand Alcazar y disfrute de un 10\xa0% de descuento en masajes y en el hammam privado.',
+    'Prenotate il soggiorno direttamente presso Le Grand Alcazar per ottenere il 10% di sconto sui massaggi e sull’hammam privato.',
+    'Bei Direktbuchung Ihres Aufenthalts im Le Grand Alcazar erhalten Sie 10\xa0% Rabatt auf Massagen und das private Hamam.',
+    'عند حجز إقامتكم مباشرة لدى لو غراند ألكازار، تستفيدون من خصم 10% على التدليك والحمام المغربي الخاص.',
+    '直接向 Le Grand Alcazar 预订住宿，按摩与私人摩洛哥蒸汽浴均可享受9折优惠。',
+    'Le Grand Alcazar에 숙박을 직접 예약하시면 마사지와 프라이빗 하맘을 10% 할인해 드립니다.',
+    'При прямом бронировании проживания в Le Grand Alcazar вы получаете скидку 10% на массаж и индивидуальный хаммам.')
 
 RATE_STANDARD_LABEL = _t('Tarif standard', 'Standard rate', 'Tarifa estándar', 'Tariffa standard', 'Standardpreis',
                           'السعر العادي', '标准价', '일반 요금', 'Стандартная цена')
@@ -579,8 +600,16 @@ WELLNESS_MENTION = _t(
 
 # Ajustement final (30/11/2026) : bouton reliant le bloc massage au parcours de
 # réservation des soins déjà existant (/book-online), demandé par Othmane.
-WELLNESS_CTA = _t('Réserver un massage', 'Book a Massage', 'Reservar un masaje', 'Prenotare un massaggio',
-                   'Massage buchen', 'احجزوا جلسة مساج', '预订按摩', '마사지 예약하기', 'Забронировать массаж')
+WELLNESS_CTA = _t(
+    'Réserver un soin',
+    'Book a treatment',
+    'Reservar un tratamiento',
+    'Prenotare un trattamento',
+    'Behandlung buchen',
+    'احجزوا جلسة',
+    '预约护理',
+    '트리트먼트 예약하기',
+    'Забронировать процедуру')
 
 # ---------------------------------------------------------------------------
 # Footer (cahier §15)
@@ -622,15 +651,16 @@ TERMS_BULLETS = [
     "升级、提前入住及延迟退房须视客房情况而定，并经我们团队确认。",
     "업그레이드, 얼리 체크인 및 레이트 체크아웃은 객실 상황 및 저희 팀의 확인에 따라 제공됩니다.",
     "Повышение категории, ранний заезд и поздний выезд предоставляются в зависимости от наличия номеров и подтверждения нашей командой."),
- _t("La réduction de 10 % s’applique uniquement aux prestations de massage des clients éligibles pendant leur séjour ; elle ne s’applique ni au hammam ni au brushing, et n’est pas cumulable avec d’autres promotions sur les massages.",
-    "The 10% discount applies only to massage treatments for eligible guests during their stay; it does not apply to the hammam or the blow-dry service, and cannot be combined with other massage promotions.",
-    "El descuento del 10 % se aplica únicamente a los tratamientos de masaje de los clientes elegibles durante su estancia; no se aplica al hammam ni al peinado, y no es acumulable con otras promociones sobre masajes.",
-    "Lo sconto del 10% si applica esclusivamente ai trattamenti di massaggio dei clienti idonei durante il loro soggiorno; non si applica all'hammam né alla piega, e non è cumulabile con altre promozioni sui massaggi.",
-    "Der Rabatt von 10 % gilt ausschließlich für Massagebehandlungen berechtigter Gäste während ihres Aufenthalts; er gilt nicht für den Hamam oder das Föhnen/Styling und ist nicht mit anderen Massage-Aktionen kombinierbar.",
-    "ينطبق خصم 10% حصريًا على جلسات المساج للنزلاء المؤهلين خلال إقامتهم؛ ولا ينطبق على الحمام المغربي أو تصفيف الشعر، ولا يُجمع مع عروض أخرى خاصة بالمساج.",
-    "9折优惠仅适用于符合条件的客人在其入住期间的按摩理疗服务；不适用于蒸汽浴（hammam）或吹风造型服务，且不可与其他按摩优惠叠加使用。",
-    "10% 할인은 체류 기간 중 해당 요건을 충족하는 고객의 마사지 트리트먼트에만 적용되며, 하맘(함맘)이나 블로우드라이 서비스에는 적용되지 않고 다른 마사지 프로모션과 중복 적용될 수 없습니다.",
-    "Скидка 10% применяется только к массажным процедурам для соответствующих гостей в течение их пребывания; она не распространяется на хаммам или укладку феном и не суммируется с другими акциями на массаж."),
+ _t(
+    'Pendant leur séjour, les clients éligibles bénéficient de 10\xa0% de réduction sur les massages et le hammam. Le brushing est exclu. La remise ne se cumule pas avec une autre promotion sur le même soin.',
+    'Eligible guests receive 10% off massages and hammam sessions during their stay. Blow-dries are excluded. This discount cannot be combined with another offer on the same treatment.',
+    'Durante su estancia, los clientes que cumplan los requisitos disfrutan de un 10\xa0% de descuento en masajes y hammam. Se excluye el peinado. No acumulable con otras promociones para el mismo tratamiento.',
+    'Durante il soggiorno gli ospiti aventi diritto ricevono il 10% di sconto su massaggi e hammam. La piega è esclusa. Lo sconto non è cumulabile con altre promozioni sullo stesso trattamento.',
+    'Berechtigte Gäste erhalten während ihres Aufenthalts 10\xa0% Rabatt auf Massagen und Hamam. Föhnen ist ausgenommen. Der Rabatt ist nicht mit anderen Angeboten für dieselbe Behandlung kombinierbar.',
+    'يستفيد النزلاء المؤهلون خلال إقامتهم من خصم 10% على التدليك والحمام المغربي. لا يشمل الخصم تصفيف الشعر ولا يُجمع مع عرض آخر على الخدمة نفسها.',
+    '符合条件的住客在入住期间享受按摩和摩洛哥蒸汽浴9折优惠。吹风造型不参与优惠。本优惠不可与同一项目的其他优惠叠加使用。',
+    '해당 조건을 충족하는 투숙객은 숙박 기간 중 마사지와 하맘을 10% 할인받으실 수 있습니다. 헤어 드라이는 제외되며 동일한 서비스의 다른 할인과 중복 적용되지 않습니다.',
+    'Гости, отвечающие условиям программы, получают скидку 10% на массаж и хаммам во время проживания. Укладка феном исключена. Скидка не суммируется с другими акциями на ту же процедуру.'),
  _t("Le transfert aéroport offert s’applique uniquement au trajet aller, à raison d’un transfert par réservation, pour un séjour de 3 nuits ou plus dont la date d’arrivée se situe en dehors de la haute saison ; il n’inclut pas le trajet retour.",
     "The complimentary airport transfer applies to the outbound journey only, limited to one transfer per booking, for a stay of 3 nights or more with an arrival date outside high season; it does not include the return journey.",
     "El traslado al aeropuerto de cortesía se aplica únicamente al trayecto de ida, a razón de un traslado por reserva, para una estancia de 3 noches o más con una fecha de llegada fuera de temporada alta; no incluye el trayecto de vuelta.",
@@ -685,3 +715,24 @@ PRIV_ICON_SVG = {
  'pv_star': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.4 5.1 5.5.6-4.1 3.8 1.1 5.5L12 15.8l-4.9 2.7 1.1-5.5-4.1-3.8 5.5-.6L12 3.5Z"/></svg>',
  'pv_concierge': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16a8 8 0 0 1 16 0"/><path d="M3 16h18M11 16V9.5a1 1 0 0 1 2 0V16"/><path d="M9.5 20h5"/></svg>',
 }
+
+MASSAGE_LABEL = _t(
+    'Massage',
+    'Massage',
+    'Masaje',
+    'Massaggio',
+    'Massage',
+    'تدليك',
+    '按摩',
+    '마사지',
+    'Массаж')
+HAMMAM_LABEL = _t(
+    'Hammam privatif',
+    'Private hammam',
+    'Hammam privado',
+    'Hammam privato',
+    'Privates Hamam',
+    'حمام مغربي خاص',
+    '私人摩洛哥蒸汽浴',
+    '프라이빗 하맘',
+    'Индивидуальный хаммам')

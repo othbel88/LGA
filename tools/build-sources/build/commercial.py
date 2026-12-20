@@ -27,6 +27,7 @@ VALUES = {
     'exp.atlas': 1490,
     'exp.chefchaouen': 2590,
     'well.hammam': 300,
+    'well.hammam_direct': 270,
     'well.m30': 350,
     'well.m60': 500,
     'well.m30_direct': 315,      # -10 % réservation directe
@@ -156,7 +157,8 @@ CGV_VERSIONS = {
         'desert.pax2': 5990, 'desert.pax3': 4990, 'desert.pax4': 4490,
     },
 }
-CGV_VERSION = '2026-12-01'
+CGV_VERSION = '2026-12-20'
+CGV_VERSIONS[CGV_VERSION] = {**CGV_VERSIONS['2026-12-01'], 'well.hammam_direct': 270}
 
 
 def cgv_t(*v):
