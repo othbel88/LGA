@@ -133,6 +133,16 @@ def suites_intro(l):
 
 
 # ------------------------------------------------------------------ prestations réservables
+def medina_photo(l, visit):
+    name, descriptions = {
+        'half': ('cour', ED.U1_MEDINA_HALF_ALT),
+        'full': ('tanneries', ED.U1_MEDINA_FULL_ALT),
+    }[visit]
+    path = f'/assets/media/lga-exp-fes-{name}'
+    return dict(img=f'{path}.webp', img_alt=descriptions[l],
+                img_attrs=f'width="900" height="576" srcset="{path}-450.webp 450w, {path}.webp 900w" sizes="(max-width: 760px) 90vw, 400px"')
+
+
 def services(l):
     """Cartes de prestations : même contenu, même nombre et même ordre dans les neuf langues."""
     money = lambda k: C.money(l, k)
@@ -154,9 +164,9 @@ def services(l):
     ]
     xp = [
         dict(id='medina-demi-journee', cat='experiences', name=ED.U1_MEDINA_HALF_TITLE[l], price=group.replace('{p}', money('exp.medina_half')),
-             meta=[C.hours(l, 'exp.medina_half')], img='/assets/media/lga-exp-medina-ruelle.jpg', slots='day'),
+             meta=[C.hours(l, 'exp.medina_half')], **medina_photo(l, 'half'), slots='day'),
         dict(id='medina-journee', cat='experiences', name=ED.U1_MEDINA_FULL_TITLE[l], price=group.replace('{p}', money('exp.medina_full')),
-             meta=[C.hours(l, 'exp.medina_full')], img='/assets/media/lga-exp-souk-cuivre.jpg', slots='day'),
+             meta=[C.hours(l, 'exp.medina_full')], **medina_photo(l, 'full'), slots='day'),
         dict(id='remparts', cat='experiences', name=ED.U1_RAMPARTS_TITLE[l], price=vehicle.replace('{p}', money('exp.ramparts')),
              meta=[C.hours(l, 'exp.ramparts')], img='/assets/media/lga-exp-fes-panorama.jpg', slots='day'),
         dict(id='atelier-cuisine', cat='experiences', name=ED.U2_COOKING_TITLE[l], price=person.format(p=money('exp.cooking')),
@@ -177,8 +187,10 @@ def service_cards(l, items, heading='h3'):
         detail = f'<p class="ritual-detail">{esc(s["detail"])}</p>' if s.get('detail') else ''
         direct = f'<p class="ritual-direct">{esc(s["direct"])}</p>' if s.get('direct') else ''
         request_meta = meta + (' · '+s['direct'] if direct else '')
-        out += (f'<article class="pcard svc rv" data-service="{s["id"]}"><div class="pimg"><img src="{s["img"]}" alt="" loading="lazy" '
-                f'width="800" height="600">{badge}</div><div class="pb"><{heading}>{esc(s["name"])}</{heading}>'
+        alt = esc(s.get('img_alt', ''))
+        img_attrs = s.get('img_attrs', 'width="800" height="600"')
+        out += (f'<article class="pcard svc rv" data-service="{s["id"]}"><div class="pimg"><img src="{s["img"]}" alt="{alt}" loading="lazy" '
+                f'{img_attrs}>{badge}</div><div class="pb"><{heading}>{esc(s["name"])}</{heading}>'
                 f'{detail}<p class="pp">{esc(s["price"])}</p>{direct}<p class="pm">{esc(meta)}</p>'
                 f'<button type="button" class="btn hot bk" data-id="{s["id"]}" data-cat="{s["cat"]}" data-slots="{s["slots"]}" '
                 f'data-s="{esc(s["name"])}" data-p="{esc(s["price"])}" data-d="{esc(request_meta)}">{esc(U.REQUEST[l])}</button></div></article>')

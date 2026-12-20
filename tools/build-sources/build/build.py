@@ -269,12 +269,10 @@ def experiences_full_html(l, U):
     # Mauro Lima — https://unsplash.com/photos/WoTTnH3sZJ8
     c1 = _exp_activity_card_html(l, ED.U1_MEDINA_HALF_TITLE[l], ED.U1_MEDINA_HALF_SIG[l], ED.U1_MEDINA_HALF_DESC[l],
                                   ED.U_PRICE_GROUP[l].format(p=V('exp.medina_half')), C.hours(l, 'exp.medina_half'),
-                                  img='/assets/media/lga-exp-fes-cour.webp', img_alt=ED.U1_MEDINA_HALF_ALT[l],
-                                  img_attrs='width="900" height="576" srcset="/assets/media/lga-exp-fes-cour-450.webp 450w, /assets/media/lga-exp-fes-cour.webp 900w" sizes="(max-width: 760px) 90vw, 400px"')
+                                  **N.medina_photo(l, 'half'))
     c2 = _exp_activity_card_html(l, ED.U1_MEDINA_FULL_TITLE[l], '', ED.U1_MEDINA_FULL_DESC[l],
                                   ED.U_PRICE_GROUP[l].format(p=V('exp.medina_full')), C.hours(l, 'exp.medina_full'),
-                                  img='/assets/media/lga-exp-fes-tanneries.webp', img_alt=ED.U1_MEDINA_FULL_ALT[l],
-                                  img_attrs='width="900" height="576" srcset="/assets/media/lga-exp-fes-tanneries-450.webp 450w, /assets/media/lga-exp-fes-tanneries.webp 900w" sizes="(max-width: 760px) 90vw, 400px"')
+                                  **N.medina_photo(l, 'full'))
     c3 = _exp_activity_card_html(l, ED.U1_RAMPARTS_TITLE[l], ED.U1_RAMPARTS_SIG[l], ED.U1_RAMPARTS_DESC[l],
                                   ED.U_PRICE_VEHICLE[l].format(p=V('exp.ramparts')), C.hours(l, 'exp.ramparts'),
                                   extra_html=_exp_stops_html(ED.U1_RAMPARTS_STOPS[l]),
