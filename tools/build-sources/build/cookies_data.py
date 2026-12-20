@@ -304,17 +304,17 @@ C9_P = _t(
 
 C10_H = _t('Coordonnées de contact', 'Contact details', 'Datos de contacto', 'Recapiti di contatto',
            'Kontaktdaten', 'بيانات التواصل', '联系方式', '연락처', 'Контактные данные')
-C10_P = _t('Pour toute question sur cette politique, vous pouvez écrire à legrandalcazar@gmail.com.',
-           'For any question about this policy, you can write to legrandalcazar@gmail.com.',
-           'Para cualquier pregunta sobre esta política, puede escribir a legrandalcazar@gmail.com.',
+C10_P = _t('Pour toute question sur cette politique, vous pouvez écrire à contact@legrandalcazar.com.',
+           'For any question about this policy, you can write to contact@legrandalcazar.com.',
+           'Para cualquier pregunta sobre esta política, puede escribir a contact@legrandalcazar.com.',
            'Per qualsiasi domanda su questa politica, è possibile scrivere a '
-           'legrandalcazar@gmail.com.',
-           'Bei Fragen zu dieser Richtlinie können Sie sich an legrandalcazar@gmail.com wenden.',
-           'لأي استفسار بخصوص هذه السياسة، يمكنكم مراسلتنا على legrandalcazar@gmail.com.',
-           '如对本政策有任何疑问，请发送邮件至legrandalcazar@gmail.com。',
-           '본 정책에 대해 문의 사항이 있으시면 legrandalcazar@gmail.com으로 연락해 주십시오.',
+           'contact@legrandalcazar.com.',
+           'Bei Fragen zu dieser Richtlinie können Sie sich an contact@legrandalcazar.com wenden.',
+           'لأي استفسار بخصوص هذه السياسة، يمكنكم مراسلتنا على contact@legrandalcazar.com.',
+           '如对本政策有任何疑问，请发送邮件至contact@legrandalcazar.com。',
+           '본 정책에 대해 문의 사항이 있으시면 contact@legrandalcazar.com으로 연락해 주십시오.',
            'По любым вопросам, касающимся настоящей политики, вы можете написать по адресу '
-           'legrandalcazar@gmail.com.')
+           'contact@legrandalcazar.com.')
 
 # ------------------------------------------------------------------ bandeau de consentement
 BANNER_TITLE = _t('Votre vie privée, notre attention.', 'Your privacy, our attention.',

@@ -78,7 +78,7 @@ L4_1_VALUES = {
  'gerants': _t('Omar Belkhayat et Othmane Belkhayat', 'Omar Belkhayat and Othmane Belkhayat', 'Omar Belkhayat y Othmane Belkhayat',
                 'Omar Belkhayat e Othmane Belkhayat', 'Omar Belkhayat und Othmane Belkhayat', 'عمر بلخياط وعثمان بلخياط',
                 'Omar Belkhayat、Othmane Belkhayat', 'Omar Belkhayat, Othmane Belkhayat', 'Omar Belkhayat и Othmane Belkhayat'),
- 'tel': '+212 662 460 760', 'email': 'legrandalcazar@gmail.com',
+ 'tel': '+212 662 460 760', 'email': 'contact@legrandalcazar.com',
  'site': 'https://www.legrandalcazar.com/',
 }
 L4_1_ORDER = ['capital', 'rc', 'ice', 'if_', 'tp', 'cnss', 'siege', 'gerants', 'tel', 'email', 'site']

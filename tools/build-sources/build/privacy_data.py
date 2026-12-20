@@ -39,38 +39,38 @@ P1_H = _t('Responsable du traitement', 'Data controller', 'Responsable del trata
 P1_P = _t(
     "LE GRAND ALCAZAR S.A.R.L. (coordonnées complètes dans les mentions légales) est responsable "
     "du traitement des données collectées sur ce site. Le contact actuel pour toute question "
-    "relative à vos données est legrandalcazar@gmail.com. Une adresse dédiée "
+    "relative à vos données est contact@legrandalcazar.com. Une adresse dédiée "
     "(privacy@legrandalcazar.com) sera utilisée une fois la messagerie professionnelle activée et "
     "vérifiée.",
     "LE GRAND ALCAZAR S.A.R.L. (full details in the legal notice) is responsible for processing "
     "the data collected on this site. The current contact for any question about your data is "
-    "legrandalcazar@gmail.com. A dedicated address (privacy@legrandalcazar.com) will be used once "
+    "contact@legrandalcazar.com. A dedicated address (privacy@legrandalcazar.com) will be used once "
     "the professional mailbox is activated and verified.",
     "LE GRAND ALCAZAR S.A.R.L. (datos completos en el aviso legal) es responsable del tratamiento "
     "de los datos recabados en este sitio. El contacto actual para cualquier pregunta relativa a "
-    "sus datos es legrandalcazar@gmail.com. Se utilizará una dirección específica "
+    "sus datos es contact@legrandalcazar.com. Se utilizará una dirección específica "
     "(privacy@legrandalcazar.com) una vez activado y verificado el correo profesional.",
     "LE GRAND ALCAZAR S.A.R.L. (dati completi nelle note legali) è responsabile del trattamento dei "
     "dati raccolti su questo sito. Il contatto attuale per qualsiasi domanda relativa ai suoi dati "
-    "è legrandalcazar@gmail.com. Un indirizzo dedicato (privacy@legrandalcazar.com) sarà utilizzato "
+    "è contact@legrandalcazar.com. Un indirizzo dedicato (privacy@legrandalcazar.com) sarà utilizzato "
     "una volta attivata e verificata la posta professionale.",
     "LE GRAND ALCAZAR S.A.R.L. (vollständige Angaben im Impressum) ist für die Verarbeitung der auf "
     "dieser Website erhobenen Daten verantwortlich. Die derzeitige Kontaktadresse für Fragen zu "
-    "Ihren Daten ist legrandalcazar@gmail.com. Eine eigene Adresse (privacy@legrandalcazar.com) "
+    "Ihren Daten ist contact@legrandalcazar.com. Eine eigene Adresse (privacy@legrandalcazar.com) "
     "wird verwendet, sobald das professionelle E-Mail-Postfach aktiviert und verifiziert ist.",
     "شركة LE GRAND ALCAZAR S.A.R.L. (البيانات الكاملة في الإشعار القانوني) هي المسؤولة عن معالجة "
     "المعطيات المجمَّعة عبر هذا الموقع. وعنوان التواصل الحالي بخصوص أي استفسار يتعلق بمعطياتكم هو "
-    "legrandalcazar@gmail.com. وسيُستخدم عنوان مخصص (privacy@legrandalcazar.com) بمجرد تفعيل "
+    "contact@legrandalcazar.com. وسيُستخدم عنوان مخصص (privacy@legrandalcazar.com) بمجرد تفعيل "
     "المراسلة الاحترافية والتحقق منها.",
     "LE GRAND ALCAZAR S.A.R.L.（完整信息见法律声明页）为本网站所收集数据的处理负责方。目前关于数据相关"
-    "问题的联系邮箱为legrandalcazar@gmail.com。待专用企业邮箱启用并完成核实后，将改用专属地址"
+    "问题的联系邮箱为contact@legrandalcazar.com。待专用企业邮箱启用并完成核实后，将改用专属地址"
     "（privacy@legrandalcazar.com）。",
     "LE GRAND ALCAZAR S.A.R.L.(전체 정보는 법적 고지 참조)는 본 사이트에서 수집된 데이터 처리에 대한 "
-    "책임자입니다. 현재 귀하의 데이터 관련 문의처는 legrandalcazar@gmail.com입니다. 전용 비즈니스 "
+    "책임자입니다. 현재 귀하의 데이터 관련 문의처는 contact@legrandalcazar.com입니다. 전용 비즈니스 "
     "이메일이 활성화 및 확인되면 전용 주소(privacy@legrandalcazar.com)를 사용할 예정입니다.",
     "LE GRAND ALCAZAR S.A.R.L. (полные данные указаны в юридической информации) является "
     "оператором обработки данных, собираемых на этом сайте. Текущий контакт по любым вопросам о "
-    "ваших данных — legrandalcazar@gmail.com. Выделенный адрес (privacy@legrandalcazar.com) будет "
+    "ваших данных — contact@legrandalcazar.com. Выделенный адрес (privacy@legrandalcazar.com) будет "
     "использоваться после активации и проверки корпоративной почты.")
 
 # ------------------------------------------------------------------ 7.2 cadre général
@@ -593,15 +593,15 @@ P11_P = [
        '根据第09-08号法律，任何人均享有对其数据的查阅权、更正权，以及基于合法理由提出异议的权利，并在适用情况下享有撤回同意的权利及其他相关权利。',
        '09-08호 법률에 따라, 모든 개인은 자신의 데이터에 대한 열람권, 정정권, 정당한 사유에 의한 이의제기권을 가지며, 해당되는 경우 동의 철회권 및 기타 적용 가능한 권리를 가집니다.',
        'В соответствии с законом 09-08 каждое лицо имеет право на доступ, исправление и возражение по законному основанию в отношении своих данных, а также, при необходимости, право на отзыв согласия и другие применимые права.'),
-    _t('Ces droits peuvent être exercés en écrivant à legrandalcazar@gmail.com ; une vérification raisonnable de identité pourra être demandée avant toute suite donnée à la demande.',
-       "These rights may be exercised by writing to legrandalcazar@gmail.com; reasonable identity verification may be requested before any action is taken on the request.",
-       'Estos derechos pueden ejercerse escribiendo a legrandalcazar@gmail.com; se podrá solicitar una verificación razonable de identidad antes de dar curso a la solicitud.',
-       "Questi diritti possono essere esercitati scrivendo a legrandalcazar@gmail.com; potrà essere richiesta una ragionevole verifica dell'identità prima di dare seguito alla richiesta.",
-       'Diese Rechte können durch eine Nachricht an legrandalcazar@gmail.com ausgeübt werden; vor einer Bearbeitung der Anfrage kann eine angemessene Identitätsprüfung verlangt werden.',
-       'يمكن ممارسة هذه الحقوق بمراسلة legrandalcazar@gmail.com؛ وقد يُطلب التحقق المعقول من الهوية قبل أي معالجة للطلب.',
-       '如需行使上述权利，请发送邮件至legrandalcazar@gmail.com；在处理相关请求前，可能会要求进行合理的身份核实。',
-       '이러한 권리는 legrandalcazar@gmail.com으로 서면 요청하여 행사할 수 있으며, 요청 처리 전에 합리적인 범위의 본인 확인을 요구할 수 있습니다.',
-       'Эти права можно реализовать, написав по адресу legrandalcazar@gmail.com; перед рассмотрением запроса может быть запрошена разумная проверка личности.'),
+    _t('Ces droits peuvent être exercés en écrivant à contact@legrandalcazar.com ; une vérification raisonnable de identité pourra être demandée avant toute suite donnée à la demande.',
+       "These rights may be exercised by writing to contact@legrandalcazar.com; reasonable identity verification may be requested before any action is taken on the request.",
+       'Estos derechos pueden ejercerse escribiendo a contact@legrandalcazar.com; se podrá solicitar una verificación razonable de identidad antes de dar curso a la solicitud.',
+       "Questi diritti possono essere esercitati scrivendo a contact@legrandalcazar.com; potrà essere richiesta una ragionevole verifica dell'identità prima di dare seguito alla richiesta.",
+       'Diese Rechte können durch eine Nachricht an contact@legrandalcazar.com ausgeübt werden; vor einer Bearbeitung der Anfrage kann eine angemessene Identitätsprüfung verlangt werden.',
+       'يمكن ممارسة هذه الحقوق بمراسلة contact@legrandalcazar.com؛ وقد يُطلب التحقق المعقول من الهوية قبل أي معالجة للطلب.',
+       '如需行使上述权利，请发送邮件至contact@legrandalcazar.com；在处理相关请求前，可能会要求进行合理的身份核实。',
+       '이러한 권리는 contact@legrandalcazar.com으로 서면 요청하여 행사할 수 있으며, 요청 처리 전에 합리적인 범위의 본인 확인을 요구할 수 있습니다.',
+       'Эти права можно реализовать, написав по адресу contact@legrandalcazar.com; перед рассмотрением запроса может быть запрошена разумная проверка личности.'),
 ]
 P11_COOKIES_LINK = _t(
     'Pour la gestion des cookies et traceurs, voir la Politique de cookies.',

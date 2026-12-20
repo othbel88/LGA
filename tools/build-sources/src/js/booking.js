@@ -4,7 +4,7 @@
 'use strict';
 var D=document,data=D.getElementById('bk-data');
 if(!data)return;
-var L=JSON.parse(data.textContent),EMAIL='legrandalcazar@gmail.com';
+var L=JSON.parse(data.textContent),EMAIL='contact@legrandalcazar.com';
 var SLOTS={meal:[12,13,14,19,20,21,22],day:[9,10,11,12,14,15,16,17]};
 var m,dlg,form,cur,sel=null,slot=null,svc=null,trigger=null,busy=false;
 function q(s){return m.querySelector(s)}

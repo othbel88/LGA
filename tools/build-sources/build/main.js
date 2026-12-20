@@ -191,7 +191,7 @@
  }
 
  /* --- formulaire de contact --- */
- var EMAIL='legrandalcazar@gmail.com',MAILRE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+ var EMAIL='contact@legrandalcazar.com',MAILRE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
  var cf=q('form.cform');
  if(cf){
   var busy=false,cat=cf.elements.categorie,st=q('.form-status',cf),btn=q('button[type=submit]',cf),fb=q('.mailto-fb',cf),label=btn.textContent;if(/^recette\./i.test(location.hostname)&&fb){fb.remove();fb=document.createElement('a');fb.hidden=true}
