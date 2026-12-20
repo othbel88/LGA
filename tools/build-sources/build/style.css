@@ -380,18 +380,12 @@ body.l-ar .intro-txt p:first-of-type:first-letter,body.l-ar .resto-h .rv p:first
 .gal-sec{margin-top:clamp(40px,6vw,80px)}
 .collage{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px}
 .collage:after{content:"";flex-grow:9999}
-.p-histoire .gal-sec:not(.pt-sec)>.collage::after{content:none}
-.p-histoire .gal-sec:not(.pt-sec)>.collage>a.gi:last-child{flex-grow:0;margin-inline:auto}
+.p-histoire .gal-sec>.collage{justify-content:center}
+.p-histoire .gal-sec>.collage::after{content:none}
+.p-histoire .gal-sec>.collage>a.gi{flex:0 0 calc((100% - 20px)/3);min-width:0;aspect-ratio:4/3}
+@media(max-width:760px){.p-histoire .gal-sec>.collage>a.gi{flex-basis:calc((100% - 10px)/2)}}
 .p-histoire .gal-sec+.btn{display:flex;width:fit-content;max-width:100%;margin-inline:auto;text-align:center}
 .collage a.gi{flex:var(--r) 1 calc(var(--r)*200px);aspect-ratio:var(--r);border-radius:14px}
-/* v8 addendum §1 (01/12/2026) : section additive "Patios, galeries & terrasses" — grille propre
-   et indépendante (n'hérite pas de --r, posé par le balisage hérité existant ailleurs) */
-.pt-sec{margin-top:clamp(40px,6vw,80px)}
-.pt-sec h2{text-align:center}
-.pt-intro{color:var(--muted);max-width:640px;margin:0 auto 24px;text-align:center}
-.pt-collage.collage{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
-.pt-collage.collage a.gi{flex:none;aspect-ratio:4/3;border-radius:14px;overflow:hidden;display:block}
-.pt-collage.collage a.gi img{width:100%;height:100%;object-fit:cover;display:block}
 /* cahier §2 (01/12/2026) : section additive "Les fondateurs" (page Histoire) — réutilise la
    grille responsive .wb-terrasse-grid (texte/photo côte à côte desktop, empilés mobile) */
 .fd-sec{margin-top:clamp(40px,6vw,80px);text-align:center}

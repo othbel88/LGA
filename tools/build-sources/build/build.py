@@ -1883,26 +1883,6 @@ def build_cookie_consent_js():
     return dest
 
 # ---------------------------------------------------------------- construction
-_PT_TITLE = _t('Patios, galeries & terrasses', 'Patios, galleries & terraces', 'Patios, galerías y terrazas',
-               'Patii, gallerie e terrazze', 'Patios, Galerien & Terrassen', 'الصحن والأروقة والسطوح',
-               '庭院、回廊与露台', '파티오, 회랑 그리고 테라스', 'Дворики, галереи и террасы')
-_PT_INTRO = _t("Un aperçu complémentaire de l'architecture du riad — zelliges, bois sculpté, "
-               "ferronnerie — et de ses terrasses.",
-               "A further glimpse of the riad's architecture — zellige, carved wood, wrought iron — and its terraces.",
-               "Una mirada complementaria a la arquitectura del riad — zellige, madera tallada, "
-               "forja — y sus terrazas.",
-               "Uno sguardo complementare sull'architettura del riad — zellige, legno intagliato, "
-               "ferro battuto — e le sue terrazze.",
-               "Ein weiterer Einblick in die Architektur des Riads — Zellije, geschnitztes Holz, "
-               "Schmiedeeisen — und seine Terrassen.",
-               "لمحة إضافية عن عمارة الرياض — الزليج والخشب المنحوت والحديد المطروق — وسطوحه.",
-               "里亚德建筑的更多风貌——瓷砖拼花、雕花木作、锻铁工艺——及其露台。",
-               "리아드 건축의 또 다른 모습 — 젤리지 타일, 조각 목공, 단조 철공 — 그리고 테라스.",
-               "Ещё один взгляд на архитектуру риада — зеллидж, резное дерево, кованое железо — и его террасы.")
-
-# v8 addendum §1 (01/12/2026) : (fichier, légende FR brève, alt) — références statiques locales
-# directes vers des photos déjà optimisées (converties/copiées dans assets/media), sans dépendre
-# du mécanisme d'extraction existant (soup()/.gal-sec), qui reste intact et inchangé ailleurs.
 _PT_PHOTOS = [
     ('lga-pt-patio-bleu.jpg', _t('Le patio central, entre zelliges et galeries.', "The central patio, amid zellige tilework and galleries.", 'El patio central, entre zellige y galerías.', 'Il patio centrale, tra zellige e gallerie.', 'Der zentrale Patio, zwischen Zellije und Galerien.', 'الصحن المركزي بين الزليج والأروقة.', '庭院中央，瓷砖拼花与回廊相映。', '젤리지 타일과 회랑으로 둘러싸인 중앙 파티오.', 'Центральный дворик среди зеллиджа и галерей.')),
     ('lga-pt-patio-historique.jpg', _t('Une autre perspective sur le patio historique.', 'Another view of the historic patio.', 'Otra perspectiva del patio histórico.', "Un'altra prospettiva sul patio storico.", 'Eine weitere Perspektive auf den historischen Patio.', 'منظور آخر للصحن التاريخي.', '历史庭院的另一视角。', '역사적인 파티오의 또 다른 시점.', 'Другой ракурс исторического дворика.')),
@@ -1944,20 +1924,16 @@ def founders_press_html(l):
             f'<p class="fd-caption">{H.escape(FD.FOUNDERS_CAPTION[l])}</p></div></div>'
             f'{word_html}{press_html}</div>')
 
-def patios_terrasses_section_html(l):
-    """v8 addendum §1 (01/12/2026) : section additive « Patios, galeries & terrasses ».
-    Purement additive — ajoutée APRÈS .gal-sec (cf. site d'appel dans build_page) et ne modifie
-    ni ne lit aucune donnée issue de soup()/scraping existant. Réutilise le mécanisme de lightbox
-    générique déjà présent (js/gallery.js, classe a.gi + data-g), avec son propre groupe
-    data-g="patios" indépendant des galeries chambres/collage existantes — préserve intégralement
-    design et fonctionnalités actuelles (pas de refonte)."""
-    cards = ''.join(
-        f'<a class="gi" href="/assets/media/{fn}" data-g="patios" data-t="{H.escape(cap[l])}">'
+def maison_gallery_html(first, extra):
+    cards = re.sub(r'data-g="[^"]+"', 'data-g="maison"', first + extra)
+    return f'<div class="gal-sec"><div class="collage">{cards}</div></div>'
+
+
+def patio_cards_html(l):
+    return ''.join(
+        f'<a class="gi" href="/assets/media/{fn}" data-g="maison" data-t="{H.escape(cap[l])}">'
         f'<img src="/assets/media/{fn}" alt="{H.escape(cap[l])}" loading="lazy" width="400" height="300"></a>'
         for fn, cap in _PT_PHOTOS)
-    return (f'<div class="gal-sec pt-sec rv"><h2>{H.escape(_PT_TITLE[l])}</h2>'
-            f'<p class="pt-intro">{H.escape(_PT_INTRO[l])}</p>'
-            f'<div class="collage pt-collage">{cards}</div></div>')
 
 PAGE_KEYS = {'': 'home', 'notre-histoire': 'histoire', 'suites-chambres-1': 'suites', 'restaurant': 'restaurant',
              'commentaires-et-distinctions': 'avis', 'contact': 'contact'}
@@ -2027,9 +2003,6 @@ def build_page(l, slug):
             # fermeture de .gal-sec (et non dedans) pour ne pas être repris par
             # build_gallery_page(), qui réutilise .gal-sec tel quel.
             gal_link = f'<a class="btn" href="{N.path(l, "galerie")}" style="margin-top:20px">{H.escape(GAL_LINK[l])}</a>'
-            # v8 addendum §1 (01/12/2026) : section "Patios, galeries & terrasses" ajoutée ici,
-            # APRÈS gal_link — purement additive, aucune lecture/modification de .gal-sec existant.
-            pt_section = patios_terrasses_section_html(l)
             # cahier §2.4 : 2 étapes manquantes insérées dans la frise <ul class="chrono">
             # existante (1943-1944/2006/2018/2022 déjà présents par langue), au même balisage
             # <li><b>année</b>texte</li> — jamais de doublon des 4 étapes déjà présentes.
@@ -2040,11 +2013,10 @@ def build_page(l, slug):
                 added = ''.join(lis)
                 main = re.sub(r'(<li><b>' + re.escape(after_year) + r'[^<]*</b>.*?</li>)',
                                lambda m: m.group(1) + added, main, count=1, flags=re.S)
-            # cahier §2 : portrait + texte des fondateurs, pensée et presse — section additive,
-            # ajoutée ici, après la section Patios/Terrasses (elle-même déjà additive).
             fd_section = founders_press_html(l)
-            main = re.sub(r'(<div class="gal-sec"><div class="collage">.*?</div></div>)',
-                           lambda m: m.group(1) + gal_link + pt_section + fd_section, main, count=1, flags=re.S)
+            main = re.sub(r'<div class="gal-sec"><div class="collage">(.*?)</div></div>',
+                          lambda m: maison_gallery_html(m.group(1), patio_cards_html(l)) + gal_link + fd_section,
+                          main, count=1, flags=re.S)
     if not is_home:
         d['links'] += breadcrumb_ld(l, NAV[l].get(slug, key), C.SITE + d['url'])
     # schéma Restaurant sur la page La Table (faits publiés uniquement).
@@ -2454,7 +2426,6 @@ IMG_SIZES = (
     ('rgal-s', '(max-width: 900px) 34vw, 250px'),
     ('class="gi"', '(max-width: 560px) 60vw, 420px'),
     ('pimg', '(max-width: 560px) calc(100vw - 42px), (max-width: 900px) 50vw, 380px'),
-    ('pt-collage', '(max-width: 560px) calc(100vw - 42px), 300px'),
     ('arches', '(max-width: 900px) 50vw, 330px'),
 )
 IMG_SIZES_DEFAULT = '(max-width: 760px) calc(100vw - 42px), 640px'
