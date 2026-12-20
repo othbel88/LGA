@@ -1896,6 +1896,26 @@ _PT_PHOTOS = [
     ('lga-pt-terrasse-detail.jpg', _t('Un coin de la terrasse, prêt pour un moment au calme.', 'A corner of the terrace, ready for a quiet moment.', 'Un rincón de la terraza, listo para un momento de calma.', 'Un angolo della terrazza, pronto per un momento di tranquillità.', 'Eine Ecke der Terrasse, bereit für einen ruhigen Moment.', 'ركن من السطح، جاهز للحظة هادئة.', '露台一角，静待片刻闲适时光。', '고요한 한때를 위한 테라스의 한편.', 'Уголок террасы, готовый для спокойного момента.')),
 ]
 
+def press_section_html(l):
+    rows = []
+    for name, language, date, dates, url, summaries in FD.PRESS_ITEMS:
+        link = ''
+        if url:
+            action = H.escape(FD.PRESS_READ[l])
+            link = (f'<a href="{H.escape(url)}" target="_blank" rel="noopener noreferrer" '
+                    f'hreflang="{language}" aria-label="{action} — {H.escape(name)}">'
+                    f'{action} <span aria-hidden="true">↗</span></a>')
+        title = f'<strong>{H.escape(FD.PRESS_TITLE[l])}</strong> ' if name == FD.PRESS_OUTLET else ''
+        rows.append(
+            f'<li><div><h4><bdi>{H.escape(name)}</bdi></h4>'
+            f'<time datetime="{date}">{H.escape(dates[l])}</time> · {H.escape(FD.PRESS_LANG[language][l])}</div>'
+            f'<div><p>{title}{H.escape(summaries[l])}</p>{link}</div></li>')
+    return (f'<section class="fd-press" aria-labelledby="press-heading">'
+            f'<h3 id="press-heading">{H.escape(FD.PRESS_HEADING[l])}</h3>'
+            f'<p class="eyebrow">{H.escape(FD.PRESS_SUBTITLE[l])}</p>'
+            f'<ul>{"".join(rows)}</ul></section>')
+
+
 def founders_press_html(l):
     """Portrait centré au-dessus du récit, suivi de la citation et de la presse."""
     secs_html = ''.join(
@@ -1907,11 +1927,7 @@ def founders_press_html(l):
                  + f'<p class="fd-signoff">{H.escape(FD.FOUNDERS_WORD_SIGNOFF[l])}<br>'
                  f'<span class="fd-role">{H.escape(FD.FOUNDERS_WORD_ROLE[l])}</span></p>'
                  f'<p class="fd-tagline">{H.escape(HERO[l][1])}</p></div>')
-    press_html = (f'<div class="fd-press rv"><h3>{H.escape(FD.PRESS_HEADING[l])}</h3>'
-                  f'<p class="fd-press-meta">{H.escape(FD.PRESS_OUTLET)} '
-                  f'<time datetime="{FD.PRESS_DATE_ISO}">{H.escape(FD.PRESS_DATE_DISPLAY[l])}</time> '
-                  f'— {H.escape(FD.PRESS_TITLE[l])}</p>'
-                  f'<p>{H.escape(FD.PRESS_SUMMARY[l])}</p></div>')
+    press_html = press_section_html(l)
     return (f'<div class="gal-sec fd-sec rv"><p class="eyebrow">{H.escape(FD.FOUNDERS_SURTITLE[l])}</p>'
             f'<h2>{H.escape(FD.FOUNDERS_TITLE[l])}</h2><p class="sig">{H.escape(FD.FOUNDERS_SIGNATURE[l])}</p>'
             f'<figure class="fd-portrait"><img src="{FD.FOUNDERS_PHOTO}" '
