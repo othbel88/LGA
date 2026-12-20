@@ -1130,6 +1130,12 @@ html:not(.menu-open) .hdr.onlight:not(.solid) .book:hover{color:var(--night)}
 
 /* ------------------------------------------------------------------ P0-03 / P1-09 : aucun débordement horizontal, quelle que soit la langue */
 .exp-grid { grid-template-columns:repeat(3,minmax(0,1fr)) }
+@media(min-width:861px) {
+  .exp-grid-pair {
+    grid-template-columns:repeat(2,calc((100% - 44px) / 3));
+    justify-content:center;
+  }
+}
 @media(max-width:860px) { .exp-grid { grid-template-columns:minmax(0,1fr) } }
 .exp-meta { flex-wrap:wrap }
 .exp-price,.exp-transfer-card .exp-price { white-space:normal }

@@ -290,7 +290,7 @@ def experiences_full_html(l, U):
                                     extra_html=f'<p class="exp-note">{H.escape(ED.U2_ZELLIGE_NOTE[l])}</p>',
                                     img='/assets/media/lga-exp-artisan-geste.jpg', img_alt=ED.U2_ZELLIGE_TITLE[l])
     u2 = (f'<div class="wb-sec exp-sec rv"><h2>{H.escape(ED.U2_TITLE[l])}</h2>'
-          f'<div class="exp-grid">{cook}{zell}</div></div>')
+          f'<div class="exp-grid exp-grid-pair">{cook}{zell}</div></div>')
 
     # Chefchaouen — D Jonez, Unsplash (https://unsplash.com/license)
     # https://unsplash.com/photos/bdyk62bM8vU
