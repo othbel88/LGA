@@ -283,8 +283,7 @@ CONTACT_PREFILL_MSG = _t(
  "테이블 예약 — 날짜: / 시간: / 인원수: / 원하시는 메뉴(디스커버리 또는 Table d'Hôtes): / 특별 요청사항: ",
  "Бронирование столика — Дата: / Время: / Количество гостей: / Выбранное меню (Découverte или Table d'Hôtes): / Особые пожелания: ")
 
-MENU_BOOK = _t('Réserver votre table', 'Book your table', 'Reservar su mesa', 'Prenota il tuo tavolo',
-               'Tisch reservieren', 'احجز طاولتك', '预订餐桌', '테이블 예약', 'Забронировать столик')
+MENU_BOOK = CTA_RESERVE
 MENU_REQUEST = _t(
     'Bonjour, je souhaite réserver une table au Grand Alcazar pour le {menu}. Pourriez-vous me confirmer la disponibilité ?',
     'Hello, I would like to book a table at Le Grand Alcazar for the {menu}. Could you confirm availability?',

@@ -44,8 +44,12 @@ EXTEND = t("Les offres de 2 nuits sont éligibles si le séjour est prolongé à
     "Предложения на 2 ночи дают право на трансфер при продлении до 3 ночей и более на этих условиях.")
 OFFERS = {l: DETAIL[l] + ' ' + EXTEND[l] for l in SHORT}
 
-CUSTOM = t("Un transfert sur mesure", "Tailor-made transfers", "Un traslado a medida", "Un trasferimento su misura",
-    "Individueller Transfer", "خدمة نقل حسب الطلب", "定制接送", "맞춤형 이동 서비스", "Трансфер по вашему маршруту")
+CUSTOM = t("Votre transfert privé, partout au Maroc", "Your private transfer anywhere in Morocco",
+    "Su traslado privado por todo Marruecos", "Il tuo trasferimento privato in tutto il Marocco",
+    "Ihr privater Transfer in ganz Marokko", "تنقّلاتكم الخاصة في جميع أنحاء المغرب", "摩洛哥全境私人接送", "모로코 전역 프라이빗 차량 서비스", "Ваш индивидуальный трансфер по всему Марокко")
+SIGNATURE = t("Notre conciergerie vous accompagne dès votre arrivée.", "Our concierge team is here for you from the moment you arrive.",
+    "Nuestro equipo de conserjería le acompaña desde su llegada.", "Il nostro servizio di concierge ti assiste fin dal tuo arrivo.",
+    "Unser Concierge-Team steht Ihnen ab Ihrer Ankunft zur Seite.", "فريق الكونسيرج في خدمتكم منذ لحظة وصولكم.", "从您抵达的那一刻起，我们的礼宾团队就为您提供服务。", "도착하시는 순간부터 컨시어지 팀이 함께합니다.", "Наша служба консьержей к вашим услугам с момента прибытия.")
 INTRO = t(
     "Vous arrivez depuis un autre aéroport ou une autre ville du Maroc ?",
     "Arriving from another airport or city in Morocco?",
@@ -55,15 +59,22 @@ INTRO = t(
     "هل تصلون من مطار آخر أو مدينة أخرى في المغرب؟", "您从摩洛哥其他机场或城市出发吗？",
     "모로코의 다른 공항이나 도시에서 오시나요?", "Приезжаете из другого города или аэропорта Марокко?")
 CUSTOM_TEXT = t(
-    "Notre équipe organise également vos transferts privés au départ ou à destination d’autres villes et aéroports du Royaume. Communiquez-nous votre itinéraire afin de recevoir un devis personnalisé.",
-    "We also arrange private transfers to and from other cities and airports in Morocco. Send us your itinerary for a personalised quote.",
-    "También organizamos traslados privados desde y hacia otras ciudades y aeropuertos de Marruecos. Envíenos su itinerario para recibir un presupuesto personalizado.",
-    "Organizziamo anche trasferimenti privati da e verso altre città e aeroporti del Marocco. Inviateci il vostro itinerario per un preventivo personalizzato.",
-    "Wir organisieren auch private Transfers von und zu anderen Städten und Flughäfen in Marokko. Teilen Sie uns Ihre Reiseroute für ein individuelles Angebot mit.",
-    "ننسّق أيضاً رحلات نقل خاصة من وإلى مدن ومطارات أخرى بالمملكة. أرسلوا لنا مسار رحلتكم للحصول على عرض سعر خاص بكم.",
-    "我们也可安排往返摩洛哥其他城市及机场的私人接送。请告知行程，以便我们为您报价。",
-    "모로코의 다른 도시와 공항을 오가는 전용 차량도 예약해 드립니다. 여정을 알려 주시면 맞춤 견적을 보내 드립니다.",
-    "Мы также организуем частные трансферы в другие города и аэропорты Марокко и обратно. Сообщите нам маршрут, и мы подготовим индивидуальное предложение.")
+    "Nous organisons vos transferts privés au départ ou à destination du Grand Alcazar.",
+    "We arrange private transfers to and from Le Grand Alcazar.",
+    "Organizamos traslados privados desde y hacia Le Grand Alcazar.",
+    "Organizziamo trasferimenti privati da e per Le Grand Alcazar.",
+    "Wir organisieren private Transfers zum und vom Grand Alcazar.",
+    "ننظّم تنقّلاتكم الخاصة من وإلى لو غراند ألكازار.", "我们可为您安排往返 Le Grand Alcazar 的私人接送。", "르 그랑 알카자르를 오가는 전용 차량을 준비해 드립니다.", "Мы организуем индивидуальные трансферы в Le Grand Alcazar и обратно.")
+ROUTE = t("Communiquez-nous votre itinéraire pour recevoir une proposition personnalisée.",
+    "Share your itinerary with us for a personalised quote.", "Indíquenos su itinerario para recibir un presupuesto personalizado.",
+    "Inviaci il tuo itinerario per ricevere un preventivo personalizzato.", "Teilen Sie uns Ihre Reiseroute mit, um ein individuelles Angebot zu erhalten.",
+    "أرسلوا إلينا تفاصيل مساركم لنقدّم لكم عرضًا يناسبكم.", "请告知您的行程，以便我们为您提供专属报价。", "이동 일정을 알려 주시면 맞춤 견적을 보내드립니다.", "Сообщите нам свой маршрут, и мы подготовим индивидуальное предложение.")
+TRANSFER_NOTE = t("Les transferts sont assurés par nos partenaires professionnels du transport touristique.",
+    "Transfers are provided by our professional tourist transport partners.",
+    "Los traslados están a cargo de nuestros socios especializados en transporte turístico.",
+    "I trasferimenti sono effettuati dai nostri partner specializzati nel trasporto turistico.",
+    "Unsere professionellen Partner im Reiseverkehr führen die Transfers durch.",
+    "يتولى شركاؤنا المتخصصون في النقل السياحي تنفيذ خدمات النقل.", "接送服务由我们的专业旅游运输合作伙伴提供。", "차량 서비스는 관광 운송 전문 제휴업체가 제공합니다.", "Трансферы выполняют наши партнёры, специализирующиеся на туристических перевозках.")
 CTA = t("Demander un devis", "Request a quote", "Solicitar presupuesto", "Richiedi un preventivo",
     "Angebot anfragen", "طلب عرض سعر", "获取报价", "견적 요청", "Запросить стоимость")
 MSG = t("Devis pour un transfert privé\nDépart : \nDestination : \nDate et heure : \nNombre de passagers : ",
@@ -108,11 +119,13 @@ LEGAL = t(
 
 def quote_block(l, contact):
     href = contact + '?cat=transfert&amp;msg=' + quote(MSG[l]) + '#contact-form'
-    return (f'<div class="transfer-quote" style="max-width:620px;margin:2.5cm auto 32px;text-align:center">'
-            f'<h3>{escape(CUSTOM[l])}</h3><p class="exp-desc" style="margin-top:14px">{escape(INTRO[l])}</p>'
-            f'<p class="exp-desc">{escape(CUSTOM_TEXT[l])}</p>'
-            f'<p class="exp-note" style="margin-bottom:12px">{escape(PRO[l])}</p>'
-            f'<a class="link arrow" href="{href}">{escape(CTA[l])}</a></div>')
+    return (f'<div class="transfer-quote exp-teaser" style="margin:2.5cm auto 32px;overflow-wrap:anywhere">'
+            f'<h2 style="margin-bottom:12px">{escape(CUSTOM[l])}</h2>'
+            f'<p class="sig" style="color:var(--gold-d);font-style:italic;margin:0 0 24px">{escape(SIGNATURE[l])}</p>'
+            f'<p class="exp-desc">{escape(INTRO[l])} {escape(CUSTOM_TEXT[l])}</p>'
+            f'<p class="exp-desc">{escape(ROUTE[l])}</p>'
+            f'<a class="btn hot" style="margin-top:14px;white-space:normal;max-width:100%" href="{href}">{escape(CTA[l])}</a>'
+            f'<p class="exp-note" style="margin:20px auto 0">{escape(TRANSFER_NOTE[l])}</p></div>')
 
 def note(l, css='exp-note exp-note-center'):
     return f'<p class="{css}">{escape(PARTNER[l])}</p>'

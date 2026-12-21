@@ -10,6 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import commercial as C
 import native as N
 import transport_data as T
+import service_choice as SC
 import redirects as RDR
 import hashlib
 import urllib.parse
@@ -252,7 +253,7 @@ def _exp_activity_card_html(l, title, sig, desc, price_line, dur_line, extra_htm
     return (f'<div class="wb-card exp-card rv">{img_html}<h3>{H.escape(title)}</h3>{sig_html}'
             f'<p class="exp-desc">{H.escape(desc)}</p>'
             f'<p class="exp-meta"><span class="exp-price">{H.escape(price_line)}</span>'
-            f'<span class="exp-dur">{H.escape(dur_line)}</span></p>{extra_html}</div>')
+            f'<span class="exp-dur">{H.escape(dur_line)}</span></p>{extra_html}{SC.activity(l, title)}</div>')
 
 def _exp_stops_html(stops):
     return '<ul class="exp-stops">' + ''.join(f'<li>{H.escape(s)}</li>' for s in stops) + '</ul>'
@@ -674,6 +675,8 @@ def emit(d, key, main, parts, solid=False, page_image=None, active=None, filenam
     active = active or d['url']
     out = (head(d, key, active, page_image=page_image) + header(d, solid=solid, active_href=active) + '\n' + main + '\n'
            + footer(d) + d['tail'])
+    if filename == 'index.html':
+        out = SC.decorate(out, d['lang'], '/'.join(parts))
     dest = os.path.join(OUT, '' if d['lang'] == 'fr' else d['lang'], *[p for p in parts if p], filename)
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     open(dest, 'w', encoding='utf8').write(out)
