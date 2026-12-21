@@ -1370,3 +1370,12 @@ body.preview .mnav{padding-top:88px}
 .press-band bdi+bdi{border-inline-start:1px solid var(--line)}
 .press-band:hover,.press-band:focus-visible{color:var(--cobalt)}
 @media(max-width:760px){.films{grid-template-columns:1fr;gap:36px}.press-band{flex-direction:column}.press-band bdi+bdi{border:0}.press-wrap .btn,.fd-press>.btn{max-width:100%;padding-inline:16px}}
+
+/* Bandeaux des pages Avis et Contact */
+:is(.p-avis,.p-contact) #main > .pagehead{padding-block:calc(var(--hh) + clamp(32px,4.5vw,55px)) clamp(32px,4.5vw,55px)}
+:is(.p-avis,.p-contact) #main > .pagehead h1{font-size:clamp(32px,4.5vw,56px);text-wrap:balance}
+:is(.p-avis,.p-contact) #main > .pagehead > .orn,.p-avis #main > .avis-page > .txt:first-child > .orn{display:none}
+:is(.p-avis,.p-contact) #main > .pagehead .kicker{display:flex;justify-content:center;gap:clamp(9px,1.2vw,17px);margin-bottom:14px;text-wrap:balance}
+:is(.p-avis,.p-contact) #main > .pagehead .kicker:before,:is(.p-avis,.p-contact) #main > .pagehead .kicker:after{content:"";width:clamp(18px,3vw,36px);height:1px;background:var(--gold-l);flex:none}
+:is(.p-avis,.p-contact) #main > .page{padding-top:clamp(32px,4.5vw,58px)}
+@media(max-width:520px){:is(.p-avis,.p-contact):not(.l-ar) #main > .pagehead .kicker{font-size:10px;letter-spacing:.2em}}
