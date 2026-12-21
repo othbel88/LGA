@@ -1390,6 +1390,8 @@ def build_extra_page(l, kind):
     d['links'] += breadcrumb_ld(l, title, C.SITE + d['url'])
     photo_html, _band_pre = _band_photo_html(bg_img, title)
     d['links'] += _band_pre
+    if kind == 'experiences' and SHOW_DESERT:
+        d['links'] += '<style>.wb-page .exp-sec.exp-teaser{margin-top:clamp(76px,8vw,96px)}</style>'
     # Type B (Éditorial) : photo à droite pour Bien-être, à gauche pour Expériences.
     rcls = ' ph-b-r' if kind == 'bien-etre' else ''
     # v8 §4 : surtitre (ex-titre, "Bien-être"/"Expériences") + grand titre (ex-tag, la
@@ -1556,6 +1558,17 @@ def build_desert_page(l):
     title, tag = DS.SURTITLE[l], DS.TITLE[l]
     d = chrome(l, 'circuit-desert', 'circuitdesert', title=f'{title} — {tag}', desc=DS.SEO_LABEL[l])
     d['links'] += breadcrumb_ld(l, title, C.SITE + d['url'])
+    d['links'] += '''<style>
+.wb-page .desert-inclus-grid{max-width:940px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:start;gap:24px;text-align:start}
+.desert-inclus-grid>div{background:white;border:1px solid var(--line);border-top:3px solid #3046a5;border-radius:var(--rad);box-shadow:var(--shadow-s);padding:clamp(22px,3vw,34px)}
+.desert-inclus-grid>div+div{border-top-color:var(--gold)}
+.wb-page .desert-inclus-grid h3{text-align:start;font-size:clamp(26px,2.2vw,31px);line-height:1.2;margin:0;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.desert-inclus-grid .exp-stops{grid-template-columns:minmax(0,1fr);gap:11px;margin:18px 0 0;text-align:start}
+.desert-inclus-grid .exp-stops li{text-align:start;padding-inline-start:20px;font-size:15px;line-height:1.55;overflow-wrap:anywhere}
+.desert-inclus-grid>div:first-child li::before{width:6px;height:11px;background:none;border:solid #3046a5;border-width:0 2px 2px 0;border-radius:0;transform:rotate(45deg);top:.28em;inset-inline-start:2px}
+.desert-inclus-grid>div+div li::before{width:10px;height:2px;border-radius:1px;top:.72em}
+@media(max-width:760px){.wb-page .desert-inclus-grid{grid-template-columns:minmax(0,1fr);gap:18px}}
+</style>'''
     bg_img = '/assets/media/a0420c_aabb1ce99be845268720dce8c5951592_mv2.jpg'
     photo_html, _band_pre = _band_photo_html(bg_img, title)
     d['links'] += _band_pre
