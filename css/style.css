@@ -1385,3 +1385,11 @@ body.preview .mnav{padding-top:88px}
 
 .pcard.svc[data-service="rituel-alcazar"] .pb{align-items:stretch;text-align:start}
 .pcard.svc[data-service="rituel-alcazar"] .pb > :is(h3,p){text-align:start;unicode-bidi:normal;margin-inline:0}
+
+.wb-beauty .wb-card{display:flex;flex-direction:column;align-items:center;text-align:center}
+.wb-beauty .wb-card .sig{margin:8px 0 18px;text-wrap:balance}
+.wb-beauty .wb-card h2{margin:0}
+.wb-beauty .wb-card .beauty-price{color:var(--cobalt);font-size:18px;font-weight:700;line-height:1.4;margin:0 0 8px}
+.wb-beauty .wb-card .beauty-info{color:var(--muted);font-size:15px;line-height:1.55;margin:0;text-align:center;text-wrap:balance}
+.wb-beauty .beauty-info span{display:block}
+.wb-beauty .wb-card .btn{margin-top:22px;max-width:100%;white-space:normal;text-align:center;padding-inline:clamp(14px,4vw,32px)}

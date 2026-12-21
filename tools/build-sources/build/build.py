@@ -221,9 +221,15 @@ def _wb_service_card_html(l, surtitle, title, signature, bullets, cta_label, wa_
     carte."""
     import urllib.parse
     wa_href = f'{WA}?text={urllib.parse.quote(wa_msg.get(l, wa_msg["fr"]))}'
-    items = ''.join(f'<li>{H.escape(b[l])}</li>' for b in bullets)
+    if bullets is WB.BEAUTY_BULLETS:
+        price, appointment, residents = [H.escape(b[l]) for b in bullets]
+        details = (f'<p class="beauty-price">{price.rstrip(".。")}</p>'
+                   f'<p class="beauty-info"><span>{appointment}</span><span>{residents}</span></p>')
+    else:
+        items = ''.join(f'<li>{H.escape(b[l])}</li>' for b in bullets)
+        details = f'<ul class="wb-card-list">{items}</ul>'
     return (f'<div class="wb-card rv">{top_html}<p class="eyebrow">{H.escape(surtitle[l])}</p><h2>{H.escape(title[l])}</h2>'
-            f'<p class="sig">{H.escape(signature[l])}</p><ul class="wb-card-list">{items}</ul>'
+            f'<p class="sig">{H.escape(signature[l])}</p>{details}'
             f'<a class="btn hot" href="{wa_href}" target="_blank" rel="noopener">{H.escape(cta_label[l])}</a></div>')
 
 def _wa_href(l, wa_msg):
