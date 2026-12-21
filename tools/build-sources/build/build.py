@@ -202,8 +202,7 @@ def priv_wellness_block_html(l, U):
         return (f'<div class="pv-rate-card"><p class="pv-rate-dur">{H.escape(dur)}</p>'
                 f'<p class="pv-rate-std">{std_lbl} : <span class="cur">{std}</span></p>'
                 f'<p class="pv-rate-priv">{priv_lbl} : <span class="cur">{priv}</span></p></div>')
-    cards = (card(PV.MASSAGE_LABEL[l] + ' · ' + PV.DUR_30[l], C.money(l, 'well.m30'), C.money(l, 'well.m30_direct'))
-             + card(PV.MASSAGE_LABEL[l] + ' · ' + PV.DUR_60[l], C.money(l, 'well.m60'), C.money(l, 'well.m60_direct'))
+    cards = (N.massage_summary(l)
              + card(PV.HAMMAM_LABEL[l] + ' · ' + WB.HAMMAM_PRICE_DUR[l], C.money(l, 'well.hammam'), C.money(l, 'well.hammam_direct'))
              + card(WB.RITUAL_NAME[l], C.money(l, 'well.ritual'), C.money(l, 'well.ritual_direct')))
     mention = H.escape(PV.WELLNESS_MENTION[l])
@@ -867,7 +866,7 @@ def head(d, page_key, active_url, page_image=None):
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48.png"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 {font_preloads(d['lang'])}
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="/css/style.css?v={VER}">{ld}</head>
+<link rel="stylesheet" href="/css/style.css?v={VER}">{ld}{N.MASSAGE_STYLE if d['body'].split()[0] in ('p-home', 'p-bienetre') else ''}</head>
 <body class="{d['body']}{' preview' if PREVIEW else ''}">
 {'<div class="preview-banner">APERÇU DE TRAVAIL — PAS LA VERSION EN LIGNE — NE PAS INDEXER</div>' if PREVIEW else ''}
 '''
@@ -1342,7 +1341,7 @@ def home_main(l, d):
     # 6/7. Bien-être et Expériences : cartes natives alimentées par les données commerciales (P1-01)
     wb_items, xp_items = N.services(l)
     wb_title, wb_tag, wb_desc = WELLBEING[l]
-    wb = f'''<section class="sec sand" id="bien-etre"><div class="in"><div class="sec-head c rv"><i class="orn c"></i><h2><a href="{U('bien-etre')}">{H.escape(wb_title)}</a></h2><p class="eyebrow">{H.escape(wb_tag)}</p><p>{H.escape(wb_desc)}</p></div><div class="pgrid wellness-four">{N.service_cards(l, wb_items)}</div>
+    wb = f'''<section class="sec sand" id="bien-etre"><div class="in"><div class="sec-head c rv"><i class="orn c"></i><h2><a href="{U('bien-etre')}">{H.escape(wb_title)}</a></h2><p class="eyebrow">{H.escape(wb_tag)}</p><p>{H.escape(wb_desc)}</p></div><div class="pgrid">{N.service_cards(l, wb_items)}</div>
 <div style="text-align:center" class="rv"><a class="btn ghost" href="{U('bien-etre')}">{H.escape(UI.DISCOVER_WELLNESS[l])}</a></div></div></section>'''
     xp_title, xp_tag, xp_desc = EXPERIENCES[l]
     xp = f'''<section class="sec" id="experiences"><div class="in"><div class="sec-head c rv"><i class="orn c"></i><h2><a href="{U('experiences')}">{H.escape(xp_title)}</a></h2><p class="eyebrow">{H.escape(xp_tag)}</p><p>{H.escape(xp_desc)}</p></div><div class="pgrid">{N.service_cards(l, xp_items)}</div>

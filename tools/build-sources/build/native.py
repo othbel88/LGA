@@ -15,6 +15,7 @@ import rooms_data as R
 import experiences_data as ED
 import restaurant_data as RD
 import wellbeing_data as WB
+import privileges_data as PV
 import legal_data as LD
 
 LANGS = C.LANGS
@@ -179,9 +180,87 @@ def services(l):
     return wb, xp
 
 
+MASSAGE_LABELS = {
+    'fr': ('Massage relaxant', 'Choisissez votre durée', 'min'),
+    'en': ('Relaxing massage', 'Choose your duration', 'min'),
+    'es': ('Masaje relajante', 'Elige la duración', 'min'),
+    'it': ('Massaggio rilassante', 'Scegli la durata', 'min'),
+    'de': ('Entspannungsmassage', 'Dauer wählen', 'Min.'),
+    'ar': ('تدليك للاسترخاء', 'اختر المدة', 'دقيقة'),
+    'zh': ('舒缓按摩', '选择时长', '分钟'),
+    'ko': ('릴랙싱 마사지', '시간 선택', '분'),
+    'ru': ('Расслабляющий массаж', 'Выберите длительность', 'мин'),
+}
+
+MASSAGE_STYLE = """<style>
+.pcard.svc.massage .pb{align-items:center;text-align:center}
+.massage .duration{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto 1fr auto;justify-items:center;gap:10px;flex:1;width:100%;margin-top:4px;position:relative}
+.massage .duration>:is(p,div,button){grid-column:1/-1}
+.massage .duration label[for="massage-30"]{justify-self:end}
+.massage .duration label[for="massage-60"]{justify-self:start}
+.massage .duration .duration-title{width:100%;font-size:14px;margin:0}
+.massage .duration input{position:absolute;opacity:0;width:1px;height:1px}
+.massage .duration label{display:grid;place-items:center;min-height:44px;padding:5px 6px;width:min(100%,96px);border:1px solid var(--gold-d);border-radius:var(--r);color:var(--gold-d);font-weight:600;font-size:15px;cursor:pointer}
+.massage .duration input:checked+label{background:var(--gold-d);color:white}
+.massage .duration input:focus-visible+label{outline:2px solid var(--cobalt);outline-offset:3px}
+.massage .duration .prices{width:100%}
+.massage .duration .rate,.massage .pb .bk{display:none}
+.massage .duration .rate{width:100%;margin-top:4px}
+.massage .rate .ritual-direct{margin-top:5px}
+#massage-30:checked~.prices .rate-30,#massage-60:checked~.prices .rate-60{display:block}
+#massage-30:checked~[data-id="massage-30"],#massage-60:checked~[data-id="massage-60"]{display:inline-flex}
+.massage .duration .pm{width:100%}
+.massage .duration .btn{align-self:end}
+.massage .btn{max-width:100%;white-space:normal}
+@media(min-width:901px){.wb-massage .pgrid .pcard{flex-basis:calc((100% - 22px)/2);max-width:410px}}
+</style>"""
+
+
+def massage_summary(l):
+    rows = []
+    for m, duration in [('30', PV.DUR_30[l]), ('60', PV.DUR_60[l])]:
+        key = 'well.m' + m
+        rows.append(f'<p class="pv-rate-dur">{esc(PV.MASSAGE_LABEL[l])} · {esc(duration)}</p>'
+                    f'<p class="pv-rate-std">{esc(PV.RATE_STANDARD_LABEL[l])} : <span class="cur">{C.money(l,key)}</span></p>'
+                    f'<p class="pv-rate-priv">{esc(PV.RATE_PRIVILEGE_LABEL[l])} : <span class="cur">{C.money(l,key+"_direct")}</span></p>')
+    return '<div class="pv-rate-card">' + '<div style="margin-top:12px"></div>'.join(rows) + '</div>'
+
+
+def massage_card(l, options, heading):
+    title, prompt, unit = MASSAGE_LABELS[l]
+    choices, rates, buttons = [], [], []
+    for item in options:
+        key = item['id']
+        minutes = key.split('-')[1]
+        direct = WB.RITUAL_DIRECT[l] + ' · ' + C.money(l, 'well.m' + minutes + '_direct')
+        checked = ' checked' if minutes == '60' else ''
+        choices.append(f'<input type="radio" name="massage-duration" id="{key}" value="{minutes}"{checked}>'
+                       f'<label for="{key}">{minutes} {unit}</label>')
+        rates.append(f'<div class="rate rate-{minutes}"><p class="pp">{esc(item["price"])}</p>'
+                     f'<p class="ritual-direct">{esc(direct)}</p></div>')
+        buttons.append(request_button(l, item, ' · '.join(item['meta'] + [direct])))
+    return (f'<article class="pcard svc rv massage" data-service="massage"><div class="pimg">'
+            f'<img src="{options[1]["img"]}" alt="" loading="lazy" width="1000" height="750"></div>'
+            f'<div class="pb"><{heading}>{esc(title)}</{heading}>'
+            f'<div class="duration" role="group" aria-labelledby="duration-title">'
+            f'<p class="duration-title" id="duration-title">{esc(prompt)}</p>{"".join(choices)}'
+            f'<div class="prices" aria-live="polite">{"".join(rates)}</div>'
+            f'<p class="pm">{esc(U.RESIDENTS[l])}</p>{"".join(buttons)}</div></div></article>')
+
+
+def request_button(l, s, request_meta):
+    return (f'<button type="button" class="btn hot bk" data-id="{s["id"]}" data-cat="{s["cat"]}" data-slots="{s["slots"]}" '
+            f'data-s="{esc(s["name"])}" data-p="{esc(s["price"])}" data-d="{esc(request_meta)}">{esc(U.REQUEST[l])}</button>')
+
+
 def service_cards(l, items, heading='h3'):
     out = ''
+    massages = {s['id']: s for s in items if s['id'] in ('massage-30', 'massage-60')}
     for s in items:
+        if len(massages) == 2 and s['id'] in massages:
+            if s['id'] == 'massage-60':
+                out += massage_card(l, [massages['massage-30'], s], heading)
+            continue
         meta = ' · '.join(s['meta'])
         badge = f'<span class="ritual-tag">{esc(s["badge"])}</span>' if s.get('badge') else ''
         detail = f'<p class="ritual-detail">{esc(s["detail"])}</p>' if s.get('detail') else ''
@@ -192,8 +271,7 @@ def service_cards(l, items, heading='h3'):
         out += (f'<article class="pcard svc rv" data-service="{s["id"]}"><div class="pimg"><img src="{s["img"]}" alt="{alt}" loading="lazy" '
                 f'{img_attrs}>{badge}</div><div class="pb"><{heading}>{esc(s["name"])}</{heading}>'
                 f'{detail}<p class="pp">{esc(s["price"])}</p>{direct}<p class="pm">{esc(meta)}</p>'
-                f'<button type="button" class="btn hot bk" data-id="{s["id"]}" data-cat="{s["cat"]}" data-slots="{s["slots"]}" '
-                f'data-s="{esc(s["name"])}" data-p="{esc(s["price"])}" data-d="{esc(request_meta)}">{esc(U.REQUEST[l])}</button></div></article>')
+                f'{request_button(l, s, request_meta)}</div></article>')
     return out
 
 
