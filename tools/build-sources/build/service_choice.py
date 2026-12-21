@@ -1,4 +1,5 @@
 """Shared service enquiry dialog. Ordinary links and booking forms remain usable without it."""
+import request_labels
 from html import escape
 from urllib.parse import quote
 from commercial import t, WHATSAPP
@@ -43,7 +44,7 @@ CSS = """<style>
 .activity-action .btn,.offer-cta .btn,.resto-cta .btn,.menu-footer .btn,.service-choice .btn{white-space:normal;text-align:center;max-width:100%;overflow-wrap:anywhere}
 .activity-action .btn{width:100%;padding-inline:10px;letter-spacing:.055em}
 .offer-cta .btn[hidden],.resto-cta .btn[hidden]{display:none}
-.service-choice{position:fixed;inset:0;margin:auto;width:min(440px,92vw);max-width:92vw;max-height:90vh;padding:0;border:0;border-radius:var(--rad);background:white;color:var(--ink);box-shadow:0 20px 80px #131b3b33;text-align:center;overscroll-behavior:contain}
+.service-choice{position:fixed;inset:0;margin:auto;width:min(510px,92vw);max-width:92vw;max-height:90vh;padding:0;border:0;border-radius:var(--rad);background:white;color:var(--ink);box-shadow:0 20px 80px #131b3b33;text-align:center;overscroll-behavior:contain}
 .service-choice:not([open]){display:none}
 .service-choice::backdrop{background:rgba(19,27,59,.58)}
 html:has(.service-choice[open]){overflow:hidden}
@@ -54,19 +55,33 @@ html:has(.service-choice[open]){overflow:hidden}
 .service-choice .choice-question{font-size:15px;line-height:1.55;margin:20px auto 12px;color:var(--muted)}
 .service-choice .btn{display:flex;width:100%;padding:14px 10px;margin:12px 0 0}
 .service-choice :focus-visible{outline:2px solid var(--cobalt);outline-offset:3px}
+ .service-choice form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0 0;text-align:start}
+.service-choice label{display:block;font:500 15px/1.4 var(--fb,sans-serif);min-width:0}
+.service-choice :is(input,select,textarea){display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:46px;padding:9px;border:1px solid #aaa899;border-radius:4px;color:var(--ink);background:#fff;font:400 16px/1.4 var(--fb,sans-serif);margin-top:5px}
+.service-choice .wide{grid-column:1/-1}
+.service-choice .hint{font-size:15px;line-height:1.5;color:var(--muted);margin:0}
+.service-choice .guide-tip{background:#faf6ed;border-inline-start:3px solid var(--gold-d);padding:12px}
+.service-choice .summary{white-space:pre-line;font-size:15px;line-height:1.5}
+.service-choice .btn{cursor:pointer;justify-content:center}
+.service-choice [hidden]{display:none!important}
+@media(max-width:520px){.service-choice form{grid-template-columns:minmax(0,1fr)}.service-choice .choice-inner{padding:42px 18px 24px}}
 </style>"""
 
 def decorate(page, l, slug):
     if slug not in PAGES:
         return page
-    dialog = f'''<dialog class="service-choice" aria-labelledby="choice-title" aria-describedby="choice-name choice-question"
+    labels = dict(N.booking_labels(l), **request_labels.localize(l))
+    labels['activities'] = [item[l] for item in (ED.U1_MEDINA_HALF_TITLE, ED.U1_MEDINA_FULL_TITLE,
+        ED.U1_RAMPARTS_TITLE, ED.U2_COOKING_TITLE, ED.U2_ZELLIGE_TITLE,
+        ED.U3_VOLUBILIS_TITLE, ED.U3_ATLAS_TITLE, ED.U3_CHEFCHAOUEN_TITLE)]
+    dialog = N.json_block('request-data', labels) + f'''<dialog class="service-choice" aria-labelledby="choice-title" aria-describedby="choice-name choice-question"
  data-contact="{N.path(l, 'contact')}" data-chat="{WHATSAPP}" data-request="{escape(REQUEST[l])}"
  data-visit="{escape(VISIT[l])}" data-workshop="{escape(WORKSHOP[l])}" data-table="{escape(RD.CTA_RESERVE[l])}">
 <div class="choice-inner">
 <button type="button" class="choice-close" aria-label="{escape(CLOSE[l])}">×</button>
 <h2 id="choice-title"></h2><p class="choice-name" id="choice-name"></p>
 <p class="choice-question" id="choice-question">{escape(QUESTION[l])}</p>
-<a class="btn hot" target="_blank" rel="noopener" data-channel="chat">{escape(CHAT[l])}</a>
-<a class="btn ghost" data-channel="form">{escape(FORM[l])}</a>
-</div></dialog><script defer src="/js/service-choice.js?v=1"></script>'''
+<button type="button" class="btn hot" data-channel="chat">{escape(CHAT[l])}</button>
+<button type="button" class="btn ghost" data-channel="form">{escape(FORM[l])}</button>
+</div></dialog><script defer src="/js/service-choice.js?v=2"></script>'''
     return page.replace('</head>', CSS + '</head>', 1).replace('</body>', dialog + '</body>', 1)

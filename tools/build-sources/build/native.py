@@ -42,19 +42,22 @@ def json_block(ident, data):
     return f'<script type="application/json" id="{ident}">{payload}</script>'
 
 
-def ui_scripts(l, ver, booking=False):
-    lb = {k: v[l] for k, v in U.LIGHTBOX.items()}
-    lb['rtl'] = l == 'ar'
-    lb['pause'], lb['play'] = U.PAUSE[l], U.PLAY[l]
-    out = json_block('lb-data', lb)
-    if booking:
-        bk = {'choose': U.M_CHOOSE[l], 'time': U.M_TIME[l], 'send': U.F_SEND[l], 'sending': U.F_SENDING[l], 'ok': U.F_OK[l],
+def booking_labels(l):
+    return {'choose': U.M_CHOOSE[l], 'time': U.M_TIME[l], 'send': U.F_SEND[l], 'sending': U.F_SENDING[l], 'ok': U.F_OK[l],
               'err': U.F_FAIL[l], 'mailto': U.F_MAILTO[l], 'errDate': U.M_ERR_DATE[l], 'errTime': U.M_ERR_TIME[l],
               'required': U.F_ERR_REQUIRED[l], 'emailInvalid': U.EMAIL_INVALID[l], 'note': U.M_NOTE[l], 'service': U.M_SERVICE[l],
               'date': U.M_DATE[l], 'name': U.F_NAME[l], 'email': U.F_EMAIL[l], 'phone': U.F_PHONE[l], 'people': U.F_PEOPLE[l],
               'close': U.LIGHTBOX['close'][l], 'prev': U.M_PREV[l], 'next': U.M_NEXT[l], 'months': U.MONTHS[l].split(','),
               'days': U.WEEKDAYS[l].split(','), 'privacy': U.F_PRIVACY[l], 'privacyLink': U.F_PRIVACY_LINK[l],
               'privacyHref': path(l, 'politique-de-confidentialite'), 'requiredNote': U.F_REQUIRED_NOTE[l], 'lang': l}
+
+def ui_scripts(l, ver, booking=False):
+    lb = {k: v[l] for k, v in U.LIGHTBOX.items()}
+    lb['rtl'] = l == 'ar'
+    lb['pause'], lb['play'] = U.PAUSE[l], U.PLAY[l]
+    out = json_block('lb-data', lb)
+    if booking:
+        bk = booking_labels(l)
         out += json_block('bk-data', bk) + f'<script defer src="/js/booking.js?v={ver}"></script>'
     out += (f'<script defer src="/js/gallery.js?v={ver}"></script><script defer src="/js/main.js?v={ver}"></script>'
             f'<script defer src="/js/cookie-consent.js?v={ver}"></script></body></html>')
