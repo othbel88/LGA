@@ -2699,6 +2699,8 @@ def main():
     for name in sorted(respimg.USED):  # uniquement les dérivés référencés par ce build
         shutil.copy2(os.path.join(respimg.BAND_CACHE_DIR, name), resp_out)
     prune_unpublished()
+    import media_page
+    media_page.apply(OUT)
     harden_csp()
     ga4_csp()
     if not PREVIEW:
