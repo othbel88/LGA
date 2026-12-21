@@ -175,15 +175,20 @@ STARTER_DECOUVERTE = _t('Une salade au choix parmi notre sélection de salades m
  'Салат на выбор из нашей подборки марокканских салатов.')
 
 STARTERS_TABLEHOTES = _t(
- 'Assortiment de sept salades marocaines, accompagné d’une pastilla au choix parmi : Pastilla au poulet, Pastilla aux fruits de mer, Pastilla au saumon et aux épinards.',
- 'Assortment of seven Moroccan salads, served with a pastilla of your choice from: Chicken pastilla, Seafood pastilla, Salmon and spinach pastilla.',
- 'Surtido de siete ensaladas marroquíes, acompañado de una pastilla a elegir entre: Pastilla de pollo, Pastilla de mariscos, Pastilla de salmón y espinacas.',
- 'Assortimento di sette insalate marocchine, accompagnato da una pastilla a scelta tra: Pastilla di pollo, Pastilla di frutti di mare, Pastilla di salmone e spinaci.',
- 'Auswahl von sieben marokkanischen Salaten, begleitet von einer Pastilla nach Wahl: Hähnchen-Pastilla, Meeresfrüchte-Pastilla, Lachs-Spinat-Pastilla.',
- 'تشكيلة من سبع سلطات مغربية، مرفقة ببسطيلة واحدة حسب اختياركم من بين: بسطيلة الدجاج، بسطيلة المأكولات البحرية، بسطيلة السلمون والسبانخ.',
- '七种摩洛哥沙拉拼盘，搭配可选的一款帕斯提拉（pastilla）：鸡肉帕斯提拉、海鲜帕斯提拉，或三文鱼菠菜帕斯提拉。',
- '모로코 샐러드 7종 어소트먼트와 함께, 치킨 파스티야 · 해산물 파스티야 · 연어 시금치 파스티야 중 하나를 선택하실 수 있는 파스티야가 제공됩니다.',
- 'Ассорти из семи марокканских салатов, подаётся с пастильей на выбор: пастилья с курицей, пастилья с морепродуктами или пастилья с лососем и шпинатом.')
+ 'Assortiment de sept salades marocaines.', 'A selection of seven Moroccan salads.',
+ 'Surtido de siete ensaladas marroquíes.', 'Assortimento di sette insalate marocchine.',
+ 'Auswahl von sieben marokkanischen Salaten.', 'تشكيلة من سبع سلطات مغربية.',
+ '七种摩洛哥沙拉拼盘。', '모로코식 샐러드 7종 모둠.', 'Ассорти из семи марокканских салатов.')
+LABEL_FIRST = _t(
+ 'Premier plat — une pastilla au choix', 'First course — choose one pastilla',
+ 'Primer plato — una pastilla a elegir', 'Primo piatto — una pastilla a scelta',
+ 'Erster Gang — eine Pastilla nach Wahl', 'الطبق الأول — بسطيلة من اختياركم',
+ '第一道主菜 — 任选一款帕斯提拉', '첫 번째 요리 — 파스티야 한 가지 선택', 'Первое блюдо — одна пастилья на выбор')
+LABEL_SECOND = _t(
+ 'Deuxième plat — un plat au choix', 'Second course — choose one dish',
+ 'Segundo plato — uno a elegir', 'Secondo piatto — un piatto a scelta',
+ 'Zweiter Gang — ein Gericht nach Wahl', 'الطبق الثاني — طبق من اختياركم',
+ '第二道主菜 — 任选一道', '두 번째 요리 — 한 가지 선택', 'Второе блюдо — одно на выбор')
 
 MAINS_DECOUVERTE = [
  _t('Tajine d’agneau aux pruneaux', 'Lamb tagine with prunes', 'Tajín de cordero con ciruelas pasas',
@@ -207,6 +212,7 @@ MAINS_DECOUVERTE = [
     '三文鱼菠菜帕斯提拉', '연어 시금치 파스티야', 'Пастилья с лососем и шпинатом'),
 ]
 
+PASTILLAS_TABLEHOTES = MAINS_DECOUVERTE[4:]
 MAINS_TABLEHOTES = MAINS_DECOUVERTE[:4]  # mêmes 4 premiers plats (cahier §2) : agneau, poulet-citron, boulettes, végétarien
 
 DESSERTS = [

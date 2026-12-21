@@ -1232,8 +1232,9 @@ def restaurant_full_html(l):
         (RD.LABEL_DRINKS[l], _resto_dish_list_html(RD.DRINKS_DECOUVERTE, l)),
     ], extra_html=f'<p class="menu-note">{H.escape(RD.NOTE_NO_SODA_COFFEE[l])}</p>')
     tablehotes = _resto_menu_card_html(l, RD.MENU_TABLEHOTES_NAME[l], C.money(l, 'resto.table'), [
-        (RD.LABEL_STARTERS[l], f'<p>{H.escape(RD.STARTERS_TABLEHOTES[l])}</p>'),
-        (RD.LABEL_MAIN[l], _resto_dish_list_html(RD.MAINS_TABLEHOTES, l)),
+        (RD.LABEL_STARTER[l], f'<p>{H.escape(RD.STARTERS_TABLEHOTES[l])}</p>'),
+        (RD.LABEL_FIRST[l], _resto_dish_list_html(RD.PASTILLAS_TABLEHOTES, l)),
+        (RD.LABEL_SECOND[l], _resto_dish_list_html(RD.MAINS_TABLEHOTES, l)),
         (RD.LABEL_DESSERT[l], _resto_dish_list_html(RD.DESSERTS, l)),
         (RD.LABEL_DRINKS[l], _resto_dish_list_html(RD.DRINKS_TABLEHOTES, l)),
     ])
@@ -2052,7 +2053,7 @@ def build_page(l, slug):
                          'hasMenuItem': [{'@type': 'MenuItem', 'name': n[l]} for n in RD.MAINS_DECOUVERTE],
                          'offers': {'@type': 'Offer', 'price': str(C.VALUES['resto.discovery']), 'priceCurrency': 'MAD'}},
                         {'@type': 'MenuSection', 'name': RD.MENU_TABLEHOTES_NAME[l],
-                         'hasMenuItem': [{'@type': 'MenuItem', 'name': n[l]} for n in RD.MAINS_TABLEHOTES],
+                         'hasMenuItem': [{'@type': 'MenuItem', 'name': n[l]} for n in [RD.STARTERS_TABLEHOTES] + RD.PASTILLAS_TABLEHOTES + RD.MAINS_TABLEHOTES],
                          'offers': {'@type': 'Offer', 'price': str(C.VALUES['resto.table']), 'priceCurrency': 'MAD'}},
                     ]}}
         if band_img: resto_ld['image'] = C.SITE + band_img

@@ -1409,6 +1409,8 @@ body.preview .mnav{padding-top:88px}
 @media(min-width:821px){
   .resto-menus .menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   @supports(grid-template-rows:subgrid){
-    .menu-grid .menu-card{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:20px}
+    .menu-grid .menu-card{display:grid;grid-row:span 7;grid-template-rows:subgrid;row-gap:20px}
+    .menu-grid .menu-card:first-child > .menu-sec:nth-child(3){grid-row:span 2;display:flex;flex-direction:column}
+    .menu-grid .menu-card:first-child > .menu-sec:nth-child(3) .menu-dishes{flex:1;justify-content:space-between}
   }
 }
