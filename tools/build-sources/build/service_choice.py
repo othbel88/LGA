@@ -83,5 +83,5 @@ def decorate(page, l, slug):
 <p class="choice-question" id="choice-question">{escape(QUESTION[l])}</p>
 <button type="button" class="btn hot" data-channel="chat">{escape(CHAT[l])}</button>
 <button type="button" class="btn ghost" data-channel="form">{escape(FORM[l])}</button>
-</div></dialog><script defer src="/js/service-choice.js?v={3 if slug == "restaurant" else 2}"></script>'''
+</div></dialog><script defer src="/js/service-choice.js?v={4 if slug == "offres-et-sejours" else 3 if slug == "restaurant" else 2}"></script>'''
     return page.replace('</head>', CSS + '</head>', 1).replace('</body>', dialog + '</body>', 1)

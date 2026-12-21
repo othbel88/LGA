@@ -29,7 +29,7 @@
     const caption = L[key];
     label.textContent = caption + (required?' *':'');
     const select = Array.isArray(type);
-    const input = make(select?'select':type==='textarea'?'textarea':'input',{name:key,required});
+    const input = make(select?'select':type==='textarea'?'textarea':'input',{name:key==='children'?'childCount':key,required});
     if (select) {
       for (const value of ['', ...type]) input.append(make('option',{value,textContent:value || '—'}));
     } else if (type !== 'textarea') input.type = type;
