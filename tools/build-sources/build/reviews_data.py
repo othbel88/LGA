@@ -6,7 +6,7 @@ captures d'écran des plateformes et des fichiers officiels de `LGA_Distinctions
 intégrée ici conformément à la clause de repli du cahier (« si les témoignages ne sont pas
 accessibles ou utilisables, afficher les notes globales et des liens vers les plateformes »)
 — aucune citation n'a pu être vérifiée dans le temps imparti sans risque d'erreur d'attribution ;
-les quatre plateformes sont accessibles depuis les notes du riad.
+les avis Expedia sont présentés dans une fenêtre sur la fiche de réservation.
 """
 
 import commercial as C
@@ -21,7 +21,7 @@ OFFICIAL_RATINGS = [
     ('Booking.com', '9,1/10', 254, C.BOOKING_COM),
     ('Tripadvisor', '4,9/5', 260, 'https://www.tripadvisor.fr/Hotel_Review-g293733-d16805556-Reviews-Le_Grand_Alcazar-Fes_Fes_Boulemane_Region.html'),
     ('Google', '4,8/5', 229, 'https://search.google.com/local/reviews?placeid=ChIJ8Z6F7Fb1nw0RHtWPs9UJUN8'),
-    ('Expedia', '9,4/10', 96, 'https://www.expedia.com/Fes-Hotels-Le-Grand-Alcazar.h34130163.Hotel-Information#Reviews:~:text=Le%20Grand%20Alcazar%20Reviews'),
+    ('Expedia', '9,4/10', 96, None),
 ]
 TOTAL_REVIEWS = 839  # somme des 4 plateformes, sans déduplication (cf. cahier §3.1)
 
@@ -41,8 +41,7 @@ SEE_ON_BK = _t('Voir sur Booking.com', 'View on Booking.com', 'Ver en Booking.co
                 'Auf Booking.com ansehen', 'مشاهدة على Booking.com', '在Booking.com上查看', 'Booking.com에서 보기',
                 'Смотреть на Booking.com')
 SEE_ON = {'Tripadvisor': SEE_ON_TA, 'Booking.com': SEE_ON_BK}
-for platform in ('Google', 'Expedia'):
-    SEE_ON[platform] = {lang: label.replace('Tripadvisor', platform) for lang, label in SEE_ON_TA.items()}
+SEE_ON['Google'] = {lang: label.replace('Tripadvisor', 'Google') for lang, label in SEE_ON_TA.items()}
 RATINGS_H = _t('Les notes des voyageurs', 'Guest ratings', 'Puntuaciones de los viajeros', 'Le valutazioni dei viaggiatori',
                 'Bewertungen unserer Gäste', 'تقييمات المسافرين', '旅客评分', '여행객 평점', 'Оценки путешественников')
 
