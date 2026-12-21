@@ -1379,3 +1379,6 @@ body.preview .mnav{padding-top:88px}
 :is(.p-avis,.p-contact) #main > .pagehead .kicker:before,:is(.p-avis,.p-contact) #main > .pagehead .kicker:after{content:"";width:clamp(18px,3vw,36px);height:1px;background:var(--gold-l);flex:none}
 :is(.p-avis,.p-contact) #main > .page{padding-top:clamp(32px,4.5vw,58px)}
 @media(max-width:520px){:is(.p-avis,.p-contact):not(.l-ar) #main > .pagehead .kicker{font-size:10px;letter-spacing:.2em}}
+
+.wb-hammam-photos img:first-child{object-position:50% 71%}
+.wb-hammam-photos img:last-child,.pimg img[src$="hammam-linge-complement-1086.jpg"]{object-position:50% 66%}

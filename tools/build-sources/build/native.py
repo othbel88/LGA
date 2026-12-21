@@ -151,7 +151,7 @@ def services(l):
     person = U.PER_PERSON[l]
     wb = [
         dict(id='hammam', cat='bien-etre', name=WB.HAMMAM_TITLE[l], price=person.format(p=money('well.hammam')),
-             meta=[C.minutes(l, 'well.hammam'), U.RESIDENTS[l]], img='/assets/media/lga-hammam-complement.jpg', slots='day'),
+             meta=[C.minutes(l, 'well.hammam'), U.RESIDENTS[l]], img='/assets/media/hammam-linge-complement-1086.jpg', slots='day'),
         dict(id='massage-30', cat='bien-etre', name=U.SERVICE_MASSAGE['well.m30'][l], price=person.format(p=money('well.m30')),
              meta=[C.minutes(l, 'well.m30'), U.RESIDENTS[l]], img='/assets/media/lga-massage-30.jpg', slots='day'),
         dict(id='massage-60', cat='bien-etre', name=U.SERVICE_MASSAGE['well.m60'][l], price=person.format(p=money('well.m60')),

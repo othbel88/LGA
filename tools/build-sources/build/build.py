@@ -1404,8 +1404,8 @@ def build_extra_page(l, kind):
         hammam_title_txt = WB.HAMMAM_TITLE[l]
         hammam_top_html = (
             '<div class="wb-hammam-photos">'
-            f'<img src="/assets/media/lga-hammam-principal.jpg" alt="{H.escape(hammam_title_txt)}" loading="lazy" width="400" height="300">'
-            f'<img src="/assets/media/lga-hammam-complement.jpg" alt="{H.escape(hammam_title_txt)}" loading="lazy" width="200" height="300">'
+            f'<img src="/assets/media/hammam-linge-principal-1086.jpg" alt="{H.escape(hammam_title_txt)}" loading="lazy" width="1086" height="1448">'
+            f'<img src="/assets/media/hammam-linge-complement-1086.jpg" alt="{H.escape(hammam_title_txt)}" loading="lazy" width="1086" height="1448">'
             '</div>')
         hammam_card = _wb_service_card_html(l, WB.HAMMAM_SURTITLE, WB.HAMMAM_TITLE, WB.HAMMAM_SIGNATURE,
                                              WB.HAMMAM_BULLETS, WB.HAMMAM_CTA, WB.WA_MESSAGE_HAMMAM,
