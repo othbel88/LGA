@@ -53,6 +53,8 @@ PREVIEW = os.environ.get('LGA_PREVIEW') == '1'
 # éditoriale — noindex/robots.txt ne sont pas un contrôle d'accès, cf. clôture du lot v8). Ne
 # JAMAIS activer sans instruction explicite d'Othmane dans ce sens.
 DESERT_CIRCUIT_PUBLISHED = False
+# Recette protégée sur OVH, sans activer la vente publique.
+SHOW_DESERT = PREVIEW or DESERT_CIRCUIT_PUBLISHED or os.getenv('LGA_RECETTE_DUNES') == '1'
 HOT = C.BOOKING_ENGINE
 import avail_data as AV
 def avail_form(l, ctx): return AV.form_html(l, H.escape, HOT, ctx)
@@ -319,10 +321,10 @@ def experiences_full_html(l, U):
     # DESERT_CIRCUIT_PUBLISHED (cf. définition en tête de fichier) — jamais en production avant
     # validation commerciale explicite d'Othmane. Contenu/design inchangés par ailleurs.
     u4 = ''
-    if PREVIEW or DESERT_CIRCUIT_PUBLISHED:
+    if SHOW_DESERT:
         u4 = (f'<div class="wb-sec exp-sec exp-teaser rv"><h2>{H.escape(ED.U4_TITLE[l])}</h2>'
               f'<p class="exp-desc">{H.escape(ED.U4_TEASER[l])}</p>'
-              f'<p class="exp-price exp-price-lg">{H.escape(ED.U4_FROM_PRICE[l].format(p=V('desert.pax4')))}</p>'
+              f'<p class="exp-price exp-price-lg">{H.escape(ED.U4_FROM_PRICE[l].format(p=V("desert.pax4")))}</p>'
               f'<a class="btn hot" href="{U("circuit-desert")}">{H.escape(ED.U4_CTA[l])}</a></div>')
 
     # Univers 5 — Voyager en toute sérénité (contenu complet §6, transferts privés)
@@ -1554,7 +1556,7 @@ def build_desert_page(l):
     title, tag = DS.SURTITLE[l], DS.TITLE[l]
     d = chrome(l, 'circuit-desert', 'circuitdesert', title=f'{title} — {tag}', desc=DS.SEO_LABEL[l])
     d['links'] += breadcrumb_ld(l, title, C.SITE + d['url'])
-    bg_img = '/assets/media/bo-tour.jpg'
+    bg_img = '/assets/media/a0420c_aabb1ce99be845268720dce8c5951592_mv2.jpg'
     photo_html, _band_pre = _band_photo_html(bg_img, title)
     d['links'] += _band_pre
     band = (f'<header class="pagehead ph-b ph-b-r"><div class="ph-grid">'
@@ -1572,7 +1574,7 @@ def build_desert_page(l):
                   f'<label for="desert-dir-b-{l}">{H.escape(DS.DIRECTION_B[l])}</label>'
                   f'{itin_a}{itin_b}</div>')
     dir_css_scope = (f'<style>#desert-dir-a-{l}:checked ~ .desert-itin-a{{display:block}}'
-                      f'#desert-dir-b-{l}:checked ~ .desert-itin-b{{display:block}}</style>')
+                      f'#desert-dir-b-{l}:checked ~ .desert-itin-b{{display:block}}.desert-dir-select input:focus-visible + label{{outline:2px solid currentColor;outline-offset:4px}}</style>')
 
     mandatory_note = (f'<div class="desert-note rv"><h3>{H.escape(DS.MANDATORY_NOTE_TITLE[l])}</h3>'
                        f'<p>{H.escape(DS.MANDATORY_NOTE[l])}</p></div>')
@@ -1594,20 +1596,15 @@ def build_desert_page(l):
     _desert_cur = DS.TARIFS_UNIT[l].split('/')[0].strip()
     calc = f'''<div class="desert-calc rv"><h2>{H.escape(DS.CALC_TITLE[l])}</h2>
 <label for="desert-travellers-{l}">{H.escape(DS.CALC_TRAVELERS_LABEL[l])}</label>
-<select id="desert-travellers-{l}" class="desert-travellers-select">
+<select id="desert-travellers-{l}" class="desert-travellers-select" data-currency="{H.escape(_desert_cur)}" data-rates="{C.VALUES['desert.pax2']},{C.VALUES['desert.pax3']},{C.VALUES['desert.pax4']}">
 <option value="2">2</option><option value="3">3</option><option value="4">4</option>
 <option value="5">5</option><option value="6">6</option>
 </select>
-<div class="desert-calc-result">
-<p>{H.escape(DS.CALC_PER_PERSON_LABEL[l])} : <span class="desert-pp" id="desert-pp-{l}"></span></p>
-<p>{H.escape(DS.CALC_TOTAL_LABEL[l])} : <span class="desert-total" id="desert-total-{l}"></span></p>
+<div class="desert-calc-result" aria-live="polite" aria-atomic="true">
+<p>{H.escape(DS.CALC_PER_PERSON_LABEL[l])} : <span class="desert-pp" id="desert-pp-{l}">{C.num(l, C.VALUES['desert.pax2'])} {_desert_cur}</span></p>
+<p>{H.escape(DS.CALC_TOTAL_LABEL[l])} : <span class="desert-total" id="desert-total-{l}">{C.num(l, 2*C.VALUES['desert.pax2'])} {_desert_cur}</span></p>
 </div></div>
-<script>(function(){{
-var rates={{2:{C.VALUES['desert.pax2']},3:{C.VALUES['desert.pax3']},4:{C.VALUES['desert.pax4']},5:{C.VALUES['desert.pax4']},6:{C.VALUES['desert.pax4']}}};
-var sel=document.getElementById('desert-travellers-{l}'),pp=document.getElementById('desert-pp-{l}'),tot=document.getElementById('desert-total-{l}');
-function upd(){{var n=parseInt(sel.value,10),r=rates[n];if(!r){{pp.textContent='—';tot.textContent='—';return}}
-pp.textContent=r.toLocaleString('fr-FR')+' {_desert_cur}';tot.textContent=(r*n).toLocaleString('fr-FR')+' {_desert_cur}'}}
-sel.addEventListener('change',upd);upd();}})();</script>'''
+<script defer src="/js/dunes.js?v=1"></script>'''
 
     inclus = (f'<div class="desert-inclus-grid rv">'
               f'<div><h3>{H.escape(DS.INCLUS_TITLE[l])}</h3><ul class="exp-stops">'
@@ -1619,7 +1616,7 @@ sel.addEventListener('change',upd);upd();}})();</script>'''
 
     import urllib.parse
     wa_href = f'{WA}?text={urllib.parse.quote(DS.WA_MESSAGE.get(l, DS.WA_MESSAGE["fr"]))}'
-    cta = f'<a class="btn hot" href="{wa_href}" target="_blank" rel="noopener">{H.escape(DS.CTA[l])}</a>'
+    cta = f'<a class="btn hot" href="{wa_href}" data-date="{H.escape(DS.DATE_LABEL[l])}" target="_blank" rel="noopener">{H.escape(DS.CTA[l])}</a>'
 
     main = f'''<main id="main">{band}<section class="page suites wb-page"><div class="in" style="max-width:1120px;margin:0 auto">
 <div class="wb-intro rv">{intro_html}</div>
@@ -1632,6 +1629,7 @@ sel.addEventListener('change',upd);upd();}})();</script>'''
 {inclus}
 <div class="desert-cta-wrap rv">{T.note(l, "desert-legal")}{cta}</div>
 {legal}
+<p class="desert-legal"><a href="{U('conditions-generales-de-vente')}#art-37">{H.escape(CD.ARTICLE_37[1][l])} · {H.escape(CD.ART[l])} 37</a></p>
 </div></section></main>'''
     return emit(d, 'circuit-desert', main, ['circuit-desert'], page_image=bg_img)
 
@@ -1751,7 +1749,7 @@ def cgv_body_html(l):
     """Cahier v8 §5 — CGV hébergement (1-25) + prestations complémentaires (26-44) + synthèse
     tarifaire (§5.3). L'article 37 (circuit désert) respecte le garde-fou DESERT_CIRCUIT_PUBLISHED :
     visible uniquement en prévisualisation ou une fois le circuit activé en production (cf. §6.5)."""
-    if PREVIEW or DESERT_CIRCUIT_PUBLISHED:
+    if SHOW_DESERT:
         prest = sorted(list(CD.ARTICLES_PRESTATIONS) + [CD.ARTICLE_37], key=lambda a: a[0])
         part2 = CD.CGV_PART2_H[l]
     else:
@@ -2667,7 +2665,7 @@ def main():
         build_confidentialite(l); n += 1
         build_cookies(l); n += 1
         build_404(l)
-        if PREVIEW or DESERT_CIRCUIT_PUBLISHED:
+        if SHOW_DESERT:
             build_desert_page(l); n += 1
     build_rooms()
     # perf (25/11/2026) : variantes mobile/desktop des images de bandeau (cf. responsive_band()),

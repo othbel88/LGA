@@ -334,7 +334,8 @@ check('anciennes pages, anciens scripts et jetons absents', probs)
 
 probs = []
 desert_pages = [u for u in pages if 'circuit-desert' in u]
-if PREVIEW:
+SHOW_DESERT = PREVIEW or os.getenv('LGA_RECETTE_DUNES') == '1'
+if SHOW_DESERT:
     if len(desert_pages) != len(LANGS):
         probs.append(f'prévisualisation : {len(desert_pages)} pages circuit au lieu de {len(LANGS)}')
 else:
@@ -350,7 +351,7 @@ else:
         for v in set(price.values()) - other:
             if re.search(r'(?<!\d)%d(?!\d)' % v, re.sub(r'(\d)[ ., ](?=\d{3})', r'\1', t)):
                 probs.append(f'{u} : tarif du circuit {v}')
-check('circuit désert ' + ('présent en prévisualisation' if PREVIEW else 'absent de la production'), probs)
+check('circuit désert ' + ('présent en recette' if SHOW_DESERT else 'absent de la production'), probs)
 
 # ------------------------------------------------------------------ 6. CGV : renvois et numérotation
 probs = []
@@ -369,7 +370,7 @@ for l in LANGS:
             nums.append(int(m.group()))
     if nums != list(range(1, len(nums) + 1)):
         probs.append(f'{url} : numérotation discontinue {nums}')
-    expected = 44 if PREVIEW else 43
+    expected = 44 if SHOW_DESERT else 43
     if len(nums) != expected:
         probs.append(f'{url} : {len(nums)} articles au lieu de {expected}')
     for m in re.finditer(REF[l], texts[url]):

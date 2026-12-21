@@ -367,29 +367,31 @@ CALC_NO_RATE = _t('Aucun tarif pour ce nombre de voyageurs.', 'No rate available
                    '此旅客人数暂无相应价格。', '해당 인원 수에 대한 요금이 없습니다.', 'Для такого числа путешественников тариф отсутствует.')
 
 LEGAL_MENTION = _t(
- "Les aspects juridiques liés à la commercialisation de ce circuit et à l'identité du prestataire contractuel seront précisés dans un prochain lot. Cette page reste en prévisualisation, sans mise en vente publique.",
- "The legal aspects relating to the commercialisation of this circuit and the identity of the contracting service provider will be specified in a future update. This page remains in preview, with no public sale.",
- "Los aspectos jurídicos relacionados con la comercialización de este circuito y la identidad del prestador contractual se precisarán en un próximo lote. Esta página permanece en previsualización, sin puesta a la venta pública.",
- "Gli aspetti giuridici legati alla commercializzazione di questo tour e all'identità del fornitore contrattuale saranno precisati in un prossimo lotto. Questa pagina resta in anteprima, senza messa in vendita pubblica.",
- "Die rechtlichen Aspekte im Zusammenhang mit der Vermarktung dieser Rundreise und der Identität des Vertragspartners werden in einem zukünftigen Update präzisiert. Diese Seite bleibt eine Vorschau, ohne öffentlichen Verkauf.",
- "سيتم توضيح الجوانب القانونية المتعلقة بتسويق هذه الجولة وهوية الجهة المتعاقدة في دفعة لاحقة. تبقى هذه الصفحة في طور المعاينة، دون طرحها للبيع للعموم.",
- "与本行程商业化及合同服务提供方身份相关的法律事项，将在后续版本中明确。本页面目前仅为预览版本，尚未公开发售。",
- "본 투어의 상업화 및 계약 서비스 제공자의 신원과 관련된 법적 사항은 추후 업데이트에서 명시될 예정입니다. 본 페이지는 현재 미리보기 상태이며, 일반 판매는 진행되지 않습니다.",
- "Юридические аспекты, связанные с коммерциализацией этого маршрута и личностью договорного поставщика услуг, будут уточнены в следующем пакете обновлений. Эта страница остаётся в режиме предпросмотра, без публичной продажи.")
+ "Cette demande ne vaut pas réservation. Nous vous confirmerons les disponibilités et les conditions du voyage avant tout engagement.",
+ "This enquiry is not a booking. We will confirm availability and trip conditions before you commit.",
+ "Esta solicitud no constituye una reserva. Confirmaremos la disponibilidad y las condiciones del viaje antes de que te comprometas.",
+ "La richiesta non costituisce una prenotazione. Confermeremo la disponibilità e le condizioni del viaggio prima di ogni impegno.",
+ "Diese Anfrage ist unverbindlich. Wir bestätigen Verfügbarkeit und Reisebedingungen vor der Buchung.",
+ "هذا الطلب لا يُعدّ حجزًا. سنؤكد لكم التوافر وشروط الرحلة قبل أي التزام.",
+ "提交咨询并不代表预订成功。我们将在您预订前确认行程安排及相关条款。",
+ "문의만으로 예약이 확정되지 않습니다. 예약 전에 가능 여부와 여행 조건을 안내해 드립니다.",
+ "Заявка не является бронированием. До бронирования мы подтвердим наличие мест и условия поездки.")
+
+DATE_LABEL = _t('Date de départ', 'Departure date', 'Fecha de salida', 'Data di partenza', 'Abreisedatum', 'تاريخ المغادرة', '出发日期', '출발일', 'Дата отправления')
 
 CTA = _t('Organiser mon voyage', 'Arrange my trip', 'Organizar mi viaje', 'Organizzare il mio viaggio',
           'Meine Reise organisieren', 'تنظيم رحلتي', '安排我的行程', '여행 예약 문의하기', 'Организовать мою поездку')
 
 WA_MESSAGE = _t(
- "Bonjour, je souhaite organiser le circuit privé Fès-Marrakech via le désert avec le Grand Alcazar. Pourriez-vous me confirmer la disponibilité ? Sens souhaité, date de départ, nombre de voyageurs et montant estimé : ",
- "Hello, I would like to arrange the private Fès-Marrakech desert circuit with Le Grand Alcazar. Could you confirm availability? Direction of choice, departure date, number of travellers and estimated amount: ",
- "Hola, deseo organizar el circuito privado Fez-Marrakech vía el desierto con Le Grand Alcazar. ¿Podrían confirmarme la disponibilidad? Sentido deseado, fecha de salida, número de viajeros e importe estimado: ",
- "Buongiorno, desidero organizzare il tour privato Fès-Marrakech via il deserto con il Grand Alcazar. Potreste confermarmi la disponibilità? Senso desiderato, data di partenza, numero di viaggiatori e importo stimato: ",
- "Guten Tag, ich möchte gerne die private Wüstentour Fès-Marrakesch mit dem Le Grand Alcazar organisieren. Könnten Sie mir die Verfügbarkeit bestätigen? Gewünschte Richtung, Abreisedatum, Anzahl der Reisenden und geschätzter Betrag: ",
- "مرحبًا، أرغب في تنظيم الجولة الخاصة فاس-مراكش عبر الصحراء مع Le Grand Alcazar. هل يمكنكم تأكيد التوفر؟ الاتجاه المرغوب، تاريخ المغادرة، عدد المسافرين والمبلغ التقديري: ",
- "您好，我想与Le Grand Alcazar安排非斯—马拉喀什沙漠私人之旅，请问能否确认是否有空位？请提供所需方向、出发日期、旅客人数及预估金额：",
- "안녕하세요, Le Grand Alcazar와 함께 페스-마라케시 사막 프라이빗 투어를 예약하고 싶습니다. 예약 가능 여부를 확인해 주시겠어요? 희망 방향, 출발 날짜, 여행 인원 수, 예상 금액: ",
- "Здравствуйте, я хотел(а) бы организовать частный маршрут Фес-Марракеш через пустыню с Le Grand Alcazar. Не могли бы вы подтвердить наличие? Нужное направление, дата отправления, количество путешественников и предполагаемая сумма: ")
+ "Bonjour, pourriez-vous me confirmer les disponibilités pour le circuit privé via Merzouga ?",
+ "Hello, could you confirm availability for the private tour via Merzouga?",
+ "Hola, ¿podrían confirmar la disponibilidad del circuito privado por Merzouga?",
+ "Buongiorno, potreste confermare la disponibilità del tour privato via Merzouga?",
+ "Guten Tag, ist die private Tour über Merzouga verfügbar?",
+ "مرحبًا، هل يمكنكم تأكيد توفر الجولة الخاصة عبر مرزوكة؟",
+ "您好，请问经梅尔祖卡的私人行程是否可以预订？",
+ "안녕하세요. 메르주가를 경유하는 프라이빗 투어 예약이 가능한가요?",
+ "Здравствуйте! Подскажите, доступен ли частный тур через Мерзугу?")
 
 CONTACT_CATEGORY_LABEL = {  # "Visite guidée ou excursion" — même option que experiences_data.py
  'fr': 'Visite guidée ou excursion', 'en': 'Guided tour or excursion', 'es': 'Visita guiada o excursión',

@@ -1862,20 +1862,15 @@ ARTICLE_37 = (37, _t('Circuit désert Fès–Marrakech', 'Desert circuit Fès–
         "более; 50 % от 15 (включительно) до менее чем 30 дней; 100 % менее чем за 15 дней; 100 % "
         "при неявке.")),
     ('p', _t(
-        "Les modalités particulières nécessaires sont définies avant l'activation commerciale du "
-        "circuit.",
-        "The specific arrangements required are defined before the circuit's commercial "
-        "activation.",
-        "Las modalidades particulares necesarias se definen antes de la activación comercial del "
-        "circuito.",
-        "Le modalità particolari necessarie sono definite prima dell'attivazione commerciale del "
-        "tour.",
-        "Die erforderlichen besonderen Modalitäten werden vor der kommerziellen Aktivierung der "
-        "Tour festgelegt.",
-        "تُحدَّد الصيغ الخاصة الضرورية قبل التفعيل التجاري للجولة.",
-        "必要的具体安排细节将在该环线旅行正式商用启动前另行确定。",
-        "필요한 세부 운영 사항은 해당 투어의 상업적 운영 개시 전에 결정됩니다.",
-        "Необходимые особые условия определяются до коммерческого запуска тура.")),
+        "La demande de disponibilité ne vaut pas réservation.",
+        "An availability enquiry is not a booking.",
+        "La consulta de disponibilidad no constituye una reserva.",
+        "La richiesta di disponibilità non costituisce una prenotazione.",
+        "Eine Verfügbarkeitsanfrage ist keine Buchung.",
+        "الاستفسار عن التوافر لا يُعدّ حجزًا.",
+        "查询空位并不构成预订。",
+        "예약 가능 여부 문의만으로 예약이 확정되지 않습니다.",
+        "Запрос о наличии мест не является бронированием.")),
 ])
 
 _b(38, _t('Offres de séjour', 'Stay packages', 'Ofertas de estancia', 'Offerte di soggiorno',
