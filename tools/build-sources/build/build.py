@@ -65,7 +65,7 @@ SLUGS = ['notre-histoire', 'suites-chambres-1', 'restaurant', 'commentaires-et-d
 BAND = {
     'histoire': '/assets/media/a0420c_d2fc2f46d8ed46af9432c61e78a296ba_mv2.jpg',
     'suites': '/assets/media/a0420c_8151b30e980a4f7799deabba3e7d8624_mv2.jpg',
-    'restaurant': '/assets/media/bo-table.jpg',
+    'restaurant': '/assets/media/a0420c_068dca474c824e65a9acac7b3c64701b_mv2.jpg',
     
 }
 RESP_URL_PREFIX = '/assets/media/_resp/'
