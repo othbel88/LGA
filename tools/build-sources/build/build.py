@@ -1331,7 +1331,7 @@ def home_main(l, d):
     cards = ''.join(home_room_card(l, slug) for slug in R.ORDER)
     st = f'''<section class="sec dark" id="suites"><div class="in"><div class="sec-top"><div class="sec-head rv"><i class="orn"></i><h2>{H.escape(label('suites-chambres-1'))}</h2><div class="eyebrow">{H.escape(SIG_SUITES[l])}</div>{N.suites_intro(l)}</div></div>
 <div class="rail-wrap rv"><div class="rail" tabindex="0">{cards}</div><div class="rail-nav"><button class="rp" type="button" aria-label="{H.escape(UI.PREV[l])}">‹</button><button class="rn" type="button" aria-label="{H.escape(UI.NEXT[l])}">›</button></div></div>
-<div class="rv" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:24px"><a class="btn hot" style="margin-top:0" href="{HOT}" target="_blank" rel="noopener">{H.escape(UI.SUITES_BUTTON[l])}</a><a class="btn light" style="margin-top:0" href="{U('suites-chambres-1')}">{H.escape(UI.ALL_ROOMS[l])}</a><a class="link arrow" style="margin-top:14px" href="{U('offres-et-sejours')}">{H.escape(OFFERS_NAV[l])}</a></div></div></section>'''
+<div class="rv" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:24px;align-items:center"><a class="btn hot" style="margin-top:0" href="{HOT}" target="_blank" rel="noopener">{H.escape(UI.SUITES_BUTTON[l])}</a><a class="btn light" style="margin-top:0" href="{U('suites-chambres-1')}">{H.escape(UI.ALL_ROOMS[l])}</a><a class="link arrow" style="margin-top:0;padding-top:3px;margin-inline-start:clamp(0px,10vw - 90px,16px)" href="{U('offres-et-sejours')}">{H.escape(OFFERS_NAV[l])}</a></div></div></section>'''
     # 5. Notre Restaurant
     rp = resto.select('.txt p'); rbtn = resto.select_one('.txt a.btn')
     rmain = resto.select_one('.pics img')['src']
