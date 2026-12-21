@@ -1150,6 +1150,16 @@ _RESTO_RETIRED_PHOTOS = [
 
 _RESTO_REAL_PHOTOS = _RESTO_CURATED_PHOTOS
 
+def _resto_menu_footer(l, name):
+    # Keep the notice and action together in the final shared grid row.
+    message = RD.MENU_REQUEST[l].format(menu=name)
+    href = WA + '?text=' + urllib.parse.quote(message, safe='')
+    label = H.escape(RD.MENU_BOOK[l])
+    return (f'<div class="menu-footer" style="display:flex;flex-direction:column;gap:22px;flex:1">'
+            f'<p class="menu-diet">{H.escape(RD.MENU_DIET[l])}</p>'
+            f'<a class="btn hot" style="margin-top:auto;align-self:center;max-width:100%;text-align:center;white-space:normal" '
+            f'href="{href}" target="_blank" rel="noopener" aria-label="{label} — {H.escape(name)} (WhatsApp)">{label}</a></div>')
+
 def _resto_menu_card_html(l, name, price, sections, extra_html=''):
     """sections : liste de (label, contenu_html) pour une carte menu (cahier §2)."""
     if extra_html:
@@ -1159,7 +1169,7 @@ def _resto_menu_card_html(l, name, price, sections, extra_html=''):
     rows = ''.join(f'<div class="menu-sec"><p class="menu-sec-label">{H.escape(lbl)}</p>{body}</div>' for lbl, body in sections)
     return (f'<div class="menu-card"><div class="menu-card-head"><h3>{H.escape(name)}</h3>'
             f'<p class="menu-price">{H.escape(price)} <span class="menu-pp">{H.escape(RD.PRICE_PER_PERSON[l])}</span></p></div>'
-            f'{rows}<p class="menu-diet">{H.escape(RD.MENU_DIET[l])}</p></div>')
+            f'{rows}{_resto_menu_footer(l, name)}</div>')
 
 def _resto_dish_list_html(items, l):
     return '<ul class="menu-dishes">' + ''.join(f'<li>{H.escape(it[l])}</li>' for it in items) + '</ul>'

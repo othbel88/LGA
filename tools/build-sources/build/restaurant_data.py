@@ -282,3 +282,16 @@ CONTACT_PREFILL_MSG = _t(
  "餐桌预订——日期：/ 时间：/ 用餐人数：/ 所选菜单（探索菜单或Table d'Hôtes菜单）：/ 特殊需求：",
  "테이블 예약 — 날짜: / 시간: / 인원수: / 원하시는 메뉴(디스커버리 또는 Table d'Hôtes): / 특별 요청사항: ",
  "Бронирование столика — Дата: / Время: / Количество гостей: / Выбранное меню (Découverte или Table d'Hôtes): / Особые пожелания: ")
+
+MENU_BOOK = _t('Réserver votre table', 'Book your table', 'Reservar su mesa', 'Prenota il tuo tavolo',
+               'Tisch reservieren', 'احجز طاولتك', '预订餐桌', '테이블 예약', 'Забронировать столик')
+MENU_REQUEST = _t(
+    'Bonjour, je souhaite réserver une table au Grand Alcazar pour le {menu}. Pourriez-vous me confirmer la disponibilité ?',
+    'Hello, I would like to book a table at Le Grand Alcazar for the {menu}. Could you confirm availability?',
+    'Hola, quisiera reservar una mesa en Le Grand Alcazar para el {menu}. ¿Podrían confirmarme la disponibilidad?',
+    'Buongiorno, vorrei prenotare un tavolo al Grand Alcazar per il {menu}. Potreste confermarmi la disponibilità?',
+    'Guten Tag, ich möchte im Le Grand Alcazar einen Tisch für das Menü „{menu}“ reservieren. Haben Sie noch einen Tisch frei?',
+    'مرحبًا، أود حجز طاولة في لو غراند ألكازار واختيار «{menu}». هل يمكنكم تأكيد التوفر؟',
+    '您好，我想在 Le Grand Alcazar 预订餐桌，选择「{menu}」。请问还有空位吗？',
+    '안녕하세요. Le Grand Alcazar에서 «{menu}»로 테이블을 예약하고 싶습니다. 예약이 가능할까요?',
+    'Здравствуйте! Хочу забронировать столик в Le Grand Alcazar и выбрать «{menu}». Подскажите, есть ли свободные столики?')
