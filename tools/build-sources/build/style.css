@@ -1359,3 +1359,6 @@ body.preview .mnav{padding-top:88px}
 
 .wb-hammam-photos img:first-child{object-position:50% 71%}
 .wb-hammam-photos img:last-child,.pimg img[src$="hammam-linge-complement-1086.jpg"]{object-position:50% 66%}
+
+.pcard.svc[data-service="rituel-alcazar"] .pb{align-items:stretch;text-align:start}
+.pcard.svc[data-service="rituel-alcazar"] .pb > :is(h3,p){text-align:start;unicode-bidi:normal;margin-inline:0}
