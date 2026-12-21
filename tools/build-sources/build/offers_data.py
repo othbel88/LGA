@@ -4,6 +4,7 @@ COMMERCIAL_SPECIFICATIONS.md §7. Suppression de l'ancien forfait « Parenthèse
 Politique tarifaire strictement sur devis — aucun prix fixe, forfaitaire ou tarif enfant
 inventé nulle part dans ce module."""
 
+import transport_data as T
 from commercial import with_transfer_confirm
 
 LANGS = ['fr', 'en', 'es', 'it', 'de', 'ar', 'zh', 'ko', 'ru']
@@ -384,16 +385,7 @@ TARIFF_POLICY_TEXT = _t(
  "每款套餐均需直接向我们预订，并提供个性化报价——没有固定价格，也没有“起价”说法。报价将综合考虑入住日期、房型类别、旅客人数、儿童年龄及所选服务项目。付款、变更及取消条款将随报价一并告知。",
  "모든 패키지는 저희 리아드와 직접 예약하며, 맞춤형 견적을 통해 안내됩니다. 고정 가격이나 '~부터' 요금은 없습니다. 견적은 날짜, 객실 등급, 여행 인원, 자녀 연령, 선택하신 서비스를 종합적으로 고려합니다. 결제, 변경, 취소 조건은 견적과 함께 안내해 드립니다.",
  "Каждое предложение бронируется напрямую у нас и сопровождается индивидуальным расчётом — без фиксированной цены или тарифа «от». Расчёт учитывает даты, категорию номера, количество путешественников, возраст детей и выбранные услуги. Условия оплаты, изменения и отмены сообщаются вместе с вашим расчётом.")
-TARIFF_ELIGIBILITY_NOTE = _t(
- "Transfert aéroport offert : les deux offres de 2 nuits ne l'incluent pas automatiquement (éligibles seulement si le séjour est prolongé à 3 nuits ou plus, et si la date d'arrivée correspond à la basse ou moyenne saison) ; les offres de 3 et 4 nuits y sont éligibles dans les mêmes conditions de saison.",
- "Complimentary airport transfer: the two 2-night offers do not automatically include it (eligible only if the stay is extended to 3 nights or more, and if the arrival date falls in the low or mid season); the 3- and 4-night offers are eligible under the same season conditions.",
- "Traslado al aeropuerto de cortesía: las dos ofertas de 2 noches no lo incluyen automáticamente (elegibles solo si la estancia se prolonga a 3 noches o más, y si la fecha de llegada corresponde a temporada baja o media); las ofertas de 3 y 4 noches son elegibles en las mismas condiciones de temporada.",
- "Transfer aeroportuale offerto: le due offerte di 2 notti non lo includono automaticamente (idonee solo se il soggiorno è prolungato a 3 notti o più, e se la data di arrivo corrisponde alla bassa o media stagione); le offerte di 3 e 4 notti sono idonee alle stesse condizioni di stagione.",
- "Kostenloser Flughafentransfer: Die beiden 2-Nächte-Angebote beinhalten ihn nicht automatisch (nur berechtigt, wenn der Aufenthalt auf 3 Nächte oder mehr verlängert wird und das Ankunftsdatum in die Neben- oder Zwischensaison fällt); die 3- und 4-Nächte-Angebote sind unter denselben Saisonbedingungen berechtigt.",
- "النقل المجاني من المطار: لا يشمل العرضان لليلتين هذا النقل تلقائيًا (يحق الاستفادة منه فقط إذا مُددت الإقامة إلى 3 ليالٍ أو أكثر، وكان تاريخ الوصول يوافق الموسم المنخفض أو المتوسط)؛ أما عروض 3 و4 ليالٍ فتستفيد منه وفق نفس شروط الموسم.",
- "免费机场接机：两款2晚套餐不自动包含此服务（仅当住宿延长至3晚及以上，且抵达日期在淡季或平季时方可享有）；3晚及4晚套餐在相同季节条件下可享有此服务。",
- "무료 공항 영접: 2박 패키지 두 가지는 자동으로 포함되지 않습니다(3박 이상으로 연장하고, 도착일이 비수기 또는 중간 시즌에 해당하는 경우에만 적용). 3박 및 4박 패키지는 동일한 시즌 조건 하에 적용됩니다.",
- "Бесплатный трансфер из аэропорта: два предложения на 2 ночи не включают его автоматически (право на него возникает только при продлении пребывания до 3 ночей и более, и если дата заезда приходится на низкий или средний сезон); предложения на 3 и 4 ночи имеют право на него при тех же сезонных условиях.")
+TARIFF_ELIGIBILITY_NOTE = T.OFFERS
 TARIFF_ELIGIBILITY_NOTE = with_transfer_confirm(TARIFF_ELIGIBILITY_NOTE)
 
 # ---------------------------------------------------------------------------

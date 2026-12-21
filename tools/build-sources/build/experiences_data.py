@@ -6,6 +6,7 @@ français (langue source autorisée) vers les 8 autres langues du site, même re
 restaurant_data.py / wellbeing_data.py."""
 
 LANGS = ['fr', 'en', 'es', 'it', 'de', 'ar', 'zh', 'ko', 'ru']
+import transport_data as T
 from commercial import t as _t, with_transfer_confirm
 
 # ---------------------------------------------------------------------------
@@ -405,16 +406,7 @@ U5_PRIV_SURTITLE = _t('Les Privilèges Alcazar', 'The Alcazar Privileges', 'Los 
 U5_PRIV_TITLE = _t('Votre arrivée, offerte', 'Your arrival, on us', 'Su llegada, de regalo',
                     'Il vostro arrivo, offerto', 'Ihre Ankunft, geschenkt', 'وصولكم على حسابنا',
                     '免费接机，欢迎抵达', '도착, 무료로 제공해 드립니다', 'Ваш трансфер при заезде — в подарок')
-U5_PRIV_TEXT = _t(
- "Transfert aéroport offert à l'arrivée pour toute réservation directe d'au moins 3 nuits, pour une arrivée en basse ou moyenne saison. Un seul transfert offert par réservation ; le trajet retour n'est pas inclus.",
- "Complimentary airport transfer on arrival for any direct booking of 3 nights or more, for an arrival during the low or mid season. One complimentary transfer per booking; the return trip is not included.",
- "Traslado al aeropuerto de cortesía a la llegada para toda reserva directa de 3 noches o más, para una llegada en temporada baja o media. Un solo traslado de cortesía por reserva; el trayecto de regreso no está incluido.",
- "Transfer aeroportuale offerto all'arrivo per qualsiasi prenotazione diretta di almeno 3 notti, per un arrivo in bassa o media stagione. Un solo transfer offerto per prenotazione; il tragitto di ritorno non è incluso.",
- "Kostenloser Flughafentransfer bei Ankunft für jede Direktbuchung von mindestens 3 Nächten, bei Ankunft in der Neben- oder Zwischensaison. Nur ein kostenloser Transfer pro Buchung; die Rückfahrt ist nicht inbegriffen.",
- "نقل مجاني من المطار عند الوصول لكل حجز مباشر لمدة 3 ليالٍ على الأقل، بشرط أن يكون الوصول في الموسم المنخفض أو المتوسط. يُقدَّم نقل مجاني واحد فقط لكل حجز؛ لا تشمل رحلة العودة.",
- "凡直接预订3晚及以上，且抵达日期在淡季或平季，均可享受免费机场接机服务。每次预订仅限一次免费接送，返程不包含在内。",
- "저희와 직접 3박 이상 예약하시고, 비수기 또는 중간 시즌에 도착하시는 경우 공항 무료 영접 서비스를 제공해 드립니다. 예약당 무료 전용 차량은 1회 제공되며, 귀국 시 이동은 포함되지 않습니다.",
- "Бесплатный трансфер из аэропорта при заезде для любого прямого бронирования от 3 ночей, при заезде в низкий или средний сезон. Один бесплатный трансфер на одно бронирование; обратная поездка не включена.")
+U5_PRIV_TEXT = T.DETAIL
 U5_PRIV_TEXT = with_transfer_confirm(U5_PRIV_TEXT)
 
 U5_CTA = _t('Organiser mon transfert', 'Arrange my transfer', 'Organizar mi traslado',

@@ -9,6 +9,7 @@ Les tarifs de massage standard (350 MAD / 30 min, 500 MAD / 1 h) sont repris tel
 identique au cahier des charges §14) — tarifs privilège = -10 %, calculés ici une seule fois.
 """
 
+import transport_data as T
 import commercial as C
 from commercial import with_transfer_confirm
 from rooms_data import LANGS, _t
@@ -268,29 +269,9 @@ BENEFITS = [
  # condition est formulée ici de façon qualitative (« hors haute saison ») plutôt qu'avec des dates
  # chiffrées inventées. Point signalé dans les points bloquants de la livraison finale.
  dict(key='airport_transfer', icon='pv_transfer',
-   title=_t('Transfert aéroport offert', 'Complimentary Airport Transfer', 'Traslado al aeropuerto de cortesía',
-             'Transfer aeroportuale in omaggio', 'Kostenloser Flughafentransfer', 'نقل مجاني من/إلى المطار',
-             '免费机场接送', '공항 셔틀 무료 제공', 'Бесплатный трансфер из аэропорта'),
-   desc=with_transfer_confirm(_t(
-     "Pour tout séjour de 3 nuits ou plus réservé en direct, avec une date d’arrivée en dehors de la haute saison, bénéficiez d’un transfert aéroport offert (trajet aller uniquement, un transfert par réservation). Cumulable avec les autres Privilèges Alcazar.",
-     "For any stay of 3 nights or more booked directly, with an arrival date outside high season, enjoy a complimentary airport transfer (one-way only, one transfer per booking). Can be combined with the other Alcazar Privileges.",
-     "Para toda estancia de 3 noches o más reservada en directo, con una fecha de llegada fuera de temporada alta, disfrute de un traslado al aeropuerto de cortesía (solo trayecto de ida, un traslado por reserva). Acumulable con los demás Privilegios Alcazar.",
-     "Per qualsiasi soggiorno di 3 notti o più prenotato direttamente, con data di arrivo al di fuori dell’alta stagione, beneficiate di un transfer aeroportuale in omaggio (solo andata, un transfer per prenotazione). Cumulabile con gli altri Privilegi Alcazar.",
-     "Für jeden direkt gebuchten Aufenthalt ab 3 Nächten mit einem Ankunftsdatum außerhalb der Hochsaison erhalten Sie einen kostenlosen Flughafentransfer (nur Hinfahrt, ein Transfer pro Buchung). Kombinierbar mit den anderen Alcazar-Privilegien.",
-     "لكل إقامة من 3 ليالٍ فأكثر محجوزة مباشرة، وبتاريخ وصول خارج موسم الذروة، استفيدوا من نقل مجاني من المطار (اتجاه واحد فقط، نقل واحد لكل حجز). يمكن الجمع بينه وبين باقي امتيازات Alcazar.",
-     "凡直接预订3晚及以上、抵达日期不在旺季的住宿，均可享受免费机场接送服务（仅限单程，每笔预订限一次）。可与其他Alcazar尊享礼遇叠加使用。",
-     "다이렉트로 3박 이상 예약하시고 도착일이 성수기가 아닌 경우, 공항 셔틀을 무료로 제공해 드립니다(편도 1회, 예약당 1회 한정). 다른 Alcazar 특전과 함께 이용하실 수 있습니다.",
-     "При прямом бронировании проживания на 3 ночи и более с датой заезда вне высокого сезона вы получаете бесплатный трансфер из аэропорта (только в одну сторону, один трансфер на одно бронирование). Можно сочетать с другими привилегиями Alcazar.")),
-   desc_short=_t(
-     "Dès 3 nuits réservées en direct, hors haute saison : transfert aéroport offert (aller, 1 par réservation).",
-     "From 3 nights booked direct, outside high season: complimentary airport transfer (one-way, 1 per booking).",
-     "Desde 3 noches reservadas en directo, fuera de temporada alta: traslado al aeropuerto de cortesía (ida, 1 por reserva).",
-     "Da 3 notti prenotate direttamente, fuori alta stagione: transfer aeroportuale in omaggio (andata, 1 per prenotazione).",
-     "Ab 3 direkt gebuchten Nächten, außerhalb der Hochsaison: kostenloser Flughafentransfer (Hinfahrt, 1 pro Buchung).",
-     "ابتداءً من 3 ليالٍ محجوزة مباشرة، خارج موسم الذروة: نقل مجاني من المطار (اتجاه واحد، نقل واحد لكل حجز).",
-     "直接预订3晚起，非旺季期间：免费机场接送（单程，每笔预订1次）。",
-     "다이렉트 3박 이상, 비성수기: 공항 셔틀 무료 제공(편도, 예약당 1회).",
-     "От 3 ночей при прямом бронировании, вне высокого сезона: бесплатный трансфер из аэропорта (в одну сторону, 1 на бронирование).")),
+   title=T.TITLE,
+   desc=with_transfer_confirm(T.FULL),
+   desc_short=T.DETAIL),
 ]
 
 CTA_PRIMARY = _t('Réserver mon séjour', 'Book My Stay', 'Reservar mi estancia', 'Prenotare il mio soggiorno',
@@ -440,13 +421,7 @@ BANNER_ITEMS = [
  dict(icon='pv_pricematch', text=_t('Garantie d’alignement tarifaire.', 'Price Match Guarantee.',
       'Garantía de alineación tarifaria.', 'Garanzia di allineamento tariffario.', 'Preisanpassungsgarantie.',
       'ضمان مطابقة السعر.', '价格匹配保证。', '가격 매칭 보장.', 'Гарантия соответствия цены.')),
- dict(icon='pv_transfer', text=_t('Transfert aéroport offert dès 3 nuits, sous conditions.',
-      'Complimentary airport transfer from 3 nights, conditions apply.',
-      'Traslado al aeropuerto de cortesía desde 3 noches, bajo condiciones.',
-      'Transfer aeroportuale in omaggio da 3 notti, con condizioni.',
-      'Kostenloser Flughafentransfer ab 3 Nächten, unter bestimmten Bedingungen.',
-      'نقل مجاني من المطار ابتداءً من 3 ليالٍ، وفق شروط.', '住满3晚起可享受免费机场接送（附条件）。',
-      '3박 이상 시 조건부로 공항 셔틀 무료 제공.', 'Бесплатный трансфер из аэропорта от 3 ночей, при соблюдении условий.')),
+ dict(icon='pv_transfer', text=T.SHORT),
  dict(icon='pv_earlyin', text=_t('Arrivée anticipée et départ tardif selon disponibilité.',
       'Early check-in and late check-out, subject to availability.',
       'Entrada anticipada y salida tardía según disponibilidad.',
@@ -661,15 +636,7 @@ TERMS_BULLETS = [
     '符合条件的住客在入住期间享受按摩和摩洛哥蒸汽浴9折优惠。吹风造型不参与优惠。本优惠不可与同一项目的其他优惠叠加使用。 Alcazar 尊享仪式同样享受9折优惠。',
     '해당 조건을 충족하는 투숙객은 숙박 기간 중 마사지와 하맘을 10% 할인받으실 수 있습니다. 헤어 드라이는 제외되며 동일한 서비스의 다른 할인과 중복 적용되지 않습니다. 알카사르 리추얼에도 10% 할인이 적용됩니다.',
     'Гости, отвечающие условиям программы, получают скидку 10% на массаж и хаммам во время проживания. Укладка феном исключена. Скидка не суммируется с другими акциями на ту же процедуру. Скидка 10% действует и на ритуал «Алькасар».'),
- _t("Le transfert aéroport offert s’applique uniquement au trajet aller, à raison d’un transfert par réservation, pour un séjour de 3 nuits ou plus dont la date d’arrivée se situe en dehors de la haute saison ; il n’inclut pas le trajet retour.",
-    "The complimentary airport transfer applies to the outbound journey only, limited to one transfer per booking, for a stay of 3 nights or more with an arrival date outside high season; it does not include the return journey.",
-    "El traslado al aeropuerto de cortesía se aplica únicamente al trayecto de ida, a razón de un traslado por reserva, para una estancia de 3 noches o más con una fecha de llegada fuera de temporada alta; no incluye el trayecto de vuelta.",
-    "Il transfer aeroportuale in omaggio si applica solo al tragitto di andata, nella misura di un transfer per prenotazione, per un soggiorno di 3 notti o più con data di arrivo al di fuori dell'alta stagione; non include il tragitto di ritorno.",
-    "Der kostenlose Flughafentransfer gilt nur für die Hinfahrt, begrenzt auf einen Transfer pro Buchung, für einen Aufenthalt ab 3 Nächten mit Ankunftsdatum außerhalb der Hochsaison; die Rückfahrt ist nicht inbegriffen.",
-    "ينطبق النقل المجاني من المطار على اتجاه الذهاب فقط، بمعدل نقل واحد لكل حجز، لإقامة من 3 ليالٍ فأكثر بتاريخ وصول خارج موسم الذروة؛ ولا يشمل رحلة العودة.",
-    "免费机场接送仅适用于单程（抵达），每笔预订限一次，须为3晚及以上、抵达日期不在旺季的住宿；不包含返程接送。",
-    "공항 셔틀 무료 제공은 도착 편도에만 적용되며 예약당 1회로 제한되고, 3박 이상 및 도착일이 성수기가 아닌 경우에 한해 제공됩니다. 출발(귀국) 편은 포함되지 않습니다.",
-    "Бесплатный трансфер из аэропорта предоставляется только в одну сторону (при прибытии), не более одного трансфера на бронирование, при проживании от 3 ночей с датой заезда вне высокого сезона; обратный трансфер не включён."),
+ T.DETAIL,
  _t("Les offres exclusives sont soumises à leurs conditions spécifiques et aux disponibilités.",
     "Exclusive offers are subject to their own specific conditions and availability.",
     "Las ofertas exclusivas están sujetas a sus propias condiciones específicas y a la disponibilidad.",

@@ -4,6 +4,7 @@
 Ils remplacent les libellés hérités des pages Wix. Registres formels (vous, usted, voi, Sie), chinois simplifié.
 Traductions non relues par des locuteurs natifs.
 """
+import transport_data as T
 from commercial import t as _t
 
 BOOK = _t('Réserver', 'Book Now', 'Reservar', 'Prenotare', 'Reservieren', 'احجز', '预订', '예약', 'Забронировать')
@@ -188,7 +189,7 @@ CATEGORIES = [
     ('restaurant', _t('Restaurant : table ou repas', 'Restaurant: table or meal', 'Restaurante: mesa o comida', 'Ristorante: tavolo o pasto', 'Restaurant: Tisch oder Mahlzeit', 'المطعم: مائدة أو وجبة', '餐厅：订位或用餐', '레스토랑: 좌석·식사', 'Ресторан: стол или трапеза')),
     ('bien-etre', _t('Bien-être : hammam, massage, brushing', 'Wellness: hammam, massage, blow-dry', 'Bienestar: hammam, masaje, peinado', 'Benessere: hammam, massaggio, piega', 'Wellness: Hammam, Massage, Föhnen', 'العناية: حمام، تدليك، تصفيف الشعر', '养生：哈曼、按摩、吹风造型', '웰니스: 하맘, 마사지, 블로우드라이', 'Велнес: хаммам, массаж, укладка')),
     ('experiences', _t('Expériences : visites, ateliers, excursions', 'Experiences: tours, workshops, excursions', 'Experiencias: visitas, talleres, excursiones', 'Esperienze: visite, laboratori, escursioni', 'Erlebnisse: Führungen, Workshops, Ausflüge', 'التجارب: جولات وورشات ورحلات', '体验：游览、工坊、短途旅行', '체험: 투어, 워크숍, 당일 여행', 'Впечатления: экскурсии, мастер-классы, поездки')),
-    ('transfert', _t('Transfert aéroport ou gare', 'Airport or station transfer', 'Traslado al aeropuerto o la estación', 'Trasferimento aeroporto o stazione', 'Flughafen- oder Bahnhofstransfer', 'النقل من المطار أو المحطة', '机场或火车站接送', '공항·기차역 픽업', 'Трансфер из аэропорта или с вокзала')),
+    ('transfert', T.SUBJECT),
     ('offre', _t('Offre de séjour', 'Stay offer', 'Oferta de estancia', 'Offerta soggiorno', 'Aufenthaltsangebot', 'عرض إقامة', '住宿套餐', '숙박 패키지', 'Предложение для проживания')),
     ('tarif', _t('Garantie d’alignement tarifaire', 'Price match guarantee', 'Garantía de igualación de precio', 'Garanzia di allineamento tariffario', 'Preisanpassungsgarantie', 'ضمان مطابقة السعر', '价格匹配保障', '최저가 맞춤 보장', 'Гарантия соответствия цены')),
     ('partenariat', _t('Partenariat ou presse', 'Partnership or press', 'Colaboración o prensa', 'Collaborazione o stampa', 'Partnerschaft oder Presse', 'شراكة أو صحافة', '合作或媒体', '제휴·언론', 'Партнёрство или пресса')),

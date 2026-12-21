@@ -9,6 +9,7 @@ from bs4 import BeautifulSoup
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import commercial as C
 import native as N
+import transport_data as T
 import redirects as RDR
 import hashlib
 import urllib.parse
@@ -280,7 +281,7 @@ def experiences_full_html(l, U):
                                   **N.medina_photo(l, 'full'))
     c3 = _exp_activity_card_html(l, ED.U1_RAMPARTS_TITLE[l], ED.U1_RAMPARTS_SIG[l], ED.U1_RAMPARTS_DESC[l],
                                   ED.U_PRICE_VEHICLE[l].format(p=V('exp.ramparts')), C.hours(l, 'exp.ramparts'),
-                                  extra_html=_exp_stops_html(ED.U1_RAMPARTS_STOPS[l]),
+                                  extra_html=_exp_stops_html(ED.U1_RAMPARTS_STOPS[l]) + T.note(l, 'exp-note'),
                                   img='/assets/media/lga-exp-fes-panorama.jpg', img_alt=ED.U1_RAMPARTS_TITLE[l])
     u1 = (f'<div class="wb-sec exp-sec rv"><h2>{H.escape(ED.U1_TITLE[l])}</h2>'
           f'<div class="exp-grid">{c1}{c2}{c3}</div></div>')
@@ -311,7 +312,7 @@ def experiences_full_html(l, U):
                                   img_attrs='width="900" height="576" srcset="/assets/media/lga-exp-chefchaouen-450.webp 450w, /assets/media/lga-exp-chefchaouen.webp 900w" sizes="(max-width: 760px) 90vw, 400px"')
     u3 = (f'<div class="wb-sec exp-sec rv"><h2>{H.escape(ED.U3_TITLE[l])}</h2>'
           f'<div class="exp-grid">{e1}{e2}{e3}</div>'
-          f'<p class="exp-note exp-note-center">{H.escape(ED.U3_CONDITIONS[l])}</p></div>')
+          f'<p class="exp-note exp-note-center">{H.escape(ED.U3_CONDITIONS[l])}</p><p class="exp-note exp-note-center">{H.escape(T.PRO[l])}</p></div>')
 
     # Univers 4 — Des dunes aux cités impériales (teaser → page dédiée §5). Page + CTA
     # commerciaux liés au circuit désert : visibles seulement tant que PREVIEW ou
@@ -334,9 +335,9 @@ def experiences_full_html(l, U):
           f'<div class="exp-transfer-card"><p class="exp-transfer-label">{H.escape(ED.U5_AIRPORT_LABEL[l])}</p>'
           f'<p class="exp-price">{H.escape(ED.U5_AIRPORT_PRICE[l])}</p></div>'
           f'<div class="exp-transfer-card"><p class="exp-transfer-label">{H.escape(ED.U5_TRAIN_LABEL[l])}</p>'
-          f'<p class="exp-price">{H.escape(ED.U5_TRAIN_PRICE[l])}</p></div></div>'
+          f'<p class="exp-price">{H.escape(ED.U5_TRAIN_PRICE[l])}</p></div></div>{T.quote_block(l, N.path(l, "contact"))}'
           f'<div class="pv-wellness"><p class="eyebrow">{H.escape(ED.U5_PRIV_SURTITLE[l])}</p>'
-          f'<h3>{H.escape(ED.U5_PRIV_TITLE[l])}</h3><p class="pv-wellness-text">{H.escape(ED.U5_PRIV_TEXT[l])}</p></div>'
+          f'<h3>{H.escape(ED.U5_PRIV_TITLE[l])}</h3><p class="pv-wellness-text">{H.escape(ED.U5_PRIV_TEXT[l])}</p></div>{T.note(l)}'
           f'<a class="btn hot" href="{wa_transfer}" target="_blank" rel="noopener">{H.escape(ED.U5_CTA[l])}</a></div>')
 
     access_note = f'<p class="exp-access-note rv">{H.escape(ED.ACCESS_NOTE[l])}</p>'
@@ -866,7 +867,7 @@ def head(d, page_key, active_url, page_image=None):
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48.png"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 {font_preloads(d['lang'])}
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="/css/style.css?v={VER}">{ld}{N.MASSAGE_STYLE if d['body'].split()[0] in ('p-home', 'p-bienetre') else ''}</head>
+<link rel="stylesheet" href="/css/style.css?v={VER}">{ld}{T.CONTACT_STYLE if d['body'].startswith('p-contact ') else ''}{N.MASSAGE_STYLE if d['body'].split()[0] in ('p-home', 'p-bienetre') else ''}</head>
 <body class="{d['body']}{' preview' if PREVIEW else ''}">
 {'<div class="preview-banner">APERÇU DE TRAVAIL — PAS LA VERSION EN LIGNE — NE PAS INDEXER</div>' if PREVIEW else ''}
 '''
@@ -1475,7 +1476,7 @@ def build_gallery_page(l):
     main = f'<main id="main">{band}<section class="page">{filter_html}<div class="gal-sec" style="margin-top:0">{gal_inner}<div class="collage">{legacy_room_pics}{resto_collage}</div></div></section></main>'
     return emit(d, 'galerie', main, ['galerie'], page_image=bg_img)
 
-def _offer_card_html(l, pre, photo, surt, title, sig, duration, desc, inclus, cta_label, extra_note=''):
+def _offer_card_html(l, pre, photo, surt, title, sig, duration, desc, inclus, cta_label, extra_note='', transport=False):
     import urllib.parse
     wa_msg = OD.WA_MESSAGE.get(l, OD.WA_MESSAGE['fr']).format(offer=title)
     wa_href = f'{WA}?text={urllib.parse.quote(wa_msg)}'
@@ -1487,7 +1488,8 @@ def _offer_card_html(l, pre, photo, surt, title, sig, duration, desc, inclus, ct
             f'<div class="offer-body"><p class="offer-eyebrow">{H.escape(surt)}</p><h2>{H.escape(title)}</h2>'
             f'<p class="sig">{H.escape(sig)}</p><p class="offer-duration">{H.escape(duration)}</p>'
             f'<p class="offer-desc">{H.escape(desc)}</p><ul class="offer-inclus">{inclus_html}</ul>{note_html}'
-            f'<div class="offer-cta"><a class="btn hot" href="{wa_href}" target="_blank" rel="noopener">{H.escape(cta_label)} (WhatsApp)</a>'
+            + (T.note(l, 'offer-note') if transport else '')
+            + f'<div class="offer-cta"><a class="btn hot" href="{wa_href}" target="_blank" rel="noopener">{H.escape(cta_label)} (WhatsApp)</a>'
             f'<a class="btn ghost" href="{contact_href}">{H.escape(cta_label)}</a></div></div></div>')
 
 def build_offers_page(l):
@@ -1517,7 +1519,7 @@ def build_offers_page(l):
         elif i == 3:  # Fès en Famille — rappel des 2 excursions au choix (une seule incluse)
             extra = f"{OD.O4_EXCURSION_A[l]} — {OD.O4_EXCURSION_B[l]}. " + OD.CONNECTING_ROOMS_NOTE[l]
         cards_html += _offer_card_html(l, pre, OD.OFFER_PHOTOS[i], surt[l], ttl[l], sig[l], dur[l],
-                                        dsc[l], inclus[l], cta[l], extra)
+                                        dsc[l], inclus[l], cta[l], extra, transport=i in (2, 3))
 
     tariff = (f'<div class="offer-tariff rv"><h2>{H.escape(OD.TARIFF_POLICY_TITLE[l])}</h2>'
               f'<p>{H.escape(OD.TARIFF_POLICY_TEXT[l])}</p>'
@@ -1628,7 +1630,7 @@ sel.addEventListener('change',upd);upd();}})();</script>'''
 {tarifs}
 {calc}
 {inclus}
-<div class="desert-cta-wrap rv">{cta}</div>
+<div class="desert-cta-wrap rv">{T.note(l, "desert-legal")}{cta}</div>
 {legal}
 </div></section></main>'''
     return emit(d, 'circuit-desert', main, ['circuit-desert'], page_image=bg_img)
@@ -1734,6 +1736,8 @@ def _cgv_article_html(num, title, blocks, l):
         elif kind == 'table':
             rows = ''.join(f'<tr><td>{H.escape(a[l])}</td><td>{H.escape(b[l])}</td></tr>' for a, b in payload)
             body += f'<table class="legal-table" tabindex="0"><tbody>{rows}</tbody></table>'
+    if num == 36:
+        body = T.clause(l) + body
     anchor = f'art-{num}'
     return (f'<div class="legal-art" id="{anchor}"><h3>{H.escape(CD.ART[l])} {num} — '
             f'{H.escape(title[l])}</h3>{body}</div>')

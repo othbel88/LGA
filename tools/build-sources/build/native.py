@@ -5,6 +5,7 @@ Remplacent les éléments hérités des pages Wix (menus, pied de page, formulai
 réservation). Les valeurs viennent de commercial.py, les textes de ui_data.py, les titres de seo_data.py.
 """
 import services_data as SD
+import transport_data as T
 import html as H
 import json
 
@@ -169,7 +170,7 @@ def services(l):
         dict(id='medina-journee', cat='experiences', name=ED.U1_MEDINA_FULL_TITLE[l], price=group.replace('{p}', money('exp.medina_full')),
              meta=[C.hours(l, 'exp.medina_full')], **medina_photo(l, 'full'), slots='day'),
         dict(id='remparts', cat='experiences', name=ED.U1_RAMPARTS_TITLE[l], price=vehicle.replace('{p}', money('exp.ramparts')),
-             meta=[C.hours(l, 'exp.ramparts')], img='/assets/media/lga-exp-fes-panorama.jpg', slots='day'),
+             meta=[C.hours(l, 'exp.ramparts'), T.PARTNER[l]], img='/assets/media/lga-exp-fes-panorama.jpg', slots='day'),
         dict(id='atelier-cuisine', cat='experiences', name=ED.U2_COOKING_TITLE[l], price=person.format(p=money('exp.cooking')),
              meta=[C.hours(l, 'exp.cooking')], img='/assets/media/lga-exp-cuisine-pate.jpg', slots='day'),
         dict(id='atelier-zellige', cat='experiences', name=ED.U2_ZELLIGE_TITLE[l], price=person.format(p=money('exp.zellige')),
@@ -304,6 +305,7 @@ def contact_main(l):
         + field('message', U.F_MESSAGE[l], f'<textarea {attrs("message", True)} rows="6" maxlength="5000"></textarea>', True, 'full')
         + f'<input type="hidden" name="lang" value="{l}">'
         + '<input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">'
+        + T.contact_note(l)
         + f'<div class="form-status full" role="status" aria-live="polite"></div>'
         + f'<button type="submit" class="btn">{esc(U.F_SEND[l])}</button>'
         + f'<a class="btn ghost mailto-fb" href="mailto:{C.EMAIL}" hidden>{esc(U.F_MAILTO[l])}</a>'
