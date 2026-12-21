@@ -1050,15 +1050,9 @@ _RESTO_CURATED_PHOTOS = [
         'Hackfleischbällchen (Kefta) in Tomatensauce.', 'كفتة باللحم بصلصة الطماطم.',
         '番茄酱肉丸（Kefta）。', '토마토 소스 미트볼(케프타).', 'Фрикадельки (кефта) в томатном соусе.')),
     ('/assets/media/a0420c_c80e9efa578c4df9b666e792db03f09a_mv2.jpg',
-     _t('Tajine d’agneau aux pruneaux.', 'Lamb tagine with prunes.', 'Tajín de cordero con ciruelas pasas.',
-        'Tajine di agnello alle prugne.', 'Lamm-Tajine mit Pflaumen.', 'طاجين الحمل بالبرقوق.',
-        '李子炖羊肉塔吉锅。', '자두를 곁들인 양고기 타진.', 'Тажин из баранины с черносливом.')),
+     _t('Couscous aux légumes', 'Vegetable couscous', 'Cuscús con verduras', 'Couscous alle verdure', 'Gemüsecouscous', 'كسكس بالخضار', '蔬菜库斯库斯', '채소 쿠스쿠스', 'Кускус с овощами')),
     ('/assets/media/lga-tajine-pruneaux.jpg',
-     _t('Tajine mijoté, servi dans sa vaisselle traditionnelle.', 'A slow-cooked tajine, served in its traditional dish.',
-        'Tajín cocinado a fuego lento, servido en su vajilla tradicional.', 'Tajine cotto lentamente, servito nel suo piatto tradizionale.',
-        'Langsam geschmorte Tajine, serviert im traditionellen Tongeschirr.', 'طاجين مطهو ببطء، يُقدَّم في إنائه التقليدي.',
-        '慢炖塔吉锅菜肴，盛放于传统器皿中。', '전통 그릇에 담겨 나오는 은근히 졸인 타진.',
-        'Тажин долгого томления, поданный в традиционной посуде.')),
+     _t('Tajine aux pruneaux', 'Tagine with prunes', 'Tajín con ciruelas pasas', 'Tajine alle prugne', 'Tajine mit Trockenpflaumen', 'طاجين بالبرقوق', '西梅塔吉锅', '건자두 타진', 'Тажин с черносливом')),
     ('/assets/media/lga-tajine-tomate.jpg',
      _t('Tajine mijoté à la tomate, à la façon marocaine.', 'A tomato-based tajine, cooked the Moroccan way.',
         'Tajín de tomate, cocinado a la manera marroquí.', 'Tajine al pomodoro, cotto alla maniera marocchina.',
@@ -1234,9 +1228,9 @@ def restaurant_full_html(l):
         (RD.LABEL_DRINKS[l], _resto_dish_list_html(RD.DRINKS_TABLEHOTES, l)),
     ])
 
-    gallery = '<div class="pgrid resto-gallery">' + ''.join(
-        f'<figure class="pcard dish"><div class="pimg"><img src="{src}" alt="{H.escape(cap[l])}" loading="lazy"></div>'
-        f'<figcaption class="pb"><p class="pm">{H.escape(cap[l])}</p></figcaption></figure>'
+    gallery = '<div class="collage resto-gallery">' + ''.join(
+        f'<a class="gi dish" href="{src}" data-g="table" data-t="{H.escape(cap[l])}">'
+        f'<img src="{src}" alt="{H.escape(cap[l])}" loading="lazy"><span aria-hidden="true">{H.escape(cap[l])}</span></a>'
         for src, cap in _RESTO_REAL_PHOTOS) + '</div>'
 
     import urllib.parse
