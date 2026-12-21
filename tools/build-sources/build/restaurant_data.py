@@ -273,15 +273,15 @@ CONTACT_CATEGORY_LABEL = {  # doit correspondre exactement à l'option "Table / 
 }
 
 CONTACT_PREFILL_MSG = _t(
- "Réservation table — Date : / Heure : / Nombre de convives : / Menu souhaité (Découverte ou Table d'hôtes) : / Demandes particulières : ",
- "Table reservation — Date: / Time: / Number of guests: / Menu of choice (Discovery or Table d'Hôtes): / Special requests: ",
- "Reserva de mesa — Fecha: / Hora: / Número de comensales: / Menú deseado (Descubrimiento o Table d'Hôtes): / Peticiones especiales: ",
- "Prenotazione tavolo — Data: / Ora: / Numero di ospiti: / Menu desiderato (Scoperta o Table d'Hôtes): / Richieste particolari: ",
- "Tischreservierung — Datum: / Uhrzeit: / Personenzahl: / Gewünschtes Menü (Entdeckung oder Table d'Hôtes): / Besondere Wünsche: ",
- "حجز طاولة — التاريخ: / الوقت: / عدد الضيوف: / القائمة المرغوبة (الاكتشاف أو مائدة الضيوف): / طلبات خاصة: ",
- "餐桌预订——日期：/ 时间：/ 用餐人数：/ 所选菜单（探索菜单或Table d'Hôtes菜单）：/ 特殊需求：",
- "테이블 예약 — 날짜: / 시간: / 인원수: / 원하시는 메뉴(디스커버리 또는 Table d'Hôtes): / 특별 요청사항: ",
- "Бронирование столика — Дата: / Время: / Количество гостей: / Выбранное меню (Découverte или Table d'Hôtes): / Особые пожелания: ")
+ "Réservation table — Date : / Heure : / Nombre de convives : / Menu souhaité : / Demandes particulières : ",
+ "Table reservation — Date: / Time: / Number of guests: / Menu of choice: / Special requests: ",
+ "Reserva de mesa — Fecha: / Hora: / Número de comensales: / Menú deseado: / Peticiones especiales: ",
+ "Prenotazione tavolo — Data: / Ora: / Numero di ospiti: / Menu desiderato: / Richieste particolari: ",
+ "Tischreservierung — Datum: / Uhrzeit: / Personenzahl: / Gewünschtes Menü: / Besondere Wünsche: ",
+ "حجز طاولة — التاريخ: / الوقت: / عدد الضيوف: / القائمة المرغوبة: / طلبات خاصة: ",
+ "餐桌预订——日期：/ 时间：/ 用餐人数：/ 所选菜单：/ 特殊需求：",
+ "테이블 예약 — 날짜: / 시간: / 인원수: / 원하시는 메뉴: / 특별 요청사항: ",
+ "Бронирование столика — Дата: / Время: / Количество гостей: / Выбранное меню: / Особые пожелания: ")
 
 MENU_BOOK = CTA_RESERVE
 MENU_REQUEST = _t(
@@ -294,3 +294,20 @@ MENU_REQUEST = _t(
     '您好，我想在 Le Grand Alcazar 预订餐桌，选择「{menu}」。请问还有空位吗？',
     '안녕하세요. Le Grand Alcazar에서 «{menu}»로 테이블을 예약하고 싶습니다. 예약이 가능할까요?',
     'Здравствуйте! Хочу забронировать столик в Le Grand Alcazar и выбрать «{menu}». Подскажите, есть ли свободные столики?')
+
+A_LA_CARTE = _t(
+    'À la carte — Choix sur place', 'À la carte — Choose at the restaurant',
+    'A la carta — Elija en el restaurante', 'Alla carta — Scelta al ristorante',
+    'À la carte — Auswahl vor Ort', 'حسب الطلب — الاختيار في المطعم',
+    '单点 — 到店选菜', '단품 메뉴 — 현장에서 선택', 'По меню — выбор на месте')
+
+A_LA_CARTE_NOTE = _t(
+    'Pour ceux qui préfèrent composer leur repas au gré de leurs envies, une sélection de plats à la carte est également proposée sur place.',
+    'If you prefer to choose your own dishes, a selection is also available à la carte at the restaurant.',
+    'Para quienes prefieran elegir cada plato a su gusto, el restaurante también ofrece una selección a la carta.',
+    'Per chi preferisce comporre il proprio pasto secondo i propri gusti, al ristorante è disponibile anche una selezione di piatti alla carta.',
+    'Wenn Sie Ihr Essen lieber selbst zusammenstellen, können Sie im Restaurant auch aus einer Auswahl an Gerichten à la carte wählen.',
+    'لمن يفضّلون اختيار أطباقهم حسب ذوقهم، نقدّم أيضًا في المطعم تشكيلة من الأطباق حسب الطلب.',
+    '如您喜欢自由搭配，餐厅也提供多款单点菜品供您到店选择。',
+    '취향에 맞게 식사를 구성하고 싶은 분들을 위해 레스토랑에서 단품 요리도 준비해 드립니다.',
+    'Если вы предпочитаете составить собственное меню, в ресторане также можно заказать отдельные блюда на выбор.')

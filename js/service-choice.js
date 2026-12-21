@@ -253,7 +253,10 @@
     fallback.hidden = true;
     const card = group.closest('.offer-card');
     bind(a,()=>card ? {kind:'stay',category:'offre',index,nights:[2,2,3,4][index],name:text(card.querySelector('h2'))}
-      : {kind:'meal',category:'restaurant',name:'Saveurs de Fès',choices:all('.menu-card h3').map(text)});
+      : {kind:'meal',category:'restaurant',name:'Saveurs de Fès',choices:[
+          ...all('.menu-card').map(menu=>text(menu.querySelector('h3'))+' — '+text(menu.querySelector('.menu-price'))),
+          group.dataset.carte
+        ].filter(Boolean)});
   });
   all('.transfer-quote a').forEach(a=>bind(a,()=>({kind:'quote',category:'transfert',name:text(a.closest('.transfer-quote').querySelector('h2,h3'))})));
   all('.wb-massage a[href*="cat=bien-etre"]').forEach(a=>bind(a,()=>({

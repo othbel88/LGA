@@ -1263,7 +1263,7 @@ def restaurant_full_html(l):
     wa_href = f'{WA}?text={urllib.parse.quote(RD.WA_MESSAGE.get(l, RD.WA_MESSAGE["fr"]))}'
     msg = RD.CONTACT_PREFILL_MSG.get(l, RD.CONTACT_PREFILL_MSG['fr'])
     contact_href = f'{N.path(l, "contact")}?cat=restaurant&msg={urllib.parse.quote(msg)}#contact-form'
-    cta = (f'<div class="resto-cta"><a class="btn hot" href="{wa_href}" target="_blank" rel="noopener">{H.escape(RD.CTA_RESERVE[l])} (WhatsApp)</a>'
+    cta = (f'<div class="resto-cta" data-carte="{H.escape(RD.A_LA_CARTE[l])}"><a class="btn hot" href="{wa_href}" target="_blank" rel="noopener">{H.escape(RD.CTA_RESERVE[l])} (WhatsApp)</a>'
            f'<a class="btn ghost" href="{contact_href}">{H.escape(RD.CTA_RESERVE[l])}</a></div>')
 
     return f'''<section class="page resto">
@@ -1275,6 +1275,7 @@ def restaurant_full_html(l):
 <div class="resto-section rv"><h2>{H.escape(h[2][l])}</h2><p>{H.escape(RD.LUNCHDINNER_TEXT[l])}</p>{hours_html}</div>
 <div class="resto-section resto-menus rv"><h2>{H.escape(h[3][l])}</h2><p class="sig">{H.escape(RD.MENUS_SIGNATURE[l])}</p>
 <div class="menu-grid">{decouverte}{tablehotes}</div>
+<p class="menu-note" style="margin:24px auto 0;text-align:center;font-size:15px;line-height:1.6"><em>{H.escape(RD.A_LA_CARTE_NOTE[l])}</em></p>
 {gallery}
 </div>
 <div class="resto-section rv"><h2>{H.escape(h[4][l])}</h2><p>{H.escape(RD.OPEN_TO_ALL_TEXT[l])}</p></div>
