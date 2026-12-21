@@ -54,11 +54,26 @@ HOURS_BULLETS = [
     'Reserva previa obligatoria para la comida y la cena.', 'Prenotazione anticipata obbligatoria per pranzo e cena.',
     'Vorherige Reservierung für Mittag- und Abendessen erforderlich.', 'الحجز المسبق إلزامي لتناول الغداء والعشاء.',
     '午餐和晚餐均需提前预订。', '점심과 저녁 식사는 사전 예약이 필수입니다.', 'Для обеда и ужина обязательно предварительное бронирование.'),
- _t('Les deux menus sont disponibles au déjeuner comme au dîner.', 'Both menus are available at lunch and at dinner.',
-    'Ambos menús están disponibles tanto en la comida como en la cena.', 'Entrambi i menu sono disponibili sia a pranzo sia a cena.',
-    'Beide Menüs sind sowohl mittags als auch abends erhältlich.', 'كلا القائمتين متاحتان في الغداء والعشاء.',
-    '两款菜单午餐、晚餐均可选用。', '두 메뉴 모두 점심과 저녁 식사 시간에 이용 가능합니다.', 'Оба меню доступны как на обед, так и на ужин.'),
+ _t('Nous adaptons nos plats à vos allergies et restrictions alimentaires dans la mesure du possible.',
+    'We adapt our dishes to accommodate food allergies and dietary restrictions whenever possible.',
+    'Siempre que sea posible, adaptamos los platos a sus alergias y restricciones alimentarias.',
+    'Quando possibile, adattiamo i piatti alle vostre allergie e restrizioni alimentari.',
+    'Bei Lebensmittelallergien und besonderen Ernährungsbedürfnissen passen wir unsere Gerichte nach Möglichkeit an.',
+    'نعدّل أطباقنا قدر الإمكان بما يراعي الحساسية الغذائية والقيود على نظامكم الغذائي.',
+    '如您有食物过敏或饮食禁忌，我们会尽可能调整菜品。',
+    '식품 알레르기나 식이 제한이 있는 경우 가능한 범위에서 요리를 조정해 드립니다.',
+    'По возможности мы адаптируем блюда с учётом пищевых аллергий и ограничений в питании.'),
 ]
+
+MENU_DIET = _t('Signalez-nous vos allergies ou restrictions alimentaires à la réservation. Notre équipe vous confirmera les adaptations possibles.',
+    'Please let us know about any food allergies or dietary restrictions when booking. Our team will confirm which adjustments we can make.',
+    'Al reservar, indíquenos si tiene alergias o restricciones alimentarias. Nuestro equipo le confirmará qué adaptaciones son posibles.',
+    'Segnalateci eventuali allergie o restrizioni alimentari al momento della prenotazione. Il nostro staff vi confermerà quali modifiche sono possibili.',
+    'Bitte teilen Sie uns bei der Reservierung Ihre Lebensmittelallergien oder besonderen Ernährungsbedürfnisse mit. Unser Team bestätigt Ihnen, welche Anpassungen möglich sind.',
+    'يرجى إبلاغنا عند الحجز بأي حساسية غذائية أو قيود على نظامكم الغذائي. سيؤكد لكم فريقنا التعديلات الممكنة.',
+    '预订时请告知我们您的食物过敏情况或饮食禁忌。我们的团队会与您确认可以做哪些调整。',
+    '예약 시 식품 알레르기나 식이 제한 사항을 알려 주세요. 가능한 변경 사항을 안내해 드립니다.',
+    'При бронировании сообщите нам о пищевых аллергиях или ограничениях в питании. Мы уточним, какие изменения возможны.')
 
 # ---------------------------------------------------------------------------
 # Les 6 sections éditoriales (cahier §2, « Présentation »)

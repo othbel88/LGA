@@ -1150,10 +1150,14 @@ _RESTO_REAL_PHOTOS = _RESTO_CURATED_PHOTOS
 
 def _resto_menu_card_html(l, name, price, sections, extra_html=''):
     """sections : liste de (label, contenu_html) pour une carte menu (cahier §2)."""
+    if extra_html:
+        sections = list(sections)
+        label, drinks = sections[-1]
+        sections[-1] = (label, drinks + extra_html)
     rows = ''.join(f'<div class="menu-sec"><p class="menu-sec-label">{H.escape(lbl)}</p>{body}</div>' for lbl, body in sections)
     return (f'<div class="menu-card"><div class="menu-card-head"><h3>{H.escape(name)}</h3>'
             f'<p class="menu-price">{H.escape(price)} <span class="menu-pp">{H.escape(RD.PRICE_PER_PERSON[l])}</span></p></div>'
-            f'{rows}{extra_html}</div>')
+            f'{rows}<p class="menu-diet">{H.escape(RD.MENU_DIET[l])}</p></div>')
 
 def _resto_dish_list_html(items, l):
     return '<ul class="menu-dishes">' + ''.join(f'<li>{H.escape(it[l])}</li>' for it in items) + '</ul>'

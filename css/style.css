@@ -1393,3 +1393,22 @@ body.preview .mnav{padding-top:88px}
 .wb-beauty .wb-card .beauty-info{color:var(--muted);font-size:15px;line-height:1.55;margin:0;text-align:center;text-wrap:balance}
 .wb-beauty .beauty-info span{display:block}
 .wb-beauty .wb-card .btn{margin-top:22px;max-width:100%;white-space:normal;text-align:center;padding-inline:clamp(14px,4vw,32px)}
+
+.resto-menus > .sig{margin-inline:auto}
+.resto-menus .menu-grid{gap:22px}
+.menu-grid .menu-card{min-width:0;padding:clamp(20px,3vw,32px);gap:20px;overflow-wrap:anywhere;text-align:start}
+.menu-grid .menu-card-head{margin:0;padding-bottom:16px;text-align:start}
+.menu-grid .menu-price,.menu-grid .menu-pp{white-space:normal}
+.menu-grid .menu-sec{margin:0}
+.menu-card .menu-sec .menu-sec-label{color:var(--ink);margin-bottom:8px;font-size:15px;letter-spacing:normal}
+.menu-grid .menu-dishes{gap:5px}
+.menu-grid .menu-dishes li{padding-inline-start:16px;line-height:1.5}
+.menu-grid .menu-dishes li::before{content:"";width:4px;height:4px;top:.62em;background:var(--gold-d);border-radius:50%}
+.menu-card .menu-sec .menu-note{font-size:13px;text-align:start;margin:8px 0 0}
+.menu-card .menu-diet{margin:0;border-top:1px solid var(--line);padding-top:16px;font-size:14px;line-height:1.55;color:var(--ink);text-align:start}
+@media(min-width:821px){
+  .resto-menus .menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  @supports(grid-template-rows:subgrid){
+    .menu-grid .menu-card{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:20px}
+  }
+}
