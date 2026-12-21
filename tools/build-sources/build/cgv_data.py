@@ -28,17 +28,17 @@ CGV_TAG = _t("Hébergement et prestations complémentaires du Riad Le Grand Alca
              'Проживание и дополнительные услуги в риаде Le Grand Alcazar.')
 CGV_VERSION_LABEL = _t('Version en vigueur', 'Current version', 'Versión vigente', 'Versione in vigore',
                         'Gültige Fassung', 'النسخة السارية', '现行版本', '현행 버전', 'Действующая версия')
-CGV_VERSION_DATE = '20 décembre 2026'
+CGV_VERSION_DATE = '21 décembre 2026'
 CGV_VERSION_DATE_DISPLAY = _t(
-    '20 décembre 2026',
-    'December 20, 2026',
-    '20 de diciembre de 2026',
-    '20 dicembre 2026',
-    '20. Dezember 2026',
-    '20 ديسمبر 2026',
-    '2026年12月20日',
-    '2026년 12월 20일',
-    '20 декабря 2026 г.')
+    '21 décembre 2026',
+    'December 21, 2026',
+    '21 de diciembre de 2026',
+    '21 dicembre 2026',
+    '21. Dezember 2026',
+    '21 ديسمبر 2026',
+    '2026年12月21日',
+    '2026년 12월 21일',
+    '21 декабря 2026 г.')
 CGV_INTRO = _t(
     "Les présentes conditions générales de vente régissent les réservations directes auprès du "
     "Riad Le Grand Alcazar — hébergement (Partie 1) et prestations complémentaires (Partie 2).",
@@ -749,37 +749,15 @@ _a(17, _t('Politique non-fumeur', 'No-smoking policy', 'Política de no fumadore
         "помещениях. На террасах это по-прежнему разрешено при уважительном отношении к другим "
         "гостям.")),
     ('p', _t(
-        "En cas de non-respect, les frais réels et justifiés de nettoyage, de désodorisation et de "
-        "remise en état sont facturés, dans la limite de ⟦stay.damage_cap⟧ MAD. Des dommages matériels distincts "
-        "peuvent donner lieu à une indemnisation complémentaire justifiée, sans double facturation "
-        "d'un même dommage.",
-        "In the event of non-compliance, the actual, justified costs of cleaning, deodorising and "
-        "restoration are charged, up to a limit of ⟦stay.damage_cap⟧ MAD. Separate material damage may give rise "
-        "to additional, justified compensation, with no double-billing for the same damage.",
-        "En caso de incumplimiento, se facturan los gastos reales y justificados de limpieza, "
-        "desodorización y reparación, con un límite de ⟦stay.damage_cap⟧ MAD. Los daños materiales distintos "
-        "pueden dar lugar a una indemnización complementaria justificada, sin doble facturación de "
-        "un mismo daño.",
-        "In caso di inosservanza, vengono fatturate le spese reali e giustificate di pulizia, "
-        "deodorizzazione e ripristino, nel limite di ⟦stay.damage_cap⟧ MAD. Danni materiali distinti possono dare "
-        "luogo a un risarcimento complementare giustificato, senza doppia fatturazione dello stesso "
-        "danno.",
-        "Bei Nichteinhaltung werden die tatsächlichen, nachgewiesenen Kosten für Reinigung, "
-        "Geruchsbeseitigung und Instandsetzung bis zu einer Obergrenze von ⟦stay.damage_cap⟧ MAD berechnet. "
-        "Gesonderte Sachschäden können zu einer zusätzlichen, nachgewiesenen Entschädigung führen, "
-        "ohne doppelte Berechnung desselben Schadens.",
-        "في حال عدم الالتزام، تُحتسب المصاريف الفعلية والمبررة للتنظيف وإزالة الروائح وإعادة "
-        "التهيئة، في حدود سقف ⟦stay.damage_cap⟧ درهم. ويمكن أن تترتب عن أضرار مادية منفصلة تعويضات إضافية مبررة، "
-        "دون أي ازدواج في احتساب نفس الضرر.",
-        "如违反规定，将收取实际且有理有据的清洁、除味及修复费用，上限为⟦stay.damage_cap⟧迪拉姆。若存在其他独立的财产"
-        "损坏，可另行收取有依据的赔偿金，但不得对同一损失重复收费。",
-        "이를 위반할 경우 실제 발생하고 근거가 입증된 청소, 탈취 및 복구 비용이 청구되며, 상한액은 "
-        "⟦stay.damage_cap⟧디르함입니다. 별도의 물적 손해가 발생한 경우 추가로 입증된 배상이 청구될 수 있으나, 동일한 "
-        "손해에 대해 이중으로 청구되지 않습니다.",
-        "В случае несоблюдения взимаются фактические и обоснованные расходы на уборку, устранение "
-        "запаха и восстановление в пределах ⟦stay.damage_cap⟧ MAD. Отдельный материальный ущерб может повлечь "
-        "дополнительную обоснованную компенсацию, без двойного начисления за один и тот же "
-        "ущерб.")),
+        "En cas de non-respect de cette politique, une amende forfaitaire de ⟦stay.smoking_penalty⟧ MAD sera facturée. Des dommages matériels distincts peuvent donner lieu à une indemnisation complémentaire justifiée, sans double facturation d'un même dommage.",
+        'A fixed penalty of MAD ⟦stay.smoking_penalty⟧ will be charged for any breach of this policy. Separate material damage may give rise to additional, justified compensation, with no double-billing for the same damage.',
+        'En caso de incumplimiento de esta política, se cobrará una penalización fija de ⟦stay.smoking_penalty⟧ MAD. Los daños materiales distintos pueden dar lugar a una indemnización complementaria justificada, sin doble facturación de un mismo daño.',
+        'In caso di violazione di questa regola sarà addebitata una penale fissa di ⟦stay.smoking_penalty⟧ MAD. Danni materiali distinti possono dare luogo a un risarcimento complementare giustificato, senza doppia fatturazione dello stesso danno.',
+        'Bei einem Verstoß gegen diese Regelung wird eine pauschale Vertragsstrafe von ⟦stay.smoking_penalty⟧ MAD berechnet. Gesonderte Sachschäden können zu einer zusätzlichen, nachgewiesenen Entschädigung führen, ohne doppelte Berechnung desselben Schadens.',
+        'في حال مخالفة هذه السياسة، تُفرض غرامة ثابتة قدرها ⟦stay.smoking_penalty⟧ درهم مغربي. ويمكن أن تترتب عن أضرار مادية منفصلة تعويضات إضافية مبررة، دون أي ازدواج في احتساب نفس الضرر.',
+        '违反本规定将收取固定罚金 ⟦stay.smoking_penalty⟧ 摩洛哥迪拉姆。若存在其他独立的财产损坏，可另行收取有依据的赔偿金，但不得对同一损失重复收费。',
+        '이 규정을 위반하면 ⟦stay.smoking_penalty⟧모로코 디르함의 정액 위약금이 부과됩니다. 별도의 물적 손해가 발생한 경우 추가로 입증된 배상이 청구될 수 있으나, 동일한 손해에 대해 이중으로 청구되지 않습니다.',
+        'За нарушение этого правила взимается фиксированный штраф в размере ⟦stay.smoking_penalty⟧ марокканских дирхамов. Отдельный материальный ущерб может повлечь дополнительную обоснованную компенсацию, без двойного начисления за один и тот же ущерб.')),
 ])
 
 _a(18, _t('Dégradations et patrimoine', 'Damage and heritage', 'Daños y patrimonio',

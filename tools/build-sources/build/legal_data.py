@@ -17,15 +17,7 @@ LEGAL_SURTITRE = _t('Informations légales', 'Legal information', 'Información 
 LEGAL_TITLE = _t('Mentions légales', 'Legal Notice', 'Aviso legal',
                   'Note legali', 'Impressum', 'الإشعار القانوني',
                   '法律声明', '법적 고지', 'Юридическая информация')
-LEGAL_TAG = _t("Identité de l'éditeur du site, de l'hébergeur et des dispositions applicables.",
-               "The identity of the site's publisher and host, and the provisions that apply.",
-               'Identidad del editor del sitio, del alojador y de las disposiciones aplicables.',
-               "Identità dell'editore del sito, dell'hosting e delle disposizioni applicabili.",
-               'Angaben zum Betreiber der Website, zum Hosting-Anbieter und den geltenden Bestimmungen.',
-               'هوية ناشر الموقع ومستضيفه والأحكام المعمول بها.',
-               '网站发布者、托管方信息及适用条款。',
-               '사이트 발행인 및 호스팅 제공업체 정보와 적용 규정.',
-               'Сведения об издателе сайта, хостинг-провайдере и применимых положениях.')
+LEGAL_TAG = _t('Éditeur du site et dispositions applicables.', 'Website publisher and applicable provisions.', 'Editor del sitio y disposiciones aplicables.', 'Editore del sito e disposizioni applicabili.', 'Betreiber der Website und geltende Bestimmungen.', 'ناشر الموقع والأحكام المعمول بها.', '网站发布者及适用条款。', '사이트 발행인 및 적용 규정.', 'Издатель сайта и применимые положения.')
 
 # ------------------------------------------------------------------ 4.1 identification de l'éditeur
 L4_1_H = _t("Identification de l'éditeur", 'Publisher identification', 'Identificación del editor',

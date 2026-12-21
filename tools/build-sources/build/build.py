@@ -1699,36 +1699,11 @@ def build_legal_page(l, slug, surtitre, title_d, tag_d, body_html, bg_img='/asse
     return emit(d, slug, main, [slug])
 
 def mentions_legales_body_html(l):
-    """Cahier §4 — Mentions légales : identité de l'éditeur, classement, autorisation,
-    direction de la publication, hébergement, autres dispositions. Contenu intégralement repris
-    de legal_data.py (aucune donnée inventée)."""
-    rows41 = [(LD.L4_1_LABELS[k][l], (LD.L4_1_VALUES[k][l] if isinstance(LD.L4_1_VALUES[k], dict) else LD.L4_1_VALUES[k])) for k in LD.L4_1_ORDER]
+    """Identité de l’éditeur, direction de la publication et autres dispositions."""
+    rows41 = [(LD.L4_1_LABELS[k][l], (LD.L4_1_VALUES[k][l] if isinstance(LD.L4_1_VALUES[k], dict) else LD.L4_1_VALUES[k])) for k in LD.L4_1_ORDER if k != 'rc']
     s41 = (f'<div class="legal-sec"><h2>{H.escape(LD.L4_1_H[l])}</h2>'
            f'<p>{H.escape(LD.L4_1_COMPANY_TYPE[l])}</p>{_legal_dl(rows41)}</div>')
-    rows42 = [(LD.L4_2_LABELS['type'][l], '')]
-    # le type (maison d'hôtes 1ère catégorie) est un intitulé, pas une paire libellé/valeur —
-    # traité à part en <p>, puis les 3 vraies paires libellé/valeur.
-    rows42 = [(LD.L4_2_LABELS['decision'][l], LD.L4_2_VALUES['decision']),
-              (LD.L4_2_LABELS['date'][l], LD.L4_2_VALUES['date'][l]),
-              (LD.L4_2_LABELS['autorite'][l], LD.L4_2_VALUES['autorite'])]
-    s42 = (f'<div class="legal-sec"><h2>{H.escape(LD.L4_2_H[l])}</h2>'
-           f'<p>{H.escape(LD.L4_2_LABELS["type"][l])}</p>{_legal_dl(rows42)}</div>')
-    rows43 = [(LD.L4_3_LABELS['num'][l], LD.L4_3_VALUES['num']),
-              (LD.L4_3_LABELS['date'][l], LD.L4_3_VALUES['date'][l]),
-              (LD.L4_3_LABELS['autorite'][l], LD.L4_3_VALUES['autorite'])]
-    s43 = f'<div class="legal-sec"><h2>{H.escape(LD.L4_3_H[l])}</h2>{_legal_dl(rows43)}</div>'
     s44 = f'<div class="legal-sec"><h2>{H.escape(LD.L4_4_H[l])}</h2><p>{H.escape(LD.L4_4_P[l])}</p></div>'
-    rows45 = [(LD.L4_5_LABELS['nom'][l], LD.L4_5_VALUES['nom']),
-              (LD.L4_1_LABELS['capital'][l], LD.L4_5_VALUES['capital']),
-              (LD.L4_5_LABELS['rc'][l], LD.L4_5_VALUES['rc']),
-              (LD.L4_5_LABELS['adresse'][l], LD.L4_5_VALUES['adresse']),
-              (LD.L4_5_LABELS['site'][l], LD.L4_5_VALUES['site']),
-              (LD.L4_5_LABELS['contact'][l], LD.L4_5_VALUES['contact']),
-              (LD.L4_5_LABELS['retenu'][l], LD.L4_5_VALUES['retenu'])]
-    s45 = (f'<div class="legal-sec"><h2>{H.escape(LD.L4_5_H[l])}</h2>'
-           f'<p>{H.escape(LD.L4_5_INTRO[l])}</p>'
-           f'<p>{H.escape(LD.L4_5_LABELS["type"][l])}</p>{_legal_dl(rows45)}'
-           f'<p class="legal-note">{H.escape(LD.L4_5_NOTE[l])}</p></div>')
     sub46 = (
         f'<h3>{H.escape(LD.L4_6_PI_H[l])}</h3>' + ''.join(f'<p>{H.escape(p[l])}</p>' for p in LD.L4_6_PI_P)
         + f'<h3>{H.escape(LD.L4_6_INFO_H[l])}</h3>' + ''.join(f'<p>{H.escape(p[l])}</p>' for p in LD.L4_6_INFO_P)
@@ -1740,7 +1715,7 @@ def mentions_legales_body_html(l):
         + f'<h3>{H.escape(LD.L4_6_LAW_H[l])}</h3><p>{H.escape(LD.L4_6_LAW_P[l])}</p>'
         + f'<h3>{H.escape(LD.L4_6_CONTACT_H[l])}</h3><p>{H.escape(LD.L4_6_CONTACT_P[l])}</p>')
     s46 = f'<div class="legal-sec"><h2>{H.escape(LD.L4_6_H[l])}</h2>{sub46}</div>'
-    return s41 + s42 + s43 + s44 + s45 + s46
+    return s41 + s44 + s46
 
 def _legal_url(l, slug):
     return N.path(l, slug)

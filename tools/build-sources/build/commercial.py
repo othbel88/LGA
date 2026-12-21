@@ -40,7 +40,7 @@ VALUES = {
     'child.cot': 150,
     'child.extra_child': 250,
     'child.extra_person': 350,
-    'stay.damage_cap': 2500,
+    'stay.smoking_penalty': 2500,
     'desert.pax2': 5990,         # circuit désert (non publié en production)
     'desert.pax3': 4990,
     'desert.pax4': 4490,
@@ -163,6 +163,10 @@ CGV_VERSIONS['2026-12-20'] = {**CGV_VERSIONS['2026-12-01'], 'well.hammam_direct'
 
 CGV_VERSION = '2026-12-20-r2'
 CGV_VERSIONS[CGV_VERSION] = {**CGV_VERSIONS['2026-12-20'], 'well.ritual': 700, 'well.ritual_direct': 630}
+
+CGV_VERSION = '2026-12-21'
+CGV_VERSIONS[CGV_VERSION] = {k: v for k, v in CGV_VERSIONS['2026-12-20-r2'].items() if k != 'stay.damage_cap'}
+CGV_VERSIONS[CGV_VERSION]['stay.smoking_penalty'] = 2500
 
 def cgv_t(*v):
     """Comme t(), mais avec l'instantané contractuel de la version de CGV publiée."""
