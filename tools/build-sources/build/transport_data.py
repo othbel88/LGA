@@ -108,7 +108,7 @@ LEGAL = t(
 
 def quote_block(l, contact):
     href = contact + '?cat=transfert&amp;msg=' + quote(MSG[l]) + '#contact-form'
-    return (f'<div class="transfer-quote" style="max-width:620px;margin:32px auto;text-align:center">'
+    return (f'<div class="transfer-quote" style="max-width:620px;margin:2.5cm auto 32px;text-align:center">'
             f'<h3>{escape(CUSTOM[l])}</h3><p class="exp-desc" style="margin-top:14px">{escape(INTRO[l])}</p>'
             f'<p class="exp-desc">{escape(CUSTOM_TEXT[l])}</p>'
             f'<p class="exp-note" style="margin-bottom:12px">{escape(PRO[l])}</p>'
