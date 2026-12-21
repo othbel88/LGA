@@ -1263,7 +1263,7 @@ def restaurant_full_html(l):
 {gallery}
 </div>
 <div class="resto-section rv"><h2>{H.escape(h[4][l])}</h2><p>{H.escape(RD.OPEN_TO_ALL_TEXT[l])}</p></div>
-<div class="resto-section rv"><h2>{H.escape(h[5][l])}</h2>{cta}</div>
+<div class="rv">{cta}</div>
 </section>'''
 
 def tune_main(main):
