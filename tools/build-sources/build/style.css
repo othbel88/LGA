@@ -661,6 +661,8 @@ a.gi:after{content:"";position:absolute;inset:0;background:linear-gradient(180de
 /* v8 §15 (audit externe) : repli statique réel si les badges TripAdvisor/Restaurant Guru
    (.embeds, scripts tiers) ne chargent pas — toujours visible, pas seulement en secours. */
 /* contact */
+.contact .cserv{margin-block-start:clamp(36px,3.5vw,48px)}
+.contact .cserv>h2{margin-block:0 clamp(18px,1.8vw,24px)}
 .contact .coords{margin:26px auto clamp(32px,3vw,40px);padding:22px 26px;background:#fff;border-radius:var(--rad);box-shadow:var(--shadow-s);max-width:560px;line-height:1.8;font-size:17px}
 .coords a{text-decoration:none;color:var(--cobalt);font-weight:600}
 .map{margin:36px 0 10px}.mapf{position:relative}.mpin{position:absolute;left:50%;top:50%;width:27px;height:43px;transform:translate(-50%,-100%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 27 43'%3E%3Cpath d='M13.5 0C6 0 0 6 0 13.5 0 23.6 13.5 43 13.5 43S27 23.6 27 13.5C27 6 21 0 13.5 0z' fill='%23EA4335' stroke='%23B31412' stroke-width='1'/%3E%3Ccircle cx='13.5' cy='13.5' r='5' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
