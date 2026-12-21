@@ -233,8 +233,8 @@ def contact_main(l):
         + '</form>')
     coords = (f'<p class="coords">{C.BRAND}<br>{esc(U.ADDRESS[l])}<br><a href="tel:{C.PHONE_E164}"><bdi dir="ltr">{C.PHONE_DISPLAY}</bdi></a>'
               f' <span class="sep">|</span> <a href="mailto:{C.EMAIL}"><bdi dir="ltr">{C.EMAIL}</bdi></a></p>')
-    mapbox = (f'<div class="map"><div class="mapf mapf-off" data-src="{esc(C.MAP_EMBED + "&hl=" + l)}">'
-              f'<p>{esc(U.MAP_NOTE[l])}</p><button type="button" class="btn ghost map-load">{esc(U.MAP_BUTTON[l])}</button></div>'
+    mapbox = (f'<div class="map"><div class="mapf" data-src="{esc(C.MAP_EMBED + "&hl=" + l)}">'
+              '<div class="map-local"><img src="/assets/media/plan-batha.svg" width="1200" height="500" alt="Le Grand Alcazar · 15 Derb El Guebbas · Batha · Fès"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" dir="ltr">© OpenStreetMap contributors</a></div></div>'
               f'<a class="btn" href="{esc(C.MAP_LINK)}" target="_blank" rel="noopener">{esc(U.MAP_LINK[l])}</a></div>')
     return (f'<section class="page contact"><p>{U.C_LEAD[l]}</p><p>{esc(U.C_HOW[l])}</p>{coords}'
             f'<p class="access">{U.C_ACCESS[l]}</p>{SD.services_block(l, esc)}{mapbox}{form}</section>')

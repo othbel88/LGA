@@ -84,34 +84,17 @@ C2_P = _t("Ces cookies et équivalents de stockage local sont indispensables au 
        '이 쿠키와 이에 준하는 로컬 저장소는 사이트 운영에 필수적이며 비활성화할 수 없습니다. 동의 선택 사항을 저장하고, 예약 시 HotelRunner 예약 엔진의 절차가 정상적으로 진행되는 데 필요한 기술 요소를 처리합니다. 양식용 Cloudflare Turnstile 봇 방지 기능은 도입 예정이며 아직 운영되지 않습니다. 활성화되면 본 방침을 갱신합니다.',
        'Эти файлы cookie и аналогичное локальное хранилище необходимы для работы сайта и не могут быть отключены: они запоминают ваш выбор согласия, а при бронировании обеспечивают технические элементы, нужные для корректной работы системы бронирования HotelRunner. Защита от ботов Cloudflare Turnstile запланирована для форм, но пока не введена в действие; настоящая политика будет обновлена при её подключении.')
 
-C3_H = _t('Les préférences facultatives', 'Optional preferences', 'Las preferencias facultativas',
-          'Le preferenze facoltative', 'Optionale Präferenzen', 'التفضيلات الاختيارية',
-          '可选偏好设置', '선택적 환경설정', 'Необязательные настройки')
+C3_H = _t(*(['Google Maps'] * len(LANGS)))
 C3_P = _t(
-    "Cette catégorie est réservée à de futurs réglages de confort (par exemple la mémorisation "
-    "d'une langue ou d'une préférence d'affichage autre que celles déjà gérées techniquement). "
-    "Aucune technologie n'y est active à ce jour.",
-    'This category is reserved for future comfort settings (for example remembering a language '
-    'or display preference beyond those already handled technically). No technology is currently '
-    'active in this category.',
-    'Esta categoría está reservada para futuros ajustes de confort (por ejemplo, la memorización '
-    'de un idioma o una preferencia de visualización distinta de las ya gestionadas técnicamente). '
-    'Ninguna tecnología está activa en esta categoría a día de hoy.',
-    "Questa categoria è riservata a future impostazioni di comfort (ad esempio la memorizzazione "
-    "di una lingua o di una preferenza di visualizzazione diversa da quelle già gestite "
-    "tecnicamente). Nessuna tecnologia è attualmente attiva in questa categoria.",
-    'Diese Kategorie ist für zukünftige Komfort-Einstellungen vorgesehen (zum Beispiel das '
-    'Speichern einer Sprache oder einer Anzeigepräferenz über die bereits technisch verwalteten '
-    'hinaus). Derzeit ist in dieser Kategorie keine Technologie aktiv.',
-    'هذه الفئة مخصصة لإعدادات راحة مستقبلية (مثل حفظ لغة أو تفضيل عرض غير تلك المُدارة تقنيًا '
-    'بالفعل). لا تعمل أي تقنية في هذه الفئة حتى تاريخه.',
-    '此类别预留给未来的便利性设置（例如记住语言或显示偏好，超出目前已通过技术方式处理的范围）。截至'
-    '目前，该类别下尚无任何技术处于启用状态。',
-    '이 범주는 향후 편의 설정(예: 이미 기술적으로 처리되는 항목 외의 언어 또는 화면 표시 환경설정 '
-    '기억)을 위해 예약되어 있습니다. 현재 이 범주에서 작동 중인 기술은 없습니다.',
-    'Эта категория зарезервирована для будущих настроек удобства (например, запоминания языка или '
-    'предпочтения отображения, помимо уже технически реализованных). На сегодняшний день в этой '
-    'категории не активна ни одна технология.')
+    'Afficher la carte interactive de Google Maps sur la page Contact. Google reçoit votre adresse IP et peut déposer des cookies. Sans votre accord, un plan local reste visible.',
+    'Show the interactive Google Maps map on the Contact page. Google receives your IP address and may set cookies. Without consent, a locally hosted map remains visible.',
+    'Mostrar Google Maps en la página de contacto. Google recibe tu dirección IP y puede instalar cookies. Sin tu permiso se muestra un plano local.',
+    'Mostrare Google Maps nella pagina Contatti. Google riceve il tuo indirizzo IP e può impostare cookie. Senza consenso resta visibile una mappa locale.',
+    'Google Maps auf der Kontaktseite anzeigen. Google erhält Ihre IP-Adresse und kann Cookies setzen. Ohne Zustimmung bleibt ein lokal gespeicherter Stadtplan sichtbar.',
+    'عرض خريطة Google التفاعلية في صفحة الاتصال. تتلقى Google عنوان IP الخاص بك وقد تضع ملفات تعريف الارتباط. من دون موافقتك، تبقى خريطة محلية ظاهرة.',
+    '在联系页面显示 Google 地图。Google 会收到您的 IP 地址，并可能设置 Cookie。未经同意，仅显示本站托管的静态地图。',
+    '연락처 페이지에 Google 지도를 표시합니다. Google은 IP 주소를 수신하고 쿠키를 설정할 수 있습니다. 동의하지 않으면 자체 서버에 저장된 지도가 표시됩니다.',
+    'Показывать Google Карты на странице контактов. Google получает ваш IP-адрес и может устанавливать файлы cookie. Без согласия отображается статичная карта с нашего сайта.')
 
 C4_H = _t('Les statistiques', 'Statistics', 'Las estadísticas', 'Le statistiche', 'Statistiken',
           'الإحصاءات', '统计分析', '통계', 'Статистика')
@@ -346,6 +329,7 @@ BANNER_TEXT_1 = _t(
     'Мы используем файлы cookie, необходимые для работы нашего сайта. С вашего согласия мы также '
     'используем файлы cookie для измерения нашей аудитории и улучшения наших рекламных '
     'коммуникаций.')
+BANNER_TEXT_1 = {l: BANNER_TEXT_1[l] + " " + note for l, note in zip(LANGS, ['Avec votre accord, nous affichons aussi Google Maps sur la page Contact.', 'With your consent, we also display Google Maps on the Contact page.', 'Con tu permiso, también mostramos Google Maps en la página de contacto.', 'Con il tuo consenso mostriamo anche Google Maps nella pagina Contatti.', 'Mit Ihrer Zustimmung zeigen wir auf der Kontaktseite auch Google Maps an.', 'بموافقتك نعرض أيضًا خرائط Google على صفحة الاتصال.', '经您同意，我们也会在联系页面显示 Google 地图。', '동의하시면 연락처 페이지에 Google 지도도 표시됩니다.', 'С вашего согласия на странице контактов также отображаются Google Карты.'])}
 BANNER_TEXT_2 = _t('Vous restez libre de choisir vos préférences à tout moment.',
                     'You remain free to choose your preferences at any time.',
                     'Usted sigue siendo libre de elegir sus preferencias en cualquier momento.',
@@ -383,22 +367,8 @@ CAT_NECESSARY_DESC = _t('Toujours actifs — indispensables au fonctionnement du
                          '항상 활성화됨 — 예약, 양식, 선택 사항 기억 등 사이트 운영에 필수적입니다.',
                          'Всегда активны — необходимы для работы сайта (бронирование, формы, '
                          'запоминание вашего выбора).')
-CAT_PREFERENCES_LABEL = _t('Préférences', 'Preferences', 'Preferencias', 'Preferenze', 'Präferenzen',
-                            'التفضيلات', '偏好设置', '환경설정', 'Предпочтения')
-CAT_PREFERENCES_DESC = _t("Réservées à de futurs réglages de confort. Aucune technologie active à "
-                           "ce jour.",
-                           'Reserved for future comfort settings. No technology currently active.',
-                           'Reservadas para futuros ajustes de confort. Ninguna tecnología activa '
-                           'a día de hoy.',
-                           'Riservate a future impostazioni di comfort. Nessuna tecnologia '
-                           'attualmente attiva.',
-                           'Für zukünftige Komfort-Einstellungen vorgesehen. Derzeit keine '
-                           'Technologie aktiv.',
-                           'مخصصة لإعدادات راحة مستقبلية. لا توجد أي تقنية نشطة حتى تاريخه.',
-                           '预留用于未来的便利性设置。截至目前尚无任何技术处于启用状态。',
-                           '향후 편의 설정을 위해 예약되어 있습니다. 현재 작동 중인 기술은 없습니다.',
-                           'Зарезервированы для будущих настроек удобства. На сегодняшний день ни '
-                           'одна технология не активна.')
+CAT_PREFERENCES_LABEL = C3_H
+CAT_PREFERENCES_DESC = C3_P
 CAT_STATS_LABEL = _t('Statistiques', 'Statistics', 'Estadísticas', 'Statistiche', 'Statistiken',
                       'الإحصاءات', '统计分析', '통계', 'Статистика')
 CAT_STATS_DESC = _t('Mesure d\'audience (Google Analytics 4 prévu). Pas encore configuré ni actif.',

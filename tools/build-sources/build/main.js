@@ -258,13 +258,32 @@
   });
  });
 
- /* --- carte : chargée uniquement à la demande du visiteur --- */
- qa('.mapf-off').forEach(function(box){
-  var b=q('.map-load',box);if(!b)return;
-  b.addEventListener('click',function(){
-   var i=D.createElement('iframe');i.src=box.getAttribute('data-src');i.title='Google Maps — Le Grand Alcazar';i.loading='eager';i.setAttribute('referrerpolicy','no-referrer-when-downgrade');
-   box.textContent='';box.classList.remove('mapf-off');box.appendChild(i);var pin=D.createElement('i');pin.className='mpin';pin.setAttribute('aria-hidden','true');box.appendChild(pin);i.focus();
-  });
+ /* Google Maps: keep the local plan until explicit consent. */
+ qa('.mapf[data-src]').forEach(function(box){
+  var plan=q('.map-local',box),frame,pin;
+  if(!plan)return;
+  function render(cats){
+   if(!cats || cats.maps!==true){
+    plan.hidden=false;
+    if(frame){frame.remove();pin.remove();frame=pin=null}
+    return;
+   }
+   if(frame)return;
+   var i=D.createElement('iframe');
+   frame=i;
+   i.title='Google Maps — Le Grand Alcazar';
+   i.referrerPolicy='strict-origin-when-cross-origin';
+   i.onload=function(){
+    if(frame!==i)return;
+    plan.hidden=true; i.hidden=false; pin.hidden=false;
+   };
+   i.hidden=true;
+   pin=D.createElement('i');pin.className='mpin';pin.hidden=true;pin.setAttribute('aria-hidden','true');
+   i.src=box.getAttribute('data-src');
+   box.appendChild(pin);box.appendChild(i);
+  }
+  D.addEventListener('lga:consent-change',function(e){render(e.detail)});
+  render(window.LGA_consent && window.LGA_consent.categories);
  });
 
  /* --- v8 §12 : filtre de la Galerie (Tout / La Maison / Suites & Chambres / La Table) --- */

@@ -3,7 +3,7 @@
    injectées ci-dessous par build.py au moment du build, à partir de cookies_data.py) — la
    langue active est déterminée côté client via l'attribut lang de <html>.
 
-   Catégories : necessary (toujours activée, non désactivable), preferences, statistics,
+   Catégories : necessary (toujours activée, non désactivable), maps, statistics,
    advertising. Consentement stocké 6 mois dans localStorage (clé lga_consent_v1). Aucun
    consentement implicite par poursuite de navigation : le bandeau reste affiché tant qu'aucun
    choix n'a été fait. Le retrait du consentement déclenche l'événement lga:consent-change et
@@ -111,7 +111,7 @@ function applyConsent(cats){
   D.dispatchEvent(new CustomEvent('lga:consent-change', { detail: cats }));
 }
 
-var CATS = ['preferences', 'statistics', 'advertising'];
+var CATS = ['maps', 'statistics', 'advertising'];
 
 function el(tag, attrs, html){
   var e = D.createElement(tag);
@@ -167,7 +167,7 @@ function openManager(e){
   opener = (e && e.currentTarget) || D.activeElement;
   banner.classList.remove('show');
   var saved = readConsent();
-  var cats = (saved && saved.categories) || { necessary: true, preferences: false, statistics: false, advertising: false };
+  var cats = (saved && saved.categories) || { necessary: true, maps: false, statistics: false, advertising: false };
   CATS.forEach(function(c){
     var input = manager.querySelector('input[data-cat="' + c + '"]');
     if (input) input.checked = !!cats[c];
@@ -216,7 +216,7 @@ function buildUI(){
   manager.appendChild(head);
   var body = el('div', { 'class': 'ck-manager-body' });
   body.appendChild(buildCategoryRow('necessary', STR.catNecessary, STR.catNecessaryDesc, true, true));
-  body.appendChild(buildCategoryRow('preferences', STR.catPreferences, STR.catPreferencesDesc, false, false));
+  body.appendChild(buildCategoryRow('maps', STR.catPreferences, STR.catPreferencesDesc, false, false));
   body.appendChild(buildCategoryRow('statistics', STR.catStatistics, STR.catStatisticsDesc, false, false));
   body.appendChild(buildCategoryRow('advertising', STR.catAdvertising, STR.catAdvertisingDesc, false, false));
   manager.appendChild(body);
@@ -234,11 +234,11 @@ function buildUI(){
   D.body.appendChild(manager);
 
   banner.querySelector('.ck-accept').addEventListener('click', function(){
-    var cats = { necessary: true, preferences: true, statistics: true, advertising: true };
+    var cats = { necessary: true, maps: true, statistics: true, advertising: true };
     writeConsent(cats); applyConsent(cats); closeAll();
   });
   banner.querySelector('.ck-reject').addEventListener('click', function(){
-    var cats = { necessary: true, preferences: false, statistics: false, advertising: false };
+    var cats = { necessary: true, maps: false, statistics: false, advertising: false };
     writeConsent(cats); applyConsent(cats); closeAll();
   });
   banner.querySelector('.ck-customize').addEventListener('click', openManager);

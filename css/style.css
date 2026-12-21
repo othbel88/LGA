@@ -1138,8 +1138,6 @@ html:not(.menu-open) .hdr.onlight:not(.solid) .book:hover{color:var(--night)}
 .pcard.svc .btn{margin-top:6px}
 .carnet-xp{text-align:center;margin-top:26px}
 /* carte chargée à la demande */
-.mapf-off{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-height:260px;padding:28px;text-align:center;background:var(--sand);border-radius:20px}
-.mapf-off p{margin:0;max-width:46ch;font-size:14.5px;line-height:1.6;color:var(--ink)}
 .e404{text-align:center}
 .e404-links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
 /* diaporamas : bouton pause */
@@ -1416,3 +1414,10 @@ body.preview .mnav{padding-top:88px}
     .menu-grid .menu-card:first-child > .menu-sec:nth-child(3) .menu-dishes{flex:1;justify-content:space-between}
   }
 }
+.mapf [hidden]{display:none}
+.map-local{position:relative;overflow:hidden;border-radius:var(--rad);box-shadow:var(--shadow-s);background:var(--sand)}
+.map-local img{width:100%;height:clamp(300px,42vw,440px);object-fit:cover;display:block}
+.map-local a{position:absolute;bottom:0;right:0;background:#fff;color:var(--night);font:12px/1.5 var(--fb);padding:3px 9px}
+.map-local a:focus-visible{outline-offset:-3px}
+.resto .resto-section>h2{font-family:var(--fd);font-size:clamp(28px,3.4vw,40px);font-weight:500}
+.resto .menu-card-head h3{font-family:var(--fd);font-size:clamp(24px,2.2vw,28px);font-weight:500}
