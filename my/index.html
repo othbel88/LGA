@@ -5,15 +5,40 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>My Alcazar · Le Grand Alcazar</title>
-<body style="margin:15vh auto;padding:2rem;max-width:32rem;background:#faf7ef;color:#143c34;text-align:center">
+<style>
+body{margin:10vh auto;padding:1.5rem;max-width:26rem;background:#faf7ef;color:#143c34;font:17px/1.55 system-ui}
+h1{font:normal 2.4rem Georgia;text-align:center}small{display:block;text-align:center;letter-spacing:.2em;color:#805921}
+input,button{display:block;font:inherit;width:100%;padding:.8rem;box-sizing:border-box;border:1px solid #143c34;border-radius:.4rem;margin:.6rem 0 1rem}
+button{background:#143c34;color:white;cursor:pointer}
+</style>
+<body>
+<small>LE GRAND ALCAZAR · FÈS</small>
 <h1>My Alcazar</h1>
-<p id="info">Lien incomplet. Ouvrez le lien personnel reçu ou contactez la réception.</p>
+<div id="entry">
+<p>Expedia peut couper votre lien. Copiez le code qui suit le signe <b>#</b> ou le message entier, puis collez-le ici.</p>
+<label for="code">Code personnel ou message Expedia</label>
+<input id="code" type="password" autocomplete="off" spellcheck="false" placeholder="Collez votre code ici">
+<button type="button" id="open">Accéder à mon séjour</button>
+</div>
+<p role="status" id="info"></p>
 <script>
-const key = location.hash.slice(1);
-if (/^[a-f0-9]{43}$/.test(key)) {
-  document.getElementById('info').textContent = 'Ouverture de votre espace personnel…';
-  location.replace('https://script.google.com/macros/s/AKfycbyrqQfR5Fssr-N4wXBcbwgzW6HvM2pjiV7S7NlmOeaHslG1H96k7MdtF4Keup8npv93/exec?avant=1#' + key);
+const input = document.getElementById('code');
+function visit(value) {
+const raw = value.trim();
+const match = raw.match(/(?:^|#)\s*([a-f0-9]{43})(?![a-zA-Z0-9])/);
+const info = document.getElementById('info');
+if (!match) {
+info.textContent = 'Code incomplet. Copiez les 43 caractères après le signe #.';
+return;
 }
+input.value = '';
+document.getElementById('entry').hidden = true;
+info.textContent = 'Ouverture de votre espace personnel…';
+location.replace('https://script.google.com/macros/s/AKfycbyrqQfR5Fssr-N4wXBcbwgzW6HvM2pjiV7S7NlmOeaHslG1H96k7MdtF4Keup8npv93/exec?avant=1#' + match[1]);
+}
+document.getElementById('open').onclick = () => visit(input.value);
+input.onkeydown = event => { if (event.key === 'Enter') visit(input.value); };
+if (location.hash) visit(location.hash);
 </script>
 </body>
 </html>
