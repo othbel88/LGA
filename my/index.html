@@ -6,6 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <title>My Alcazar · Le Grand Alcazar</title>
 <style>
+[hidden]{display:none!important}
 body{margin:10vh auto;padding:1.5rem;max-width:26rem;background:#faf7ef;color:#143c34;font:17px/1.55 system-ui}
 h1{font:normal 2.4rem Georgia;text-align:center}small{display:block;text-align:center;letter-spacing:.2em;color:#805921}
 input,button{display:block;font:inherit;width:100%;padding:.8rem;box-sizing:border-box;border:1px solid #143c34;border-radius:.4rem;margin:.6rem 0 1rem}
@@ -15,34 +16,58 @@ button{background:#143c34;color:white;cursor:pointer}
 <small>LE GRAND ALCAZAR · FÈS</small>
 <h1>My Alcazar</h1>
 <div id="entry">
-<p>Expedia peut couper votre lien. Copiez le code qui suit le signe <b>#</b> ou le message entier, puis collez-le ici.</p>
-<label for="code">Code personnel ou message Expedia</label>
+<p>Si votre lien est incomplet, collez votre message de réservation ou votre code personnel.</p>
+<label for="code">Lien, message ou code personnel</label>
 <input id="code" type="password" autocomplete="off" spellcheck="false" placeholder="Collez votre code ici">
 <button type="button" id="open">Accéder à mon séjour</button>
 </div>
 <p role="status" id="info"></p>
+<div id="help" hidden>
+<button type="button" id="retry">Réessayer avec le lien direct</button>
+<p>Si Google Drive affiche une erreur, copiez votre lien personnel et ouvrez-le dans un onglet de navigation privée.</p>
+<button type="button" id="copy">Copier mon lien personnel</button>
+<input id="manual" aria-label="Lien personnel à copier" readonly hidden>
+</div>
 <script>
-const input = document.getElementById('code');
+const el = id => document.getElementById(id);
+const target = 'https://script.google.com/macros/s/AKfycbzyOBgWvpi8SFJDs3gl3KzFAv2Hsr5fR50wnQvfzlMFF7YPNGna97Xh01gQ_lVdJN7F/exec?avant=1';
 function visit(value) {
-const raw = value.trim();
-const match = raw.match(/(?:^|#)\s*([a-f0-9]{43})(?![a-zA-Z0-9])/);
-const info = document.getElementById('info');
-if (!match) {
-info.textContent = 'Code incomplet. Copiez les 43 caractères après le signe #.';
-return;
+  const match = value.trim().match(/(?:^|#|[?&]s=)\s*([a-f0-9]{43})(?![a-zA-Z0-9_-])/);
+  if (!match) {
+    el('info').textContent = 'Code incomplet. Copiez le lien ou le message entier.';
+    return;
+  }
+  const token = match[1];
+  const standard = target + '#' + token;
+  const initial = target + '&authuser=0#' + token;
+  const back = history.state?.attempted === true;
+  try { history.replaceState({attempted:true}, '', location.pathname + '#' + token); } catch {}
+  el('code').value = '';
+  el('entry').hidden = true;
+  el('help').hidden = false;
+  el('info').textContent = 'Ouverture de votre espace personnel…';
+  el('retry').onclick = () => location.assign(standard);
+  el('copy').onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(standard);
+      el('info').textContent = 'Lien copié. Ne le partagez pas.';
+    } catch {
+      const field = el('manual');
+      field.value = standard;
+      field.hidden = false;
+      field.select();
+    }
+  };
+  const returned = () => { el('info').textContent = 'Vous pouvez réessayer ou utiliser la navigation privée.'; };
+  window.addEventListener('pageshow', e => { if (e.persisted) returned(); });
+  if (back) returned();
+  else location.assign(initial);
 }
-input.value = '';
-document.getElementById('entry').hidden = true;
-info.textContent = 'Ouverture de votre espace personnel…';
-location.replace('https://script.google.com/macros/s/AKfycbzyOBgWvpi8SFJDs3gl3KzFAv2Hsr5fR50wnQvfzlMFF7YPNGna97Xh01gQ_lVdJN7F/exec?avant=1#' + match[1]);
-}
-document.getElementById('open').onclick = () => visit(input.value);
-input.onkeydown = event => { if (event.key === 'Enter') visit(input.value); };
+el('open').onclick = () => visit(el('code').value);
+el('code').onkeydown = e => { if (e.key === 'Enter') visit(el('code').value); };
 const code = new URLSearchParams(location.search).get('s');
-if (code && /^[a-f0-9]{43}$/.test(code)) {
-  try { history.replaceState(null, '', location.pathname); } catch {}
-  visit(code);
-} else if (location.hash) visit(location.hash);
+if (code && /^[a-f0-9]{43}$/.test(code)) visit(code);
+else if (location.hash) visit(location.hash);
 </script>
 </body>
 </html>
