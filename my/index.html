@@ -38,7 +38,11 @@ location.replace('https://script.google.com/macros/s/AKfycbyrqQfR5Fssr-N4wXBcbwg
 }
 document.getElementById('open').onclick = () => visit(input.value);
 input.onkeydown = event => { if (event.key === 'Enter') visit(input.value); };
-if (location.hash) visit(location.hash);
+const code = new URLSearchParams(location.search).get('s');
+if (code && /^[a-f0-9]{43}$/.test(code)) {
+  try { history.replaceState(null, '', location.pathname); } catch {}
+  visit(code);
+} else if (location.hash) visit(location.hash);
 </script>
 </body>
 </html>
