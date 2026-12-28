@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>My Alcazar · Le Grand Alcazar</title>
+<body style="margin:15vh auto;padding:2rem;max-width:32rem;background:#faf7ef;color:#143c34;text-align:center">
+<h1>My Alcazar</h1>
+<p id="info">Lien incomplet. Ouvrez le lien personnel reçu ou contactez la réception.</p>
+<script>
+const key = location.hash.slice(1);
+if (/^[a-f0-9]{43}$/.test(key)) {
+  document.getElementById('info').textContent = 'Ouverture de votre espace personnel…';
+  location.replace('https://script.google.com/macros/s/AKfycbyrqQfR5Fssr-N4wXBcbwgzW6HvM2pjiV7S7NlmOeaHslG1H96k7MdtF4Keup8npv93/exec?avant=1#' + key);
+}
+</script>
+</body>
+</html>
